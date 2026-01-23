@@ -70,12 +70,12 @@
           "name": "Unit D",
           "bedrooms": 1,
           "bathrooms": 1,
-          "rent": 1680,
+          "rent": 1580,
           "sleeps": 4,
           "availableDate": "2026-03-01",
           "status": "available",
           "featured": true,
-          "images": ["assets/slider/image16.jpeg"],
+          "images": ["assets/slider/image13.jpeg","assets/slider/image16.jpeg"],
           "videoTour": "https://youtu.be/r1nkbInTI8k",
           "bookingUrl": "https://www.avail.co/l/61452985"
         }
