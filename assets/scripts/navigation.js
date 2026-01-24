@@ -1,57 +1,64 @@
-// Navigation Menu Handler
+// Navigation Handler for Bootstrap navbar
 document.addEventListener('DOMContentLoaded', function() {
-    const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
-    const mainNav = document.querySelector('.main-nav');
-    const navLinks = document.querySelectorAll('.nav-link');
+    // Smooth scroll for navigation links with hash
+    const navLinks = document.querySelectorAll('.nav-link[href*="#"]');
 
-    // Toggle mobile menu
-    if (mobileMenuToggle) {
-        mobileMenuToggle.addEventListener('click', function() {
-            this.classList.toggle('active');
-            mainNav.classList.toggle('active');
-        });
-    }
-
-    // Close mobile menu when clicking on a link
-    navLinks.forEach(link => {
-        link.addEventListener('click', function() {
-            if (mobileMenuToggle && mobileMenuToggle.classList.contains('active')) {
-                mobileMenuToggle.classList.remove('active');
-                mainNav.classList.remove('active');
-            }
-        });
-    });
-
-    // Smooth scroll for navigation links (only on same page)
     navLinks.forEach(link => {
         link.addEventListener('click', function(e) {
             const href = this.getAttribute('href');
 
-            // Check if link is a hash link on current page (not index.php#hero format)
-            if (href.startsWith('#')) {
+            // Skip if it's just "#" (dropdown toggle) or empty
+            if (!href || href === '#' || href === '') {
+                return;
+            }
+
+            // Extract the hash part
+            const hashIndex = href.indexOf('#');
+            if (hashIndex === -1) return;
+
+            const hash = href.substring(hashIndex);
+            if (!hash || hash === '#') return;
+
+            // If it's a same-page hash link
+            if (href.startsWith('#') || href.includes(window.location.pathname + '#')) {
                 e.preventDefault();
-                const targetSection = document.querySelector(href);
 
-                if (targetSection) {
-                    const headerHeight = document.querySelector('.site-header').offsetHeight;
-                    const targetPosition = targetSection.offsetTop - headerHeight;
+                try {
+                    const targetSection = document.querySelector(hash);
+                    if (targetSection) {
+                        const navbar = document.querySelector('.navbar');
+                        const navbarHeight = navbar ? navbar.offsetHeight : 0;
+                        const targetPosition = targetSection.offsetTop - navbarHeight;
 
-                    window.scrollTo({
-                        top: targetPosition,
-                        behavior: 'smooth'
-                    });
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+
+                        // Close mobile menu if open
+                        const navbarCollapse = document.querySelector('.navbar-collapse');
+                        if (navbarCollapse && navbarCollapse.classList.contains('show')) {
+                            const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+                            if (bsCollapse) bsCollapse.hide();
+                        }
+                    }
+                } catch (err) {
+                    // Invalid selector, let browser handle normally
+                    console.log('Navigation: letting browser handle link');
                 }
             }
-            // Otherwise, allow normal navigation to different pages
         });
     });
 
     // Close mobile menu when clicking outside
     document.addEventListener('click', function(event) {
-        if (!event.target.closest('.main-nav') && !event.target.closest('.mobile-menu-toggle')) {
-            if (mobileMenuToggle && mobileMenuToggle.classList.contains('active')) {
-                mobileMenuToggle.classList.remove('active');
-                mainNav.classList.remove('active');
+        const navbar = document.querySelector('.navbar');
+        const navbarCollapse = document.querySelector('.navbar-collapse');
+
+        if (navbarCollapse && navbarCollapse.classList.contains('show')) {
+            if (!event.target.closest('.navbar')) {
+                const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+                if (bsCollapse) bsCollapse.hide();
             }
         }
     });
