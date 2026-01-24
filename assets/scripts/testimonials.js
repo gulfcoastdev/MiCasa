@@ -1,4 +1,4 @@
-// Testimonials Show More/Less functionality
+// Testimonials Show More/Less functionality - Bootstrap version
 
 document.addEventListener('DOMContentLoaded', function() {
     const showMoreBtn = document.getElementById('show-more-testimonials');
@@ -6,13 +6,13 @@ document.addEventListener('DOMContentLoaded', function() {
     if (showMoreBtn) {
         showMoreBtn.addEventListener('click', function() {
             const hiddenTestimonials = document.querySelectorAll('.hidden-testimonial');
-            const isShowing = hiddenTestimonials[0].style.display === 'flex';
+            const isShowing = hiddenTestimonials[0].classList.contains('show');
 
             hiddenTestimonials.forEach(testimonial => {
                 if (isShowing) {
-                    testimonial.style.display = 'none';
+                    testimonial.classList.remove('show');
                 } else {
-                    testimonial.style.display = 'flex';
+                    testimonial.classList.add('show');
                 }
             });
 

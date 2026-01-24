@@ -29,9 +29,8 @@ if ($slug && $propertyData) {
     <title><?php echo htmlspecialchars($pageTitle); ?></title>
     <meta name="description" content="<?php echo htmlspecialchars($pageDescription); ?>">
     <link rel="canonical" href="<?php echo $canonical_url; ?>">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-    <link rel="stylesheet" href="assets/styles/styles.css">
-    <link rel="stylesheet" href="assets/styles/property-detail.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles/custom.css">
 
     <?php include 'components/analytics.php'; ?>
 </head>
@@ -42,8 +41,11 @@ if ($slug && $propertyData) {
         <!-- Property detail content will be loaded by JavaScript -->
         <div id="property-detail-container">
             <!-- Loading state -->
-            <div class="property-loading">
-                <p>Loading property details...</p>
+            <div class="d-flex justify-content-center align-items-center py-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <span class="ms-3">Loading property details...</span>
             </div>
         </div>
 
@@ -54,7 +56,7 @@ if ($slug && $propertyData) {
     <?php include 'components/video-modal.php'; ?>
     <?php include 'components/footer.php'; ?>
 
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/scripts/navigation.js"></script>
     <script src="assets/scripts/logo-loader.js"></script>
     <script src="assets/scripts/video-modal.js"></script>

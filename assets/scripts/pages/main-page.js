@@ -1,4 +1,4 @@
-// Main Page (index.php) Rendering and Functionality
+// Main Page (index.php) Rendering and Functionality - Bootstrap Version
 // Requires: property-data.js, formatters.js
 
 // Render property HTML for main page
@@ -12,86 +12,69 @@ function renderProperty(property) {
             <td>${formatCurrency(unit.rent)}/month</td>
             <td>${formatAvailabilityDate(unit.availableDate)}</td>
             ${hasVideoTour ? `
-                <td class="video-tour-cell">
+                <td>
                     ${unit.videoTour || property.propertyVideoTour ? `
-                        <button class="video-tour-btn-table" onclick="openVideoTour('${unit.videoTour || property.propertyVideoTour}', '${unit.videoTour ? unit.name + ' - ' + property.name : property.name}')">
-                            <span class="video-icon">🎥</span>
-                            Watch Video Tour
+                        <button class="video-tour-btn btn-sm" onclick="openVideoTour('${unit.videoTour || property.propertyVideoTour}', '${unit.videoTour ? unit.name + ' - ' + property.name : property.name}')">
+                            🎥 Video Tour
                         </button>
-                    ` : '<span class="no-video">—</span>'}
+                    ` : '—'}
                 </td>
             ` : ''}
         </tr>
     `).join('');
 
-    const amenitiesHTML = property.amenities.map(amenity => `<li>🏡 ${amenity}</li>`).join('');
+    const amenitiesHTML = property.amenities.slice(0, 6).map(amenity => `
+        <span class="amenity-badge">${amenity}</span>
+    `).join('');
 
     return `
-        <div id="${property.id}-details" class="property-detail-group">
-            <div class="property-overview">
-                <div class="property-image">
-                    <img src="${property.image}" alt="${property.name} Property" loading="lazy">
-                </div>
-                <div class="property-info">
-                    <h3>${property.name} - ${property.description}</h3>
-                    <p class="property-address">${property.address}</p>
-                    <div class="square-footage">${property.squareFootage} sq ft per unit</div>
-                    <div class="property-links">
-                        ${property.slug ? `
-                            <a href="listing.php?slug=${property.slug}" class="listing-link view-details-link">
-                                View Full Details →
-                            </a>
-                        ` : ''}
-                        ${property.listingUrl ? `
-                            <a href="${property.listingUrl}" target="_blank" class="listing-link">
-                                Book Now →
-                            </a>
-                        ` : ''}
+        <div class="col-12">
+            <div id="${property.id}-details" class="card mb-4">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <img src="${property.image}" alt="${property.name}" class="img-fluid rounded" style="width: 100%; height: 200px; object-fit: cover;" loading="lazy">
+                        </div>
+                        <div class="col-md-8">
+                            <h4 class="card-title">${property.name}</h4>
+                            <p class="text-muted mb-2">${property.description}</p>
+                            <p class="small text-muted mb-2">${property.address}</p>
+                            <p class="small mb-3">${property.squareFootage} sq ft per unit</p>
+                            <div class="d-flex flex-wrap gap-2">
+                                ${property.slug ? `<a href="listing.php?slug=${property.slug}" class="btn btn-primary btn-sm">View Full Details</a>` : ''}
+                                ${property.listingUrl ? `<a href="${property.listingUrl}" target="_blank" class="btn btn-success btn-sm">Book Now</a>` : ''}
+                            </div>
+                        </div>
                     </div>
-                </div>
-            </div>
-            <div class="availability-table">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Unit</th>
-                            <th>Bed/Bath</th>
-                            <th>Rent</th>
-                            <th>Available</th>
-                            ${hasVideoTour ? '<th>Video Tour</th>' : ''}
-                        </tr>
-                    </thead>
-                    <tbody>
-                        ${unitsTableHTML}
-                    </tbody>
-                </table>
-            </div>
-            <div class="utility-bundle">
-                ${property.id === 'rebecca-street'
-                    ? `<strong>✨ All utilities included in rent!</strong> Includes: ${property.utilityBundle.includes.join(', ')} (${formatCurrency(property.utilityBundle.price)}/month value)`
-                    : `<strong>Utility Bundle Available:</strong> ${formatCurrency(property.utilityBundle.price)}/month (${property.utilityBundle.includes.join(', ')})`
-                }
-            </div>
-            <div class="property-amenities">
-                <h5>Property Features:</h5>
-                <ul class="amenities-list">
-                    ${amenitiesHTML}
-                </ul>
-            </div>
-            <div class="property-contact-footer">
-                <div class="footer-text">
-                    <h5>Questions or Ready to Book?</h5>
-                    <p>Contact us for details, questions, and availability</p>
-                </div>
-                <div class="footer-contact-links">
-                    <a href="tel:+1-850-912-9225" class="footer-contact-link">
-                        <span class="footer-icon">📞</span>
-                        <span>(850) 912-9225</span>
-                    </a>
-                    <a href="mailto:rentalspcola@gmail.com" class="footer-contact-link">
-                        <span class="footer-icon">✉️</span>
-                        <span>rentalspcola@gmail.com</span>
-                    </a>
+
+                    <div class="table-responsive mt-4">
+                        <table class="table table-sm table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Unit</th>
+                                    <th>Bed/Bath</th>
+                                    <th>Rent</th>
+                                    <th>Available</th>
+                                    ${hasVideoTour ? '<th>Video Tour</th>' : ''}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${unitsTableHTML}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="alert alert-info mt-3 mb-3">
+                        ${property.id === 'rebecca-street'
+                            ? `<strong>All utilities included in rent!</strong> Includes: ${property.utilityBundle.includes.join(', ')} (${formatCurrency(property.utilityBundle.price)}/month value)`
+                            : `<strong>Utility Bundle Available:</strong> ${formatCurrency(property.utilityBundle.price)}/month (${property.utilityBundle.includes.join(', ')})`
+                        }
+                    </div>
+
+                    <div class="mb-3">
+                        <strong>Property Features:</strong>
+                        <div class="mt-2">${amenitiesHTML}</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -101,17 +84,16 @@ function renderProperty(property) {
 // Render universal amenities
 function renderUniversalAmenities() {
     const amenitiesHTML = propertyData.universalAmenities.map(amenity => `
-        <div class="amenity-item">
-            <span class="amenity-icon">${getAmenityIcon(amenity)}</span>
-            <span>${amenity}</span>
-        </div>
+        <span class="amenity-badge me-2 mb-2">${getAmenityIcon(amenity)} ${amenity}</span>
     `).join('');
 
     return `
-        <div class="universal-amenities">
-            <h3>All Properties Include</h3>
-            <div class="amenity-highlights">
-                ${amenitiesHTML}
+        <div class="card mt-4">
+            <div class="card-body text-center">
+                <h4 class="card-title mb-4">All Properties Include</h4>
+                <div class="d-flex flex-wrap justify-content-center">
+                    ${amenitiesHTML}
+                </div>
             </div>
         </div>
     `;
@@ -123,21 +105,12 @@ function renderSocialMedia() {
     if (!socialMedia) return '';
 
     return `
-        <h3 style="text-align: center; margin-bottom: 20px; color: white;">Follow Us</h3>
-        <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-            ${socialMedia.facebook ? `
-                <a href="${socialMedia.facebook}" target="_blank" class="social-media-button facebook">
-                    <span class="social-icon">📘</span>
-                    <span>Facebook</span>
-                </a>
-            ` : ''}
-            ${socialMedia.instagram ? `
-                <a href="${socialMedia.instagram}" target="_blank" class="social-media-button instagram">
-                    <span class="social-icon">📷</span>
-                    <span>Instagram</span>
-                </a>
-            ` : ''}
-        </div>
+        ${socialMedia.facebook ? `
+            <a href="${socialMedia.facebook}" target="_blank" class="social-link">📘</a>
+        ` : ''}
+        ${socialMedia.instagram ? `
+            <a href="${socialMedia.instagram}" target="_blank" class="social-link">📷</a>
+        ` : ''}
     `;
 }
 
@@ -146,7 +119,6 @@ let map;
 
 function initMap() {
     try {
-        // Check if Google Maps is available
         if (!window.google || !window.google.maps) {
             console.error('Google Maps not loaded');
             showMapFallback();
@@ -158,16 +130,9 @@ function initMap() {
         map = new google.maps.Map(document.getElementById("map"), {
             zoom: 11,
             center: centerPoint,
-            mapId: "DEMO_MAP_ID",
-            styles: [
-                { featureType: "water", elementType: "geometry", stylers: [{ color: "#e3f2fd" }] },
-                { featureType: "landscape", elementType: "geometry", stylers: [{ color: "#f7f9fc" }] },
-                { featureType: "road", elementType: "geometry", stylers: [{ color: "#ffffff" }] },
-                { featureType: "poi", elementType: "labels", stylers: [{ visibility: "off" }] }
-            ]
+            mapId: "DEMO_MAP_ID"
         });
 
-        // Add markers for each property
         propertyData.properties.forEach((property) => {
             const lowestRent = Math.min(...property.units.map(u => u.rent));
 
@@ -178,35 +143,13 @@ function initMap() {
                 content: createMarkerContent(property.mapInfo.type, formatCurrency(lowestRent))
             });
 
-            const listingLink = property.listingUrl ?
-                `<a href="${property.listingUrl}" target="_blank" style="display: inline-block; background: #006aff; color: white; padding: 6px 12px; text-decoration: none; border-radius: 4px; font-size: 12px; font-weight: 500; margin-right: 6px;">
-                    More Info
-                </a>` : '';
-
             const infoWindow = new google.maps.InfoWindow({
                 content: `
                     <div style="padding: 10px; max-width: 280px;">
-                        <h3 style="color: #1a5490; margin: 0 0 8px 0; font-size: 16px;">
-                            ${property.mapInfo.title}
-                        </h3>
-                        <p style="margin: 0 0 6px 0; color: #2c3e50; font-size: 14px; font-weight: 500;">
-                            ${property.units.length} unit${property.units.length > 1 ? 's' : ''}
-                        </p>
-                        <p style="margin: 0 0 8px 0; color: #2c3e50; font-size: 14px;">
-                            ${property.units[0].bedrooms} bed / ${property.units[0].bathrooms} bath - ${formatCurrency(lowestRent)}/month<br>${property.description}
-                        </p>
-                        <p style="margin: 0 0 12px 0; color: #666; font-size: 12px;">
-                            ${property.address}
-                        </p>
-                        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                            <a href="#${property.id}-details" style="display: inline-block; background: #1a5490; color: white; padding: 8px 12px; text-decoration: none; border-radius: 4px; font-size: 12px; font-weight: 500;" onclick="document.getElementById('${property.id}-details').scrollIntoView({behavior: 'smooth'}); return false;">
-                                View Details
-                            </a>
-                            ${listingLink}
-                            <a href="tel:${propertyData.contact.phone.replace(/[^\d]/g, '')}" style="display: inline-block; background: #28a745; color: white; padding: 6px 12px; text-decoration: none; border-radius: 4px; font-size: 12px; font-weight: 500;">
-                                Call
-                            </a>
-                        </div>
+                        <h5 style="color: #1a5490; margin: 0 0 8px 0;">${property.mapInfo.title}</h5>
+                        <p style="margin: 0 0 8px 0; font-size: 14px;">${property.units[0].bedrooms} bed / ${property.units[0].bathrooms} bath - ${formatCurrency(lowestRent)}/month</p>
+                        <p style="margin: 0 0 12px 0; color: #666; font-size: 12px;">${property.address}</p>
+                        <a href="#${property.id}-details" class="btn btn-primary btn-sm" onclick="document.getElementById('${property.id}-details').scrollIntoView({behavior: 'smooth'}); return false;">View Details</a>
                     </div>
                 `
             });
@@ -216,7 +159,6 @@ function initMap() {
             });
         });
 
-        // Hide fallback message
         const fallback = document.getElementById('map-fallback');
         if (fallback) fallback.style.display = 'none';
 
@@ -244,7 +186,6 @@ function createMarkerContent(type, price) {
     priceLabel.style.border = '1px solid #1a5490';
     priceLabel.style.boxShadow = '0 2px 4px rgba(0,0,0,0.2)';
     priceLabel.style.marginBottom = '4px';
-    priceLabel.style.whiteSpace = 'nowrap';
 
     const pin = document.createElement('div');
     pin.style.width = '24px';
@@ -294,96 +235,39 @@ function renderFeaturedUnit(unit, property) {
     const bookingUrl = unit.bookingUrl || property.bookingUrl;
     const uniqueId = `featured-${unit.id}`;
 
-    // Show ALL amenities
-    const allAmenities = property.amenities.map(a => `<li>${a}</li>`).join('');
+    const amenitiesHTML = property.amenities.slice(0, 4).map(a => `<span class="amenity-badge me-1 mb-1">${a}</span>`).join('');
 
-    // Utility bundle info
     const utilityInfo = property.id === 'rebecca-street'
-        ? `<span class="featured-utility-included">All utilities included in rent!</span>`
-        : `<span class="featured-utility-available">Utility Bundle Available: ${formatCurrency(property.utilityBundle.price)}/month</span>`;
-
-    // Build image gallery
-    const mainImage = images[0];
-    const thumbnailsHTML = images.length > 1 ? images.map((img, index) => `
-        <img src="${img}" alt="${property.name} - ${unit.name}"
-             class="featured-thumb ${index === 0 ? 'active' : ''}"
-             onclick="switchFeaturedImage('${uniqueId}', '${img}', this)"
-             loading="lazy">
-    `).join('') : '';
-
-    // Video tour button
-    const videoTourBtn = videoTour ? `
-        <button class="featured-video-btn" onclick="openVideoTour('${videoTour}', '${unit.name} - ${property.name}')">
-            <span class="video-icon">🎥</span>
-            Watch Video Tour
-        </button>
-    ` : '';
-
-    // Book now button
-    const bookNowBtn = bookingUrl ? `
-        <a href="${bookingUrl}" target="_blank" class="featured-book-btn">Book Now</a>
-    ` : '';
+        ? `<span class="badge bg-success">All utilities included!</span>`
+        : `<span class="badge bg-info">Utility Bundle: ${formatCurrency(property.utilityBundle.price)}/mo</span>`;
 
     return `
-        <div class="featured-card">
-            <div class="featured-card-gallery">
-                <div class="featured-card-main-image">
-                    <img id="${uniqueId}-main" src="${mainImage}" alt="${property.name} - ${unit.name}" loading="lazy">
-                    ${videoTour ? `
-                        <div class="featured-gallery-video-btn">
-                            ${videoTourBtn}
-                        </div>
-                    ` : ''}
-                </div>
-                ${images.length > 1 ? `
-                    <div class="featured-card-thumbnails">
-                        ${thumbnailsHTML}
+        <div class="col-md-6 col-lg-4">
+            <div class="card featured-card h-100">
+                <img src="${images[0]}" class="card-img-top" alt="${property.name} - ${unit.name}" style="height: 220px; object-fit: cover;" loading="lazy">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">${property.name}</h5>
+                    <p class="text-muted small mb-2">${unit.name} - ${property.address}</p>
+                    <div class="d-flex gap-2 mb-2">
+                        <span class="badge bg-light text-dark">${unit.bedrooms} Bed</span>
+                        <span class="badge bg-light text-dark">${unit.bathrooms} Bath</span>
+                        <span class="badge bg-light text-dark">${property.squareFootage} sq ft</span>
                     </div>
-                ` : ''}
-            </div>
-            <div class="featured-card-info">
-                <div class="featured-card-header">
-                    <h4>${property.name}</h4>
-                    <span class="featured-unit-name">${unit.name}</span>
-                </div>
-                <p class="featured-card-address">${property.address}</p>
-                <div class="featured-card-specs">
-                    <span class="featured-spec">${unit.bedrooms} Bed</span>
-                    <span class="featured-spec">${unit.bathrooms} Bath</span>
-                    <span class="featured-spec">${property.squareFootage} sq ft</span>
-                </div>
-                <div class="featured-card-price">
-                    <span class="featured-price">${formatCurrency(unit.rent)}</span>
-                    <span class="featured-price-period">/month</span>
-                </div>
-                <div class="featured-card-availability">
-                    Available: ${formatAvailabilityDate(unit.availableDate)}
-                </div>
-                <div class="featured-card-utility">
-                    ${utilityInfo}
-                </div>
-                <div class="featured-card-amenities">
-                    <h5>Property Features</h5>
-                    <ul>${allAmenities}</ul>
-                </div>
-                <div class="featured-card-buttons">
-                    <a href="${listingUrl}" class="featured-card-cta">View Details →</a>
-                    ${bookNowBtn}
-                </div>
-                <div class="featured-card-contact">
-                    <div class="featured-contact-text">
-                        <h5>Questions or Ready to Book?</h5>
-                        <p>Contact us for details, questions, and availability</p>
+                    <div class="mb-2">
+                        <span class="fs-4 fw-bold text-primary">${formatCurrency(unit.rent)}</span>
+                        <span class="text-muted">/month</span>
                     </div>
-                    <div class="featured-contact-links">
-                        <a href="tel:+1-850-912-9225" class="featured-contact-link">
-                            <span class="featured-contact-icon">📞</span>
-                            <span>(850) 912-9225</span>
-                        </a>
-                        <a href="mailto:rentalspcola@gmail.com" class="featured-contact-link">
-                            <span class="featured-contact-icon">✉️</span>
-                            <span>rentalspcola@gmail.com</span>
-                        </a>
+                    <p class="small text-muted mb-2">Available: ${formatAvailabilityDate(unit.availableDate)}</p>
+                    <div class="mb-3">${utilityInfo}</div>
+                    <div class="mb-3">${amenitiesHTML}</div>
+                    <div class="mt-auto d-flex flex-column gap-2">
+                        ${videoTour ? `
+                            <button class="video-tour-btn w-100" onclick="openVideoTour('${videoTour}', '${unit.name} - ${property.name}')">
+                                🎥 Watch Video Tour
+                            </button>
+                        ` : ''}
+                        <a href="${listingUrl}" class="btn btn-primary w-100">View Details</a>
+                        ${bookingUrl ? `<a href="${bookingUrl}" target="_blank" class="btn btn-success w-100">Book Now</a>` : ''}
                     </div>
                 </div>
             </div>
@@ -391,24 +275,11 @@ function renderFeaturedUnit(unit, property) {
     `;
 }
 
-// Switch featured card main image
-function switchFeaturedImage(uniqueId, imageSrc, thumbElement) {
-    const mainImage = document.getElementById(`${uniqueId}-main`);
-    if (mainImage) {
-        mainImage.src = imageSrc;
-    }
-    // Update active thumbnail
-    const container = thumbElement.parentElement;
-    container.querySelectorAll('.featured-thumb').forEach(thumb => thumb.classList.remove('active'));
-    thumbElement.classList.add('active');
-}
-
 // Bedroom Filter functionality
 function filterPropertiesByBedrooms(bedroomCount) {
     if (bedroomCount === 'all') {
         return propertyData.properties;
     }
-
     const count = parseInt(bedroomCount);
     return propertyData.properties.filter(property => {
         return property.units.some(unit => unit.bedrooms === count);
@@ -424,7 +295,7 @@ function renderFilteredProperties(bedroomCount) {
     const filteredProperties = filterPropertiesByBedrooms(bedroomCount);
 
     if (filteredProperties.length === 0) {
-        propertiesContainer.innerHTML = '<p style="text-align: center; padding: 40px; color: #5a7a95; font-size: 1.1rem;">No properties found with the selected criteria.</p>';
+        propertiesContainer.innerHTML = '<div class="col-12"><p class="text-center text-muted py-5">No properties found with the selected criteria.</p></div>';
         if (filterResultsInfo) {
             filterResultsInfo.textContent = 'No properties match your search';
         }
@@ -450,8 +321,7 @@ function renderFilteredProperties(bedroomCount) {
         }
     }
 
-    // Scroll to properties section
-    const propertyDetailsSection = document.querySelector('.property-details-section');
+    const propertyDetailsSection = document.getElementById('properties');
     if (propertyDetailsSection) {
         propertyDetailsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -491,13 +361,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const filterButtons = document.querySelectorAll('.filter-btn');
     filterButtons.forEach(button => {
         button.addEventListener('click', function() {
-            // Remove active class from all buttons
             filterButtons.forEach(btn => btn.classList.remove('active'));
-
-            // Add active class to clicked button
             this.classList.add('active');
-
-            // Get bedroom count and filter
             const bedroomCount = this.getAttribute('data-bedrooms');
             renderFilteredProperties(bedroomCount);
         });
@@ -510,8 +375,8 @@ document.addEventListener('DOMContentLoaded', function() {
         filterResultsInfo.textContent = `Showing all ${propertyData.properties.length} properties with ${totalUnits} total units`;
     }
 
-    console.log('Main page loaded and rendered successfully');
+    console.log('Main page loaded successfully');
 });
 
-// Map initialization - will be called by Google Maps API when ready
+// Map initialization
 window.initMap = initMap;

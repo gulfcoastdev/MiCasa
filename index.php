@@ -6,8 +6,8 @@
     <title>Furnished Rentals Pensacola FL | Mi Casa Rentals - Short & Long-Term</title>
     <meta name="description" content="Fully furnished apartments in Pensacola FL for short-term stays and long-term leases. Move-in ready corporate housing with WiFi. Book online or apply today!">
     <link rel="canonical" href="https://www.micasa.rentals/">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-    <link rel="stylesheet" href="assets/styles/styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles/custom.css">
 
     <?php include 'components/analytics.php'; ?>
 </head>
@@ -15,118 +15,106 @@
     <?php include 'components/header.php'; ?>
 
     <main>
-        <!-- Hero Section -->
-        <section id="hero" class="hero">
-            <!-- Image Slider - Swiper -->
-            <div class="swiper hero-swiper">
-                <div class="swiper-wrapper" id="hero-swiper-wrapper">
-                    <!-- Slides will be generated automatically by JavaScript -->
+        <!-- Hero Section with Carousel -->
+        <section class="hero-section with-image">
+            <div id="heroCarousel" class="hero-carousel carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+                <div class="carousel-inner" id="hero-carousel-inner">
+                    <!-- Slides loaded by JavaScript -->
                 </div>
             </div>
-
-            <!-- Thumbnail Slider -->
-            <div class="swiper hero-thumbs-swiper">
-                <div class="swiper-wrapper" id="hero-thumbs-wrapper">
-                    <!-- Thumbs will be generated automatically by JavaScript -->
+            <div class="hero-overlay"></div>
+            <div class="container hero-content text-center py-5">
+                <h1 class="display-4 fw-bold mb-3">Furnished Rentals in Pensacola, Florida</h1>
+                <p class="lead mb-4">Move-in ready apartments for short-term stays and long-term leases in beautiful Pensacola</p>
+                <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
+                    <a href="tel:+1-850-912-9225" class="btn btn-light btn-lg">
+                        <span class="me-2">📞</span> (850) 912-9225
+                    </a>
+                    <a href="mailto:rentalspcola@gmail.com" class="btn btn-outline-light btn-lg">
+                        <span class="me-2">✉️</span> rentalspcola@gmail.com
+                    </a>
                 </div>
             </div>
+        </section>
 
-            <div class="container hero-content">
-                <h1 class="hero-title">Furnished Rentals in Pensacola, Florida</h1>
-                <p class="hero-subtitle">Move-in ready apartments for short-term stays and long-term leases in beautiful Pensacola</p>
+        <!-- Military Discount Banner -->
+        <section class="military-banner">
+            <div class="container">
+                <span>🇺🇸 Proud to serve those who served! 🇺🇸 <strong>Special discounts for Military & Veterans</strong></span>
+            </div>
+        </section>
 
-                <!-- Contact Info in Hero -->
-                <div class="hero-contact">
-                    <p class="contact-text">Questions or inquiries?</p>
-                    <div class="hero-contact-links">
-                        <a href="tel:+1-850-912-9225" class="hero-contact-link">
-                            📞 (850) 912-9225
-                        </a>
-                        <a href="mailto:rentalspcola@gmail.com" class="hero-contact-link">
-                            ✉️ rentalspcola@gmail.com
-                        </a>
+        <!-- Description Section -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10 text-center">
+                        <h2 class="mb-4">Premium Furnished Apartments in Pensacola</h2>
+                        <p class="lead text-muted">Discover our collection of beautifully furnished apartments in Pensacola, Florida, designed for comfort, convenience, and flexibility. Our move-in ready monthly rentals are ideal for military personnel, travel nurses, medical professionals, corporate housing, and extended stays. We proudly offer military discounts as a thank-you to those who serve.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Military Discount Banner Section -->
-        <section class="military-banner-section">
-            <div class="container">
-                <div class="military-discount-banner">
-                    <span class="military-text">🇺🇸 Proud to serve those who served! 🇺🇸 <strong>Special discounts for Military & Veterans</strong></span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Description Section -->
-        <section class="description">
-            <div class="container">
-                <h2>Premium Furnished Apartments in Pensacola</h2>
-                <p>Discover our collection of beautifully furnished apartments in Pensacola, Florida, designed for comfort, convenience, and flexibility. Our move-in ready monthly rentals are ideal for military personnel, travel nurses, medical professionals, corporate housing, and extended stays. We proudly offer military discounts as a thank-you to those who serve.</p>
-            </div>
-        </section>
-
         <!-- Featured Units Section -->
-        <section id="featured" class="featured-section">
+        <section id="featured" class="py-5 bg-light">
             <div class="container">
-                <h2>Featured Listings</h2>
-                <p class="featured-intro">Our top picks for you</p>
-                <div id="featured-container" class="featured-grid">
+                <h2 class="text-center mb-2">Featured Listings</h2>
+                <p class="text-center text-muted mb-5">Our top picks for you</p>
+                <div id="featured-container" class="row g-4">
                     <!-- Featured units loaded dynamically -->
                 </div>
             </div>
         </section>
 
         <!-- Bedroom Filter Section -->
-        <section id="filter" class="filter-section">
+        <section id="filter" class="py-5">
             <div class="container">
-                <h2>Find Your Perfect Rental</h2>
-                <p class="filter-intro">Filter properties by number of bedrooms</p>
-                <div class="bedroom-filter">
-                    <button class="filter-btn active" data-bedrooms="all">All Properties</button>
-                    <button class="filter-btn" data-bedrooms="1">1 Bedroom</button>
-                    <button class="filter-btn" data-bedrooms="2">2 Bedrooms</button>
-                    <button class="filter-btn" data-bedrooms="3">3 Bedrooms</button>
+                <h2 class="text-center mb-2">Find Your Perfect Rental</h2>
+                <p class="text-center text-muted mb-4">Filter properties by number of bedrooms</p>
+                <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+                    <button class="btn filter-btn active" data-bedrooms="all">All Properties</button>
+                    <button class="btn filter-btn" data-bedrooms="1">1 Bedroom</button>
+                    <button class="btn filter-btn" data-bedrooms="2">2 Bedrooms</button>
+                    <button class="btn filter-btn" data-bedrooms="3">3 Bedrooms</button>
                 </div>
-                <div id="filter-results" class="filter-results-info"></div>
+                <div id="filter-results" class="text-center text-muted"></div>
             </div>
         </section>
 
-        <!-- Property Details, Amenities & Availability Section -->
-        <section id="properties" class="property-details-section">
+        <!-- Property Details Section -->
+        <section id="properties" class="py-5 bg-light">
             <div class="container">
-                <h2>Property Details, Amenities & Availability</h2>
+                <h2 class="text-center mb-4">Property Details, Amenities & Availability</h2>
 
-                <!-- Lease Terms & Pricing -->
-                <div class="pricing-info-inline">
-                    <h4>Lease Terms & Pricing</h4>
-                    <p><strong>Listed prices are for 6+ month leases.</strong> Shorter-term rentals (month-to-month) are 20% higher than listed rates.</p>
+                <!-- Lease Terms -->
+                <div class="pricing-info mb-4">
+                    <h5 class="mb-2">Lease Terms & Pricing</h5>
+                    <p class="mb-0"><strong>Listed prices are for 6+ month leases.</strong> Shorter-term rentals (month-to-month) are 20% higher than listed rates.</p>
                 </div>
 
                 <!-- Dynamic Properties Content -->
-                <div id="properties-container">
-                    <!-- Properties will be loaded here dynamically -->
+                <div id="properties-container" class="row g-4">
+                    <!-- Properties loaded dynamically -->
                 </div>
 
-                <!-- Universal Amenities (dynamic) -->
-                <div id="universal-amenities-container">
-                    <!-- Universal amenities will be loaded here dynamically -->
+                <!-- Universal Amenities -->
+                <div id="universal-amenities-container" class="mt-5">
+                    <!-- Universal amenities loaded dynamically -->
                 </div>
-
             </div>
         </section>
 
         <!-- Map Section -->
-        <section class="map-section">
+        <section class="py-5">
             <div class="container">
-                <h2>Property Locations</h2>
-            </div>
-            <div class="map-container">
-                <div id="map" class="google-map"></div>
-                <div id="map-fallback" class="map-placeholder" style="display: none;">
-                    <p>Interactive map showing our property locations in Pensacola, FL</p>
-                    <p><small>Please add your Google Maps API key to view the interactive map</small></p>
+                <h2 class="text-center mb-4">Property Locations</h2>
+                <div class="map-container">
+                    <div id="map" class="google-map"></div>
+                    <div id="map-fallback" class="map-placeholder text-center p-5 bg-light rounded" style="display: none;">
+                        <p>Interactive map showing our property locations in Pensacola, FL</p>
+                        <p><small class="text-muted">Please add your Google Maps API key to view the interactive map</small></p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -137,7 +125,7 @@
     <?php include 'components/video-modal.php'; ?>
     <?php include 'components/footer.php'; ?>
 
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/scripts/navigation.js"></script>
     <script src="assets/scripts/hero-slider.js"></script>
     <script src="assets/scripts/logo-loader.js"></script>

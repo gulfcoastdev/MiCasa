@@ -1,4 +1,4 @@
-// Property Detail Page JavaScript
+// Property Detail Page JavaScript - Bootstrap Version
 
 document.addEventListener('DOMContentLoaded', function() {
     // Get property slug from URL
@@ -26,7 +26,7 @@ function renderPropertyDetail(property) {
     const container = document.getElementById('property-detail-container');
 
     // Hero Section
-    const heroHTML = property.heroVideo ? renderHeroVideo(property) : renderHeroSlider(property);
+    const heroHTML = property.heroVideo ? renderHeroVideo(property) : renderHeroCarousel(property);
 
     // Property Overview
     const overviewHTML = renderPropertyOverview(property);
@@ -43,72 +43,60 @@ function renderPropertyDetail(property) {
         ${ctaHTML}
         ${unitsHTML}
     `;
-
-    // Initialize interactive elements
-    initializeVideoToggles();
-    initializeUnitSliders();
 }
 
 function renderHeroVideo(property) {
     return `
-        <section class="property-hero hero-video">
-            <video class="hero-video-player" autoplay muted loop playsinline poster="${property.image}">
+        <section class="hero-section with-image position-relative">
+            <video class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" autoplay muted loop playsinline poster="${property.image}">
                 <source src="${property.heroVideo}" type="video/mp4">
-                Your browser does not support the video tag.
             </video>
-            <div class="hero-overlay">
-                <div class="container hero-content">
-                    <h1 class="property-hero-title">${property.name}</h1>
-                    <p class="property-hero-location">${property.location.city}, ${property.location.state}</p>
-                    <div class="hero-cta-buttons">
-                        ${property.bookingUrl ? `<a href="${property.bookingUrl}" target="_blank" class="btn btn-primary">Book Now</a>` : ''}
-                        <button class="btn btn-secondary" onclick="document.getElementById('units-section').scrollIntoView({behavior: 'smooth'})">View Units</button>
-                    </div>
+            <div class="hero-overlay"></div>
+            <div class="container hero-content text-center py-5">
+                <h1 class="display-4 fw-bold mb-2">${property.name}</h1>
+                <p class="lead mb-4">${property.location.city}, ${property.location.state}</p>
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                    ${property.bookingUrl ? `<a href="${property.bookingUrl}" target="_blank" class="btn btn-primary btn-lg">Book Now</a>` : ''}
+                    <button class="btn btn-outline-light btn-lg" onclick="document.getElementById('units-section').scrollIntoView({behavior: 'smooth'})">View Units</button>
                 </div>
             </div>
         </section>
     `;
 }
 
-function renderHeroSlider(property) {
+function renderHeroCarousel(property) {
     const allImages = [property.image, ...property.units.flatMap(u => u.images || [])].filter((v, i, a) => a.indexOf(v) === i);
 
     const slidesHTML = allImages.map((img, index) => `
-        <div class="swiper-slide">
-            <img src="${img}" alt="${property.name}" loading="${index === 0 ? 'eager' : 'lazy'}">
-        </div>
-    `).join('');
-
-    const thumbsHTML = allImages.map((img, index) => `
-        <div class="swiper-slide">
-            <img src="${img}" alt="${property.name} thumbnail ${index + 1}" loading="lazy">
+        <div class="carousel-item${index === 0 ? ' active' : ''}">
+            <img src="${img}" class="d-block w-100" alt="${property.name}" loading="${index === 0 ? 'eager' : 'lazy'}" style="height: 500px; object-fit: cover;">
         </div>
     `).join('');
 
     return `
-        <section class="property-hero hero-slider">
-            <div class="swiper property-hero-swiper">
-                <div class="swiper-wrapper">
+        <section class="hero-section with-image position-relative">
+            <div id="propertyHeroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel" data-bs-interval="5000">
+                <div class="carousel-inner">
                     ${slidesHTML}
                 </div>
+                ${allImages.length > 1 ? `
+                    <button class="carousel-control-prev" type="button" data-bs-target="#propertyHeroCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#propertyHeroCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                ` : ''}
             </div>
-
-            ${allImages.length > 1 ? `
-                <div class="swiper property-hero-thumbs-swiper">
-                    <div class="swiper-wrapper">
-                        ${thumbsHTML}
-                    </div>
-                </div>
-            ` : ''}
-
-            <div class="hero-overlay">
-                <div class="container hero-content">
-                    <h1 class="property-hero-title">${property.name}</h1>
-                    <p class="property-hero-location">${property.location.city}, ${property.location.state}</p>
-                    <div class="hero-cta-buttons">
-                        ${property.bookingUrl ? `<a href="${property.bookingUrl}" target="_blank" class="btn btn-primary">Book Now</a>` : ''}
-                        <button class="btn btn-secondary" onclick="document.getElementById('units-section').scrollIntoView({behavior: 'smooth'})">View Units</button>
-                    </div>
+            <div class="hero-overlay"></div>
+            <div class="container hero-content text-center py-5">
+                <h1 class="display-4 fw-bold mb-2">${property.name}</h1>
+                <p class="lead mb-4">${property.location.city}, ${property.location.state}</p>
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                    ${property.bookingUrl ? `<a href="${property.bookingUrl}" target="_blank" class="btn btn-primary btn-lg">Book Now</a>` : ''}
+                    <button class="btn btn-outline-light btn-lg" onclick="document.getElementById('units-section').scrollIntoView({behavior: 'smooth'})">View Units</button>
                 </div>
             </div>
         </section>
@@ -120,61 +108,40 @@ function renderPropertyOverview(property) {
     const maxBaths = Math.max(...property.units.map(u => u.bathrooms));
     const maxSleeps = Math.max(...property.units.map(u => u.sleeps || 0));
 
-    const amenitiesHTML = property.amenities.slice(0, 6).map(amenity => `
-        <li class="amenity-item">
-            <span class="amenity-icon">✓</span>
-            <span>${amenity}</span>
-        </li>
+    const amenitiesHTML = property.amenities.slice(0, 8).map(amenity => `
+        <span class="amenity-badge me-2 mb-2">${amenity}</span>
     `).join('');
 
     return `
-        <section class="property-overview-section">
+        <section class="py-5">
             <div class="container">
-                <div class="overview-description">
-                    <p>${property.fullDescription || property.description}</p>
-                    ${property.propertyVideoTour ? `
-                        <button class="video-tour-btn property-video-btn" onclick="openVideoTour('${property.propertyVideoTour}', '${property.name} - Property Tour')">
-                            <span class="video-icon">🎥</span>
-                            Watch Property Video Tour
-                        </button>
-                    ` : ''}
-                </div>
-
-                <div class="key-facts">
-                    <div class="fact-item">
-                        <span class="fact-icon">🛏️</span>
-                        <span class="fact-label">Up to ${maxBeds} ${maxBeds === 1 ? 'Bed' : 'Beds'}</span>
+                <div class="row">
+                    <div class="col-lg-8">
+                        <p class="lead">${property.fullDescription || property.description}</p>
+                        ${property.propertyVideoTour ? `
+                            <button class="video-tour-btn mt-3" onclick="openVideoTour('${property.propertyVideoTour}', '${property.name} - Property Tour')">
+                                <span class="me-2">🎥</span> Watch Property Video Tour
+                            </button>
+                        ` : ''}
                     </div>
-                    <div class="fact-item">
-                        <span class="fact-icon">🚿</span>
-                        <span class="fact-label">Up to ${maxBaths} ${maxBaths === 1 ? 'Bath' : 'Baths'}</span>
+                    <div class="col-lg-4">
+                        <div class="card p-4">
+                            <h5 class="mb-3">Property Details</h5>
+                            <div class="d-flex flex-column gap-2">
+                                <div><span class="me-2">🛏️</span> Up to ${maxBeds} ${maxBeds === 1 ? 'Bedroom' : 'Bedrooms'}</div>
+                                <div><span class="me-2">🚿</span> Up to ${maxBaths} ${maxBaths === 1 ? 'Bathroom' : 'Bathrooms'}</div>
+                                ${maxSleeps ? `<div><span class="me-2">👥</span> Sleeps up to ${maxSleeps}</div>` : ''}
+                                ${property.parking ? `<div><span class="me-2">🅿️</span> ${property.parking}</div>` : ''}
+                                ${property.petPolicy ? `<div><span class="me-2">🐕</span> ${property.petPolicy}</div>` : ''}
+                            </div>
+                        </div>
                     </div>
-                    ${maxSleeps ? `
-                        <div class="fact-item">
-                            <span class="fact-icon">👥</span>
-                            <span class="fact-label">Sleeps ${maxSleeps}</span>
-                        </div>
-                    ` : ''}
-                    ${property.parking ? `
-                        <div class="fact-item">
-                            <span class="fact-icon">🅿️</span>
-                            <span class="fact-label">${property.parking}</span>
-                        </div>
-                    ` : ''}
-                    ${property.petPolicy ? `
-                        <div class="fact-item">
-                            <span class="fact-icon">🐕</span>
-                            <span class="fact-label">${property.petPolicy}</span>
-                        </div>
-                    ` : ''}
                 </div>
 
                 ${property.amenities && property.amenities.length > 0 ? `
-                    <div class="property-amenities">
-                        <h3>Amenities</h3>
-                        <ul class="amenities-grid">
-                            ${amenitiesHTML}
-                        </ul>
+                    <div class="mt-4">
+                        <h5 class="mb-3">Amenities</h5>
+                        <div>${amenitiesHTML}</div>
                     </div>
                 ` : ''}
             </div>
@@ -183,154 +150,75 @@ function renderPropertyOverview(property) {
 }
 
 function renderUnitsSection(property) {
-    const gridUnitsHTML = property.units.map((unit, index) => renderUnitCard(unit, index, property)).join('');
-    const flowUnitsHTML = property.units.map((unit, index) => renderUnitFlow(unit, index, property)).join('');
+    const unitsHTML = property.units.map((unit, index) => renderUnitCard(unit, index, property)).join('');
 
     return `
-        <section id="units-section" class="units-section">
+        <section id="units-section" class="py-5 bg-light">
             <div class="container">
-                <div class="units-header">
-                    <h2>Choose Your Unit</h2>
-                    <div class="layout-toggle">
-                        <button class="layout-btn active" data-layout="grid" onclick="switchLayout('grid')">
-                            <span class="layout-icon">⊞</span> Grid
-                        </button>
-                        <button class="layout-btn" data-layout="flow" onclick="switchLayout('flow')">
-                            <span class="layout-icon">☰</span> Flow
-                        </button>
-                    </div>
-                </div>
-
-                <div id="units-grid-view" class="units-grid">
-                    ${gridUnitsHTML}
-                </div>
-
-                <div id="units-flow-view" class="units-flow" style="display: none;">
-                    ${flowUnitsHTML}
+                <h2 class="text-center mb-5">Choose Your Unit</h2>
+                <div class="row g-4">
+                    ${unitsHTML}
                 </div>
             </div>
         </section>
     `;
 }
 
-function renderUnitFlow(unit, index, property) {
-    const images = unit.images || [property.image];
-
-    const imageGridHTML = images.slice(0, 6).map((img, i) => `
-        <div class="flow-image-item">
-            <img src="${img}" alt="${unit.name} - Photo ${i + 1}" loading="lazy">
-        </div>
-    `).join('');
-
-    const videoUrl = unit.videoTour || property.propertyVideoTour;
-    const hasVideo = !!videoUrl;
-
-    return `
-        <div class="unit-flow-item">
-            <div class="flow-content">
-                <div class="flow-header">
-                    <h3 class="flow-unit-name">${unit.name}</h3>
-                    <div class="flow-unit-meta">
-                        <span class="meta-item"><strong>${unit.bedrooms}</strong> bed</span>
-                        <span class="meta-separator">•</span>
-                        <span class="meta-item"><strong>${unit.bathrooms}</strong> bath</span>
-                        ${unit.sleeps ? `<span class="meta-separator">•</span><span class="meta-item">Sleeps <strong>${unit.sleeps}</strong></span>` : ''}
-                        <span class="meta-separator">•</span>
-                        <span class="meta-price">${formatCurrency(unit.rent)}/month</span>
-                    </div>
-                </div>
-
-                ${hasVideo ? `
-                    <div class="flow-video-section">
-                        <h4>Video Tour</h4>
-                        <div class="flow-video-wrapper">
-                            <iframe
-                                src="${getYouTubeEmbedUrl(videoUrl)}"
-                                frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowfullscreen
-                                loading="lazy"
-                            ></iframe>
-                        </div>
-                    </div>
-                ` : ''}
-
-                <div class="flow-images-section">
-                    <h4>Photos</h4>
-                    <div class="flow-images-grid">
-                        ${imageGridHTML}
-                    </div>
-                </div>
-
-                <div class="flow-description">
-                    <p>Fully furnished ${unit.bedrooms}-bedroom, ${unit.bathrooms}-bathroom unit. Includes all furniture, kitchenware, linens, and utilities options. Perfect for ${unit.sleeps ? `up to ${unit.sleeps} guests` : 'comfortable living'}.</p>
-                </div>
-
-                <div class="flow-actions">
-                    ${unit.bookingUrl || property.bookingUrl ? `
-                        <a href="${unit.bookingUrl || property.bookingUrl}" target="_blank" class="btn btn-primary btn-flow-book">
-                            Book This Unit
-                        </a>
-                    ` : ''}
-                    <div class="flow-availability">
-                        <span class="availability-label">Available:</span>
-                        <span class="availability-date">${formatAvailabilityDate(unit.availableDate)}</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    `;
-}
-
 function renderUnitCard(unit, index, property) {
     const images = unit.images || [property.image];
-    const hasMultipleImages = images.length > 1;
+    const carouselId = `unitCarousel${index}`;
 
-    const imagesHTML = hasMultipleImages ? `
-        <div class="swiper unit-swiper" data-unit="${unit.id}">
-            <div class="swiper-wrapper">
+    const imagesHTML = images.length > 1 ? `
+        <div id="${carouselId}" class="carousel slide" data-bs-ride="false">
+            <div class="carousel-inner">
                 ${images.map((img, i) => `
-                    <div class="swiper-slide">
-                        <img src="${img}" alt="${unit.name}" loading="lazy">
+                    <div class="carousel-item${i === 0 ? ' active' : ''}">
+                        <img src="${img}" class="d-block w-100" alt="${unit.name}" loading="lazy" style="height: 200px; object-fit: cover;">
                     </div>
                 `).join('')}
             </div>
-            <div class="swiper-pagination"></div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#${carouselId}" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#${carouselId}" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
         </div>
     ` : `
-        <div class="unit-image">
-            <img src="${images[0]}" alt="${unit.name}" loading="lazy">
-        </div>
+        <img src="${images[0]}" class="card-img-top" alt="${unit.name}" loading="lazy" style="height: 200px; object-fit: cover;">
     `;
 
     return `
-        <div class="unit-card">
-            ${imagesHTML}
-
-            <div class="unit-info">
-                <h3 class="unit-name">${unit.name}</h3>
-                <div class="unit-details">
-                    <span class="unit-detail"><strong>${unit.bedrooms}</strong> bed</span>
-                    <span class="unit-detail"><strong>${unit.bathrooms}</strong> bath</span>
-                    ${unit.sleeps ? `<span class="unit-detail">Sleeps <strong>${unit.sleeps}</strong></span>` : ''}
+        <div class="col-md-6 col-lg-4">
+            <div class="card unit-card h-100">
+                ${imagesHTML}
+                <div class="card-body">
+                    <h5 class="card-title">${unit.name}</h5>
+                    <div class="d-flex gap-3 mb-2 text-muted small">
+                        <span><strong>${unit.bedrooms}</strong> bed</span>
+                        <span><strong>${unit.bathrooms}</strong> bath</span>
+                        ${unit.sleeps ? `<span>Sleeps <strong>${unit.sleeps}</strong></span>` : ''}
+                    </div>
+                    <div class="price mb-3">
+                        <span class="fs-4 fw-bold">${formatCurrency(unit.rent)}</span>
+                        <span class="text-muted">/month</span>
+                    </div>
+                    <p class="small text-muted mb-3">
+                        <strong>Available:</strong> ${formatAvailabilityDate(unit.availableDate)}
+                    </p>
+                    ${unit.videoTour || property.propertyVideoTour ? `
+                        <button class="video-tour-btn w-100 mb-2" onclick="openVideoTour('${unit.videoTour || property.propertyVideoTour}', '${unit.name} - Virtual Tour')">
+                            <span class="me-2">🎥</span> Watch Video Tour
+                        </button>
+                    ` : ''}
+                    ${unit.bookingUrl || property.bookingUrl ? `
+                        <a href="${unit.bookingUrl || property.bookingUrl}" target="_blank" class="btn btn-success w-100">
+                            Book This Unit
+                        </a>
+                    ` : ''}
                 </div>
-                <div class="unit-price">
-                    <span class="price-amount">${formatCurrency(unit.rent)}</span>
-                    <span class="price-period">/month</span>
-                </div>
-
-                ${unit.videoTour || property.propertyVideoTour ? `
-                    <button class="video-tour-btn" onclick="openVideoTour('${unit.videoTour || property.propertyVideoTour}', '${unit.name} - Virtual Tour')">
-                        <span class="video-icon">🎥</span>
-                        Watch Video Tour
-                    </button>
-                ` : ''}
-
-                ${unit.bookingUrl || property.bookingUrl ? `
-                    <a href="${unit.bookingUrl || property.bookingUrl}" target="_blank" class="btn btn-unit-book">
-                        Book This Unit
-                    </a>
-                ` : ''}
             </div>
         </div>
     `;
@@ -338,18 +226,16 @@ function renderUnitCard(unit, index, property) {
 
 function renderCTASection(property) {
     return `
-        <section class="property-cta-section">
-            <div class="container">
-                <h2>Questions or Ready to Book?</h2>
-                <p>Contact us for details, questions, and availability</p>
-                <div class="cta-contact-info">
-                    <a href="tel:+1-850-912-9225" class="cta-contact-link">
-                        <span class="cta-icon">📞</span>
-                        <span>(850) 912-9225</span>
+        <section class="contact-section py-5">
+            <div class="container text-center">
+                <h2 class="mb-3">Questions or Ready to Book?</h2>
+                <p class="opacity-75 mb-4">Contact us for details, questions, and availability</p>
+                <div class="d-flex flex-wrap justify-content-center gap-4">
+                    <a href="tel:+1-850-912-9225" class="contact-link">
+                        <span class="me-2">📞</span> (850) 912-9225
                     </a>
-                    <a href="mailto:rentalspcola@gmail.com" class="cta-contact-link">
-                        <span class="cta-icon">✉️</span>
-                        <span>rentalspcola@gmail.com</span>
+                    <a href="mailto:rentalspcola@gmail.com" class="contact-link">
+                        <span class="me-2">✉️</span> rentalspcola@gmail.com
                     </a>
                 </div>
             </div>
@@ -357,107 +243,15 @@ function renderCTASection(property) {
     `;
 }
 
-// Interactive Functions
-// Note: Video modal functions (openVideoTour, closeVideoTour) are in video-modal.js
-
-function initializeVideoToggles() {
-    // Video modal is handled by openVideoTour and closeVideoTour functions in video-modal.js
-}
-
-function initializeUnitSliders() {
-    // Initialize property hero swiper with thumbnails
-    const propertyHeroSwiper = document.querySelector('.property-hero-swiper');
-    const propertyHeroThumbsSwiper = document.querySelector('.property-hero-thumbs-swiper');
-
-    if (propertyHeroSwiper) {
-        let heroSwiperInstance;
-
-        // Initialize thumbnail swiper first if it exists
-        if (propertyHeroThumbsSwiper) {
-            const thumbsSwiper = new Swiper('.property-hero-thumbs-swiper', {
-                loop: true,
-                spaceBetween: 10,
-                slidesPerView: 4,
-                freeMode: true,
-                watchSlidesProgress: true,
-            });
-
-            // Initialize main swiper with thumbnails
-            heroSwiperInstance = new Swiper('.property-hero-swiper', {
-                loop: true,
-                autoplay: {
-                    delay: 5000,
-                    disableOnInteraction: false,
-                },
-                speed: 800,
-                spaceBetween: 10,
-                thumbs: {
-                    swiper: thumbsSwiper,
-                },
-            });
-        } else {
-            // Initialize without thumbnails (fallback)
-            heroSwiperInstance = new Swiper('.property-hero-swiper', {
-                loop: true,
-                autoplay: {
-                    delay: 5000,
-                    disableOnInteraction: false,
-                },
-                speed: 800,
-                pagination: {
-                    el: '.property-hero-swiper .swiper-pagination',
-                    clickable: true,
-                },
-            });
-        }
-    }
-
-    // Initialize unit swipers
-    const unitSwipers = document.querySelectorAll('.unit-swiper');
-    unitSwipers.forEach(swiperEl => {
-        new Swiper(swiperEl, {
-            loop: true,
-            speed: 600,
-            pagination: {
-                el: swiperEl.querySelector('.swiper-pagination'),
-                clickable: true,
-            },
-        });
-    });
-}
-
 function showError(message) {
     const container = document.getElementById('property-detail-container');
     container.innerHTML = `
-        <div class="property-error">
-            <div class="container">
-                <h2>Error</h2>
-                <p>${message}</p>
-                <a href="index.php" class="btn btn-primary">Back to Properties</a>
+        <div class="container py-5 text-center">
+            <div class="alert alert-danger" role="alert">
+                <h4 class="alert-heading">Error</h4>
+                <p class="mb-0">${message}</p>
             </div>
+            <a href="index.php" class="btn btn-primary mt-3">Back to Properties</a>
         </div>
     `;
 }
-
-function switchLayout(layout) {
-    const gridView = document.getElementById('units-grid-view');
-    const flowView = document.getElementById('units-flow-view');
-    const gridBtn = document.querySelector('.layout-btn[data-layout="grid"]');
-    const flowBtn = document.querySelector('.layout-btn[data-layout="flow"]');
-
-    if (layout === 'grid') {
-        gridView.style.display = 'grid';
-        flowView.style.display = 'none';
-        gridBtn.classList.add('active');
-        flowBtn.classList.remove('active');
-    } else {
-        gridView.style.display = 'none';
-        flowView.style.display = 'block';
-        gridBtn.classList.remove('active');
-        flowBtn.classList.add('active');
-    }
-}
-
-// Make functions globally accessible
-// Note: openVideoTour and closeVideoTour are in video-modal.js
-window.switchLayout = switchLayout;
