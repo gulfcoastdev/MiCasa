@@ -12,7 +12,11 @@
     <?php include 'components/analytics.php'; ?>
 </head>
 <body>
-    <?php include 'components/header.php'; ?>
+    <?php
+    require_once 'components/phone-link.php';
+    require_once 'components/email-link.php';
+    include 'components/header.php';
+    ?>
 
     <main>
         <!-- Hero Section with Carousel -->
@@ -27,12 +31,8 @@
                 <h1 class="display-4 fw-bold mb-3">Furnished Rentals in Pensacola, Florida</h1>
                 <p class="lead mb-4">Move-in ready apartments for short-term stays and long-term leases in beautiful Pensacola</p>
                 <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
-                    <a href="tel:+1-850-912-9225" class="btn btn-light btn-lg">
-                        <span class="me-2">📞</span> (850) 912-9225
-                    </a>
-                    <a href="mailto:rentalspcola@gmail.com" class="btn btn-outline-light btn-lg">
-                        <span class="me-2">✉️</span> rentalspcola@gmail.com
-                    </a>
+                    <?php include_phone_link(['class' => 'btn btn-light btn-lg']); ?>
+                    <?php include_email_link(['class' => 'btn btn-outline-light btn-lg']); ?>
                 </div>
             </div>
         </section>

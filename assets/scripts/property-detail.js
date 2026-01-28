@@ -56,7 +56,7 @@ function renderHeroVideo(property) {
                 <h1 class="display-4 fw-bold mb-2">${property.name}</h1>
                 <p class="lead mb-4">${property.location.city}, ${property.location.state}</p>
                 <div class="d-flex flex-wrap justify-content-center gap-3">
-                    ${property.bookingUrl ? `<a href="${property.bookingUrl}" target="_blank" class="btn btn-primary btn-lg">Book Now</a>` : ''}
+                    ${property.bookingUrl ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${property.bookingUrl}')" class="btn btn-primary btn-lg">Book Now</a>` : ''}
                     <button class="btn btn-outline-light btn-lg" onclick="document.getElementById('units-section').scrollIntoView({behavior: 'smooth'})">View Units</button>
                 </div>
             </div>
@@ -95,7 +95,7 @@ function renderHeroCarousel(property) {
                 <h1 class="display-4 fw-bold mb-2">${property.name}</h1>
                 <p class="lead mb-4">${property.location.city}, ${property.location.state}</p>
                 <div class="d-flex flex-wrap justify-content-center gap-3">
-                    ${property.bookingUrl ? `<a href="${property.bookingUrl}" target="_blank" class="btn btn-primary btn-lg">Book Now</a>` : ''}
+                    ${property.bookingUrl ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${property.bookingUrl}')" class="btn btn-primary btn-lg">Book Now</a>` : ''}
                     <button class="btn btn-outline-light btn-lg" onclick="document.getElementById('units-section').scrollIntoView({behavior: 'smooth'})">View Units</button>
                 </div>
             </div>
@@ -214,7 +214,7 @@ function renderUnitCard(unit, index, property) {
                         </button>
                     ` : ''}
                     ${unit.bookingUrl || property.bookingUrl ? `
-                        <a href="${unit.bookingUrl || property.bookingUrl}" target="_blank" class="btn btn-success w-100">
+                        <a href="#" onclick="return trackConversion(conversionTags.bookNow, '${unit.bookingUrl || property.bookingUrl}')" class="btn btn-success w-100">
                             Book This Unit
                         </a>
                     ` : ''}
@@ -231,10 +231,10 @@ function renderCTASection(property) {
                 <h2 class="mb-3">Questions or Ready to Book?</h2>
                 <p class="opacity-75 mb-4">Contact us for details, questions, and availability</p>
                 <div class="d-flex flex-wrap justify-content-center gap-4">
-                    <a href="tel:+1-850-912-9225" class="contact-link">
+                    <a href="tel:+1-850-912-9225" onclick="return trackConversion(conversionTags.phoneCall, 'tel:+1-850-912-9225')" class="contact-link">
                         <span class="me-2">📞</span> (850) 912-9225
                     </a>
-                    <a href="mailto:rentalspcola@gmail.com" class="contact-link">
+                    <a href="mailto:rentalspcola@gmail.com" onclick="return trackConversion(conversionTags.emailClick, 'mailto:rentalspcola@gmail.com')" class="contact-link">
                         <span class="me-2">✉️</span> rentalspcola@gmail.com
                     </a>
                 </div>

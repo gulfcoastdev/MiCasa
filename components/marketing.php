@@ -1,3 +1,8 @@
+<?php
+// Include contact link components
+require_once __DIR__ . '/phone-link.php';
+require_once __DIR__ . '/email-link.php';
+?>
 <!-- Call to Action Section -->
 <section class="cta-section py-5 bg-light">
     <div class="container">
@@ -10,7 +15,7 @@
                 <div class="contact-card text-center p-4 bg-white rounded shadow-sm h-100">
                     <div class="contact-icon mb-3">📞</div>
                     <h4>Call Us</h4>
-                    <a href="tel:+1-850-912-9225" class="contact-link d-block mb-2 fs-5 text-decoration-none">(850) 912-9225</a>
+                    <?php include_phone_link(['class' => 'contact-link d-block mb-2 fs-5 text-decoration-none', 'icon' => false]); ?>
                     <p class="text-muted mb-0">Available for immediate assistance</p>
                 </div>
             </div>
@@ -18,7 +23,7 @@
                 <div class="contact-card text-center p-4 bg-white rounded shadow-sm h-100">
                     <div class="contact-icon mb-3">✉️</div>
                     <h4>Email Us</h4>
-                    <a href="mailto:rentalspcola@gmail.com" class="contact-link d-block mb-2 fs-5 text-decoration-none">rentalspcola@gmail.com</a>
+                    <?php include_email_link(['class' => 'contact-link d-block mb-2 fs-5 text-decoration-none', 'icon' => false]); ?>
                     <p class="text-muted mb-0">We'll respond within 24 hours</p>
                 </div>
             </div>
@@ -256,7 +261,7 @@
                 <div class="contact-card">
                     <div class="contact-icon">📞</div>
                     <h4>Call Us</h4>
-                    <a href="tel:+1-850-912-9225" class="contact-link">(850) 912-9225</a>
+                    <?php include_phone_link(['class' => 'contact-link', 'icon' => false]); ?>
                     <p class="opacity-75 mt-2 mb-0 small">Available for immediate assistance</p>
                 </div>
             </div>
@@ -264,7 +269,7 @@
                 <div class="contact-card">
                     <div class="contact-icon">✉️</div>
                     <h4>Email Us</h4>
-                    <a href="mailto:rentalspcola@gmail.com" class="contact-link">rentalspcola@gmail.com</a>
+                    <?php include_email_link(['class' => 'contact-link', 'icon' => false]); ?>
                     <p class="opacity-75 mt-2 mb-0 small">We'll respond within 24 hours</p>
                 </div>
             </div>

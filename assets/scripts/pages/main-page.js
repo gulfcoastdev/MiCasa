@@ -42,7 +42,7 @@ function renderProperty(property) {
                             <p class="small mb-3">${property.squareFootage} sq ft per unit</p>
                             <div class="d-flex flex-wrap gap-2">
                                 ${property.slug ? `<a href="listing.php?slug=${property.slug}" class="btn btn-primary btn-sm">View Full Details</a>` : ''}
-                                ${property.listingUrl ? `<a href="${property.listingUrl}" target="_blank" class="btn btn-success btn-sm">Book Now</a>` : ''}
+                                ${property.listingUrl ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${property.listingUrl}')" class="btn btn-success btn-sm">Book Now</a>` : ''}
                             </div>
                         </div>
                     </div>
@@ -267,7 +267,7 @@ function renderFeaturedUnit(unit, property) {
                             </button>
                         ` : ''}
                         <a href="${listingUrl}" class="btn btn-primary w-100">View Details</a>
-                        ${bookingUrl ? `<a href="${bookingUrl}" target="_blank" class="btn btn-success w-100">Book Now</a>` : ''}
+                        ${bookingUrl ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${bookingUrl}')" class="btn btn-success w-100">Book Now</a>` : ''}
                     </div>
                 </div>
             </div>

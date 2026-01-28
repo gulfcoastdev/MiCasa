@@ -5,6 +5,10 @@ $is_home = ($current_page === 'index.php');
 
 // Set base URL for navigation
 $nav_base = $is_home ? '' : 'index.php';
+
+// Include contact link components
+require_once __DIR__ . '/phone-link.php';
+require_once __DIR__ . '/email-link.php';
 ?>
 
 <!-- Bootstrap Navbar -->
@@ -16,12 +20,8 @@ $nav_base = $is_home ? '' : 'index.php';
         </a>
 
         <div class="d-none d-lg-flex header-contact">
-            <a href="tel:+1-850-912-9225" class="text-decoration-none">
-                <span>📞</span> (850) 912-9225
-            </a>
-            <a href="mailto:rentalspcola@gmail.com" class="text-decoration-none">
-                <span>✉️</span> rentalspcola@gmail.com
-            </a>
+            <?php include_phone_link(['class' => 'text-decoration-none']); ?>
+            <?php include_email_link(['class' => 'text-decoration-none']); ?>
         </div>
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,12 +52,8 @@ $nav_base = $is_home ? '' : 'index.php';
                 </li>
             </ul>
             <div class="d-lg-none mt-3 border-top pt-3">
-                <a href="tel:+1-850-912-9225" class="d-block mb-2 text-decoration-none">
-                    📞 (850) 912-9225
-                </a>
-                <a href="mailto:rentalspcola@gmail.com" class="d-block text-decoration-none">
-                    ✉️ rentalspcola@gmail.com
-                </a>
+                <?php include_phone_link(['class' => 'd-block mb-2 text-decoration-none']); ?>
+                <?php include_email_link(['class' => 'd-block text-decoration-none']); ?>
             </div>
         </div>
     </div>
