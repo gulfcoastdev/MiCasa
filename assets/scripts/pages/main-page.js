@@ -242,7 +242,7 @@ function renderFeaturedUnit(unit, property) {
         : `<span class="badge bg-info">Utility Bundle: ${formatCurrency(property.utilityBundle.price)}/mo</span>`;
 
     return `
-        <div class="col-md-6 col-lg-4">
+        <div class="col-lg-6">
             <div class="card featured-card h-100">
                 <img src="${images[0]}" class="card-img-top" alt="${property.name} - ${unit.name}" style="height: 220px; object-fit: cover;" loading="lazy">
                 <div class="card-body d-flex flex-column">

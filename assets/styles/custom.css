@@ -191,7 +191,8 @@ h1, h2, h3, h4, h5, h6 {
     color: white;
 }
 
-.contact-section h2 {
+.contact-section h2,
+.contact-section h4 {
     color: white;
 }
 
@@ -220,6 +221,14 @@ h1, h2, h3, h4, h5, h6 {
 /* CTA Section */
 .cta-section {
     background: var(--bg-light);
+}
+
+.cta-section .contact-link {
+    color: var(--primary-color);
+}
+
+.cta-section .contact-link:hover {
+    color: var(--primary-dark);
 }
 
 /* Military Banner */
