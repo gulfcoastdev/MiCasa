@@ -131,7 +131,9 @@
     <script src="assets/scripts/logo-loader.js"></script>
     <script src="assets/scripts/video-modal.js"></script>
     <script src="assets/scripts/testimonials.js"></script>
-    <script src="assets/scripts/data/property-data.php"></script>
+    <script>
+<?php include 'assets/scripts/data/property-data.php'; ?>
+</script>
     <script src="assets/scripts/utils/formatters.js"></script>
     <script src="assets/scripts/pages/main-page.js"></script>
     <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB5zmwFcxCvFrMChrVpA3AcoBRXDgEb8b8&loading=async&libraries=marker&callback=initMap"></script>

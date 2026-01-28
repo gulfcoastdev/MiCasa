@@ -61,7 +61,9 @@ if ($slug && $propertyData) {
     <script src="assets/scripts/logo-loader.js"></script>
     <script src="assets/scripts/video-modal.js"></script>
     <script src="assets/scripts/testimonials.js"></script>
-    <script src="assets/scripts/data/property-data.php"></script>
+    <script>
+<?php include 'assets/scripts/data/property-data.php'; ?>
+</script>
     <script src="assets/scripts/utils/formatters.js"></script>
     <script src="assets/scripts/property-detail.js"></script>
 </body>

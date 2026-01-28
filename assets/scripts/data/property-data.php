@@ -1,6 +1,4 @@
 <?php
-header('Content-Type: application/javascript');
-
 // Read the JSON file
 $jsonFile = __DIR__ . '/../../data/property-data.json';
 $jsonData = file_get_contents($jsonFile);
