@@ -150,3 +150,7 @@ vite.config.ts.timestamp-*
 *.tar.gz
 *.rar
 *.7z
+
+# Playwright
+playwright-report/
+test-results/
