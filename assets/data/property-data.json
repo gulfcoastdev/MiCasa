@@ -146,7 +146,7 @@
           "bedrooms": 3,
           "bathrooms": 2,
           "rent": 1950,
-          "availableDate": "2026-03-22",
+          "availableDate": "2026-11-22",
           "status": "available",
           "featured": true,
           "images": ["assets/slider/image8.jpeg", "assets/slider/image23.jpeg", "assets/slider/image24.jpeg"],
