@@ -110,11 +110,7 @@
             <div class="container">
                 <h2 class="text-center mb-4">Property Locations</h2>
                 <div class="map-container">
-                    <div id="map" class="google-map"></div>
-                    <div id="map-fallback" class="map-placeholder text-center p-5 bg-light rounded" style="display: none;">
-                        <p>Interactive map showing our property locations in Pensacola, FL</p>
-                        <p><small class="text-muted">Please add your Google Maps API key to view the interactive map</small></p>
-                    </div>
+                    <img src="assets/images/map.png" alt="Map of property locations in Pensacola, FL" class="map-image">
                 </div>
             </div>
         </section>
@@ -136,6 +132,5 @@
 </script>
     <script src="assets/scripts/utils/formatters.js"></script>
     <script src="assets/scripts/pages/main-page.js"></script>
-    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB5zmwFcxCvFrMChrVpA3AcoBRXDgEb8b8&loading=async&libraries=marker&callback=initMap"></script>
 </body>
 </html>
