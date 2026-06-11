@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mi Casa Palmera · Private 3BR Community · Downtown Pensacola, FL</title>
 <meta name="description" content="Modern private 4-home community in downtown Pensacola. Four furnished 3-bed, 2-bath homes with a resort-style shared backyard. Built 2022–2023. Minutes from Pensacola Beach.">
+<link rel="canonical" href="https://www.micasa.rentals/palmera.php">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles/palmera.css">
+<?php include 'components/analytics.php'; ?>
 </head>
 <body>
 <div style="overflow-x:hidden;">
