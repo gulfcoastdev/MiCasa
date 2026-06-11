@@ -199,9 +199,9 @@
         </div>
       </div>
 
-      <div class="gallery-tile" onclick="openLightbox('photos/8be17d43-95cc-4e17-a976-f2461e6d7a33.png','image')">
+      <div class="gallery-tile" onclick="openLightbox('photos/8be17d43-95cc-4e17-a976-f2461e6d7a33.jpeg','image')">
         <div style="position:relative;height:300px;border-radius:15px;overflow:hidden;border:1px solid #E2D8C6;">
-          <div class="tile-inner" style="position:absolute;inset:0;background:url('photos/8be17d43-95cc-4e17-a976-f2461e6d7a33.png') center/cover no-repeat;"></div>
+          <div class="tile-inner" style="position:absolute;inset:0;background:url('photos/8be17d43-95cc-4e17-a976-f2461e6d7a33.jpeg') center/cover no-repeat;"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(5,44,35,.58));pointer-events:none;"></div>
           <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Community grounds</span>
         </div>
