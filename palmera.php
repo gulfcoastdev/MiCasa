@@ -123,7 +123,7 @@
         <div style="position:relative;height:380px;border-radius:15px;overflow:hidden;border:1px solid #0c6657;">
           <div class="tile-inner" style="position:absolute;inset:0;background:url('photos/ddf9e77d-57ea-45ff-bdac-2c9d552c3456.jpg') center/cover no-repeat;"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(5,44,35,.62));pointer-events:none;"></div>
-          <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Garden backyard &amp; palms</span>
+          <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Volleyball net &amp; gazebo</span>
         </div>
       </div>
 
@@ -131,7 +131,7 @@
         <div style="position:relative;height:260px;border-radius:15px;overflow:hidden;border:1px solid #E2D8C6;">
           <div class="tile-inner" style="position:absolute;inset:0;background:url('photos/6cb4acd1-fbd8-4b8c-bd00-e37ff61c5b10.jpeg') center/cover no-repeat;"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(5,44,35,.58));pointer-events:none;"></div>
-          <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Fire pit &amp; pergola</span>
+          <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Kitchen &amp; dining area</span>
         </div>
       </div>
 
@@ -139,7 +139,7 @@
         <div style="position:relative;height:300px;border-radius:15px;overflow:hidden;border:1px solid #E2D8C6;">
           <div class="tile-inner" style="position:absolute;inset:0;background:url('photos/aa6eb02c-5982-4509-bf52-1ec809ef1763.jpeg') center/cover no-repeat;"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(5,44,35,.58));pointer-events:none;"></div>
-          <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Living room · high ceilings</span>
+          <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Living room · open plan</span>
         </div>
       </div>
 
@@ -147,7 +147,7 @@
         <div style="position:relative;height:360px;border-radius:15px;overflow:hidden;border:1px solid #0c7d68;">
           <div class="tile-inner" style="position:absolute;inset:0;background:url('photos/ce5e0e96-97d4-47db-802a-38f127284bf4.jpeg') center/cover no-repeat;"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(5,44,35,.62));pointer-events:none;"></div>
-          <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Gazebo &amp; outdoor dining</span>
+          <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Garden &amp; outdoor seating</span>
         </div>
       </div>
 
@@ -155,7 +155,7 @@
         <div style="position:relative;height:268px;border-radius:15px;overflow:hidden;border:1px solid #E2D8C6;">
           <div class="tile-inner" style="position:absolute;inset:0;background:url('photos/ac46ac0a-0d2b-453a-ad15-29e1849c0f92.jpeg') center/cover no-repeat;"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(5,44,35,.58));pointer-events:none;"></div>
-          <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Chef's kitchen · stainless steel</span>
+          <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Gazebo lounge seating</span>
         </div>
       </div>
 
@@ -171,7 +171,7 @@
         <div style="position:relative;height:244px;border-radius:15px;overflow:hidden;border:1px solid #E2D8C6;">
           <div class="tile-inner" style="position:absolute;inset:0;background:url('photos/76d5d81d-30a6-498f-abf0-f6e573eb9f45.jpeg') center/cover no-repeat;"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(5,44,35,.58));pointer-events:none;"></div>
-          <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Volleyball &amp; cornhole lawn</span>
+          <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Gated entrance &amp; exterior</span>
         </div>
       </div>
 
@@ -179,7 +179,7 @@
         <div style="position:relative;height:288px;border-radius:15px;overflow:hidden;border:1px solid #DBDBCB;">
           <div class="tile-inner" style="position:absolute;inset:0;background:url('photos/d467f0be-494a-48c2-8a0e-90d30b2f4a08.jpeg') center/cover no-repeat;"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(5,44,35,.58));pointer-events:none;"></div>
-          <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Backyard at dusk</span>
+          <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Backyard &amp; volleyball net</span>
         </div>
       </div>
 
@@ -195,7 +195,7 @@
         <div style="position:relative;height:260px;border-radius:15px;overflow:hidden;border:1px solid #DBDBCB;">
           <div class="tile-inner" style="position:absolute;inset:0;background:url('photos/59268467-0189-4649-9578-d2548bc21fc8.jpeg') center/cover no-repeat;"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(5,44,35,.58));pointer-events:none;"></div>
-          <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Dining area</span>
+          <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Flex room · home office</span>
         </div>
       </div>
 
@@ -203,7 +203,7 @@
         <div style="position:relative;height:300px;border-radius:15px;overflow:hidden;border:1px solid #E2D8C6;">
           <div class="tile-inner" style="position:absolute;inset:0;background:url('photos/8be17d43-95cc-4e17-a976-f2461e6d7a33.jpeg') center/cover no-repeat;"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(5,44,35,.58));pointer-events:none;"></div>
-          <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Community grounds</span>
+          <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Garden at night · string lights</span>
         </div>
       </div>
 
@@ -211,7 +211,7 @@
         <div style="position:relative;height:280px;border-radius:15px;overflow:hidden;border:1px solid #DBDBCB;">
           <div class="tile-inner" style="position:absolute;inset:0;background:url('photos/f31678a2-b9f9-4525-9b53-f17215b65f09.jpeg') center/cover no-repeat;"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(5,44,35,.58));pointer-events:none;"></div>
-          <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Spa-style bath</span>
+          <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Furnished bedroom</span>
         </div>
       </div>
 
@@ -308,8 +308,6 @@
     </div>
     <div onclick="openLightbox('photos/6f3a7135-622e-48ec-8843-17e931667095.jpeg','image')" style="position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:1px solid #D7CDB7;cursor:pointer;box-shadow:0 20px 50px rgba(11,130,102,.12);">
       <div style="position:absolute;inset:0;background:url('photos/6f3a7135-622e-48ec-8843-17e931667095.jpeg') center/cover no-repeat;transition:transform .55s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></div>
-      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(5,44,35,.55));pointer-events:none;"></div>
-      <span style="position:absolute;bottom:14px;left:14px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">1810 W Gadsden community</span>
     </div>
   </div>
 </section>

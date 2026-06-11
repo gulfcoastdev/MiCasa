@@ -43,7 +43,7 @@ require_once __DIR__ . '/email-link.php';
                     <ul class="dropdown-menu">
                         <li><a class="dropdown-item" href="listing.php?slug=pensacola-rebecca-street-one-bedroom">1 Bedroom - Near UWF & Navy Federal</a></li>
                         <li><a class="dropdown-item" href="listing.php?slug=pensacola-west-florida-hospital-two-bedroom">2 Bedroom - West Florida Hospital Area</a></li>
-                        <li><a class="dropdown-item" href="listing.php?slug=pensacola-downtown-gated-three-bedroom">Gated 3 Bedroom - Downtown & NAS</a></li>
+                        <li><a class="dropdown-item" href="palmera.php">Gated 3 Bedroom - Downtown & NAS</a></li>
                         <li><a class="dropdown-item" href="listing.php?slug=pensacola-downtown-three-bedroom">3 Bedroom - Downtown & NAS</a></li>
                     </ul>
                 </li>

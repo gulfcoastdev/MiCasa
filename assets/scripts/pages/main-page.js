@@ -33,7 +33,9 @@ function renderProperty(property) {
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-4 mb-3 mb-md-0">
-                            <img src="${property.image}" alt="${property.name}" class="img-fluid rounded" style="width: 100%; height: 200px; object-fit: cover;" loading="lazy">
+                            <a href="${property.pageUrl || (property.slug ? 'listing.php?slug=' + property.slug : '#')}">
+                                <img src="${property.image}" alt="${property.name}" class="img-fluid rounded" style="width: 100%; height: 200px; object-fit: cover; display: block;" loading="lazy">
+                            </a>
                         </div>
                         <div class="col-md-8">
                             <h4 class="card-title">${property.name}</h4>
@@ -143,7 +145,9 @@ function renderFeaturedUnit(unit, property) {
     return `
         <div class="col-lg-6">
             <div class="card featured-card h-100">
-                <img src="${images[0]}" class="card-img-top" alt="${property.name} - ${unit.name}" style="height: 220px; object-fit: cover;" loading="lazy">
+                <a href="${listingUrl}">
+                    <img src="${images[0]}" class="card-img-top" alt="${property.name} - ${unit.name}" style="height: 220px; object-fit: cover; display: block;" loading="lazy">
+                </a>
                 <div class="card-body d-flex flex-column">
                     <h5 class="card-title">${property.name}</h5>
                     <p class="text-muted small mb-2">${unit.name} - ${property.address}</p>
