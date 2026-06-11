@@ -1,0 +1,153 @@
+/* Mi Casa Palmera — page styles */
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:'Hanken Grotesk',system-ui,sans-serif;color:#1F2B2B;background:#F4F1E8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+img{max-width:100%;display:block;}
+input,select,textarea,button{font-family:inherit;}
+::selection{background:#E07A52;color:#FFF8EF;}
+
+@keyframes pmPulse{0%{transform:scale(1);opacity:.55;}70%{transform:scale(1.7);opacity:0;}100%{opacity:0;}}
+
+/* Buttons */
+a.btn-orange{background:#E07A52;color:#FFF8EF;text-decoration:none;font-weight:700;border-radius:999px;transition:background .2s,box-shadow .2s;}
+a.btn-orange:hover{background:#cd6840;}
+button.btn-orange{background:#E07A52;color:#FFF8EF;border:none;font-weight:700;cursor:pointer;transition:background .2s;}
+button.btn-orange:hover{background:#cd6840;}
+
+/* Gallery */
+.gallery-tile{cursor:pointer;break-inside:avoid;margin-bottom:18px;}
+.gallery-tile .tile-inner{transition:transform .55s ease;height:100%;width:100%;}
+.gallery-tile:hover .tile-inner{transform:scale(1.04);}
+
+/* Lightbox */
+#lightbox{display:none;position:fixed;inset:0;z-index:100;background:rgba(7,38,44,.85);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:24px;}
+#lightbox.open{display:flex;}
+
+/* Map */
+.map-wrap{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(11,130,102,.10);}
+.map-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+
+/* ─── HEADER ─── */
+#site-header{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  background:rgba(244,241,232,.92);
+  border-bottom:1px solid #E4E0D3;
+  transition:box-shadow .35s ease;
+}
+
+.pm-header-inner{
+  max-width:1200px;margin:0 auto;
+  padding:13px clamp(18px,4vw,40px);
+  display:flex;align-items:center;
+  justify-content:space-between;gap:16px;
+}
+
+/* Brand */
+.pm-brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none;}
+.pm-logo-circle{
+  width:40px;height:40px;border-radius:50%;
+  background:#0B8266;color:#F4F1E8;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;flex:none;
+}
+.pm-logo-text{display:flex;flex-direction:column;line-height:1.05;}
+.pm-logo-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:#1E2A2A;letter-spacing:.2px;}
+.pm-logo-sub{font-size:10px;letter-spacing:2.6px;text-transform:uppercase;color:#7E8B89;font-weight:600;}
+
+/* Desktop nav */
+.pm-nav{display:flex;align-items:center;gap:2px;}
+.pm-nav-link{
+  background:none;border:none;cursor:pointer;
+  font-family:'Hanken Grotesk',system-ui,sans-serif;
+  font-size:14.5px;font-weight:600;color:#33403F;
+  padding:7px 12px;border-radius:8px;
+  text-decoration:none;
+  transition:color .18s,background .18s;
+  white-space:nowrap;
+}
+.pm-nav-link:hover{color:#0B8266;background:rgba(11,130,102,.07);}
+
+/* Dropdown */
+.pm-dropdown{position:relative;}
+.pm-dropdown-toggle{display:flex;align-items:center;gap:5px;}
+.pm-caret{font-size:11px;transition:transform .2s;display:inline-block;}
+.pm-dropdown.open .pm-caret{transform:rotate(180deg);}
+.pm-dropdown-menu{
+  display:none;position:absolute;top:calc(100% + 6px);left:0;
+  min-width:270px;background:#FFFFFF;
+  border:1px solid #E8E3D6;border-radius:12px;
+  padding:6px;list-style:none;margin:0;
+  box-shadow:0 12px 36px rgba(11,130,102,.12);
+}
+.pm-dropdown.open .pm-dropdown-menu{display:block;}
+.pm-dropdown-menu li a{
+  display:block;padding:9px 14px;border-radius:8px;
+  font-size:13.5px;font-weight:600;color:#33403F;text-decoration:none;
+  transition:background .15s,color .15s;
+}
+.pm-dropdown-menu li a:hover{background:rgba(11,130,102,.07);color:#0B8266;}
+
+/* Right actions */
+.pm-header-actions{display:flex;align-items:center;gap:clamp(10px,2vw,20px);flex:none;}
+.pm-phone{font-size:14px;color:#33403F;text-decoration:none;font-weight:700;white-space:nowrap;}
+.pm-phone:hover{color:#0B8266;}
+.pm-cta{padding:11px 20px;font-size:14px;white-space:nowrap;box-shadow:0 4px 14px rgba(224,122,82,.30);}
+
+/* Hamburger */
+.pm-hamburger{
+  display:none;background:none;border:none;cursor:pointer;
+  padding:6px;flex-direction:column;gap:5px;align-items:center;
+}
+.pm-hamburger span{
+  display:block;width:22px;height:2px;background:#1E2A2A;
+  border-radius:2px;transition:transform .25s,opacity .25s;
+}
+.pm-hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.pm-hamburger.active span:nth-child(2){opacity:0;}
+.pm-hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* Mobile nav panel */
+.pm-mobile-nav{
+  display:none;
+  background:#FFFFFF;
+  border-top:1px solid #E4E0D3;
+  padding:16px clamp(18px,4vw,40px) 24px;
+}
+.pm-mobile-nav.open{display:block;}
+.pm-mobile-link{
+  display:block;padding:11px 4px;
+  font-size:15px;font-weight:600;color:#1E2A2A;
+  text-decoration:none;border-bottom:1px solid #F0ECE2;
+}
+.pm-mobile-link:hover{color:#0B8266;}
+.pm-mobile-section-label{
+  display:block;padding:14px 4px 5px;
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:#9A9F95;font-weight:700;
+}
+.pm-mobile-sub{
+  display:block;padding:8px 4px 8px 16px;
+  font-size:13.5px;font-weight:600;color:#48514F;
+  text-decoration:none;border-bottom:1px solid #F0ECE2;
+}
+.pm-mobile-sub:hover{color:#0B8266;}
+.pm-mobile-contact{
+  display:flex;flex-wrap:wrap;align-items:center;gap:14px;
+  padding:18px 4px 4px;
+}
+.pm-mobile-phone{font-size:15px;font-weight:700;color:#1E2A2A;text-decoration:none;}
+.pm-mobile-phone:hover{color:#0B8266;}
+
+/* Responsive breakpoints */
+@media(max-width:900px){
+  .pm-nav{display:none;}
+  .pm-phone{display:none;}
+  .pm-hamburger{display:flex;}
+}
+
+@media(max-width:640px){
+  .hero-stats{gap:16px!important;}
+  .hero-stats .stat-div{width:1px;height:24px!important;}
+}

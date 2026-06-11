@@ -41,7 +41,7 @@ function renderProperty(property) {
                             <p class="small text-muted mb-2">${property.address}</p>
                             <p class="small mb-3">${property.squareFootage} sq ft per unit</p>
                             <div class="d-flex flex-wrap gap-2">
-                                ${property.slug ? `<a href="listing.php?slug=${property.slug}" class="btn btn-primary btn-sm">View Full Details</a>` : ''}
+                                ${(property.pageUrl || property.slug) ? `<a href="${property.pageUrl || 'listing.php?slug=' + property.slug}" class="btn btn-primary btn-sm">View Full Details</a>` : ''}
                                 ${property.listingUrl ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${property.listingUrl}')" class="btn btn-success btn-sm">Book Now</a>` : ''}
                             </div>
                         </div>
@@ -129,7 +129,7 @@ function getFeaturedUnits() {
 
 function renderFeaturedUnit(unit, property) {
     const images = unit.images && unit.images.length > 0 ? unit.images : [property.image];
-    const listingUrl = property.slug ? `listing.php?slug=${property.slug}` : '#';
+    const listingUrl = property.pageUrl || (property.slug ? `listing.php?slug=${property.slug}` : '#');
     const videoTour = unit.videoTour || property.propertyVideoTour;
     const bookingUrl = unit.bookingUrl || property.bookingUrl;
     const uniqueId = `featured-${unit.id}`;

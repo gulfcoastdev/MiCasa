@@ -20,64 +20,64 @@
       "mapInfo": { "title": "1625 Rebecca St", "type": "apartments" },
       "petPolicy": "Pets approved case by case",
       "parking": "Street parking",
-      "utilityBundle": { "price": 280, "includes": ["Power", "Water", "Trash", "Sanitation", "Internet", "Monthly Cleaning"] },
-      "amenities": ["Pergola", "Large peaceful yard", "Fully furnished", "All utilities included in rent"],
+      "utilityBundle": { "price": 280, "includes": ["Power", "Water", "Trash", "Sanitation", "Internet"] },
+      "amenities": ["Price for 6 months lease","Pergola", "Large peaceful yard", "Fully furnished", "All utilities included in rent"],
       "units": [
         {
           "id": "rebecca-unit-a",
           "name": "Unit A",
           "bedrooms": 1,
           "bathrooms": 1,
-          "rent": 1680,
+          "rent": 1595,
           "sleeps": 4,
-          "availableDate": "2026-09-01",
+          "availableDate": "2026-06-28",
           "status": "available",
           "featured": false,
           "images": ["assets/slider/image1.jpeg"],
           "videoTour": "https://youtu.be/8x_hrrqkpfs",
-          "bookingUrl": "https://www.avail.co/l/61452985"
+          "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192561"
         },
         {
           "id": "rebecca-unit-b",
           "name": "Unit B",
           "bedrooms": 1,
           "bathrooms": 1,
-          "rent": 1680,
+          "rent": 1595,
           "sleeps": 4,
-          "availableDate": "2026-09-01",
+          "availableDate": "2026-08-10",
           "status": "available",
           "featured": false,
           "images": ["assets/slider/image3.jpeg"],
           "videoTour": "https://youtu.be/1Mcm02yAoEs",
-          "bookingUrl": "https://www.avail.co/l/61452985"
+          "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192560"
         },
         {
           "id": "rebecca-unit-c",
           "name": "Unit C",
           "bedrooms": 1,
           "bathrooms": 1,
-          "rent": 1680,
+          "rent": 1550,
           "sleeps": 4,
-          "availableDate": "2026-03-30",
+          "availableDate": "2026-05-16",
           "status": "available",
-          "featured": false,
+          "featured": true,
           "images": ["assets/slider/image15.jpeg"],
           "videoTour": "https://youtu.be/Rd2HIVCPjTo",
-          "bookingUrl": "https://www.avail.co/l/61452985"
+          "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192560"
         },
         {
           "id": "rebecca-unit-d",
           "name": "Unit D",
           "bedrooms": 1,
           "bathrooms": 1,
-          "rent": 1580,
+          "rent": 1595,
           "sleeps": 4,
-          "availableDate": "2026-03-01",
+          "availableDate": "2026-06-01",
           "status": "available",
-          "featured": true,
+          "featured": false,
           "images": ["assets/slider/image13.jpeg","assets/slider/image16.jpeg"],
           "videoTour": "https://youtu.be/r1nkbInTI8k",
-          "bookingUrl": "https://www.zillow.com/homedetails/1625-Rebecca-St-APT-D-Pensacola-FL-32534/2101103505_zpid/?utm_campaign=zillowwebmessage&utm_medium=referral&utm_source=txtshare"
+          "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192561"
         }
       ]
     },
@@ -86,8 +86,8 @@
       "slug": "pensacola-downtown-gated-three-bedroom",
       "seoTitle": "Gated 3 Bedroom Apartments in Downtown Pensacola | MiCasa Rentals",
       "seoDescription": "Modern gated 3-bedroom apartments in downtown Pensacola near Oar House Marina. Resort-style amenities, parking, and select garage access. Close to NAS and beaches.",
-      "name": "1810 W Gadsden Community",
-      "address": "1810 W Gadsden Community, Pensacola, FL 32501",
+      "name": "Downtown Palmera",
+      "address": "1810 W Gadsden St, Pensacola, FL 32501",
       "location": { "city": "Pensacola", "state": "FL" },
       "description": "Gated 4-Unit Complex",
       "fullDescription": "This modern, exclusive gated 4-unit apartment community in downtown Pensacola was built in 2022–2023 and features four spacious 3-bedroom, 2-bath fully furnished units in a secure, resort-style setting. Conveniently located near downtown Pensacola, Oar House Marina, and top local restaurants, the property is less than 20 minutes from Pensacola Beach. Each unit offers high ceilings, abundant natural light, modern furnishings, smart TVs, a Keurig coffee maker, and a fully equipped kitchen with stainless steel appliances, making the community ideal for both short- and mid-term stays. Residents enjoy a fully fenced shared backyard with two grills, fire pit, pergola, gazebo, volleyball net, cornhole, and outdoor dining areas surrounded by mature palm trees, designed to comfortably accommodate multiple groups while maintaining privacy and a relaxed atmosphere. The community provides secure rear parking with up to three vehicles per unit, off-street parking, and garage parking access for select units. The location offers quick access to NAS Pensacola (under 20 minutes) and major employment centers, making it well suited for military personnel, travel nurses, remote workers, and professionals. Advertised rent does not include utilities; a utility bundle is available for $400 per month and includes power, water, trash, sanitation, and internet. This gated downtown Pensacola community combines space, comfort, and location in a setting designed to feel like home.",
@@ -96,13 +96,14 @@
       "heroVideo": null,
       "propertyVideoTour": "https://www.youtube.com/watch?v=CV8CIkuKBWA",
       "listingUrl": null,
+      "pageUrl": "palmera.html",
       "bookingUrl": null,
       "petPolicy": "Contact for details",
       "parking": "Garage parking",
       "coordinates": { "lat": 30.419862779865245, "lng": -87.23847799627355 },
       "mapInfo": { "title": "1810 W Gadsden Community", "type": "gated" },
       "utilityBundle": { "price": 400, "includes": ["Power", "Water", "Trash", "Sanitation", "Internet"] },
-      "amenities": ["Garage parking (1810, 1816, 1818)", "Private parking for residents only", "Large backyard with Pergola Gazebo", "Firepit", "Grill", "Palm trees"],
+      "amenities": ["Utilities not included", "Price for 6 months lease","Garage parking (1810, 1816, 1818)", "Private parking for residents only", "Large backyard with Pergola Gazebo", "Firepit", "Grill", "Palm trees"],
       "units": [
         {
           "id": "gadsden-1810",
@@ -121,8 +122,8 @@
           "name": "1812 W Gadsden",
           "bedrooms": 3,
           "bathrooms": 2,
-          "rent": 1900,
-          "availableDate": "2026-04-22",
+          "rent": 2100,
+          "availableDate": "2026-07-01",
           "status": "available",
           "featured": false,
           "images": ["assets/slider/image10.jpeg", "assets/slider/image20.jpeg", "assets/slider/image21.jpeg"],
@@ -148,7 +149,7 @@
           "rent": 1950,
           "availableDate": "2026-11-22",
           "status": "available",
-          "featured": true,
+          "featured": false,
           "images": ["assets/slider/image8.jpeg", "assets/slider/image23.jpeg", "assets/slider/image24.jpeg"],
           "bookingUrl": "https://www.zillow.com/homedetails/1818-W-Gadsden-St-Pensacola-FL-32501/447132368_zpid/?utm_campaign=zillowwebmessage&utm_medium=referral&utm_source=txtshare"
         }
@@ -175,7 +176,7 @@
       "coordinates": { "lat": 30.420321286721673, "lng": -87.23991679528676 },
       "mapInfo": { "title": "1918 W Gadsden Duplex", "type": "duplex" },
       "utilityBundle": { "price": 400, "includes": ["Power", "Water", "Trash", "Sanitation", "Internet"] },
-      "amenities": ["Garage parking", "Fenced backyard"],
+      "amenities": ["Garage parking", "Fenced backyard","Utilities not included", "Price for 6 months lease"],
       "units": [
         {
           "id": "gadsden-duplex-a",
@@ -194,7 +195,7 @@
           "name": "Unit B",
           "bedrooms": 3,
           "bathrooms": 2,
-          "rent": 1950,
+          "rent": 2150,
           "availableDate": "2026-09-01",
           "status": "available",
           "featured": false,
@@ -224,7 +225,7 @@
       "coordinates": { "lat": 30.514003753877137, "lng": -87.17162733479648 },
       "mapInfo": { "title": "4969 Yacht Harbor Dr", "type": "single" },
       "utilityBundle": { "price": 250, "includes": ["Power", "Water", "Trash", "Sanitation", "Internet"] },
-      "amenities": ["Large fenced backyard"],
+      "amenities": ["Large fenced backyard","Utilities not included", "Price for 6 months lease"],
       "units": [
         {
           "id": "yacht-harbor-a",
