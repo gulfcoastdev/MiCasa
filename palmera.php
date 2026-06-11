@@ -351,65 +351,7 @@
       </div>
       <p style="font-size:15.5px;line-height:1.6;color:#56605E;max-width:32ch;margin:0;">Each home is a furnished 3-bed, 2-bath. Contact us about current availability and pricing.</p>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:18px;">
-
-      <!-- 1810 — Available now -->
-      <div style="background:#FFFFFF;border:1px solid #E8E3D6;border-radius:20px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.02);display:flex;flex-direction:column;">
-        <div style="position:relative;height:160px;overflow:hidden;border-bottom:1px solid #E8E3D6;">
-          <div style="position:absolute;inset:0;background:url('photos/5ccb0ee1-9e41-43e6-8238-3f0c934f412a.jpeg') center/cover no-repeat;transition:transform .55s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></div>
-          <span style="position:absolute;top:10px;right:10px;background:#0B8266;color:#E6EFEC;font-size:11px;font-weight:700;letter-spacing:.5px;padding:5px 11px;border-radius:999px;white-space:nowrap;">Available now</span>
-        </div>
-        <div style="padding:22px;display:flex;flex-direction:column;flex:1;">
-          <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#1E2A2A;line-height:1;">1810 W Gadsden</div>
-          <div style="font-size:13.5px;color:#66706E;margin:8px 0 14px;">3 Bed · 2 Bath · Furnished · Garage</div>
-          <div style="font-size:14px;color:#33403F;font-weight:600;margin-bottom:18px;">From <span style="font-family:ui-monospace,monospace;color:#E07A52;">$1,950</span>/mo</div>
-          <a href="#inquire" class="btn-orange" style="margin-top:auto;text-align:center;padding:12px;border-radius:11px;font-size:14.5px;display:block;">Inquire</a>
-        </div>
-      </div>
-
-      <!-- 1812 — Available Jul 1 -->
-      <div style="background:#FFFFFF;border:1px solid #E8E3D6;border-radius:20px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.02);display:flex;flex-direction:column;">
-        <div style="position:relative;height:160px;overflow:hidden;border-bottom:1px solid #E8E3D6;">
-          <div style="position:absolute;inset:0;background:url('photos/2bb4128c-eedc-4949-8a66-a3f225a447e6.jpeg') center/cover no-repeat;transition:transform .55s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></div>
-          <span style="position:absolute;top:10px;right:10px;background:#E07A52;color:#FFF8EF;font-size:11px;font-weight:700;letter-spacing:.5px;padding:5px 11px;border-radius:999px;white-space:nowrap;">Available Jul 1</span>
-        </div>
-        <div style="padding:22px;display:flex;flex-direction:column;flex:1;">
-          <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#1E2A2A;line-height:1;">1812 W Gadsden</div>
-          <div style="font-size:13.5px;color:#66706E;margin:8px 0 14px;">3 Bed · 2 Bath · Furnished</div>
-          <div style="font-size:14px;color:#33403F;font-weight:600;margin-bottom:18px;">From <span style="font-family:ui-monospace,monospace;color:#E07A52;">$2,100</span>/mo</div>
-          <a href="#inquire" class="btn-orange" style="margin-top:auto;text-align:center;padding:12px;border-radius:11px;font-size:14.5px;display:block;">Inquire</a>
-        </div>
-      </div>
-
-      <!-- 1816 — Available now -->
-      <div style="background:#FFFFFF;border:1px solid #E8E3D6;border-radius:20px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.02);display:flex;flex-direction:column;">
-        <div style="position:relative;height:160px;overflow:hidden;border-bottom:1px solid #E8E3D6;">
-          <div style="position:absolute;inset:0;background:url('photos/423958fb-f499-44a1-94a4-c3cef13e887d.jpeg') center/cover no-repeat;transition:transform .55s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></div>
-          <span style="position:absolute;top:10px;right:10px;background:#0B8266;color:#E6EFEC;font-size:11px;font-weight:700;letter-spacing:.5px;padding:5px 11px;border-radius:999px;white-space:nowrap;">Available now</span>
-        </div>
-        <div style="padding:22px;display:flex;flex-direction:column;flex:1;">
-          <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#1E2A2A;line-height:1;">1816 W Gadsden</div>
-          <div style="font-size:13.5px;color:#66706E;margin:8px 0 14px;">3 Bed · 2 Bath · Furnished · Garage</div>
-          <div style="font-size:14px;color:#33403F;font-weight:600;margin-bottom:18px;">From <span style="font-family:ui-monospace,monospace;color:#E07A52;">$1,950</span>/mo</div>
-          <a href="#inquire" class="btn-orange" style="margin-top:auto;text-align:center;padding:12px;border-radius:11px;font-size:14.5px;display:block;">Inquire</a>
-        </div>
-      </div>
-
-      <!-- 1818 — Leasing Nov 22 -->
-      <div style="background:#FBFAF4;border:1px solid #E8E3D6;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;">
-        <div style="position:relative;height:160px;overflow:hidden;border-bottom:1px solid #E8E3D6;filter:saturate(.65);">
-          <div style="position:absolute;inset:0;background:url('photos/6fd9740e-5aef-45ee-9996-26488299e036.jpeg') center/cover no-repeat;"></div>
-          <span style="position:absolute;top:10px;right:10px;background:#D8DED4;color:#7E8B89;font-size:11px;font-weight:700;letter-spacing:.5px;padding:5px 11px;border-radius:999px;white-space:nowrap;">Leasing Nov 22</span>
-        </div>
-        <div style="padding:22px;display:flex;flex-direction:column;flex:1;">
-          <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#66706E;line-height:1;">1818 W Gadsden</div>
-          <div style="font-size:13.5px;color:#9A9F95;margin:8px 0 14px;">3 Bed · 2 Bath · Furnished · Garage</div>
-          <div style="font-size:14px;color:#7E8B89;font-weight:600;margin-bottom:18px;">Available Nov 2026</div>
-          <a href="#inquire" style="margin-top:auto;text-align:center;background:#FFFFFF;color:#33403F;border:1px solid #D7CFBE;padding:12px;border-radius:11px;text-decoration:none;font-size:14.5px;font-weight:700;display:block;">Join waitlist</a>
-        </div>
-      </div>
-
-    </div>
+    <div id="palmera-availability-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:18px;"></div>
   </div>
 </section>
 
@@ -474,7 +416,7 @@
 
     <div style="background:#FFFFFF;border:1px solid #E8E3D6;border-radius:18px;padding:28px 32px;margin-bottom:28px;text-align:left;">
       <div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#9A9F95;font-weight:700;margin-bottom:6px;">Furnished 3BR · 2BA</div>
-      <div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:#0B8266;line-height:1;">From <span style="font-family:ui-monospace,monospace;font-size:22px;color:#E07A52;">$1,950</span> / mo</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:#0B8266;line-height:1;">From <span id="palmera-min-rent" style="font-family:ui-monospace,monospace;font-size:22px;color:#E07A52;">$1,950</span> / mo</div>
       <p style="font-size:13.5px;color:#66706E;line-height:1.55;margin:14px 0 0;">Utilities not included. Optional bundle — power, water, trash, sanitation &amp; internet — available for <strong style="color:#33403F;">$400/mo</strong>.</p>
     </div>
 
@@ -603,6 +545,7 @@
 
 </script>
 
+<script><?php include 'assets/scripts/data/property-data.php'; ?></script>
 <script src="assets/scripts/data/palmera-testimonials.js"></script>
 <script src="assets/scripts/pages/palmera.js"></script>
 </div>
