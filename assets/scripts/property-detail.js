@@ -54,7 +54,7 @@ function renderHeroVideo(property) {
             <div class="hero-overlay"></div>
             <div class="container hero-content text-center py-5">
                 <h1 class="display-4 fw-bold mb-2">${property.name}</h1>
-                <p class="lead mb-4">${property.location.city}, ${property.location.state}</p>
+                <p class="lead mb-4">${property.address.city}, ${property.address.state}</p>
                 <div class="d-flex flex-wrap justify-content-center gap-3">
                     ${property.bookingUrl ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${property.bookingUrl}')" class="btn btn-primary btn-lg">Book Now</a>` : ''}
                     <button class="btn btn-outline-light btn-lg" onclick="document.getElementById('units-section').scrollIntoView({behavior: 'smooth'})">View Units</button>
@@ -93,7 +93,7 @@ function renderHeroCarousel(property) {
             <div class="hero-overlay"></div>
             <div class="container hero-content text-center py-5">
                 <h1 class="display-4 fw-bold mb-2">${property.name}</h1>
-                <p class="lead mb-4">${property.location.city}, ${property.location.state}</p>
+                <p class="lead mb-4">${property.address.city}, ${property.address.state}</p>
                 <div class="d-flex flex-wrap justify-content-center gap-3">
                     ${property.bookingUrl ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${property.bookingUrl}')" class="btn btn-primary btn-lg">Book Now</a>` : ''}
                     <button class="btn btn-outline-light btn-lg" onclick="document.getElementById('units-section').scrollIntoView({behavior: 'smooth'})">View Units</button>
