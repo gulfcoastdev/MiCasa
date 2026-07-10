@@ -65,7 +65,7 @@ function renderHeroCarousel(property) {
 
     const slidesHTML = allImages.map((img, index) => `
         <div class="carousel-item${index === 0 ? ' active' : ''}">
-            <img src="${img}" class="d-block w-100" alt="${property.name}" loading="${index === 0 ? 'eager' : 'lazy'}" style="height: 500px; object-fit: cover;">
+            <img src="${img}" class="d-block w-100" alt="${property.name}" loading="${index === 0 ? 'eager' : 'lazy'}">
         </div>
     `).join('');
 
@@ -210,7 +210,7 @@ function renderUnitCard(unit, index, property) {
                             <div class="airbnb-box-icon">🏡</div>
                             <div class="airbnb-box-text">
                                 <strong>Stays under 6 months? Book on Airbnb</strong>
-                                <span>For a secure, easy booking experience.</span>
+                                <span>For a secure, easy booking experience, updated photos and reviews.</span>
                             </div>
                         </div>
                         ${unit.airbnb
@@ -225,10 +225,16 @@ function renderUnitCard(unit, index, property) {
                         </button>
                     ` : ''}
                     ${unit.bookingUrl || property.bookingUrl ? `
-                        <a href="#" onclick="return trackConversion(conversionTags.bookNow, '${unit.bookingUrl || property.bookingUrl}')" class="longterm-cta-btn">
-                            <strong>Contact for 6+ Month Stays</strong>
-                            <span>Long-term availability, pricing &amp; lease info.</span>
-                        </a>
+                        <div class="longterm-box">
+                            <div class="longterm-box-top">
+                                <div class="longterm-box-icon">📋</div>
+                                <div class="longterm-box-text">
+                                    <strong>Stays longer than 6 months?</strong>
+                                    <span>Contact us for availability, pricing &amp; lease info or Apply Now.</span>
+                                </div>
+                            </div>
+                            <a href="#" onclick="return trackConversion(conversionTags.bookNow, '${unit.bookingUrl || property.bookingUrl}')" class="btn-longterm">Apply Now</a>
+                        </div>
                     ` : ''}
                 </div>
             </div>

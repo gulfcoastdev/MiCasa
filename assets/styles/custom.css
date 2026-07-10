@@ -104,6 +104,7 @@ h1, h2, h3, h4, h5, h6 {
     color: white;
     display: flex;
     align-items: center;
+    overflow: hidden;
 }
 
 .hero-section.with-image {
@@ -570,32 +571,65 @@ footer a:hover {
     cursor: not-allowed;
 }
 
-/* ── Long-Term Stay CTA Button ───────────────────────────────────── */
-.longterm-cta-btn {
+/* ── Long-Term Stay Box ──────────────────────────────────────────── */
+.longterm-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    background: rgba(224, 122, 82, 0.1);
+    border: 1px solid var(--secondary-color);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+}
+
+.longterm-box-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+}
+
+.longterm-box-icon {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #FBE3D6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.longterm-box-text strong {
     display: block;
+    font-size: 0.85rem;
+    color: var(--text-dark);
+}
+
+.longterm-box-text span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-mid);
+}
+
+.btn-longterm {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-decoration: none;
     background: var(--secondary-color);
     color: #fff;
-    border-radius: 12px;
-    padding: 0.65rem 1rem;
-    text-align: center;
+    border-radius: 10px;
+    padding: 0.5rem 0.75rem;
+    font-weight: 700;
+    font-size: 0.85rem;
+    width: 100%;
     transition: background 0.2s;
 }
 
-.longterm-cta-btn:hover {
+.btn-longterm:hover {
     background: var(--secondary-dark);
     color: #fff;
-}
-
-.longterm-cta-btn strong {
-    display: block;
-    font-size: 0.95rem;
-}
-
-.longterm-cta-btn span {
-    display: block;
-    opacity: 0.9;
-    font-size: 0.75rem;
 }
 
 /* ── Video Tour Button ───────────────────────────────────────────── */
@@ -646,5 +680,12 @@ footer a:hover {
 
     .hero-carousel .carousel-item img {
         height: 400px;
+    }
+
+    /* Hide carousel prev/next buttons on the listing page for mobile
+       (touch swipe still works; buttons are unreliable on touch devices) */
+    #property-detail-container .carousel-control-prev,
+    #property-detail-container .carousel-control-next {
+        display: none;
     }
 }
