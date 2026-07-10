@@ -184,7 +184,7 @@
           "name": "1810 W Gadsden",
           "bedrooms": 3,
           "bathrooms": 2,
-          "rent": 1950,
+          "rent": 2150,
           "sleeps": 6,
           "availableDate": "2026-08-10",
           "status": "available",
@@ -203,7 +203,7 @@
           "name": "1812 W Gadsden",
           "bedrooms": 3,
           "bathrooms": 2,
-          "rent": 2100,
+          "rent": 2150,
           "sleeps": 6,
           "availableDate": "2026-12-01",
           "status": "available",
@@ -222,7 +222,7 @@
           "name": "1816 W Gadsden",
           "bedrooms": 3,
           "bathrooms": 2,
-          "rent": 1950,
+          "rent": 2150,
           "sleeps": 6,
           "availableDate": "2026-12-23",
           "status": "available",
@@ -241,7 +241,7 @@
           "name": "1818 W Gadsden",
           "bedrooms": 3,
           "bathrooms": 2,
-          "rent": 1950,
+          "rent": 2150,
           "sleeps": 6,
           "availableDate": "2026-11-22",
           "status": "available",
@@ -254,6 +254,105 @@
           "videoTour": null,
           "airbnb": "https://airbnb.com/h/pcola8",
           "bookingUrl": "https://www.zillow.com/homedetails/1818-W-Gadsden-St-Pensacola-FL-32501/447132368_zpid/?utm_campaign=zillowwebmessage&utm_medium=referral&utm_source=txtshare"
+        }
+      ]
+    },
+    {
+      "id": "yacht-harbor",
+      "slug": "pensacola-west-florida-hospital-two-bedroom",
+      "seoTitle": "Furnished 2 Bedroom Duplex in Pensacola Near UWF & West Florida Hospital | Fully Fenced Backyard",
+      "seoDescription": "Fully furnished 2-bedroom duplex apartments near UWF, West Florida Hospital, and Navy Federal. King beds, in-unit laundry, workspaces, fenced backyard, and flexible rental options.",
+      "name": "Furnished Duplex Near UWF & West Florida Hospital | Pet Friendly",
+      "address": {
+        "number": "4969",
+        "street": "Yacht Harbor Drive",
+        "city": "Pensacola",
+        "state": "FL",
+        "country": "US",
+        "postcode": "32514",
+        "coordinates": {
+          "latitude": 30.514003753877137,
+          "longitude": -87.17162733479648
+        },
+        "display": "4969 Yacht Harbor Drive, Pensacola, FL 32514"
+      },
+      "description": "Two Furnished 2-Bedroom Duplex Units",
+      "fullDescription": "This quiet two-unit duplex offers comfortable fully furnished two-bedroom apartments in Pensacola's Yacht Harbor area. Conveniently located near the University of West Florida, West Florida Hospital, Navy Federal Credit Union, shopping, restaurants, and local beaches, it provides an excellent location for professionals, travel nurses, military personnel, remote workers, and extended stays. Each single-story apartment features two king-size beds, a fully equipped kitchen, fast Wi-Fi, a 58-inch smart TV, two dedicated workspaces, a dining area, and a private in-unit washer and dryer. Residents enjoy access to a fully fenced backyard with mature shade trees, a small patio, and a grill, creating a comfortable outdoor space to relax. Free driveway parking is available for two or more vehicles per unit. Recent updates include granite countertops, refreshed cabinets, updated appliances, and fresh paint. Advertised rent does not include utilities. A utility bundle is available for $250 per month and includes power, water, trash, sanitation, and internet.",
+      "squareFootage": 850,
+      "image": "assets/images/4971/4971-1.jpg",
+      "heroVideo": null,
+      "propertyVideoTour": "https://www.youtube.com/watch?v=M9pWy3jKBSw",
+      "listingUrl": "https://www.zillow.com/homedetails/4969-Yacht-Harbour-Dr-Pensacola-FL-32514/348869065_zpid/",
+      "bookingUrl": "https://www.zillow.com/homedetails/4969-Yacht-Harbour-Dr-Pensacola-FL-32514/348869065_zpid/",
+      "petPolicy": "Contact for details",
+      "parking": "Driveway parking",
+      "mapInfo": {
+        "title": "4969 Yacht Harbor Dr",
+        "type": "single"
+      },
+      "utilityBundle": {
+        "price": 300,
+        "utilitiesIncluded": false,
+        "includes": [
+          "Power",
+          "Water",
+          "Trash",
+          "Sanitation",
+          "Internet",
+          "Landscaping"
+        ]
+      },
+      "amenities": [
+        "Large fenced backyard",
+        "Utilities not included",
+        "Price for 6 months lease"
+      ],
+      "units": [
+        {
+          "id": "yacht-harbor-a",
+          "name": "4969",
+          "bedrooms": 2,
+          "bathrooms": 1,
+          "rent": 1700,
+          "sleeps": null,
+          "availableDate": "2026-09-01",
+          "status": "available",
+          "featured": false,
+          "images": [
+            "assets/images/4971/4971-1.jpg",
+            "assets/images/4971/4971-2.jpg",
+            "assets/images/4971/4971-3.jpg",
+            "assets/images/4971/4971-4.jpg",
+            "assets/images/4971/4971-5.jpg",
+            "assets/images/4971/4971-6.jpg",
+            "assets/images/4971/4971-7.jpg"
+          ],
+          "videoTour": "https://www.youtube.com/watch?v=M9pWy3jKBSw",
+          "airbnb": "https://airbnb.com/h/uwfpcola1",
+          "bookingUrl": "https://www.avail.co/companies/micasa"
+        },
+        {
+          "id": "yacht-harbor-b",
+          "name": "4971",
+          "bedrooms": 2,
+          "bathrooms": 1,
+          "rent": 1700,
+          "sleeps": 6,
+          "availableDate": "2026-08-01",
+          "status": "available",
+          "featured": false,
+          "images": [
+            "assets/images/4971/4971-1.jpg",
+            "assets/images/4971/4971-2.jpg",
+            "assets/images/4971/4971-3.jpg",
+            "assets/images/4971/4971-4.jpg",
+            "assets/images/4971/4971-5.jpg",
+            "assets/images/4971/4971-6.jpg",
+            "assets/images/4971/4971-7.jpg"
+          ],
+          "videoTour": "https://www.youtube.com/watch?v=M9pWy3jKBSw",
+          "airbnb": "https://airbnb.com/h/uwfpcola2",
+          "bookingUrl": "https://www.avail.co/companies/micasa"
         }
       ]
     },
@@ -341,92 +440,6 @@
           "videoTour": null,
           "airbnb": null,
           "bookingUrl": "https://www.avail.co/l/60493799"
-        }
-      ]
-    },
-    {
-      "id": "yacht-harbor",
-      "slug": "pensacola-west-florida-hospital-two-bedroom",
-      "seoTitle": "Furnished 2 Bedroom Duplex in Pensacola Near UWF & West Florida Hospital | MiCasa",
-      "seoDescription": "Fully furnished 2-bedroom duplex apartments near UWF, West Florida Hospital, and Navy Federal. King beds, in-unit laundry, workspaces, fenced backyard, and flexible rental options.",
-      "name": "Furnished Duplex Near UWF & West Florida Hospital | Pet Friendly",
-      "address": {
-        "number": "4969",
-        "street": "Yacht Harbor Drive",
-        "city": "Pensacola",
-        "state": "FL",
-        "country": "US",
-        "postcode": "32514",
-        "coordinates": {
-          "latitude": 30.514003753877137,
-          "longitude": -87.17162733479648
-        },
-        "display": "4969 Yacht Harbor Drive, Pensacola, FL 32514"
-      },
-      "description": "Two Furnished 2-Bedroom Duplex Units",
-      "fullDescription": "This quiet two-unit duplex offers comfortable fully furnished two-bedroom apartments in Pensacola's Yacht Harbor area. Conveniently located near the University of West Florida, West Florida Hospital, Navy Federal Credit Union, shopping, restaurants, and local beaches, it provides an excellent location for professionals, travel nurses, military personnel, remote workers, and extended stays. Each single-story apartment features two king-size beds, a fully equipped kitchen, fast Wi-Fi, a 58-inch smart TV, two dedicated workspaces, a dining area, and a private in-unit washer and dryer. Residents enjoy access to a fully fenced backyard with mature shade trees, a small patio, and a grill, creating a comfortable outdoor space to relax. Free driveway parking is available for two or more vehicles per unit. Recent updates include granite countertops, refreshed cabinets, updated appliances, and fresh paint. Advertised rent does not include utilities. A utility bundle is available for $250 per month and includes power, water, trash, sanitation, and internet.",
-      "squareFootage": 850,
-      "image": "assets/slider/image5.jpeg",
-      "heroVideo": null,
-      "propertyVideoTour": "https://www.youtube.com/watch?v=yHMDgvV9Ecs",
-      "listingUrl": "https://www.avail.co/companies/micasa",
-      "bookingUrl": "https://www.avail.co/companies/micasa",
-      "petPolicy": "Contact for details",
-      "parking": "Driveway parking",
-      "mapInfo": {
-        "title": "4969 Yacht Harbor Dr",
-        "type": "single"
-      },
-      "utilityBundle": {
-        "price": 250,
-        "utilitiesIncluded": false,
-        "includes": [
-          "Power",
-          "Water",
-          "Trash",
-          "Sanitation",
-          "Internet"
-        ]
-      },
-      "amenities": [
-        "Large fenced backyard",
-        "Utilities not included",
-        "Price for 6 months lease"
-      ],
-      "units": [
-        {
-          "id": "yacht-harbor-a",
-          "name": "4969",
-          "bedrooms": 2,
-          "bathrooms": 1,
-          "rent": 1700,
-          "sleeps": null,
-          "availableDate": "2026-09-01",
-          "status": "available",
-          "featured": false,
-          "images": [
-            "assets/slider/image5.jpeg"
-          ],
-          "videoTour": null,
-          "airbnb": "https://airbnb.com/h/uwfpcola1",
-          "bookingUrl": "https://www.avail.co/companies/micasa"
-        },
-        {
-          "id": "yacht-harbor-b",
-          "name": "4971",
-          "bedrooms": 2,
-          "bathrooms": 1,
-          "rent": 1700,
-          "sleeps": 6,
-          "availableDate": "2026-08-01",
-          "status": "available",
-          "featured": false,
-          "images": [
-            "assets/slider/image5.jpeg"
-          ],
-          "videoTour": null,
-          "airbnb": "https://airbnb.com/h/uwfpcola2",
-          "bookingUrl": "https://www.avail.co/companies/micasa"
         }
       ]
     }

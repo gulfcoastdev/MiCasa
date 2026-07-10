@@ -79,6 +79,9 @@ function renderAvailability() {
   const minRent = Math.min(...property.units.map(u => u.rent));
   const rentEl = document.getElementById('palmera-min-rent');
   if (rentEl) rentEl.textContent = '$' + minRent.toLocaleString();
+
+  const utilEl = document.getElementById('palmera-util-price');
+  if (utilEl && property.utilityBundle) utilEl.textContent = '$' + property.utilityBundle.price.toLocaleString();
 }
 
 const REVIEWS_PER_PAGE = 6;
