@@ -67,7 +67,7 @@ function renderProperty(property) {
                     </div>
 
                     <div class="alert alert-info mt-3 mb-3">
-                        ${property.id === 'rebecca-street'
+                        ${property.utilityBundle.utilitiesIncluded
                             ? `<strong>All utilities included in rent!</strong> Includes: ${property.utilityBundle.includes.join(', ')} (${formatCurrency(property.utilityBundle.price)}/month value)`
                             : `<strong>Utility Bundle Available:</strong> ${formatCurrency(property.utilityBundle.price)}/month (${property.utilityBundle.includes.join(', ')})`
                         }
@@ -138,7 +138,7 @@ function renderFeaturedUnit(unit, property) {
 
     const amenitiesHTML = property.amenities.slice(0, 4).map(a => `<span class="amenity-badge me-1 mb-1">${a}</span>`).join('');
 
-    const utilityInfo = property.id === 'rebecca-street'
+    const utilityInfo = property.utilityBundle.utilitiesIncluded
         ? `<span class="badge bg-success">All utilities included!</span>`
         : `<span class="badge bg-info">Utility Bundle: ${formatCurrency(property.utilityBundle.price)}/mo</span>`;
 

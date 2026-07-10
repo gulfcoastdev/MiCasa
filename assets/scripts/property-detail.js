@@ -31,16 +31,12 @@ function renderPropertyDetail(property) {
     // Property Overview
     const overviewHTML = renderPropertyOverview(property);
 
-    // CTA Section
-    const ctaHTML = renderCTASection(property);
-
     // Units Section
     const unitsHTML = renderUnitsSection(property);
 
     container.innerHTML = `
         ${heroHTML}
         ${overviewHTML}
-        ${ctaHTML}
         ${unitsHTML}
     `;
 }
@@ -208,38 +204,35 @@ function renderUnitCard(unit, index, property) {
                     <p class="small text-muted mb-3">
                         <strong>Available:</strong> ${formatAvailabilityDate(unit.availableDate)}
                     </p>
+
+                    <div class="airbnb-box mb-2">
+                        <div class="airbnb-box-top">
+                            <div class="airbnb-box-icon">🏡</div>
+                            <div class="airbnb-box-text">
+                                <strong>Stays under 6 months? Book on Airbnb</strong>
+                                <span>For a secure, easy booking experience.</span>
+                            </div>
+                        </div>
+                        ${unit.airbnb
+                            ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${unit.airbnb}')" class="btn-airbnb">View on Airbnb <span>↗</span></a>`
+                            : `<span class="btn-airbnb disabled" aria-disabled="true">View on Airbnb <span>↗</span></span>`
+                        }
+                    </div>
+
                     ${unit.videoTour || property.propertyVideoTour ? `
                         <button class="video-tour-btn w-100 mb-2" onclick="openVideoTour('${unit.videoTour || property.propertyVideoTour}', '${unit.name} - Virtual Tour')">
                             <span class="me-2">🎥</span> Watch Video Tour
                         </button>
                     ` : ''}
                     ${unit.bookingUrl || property.bookingUrl ? `
-                        <a href="#" onclick="return trackConversion(conversionTags.bookNow, '${unit.bookingUrl || property.bookingUrl}')" class="btn btn-success w-100">
-                            Book This Unit
+                        <a href="#" onclick="return trackConversion(conversionTags.bookNow, '${unit.bookingUrl || property.bookingUrl}')" class="longterm-cta-btn">
+                            <strong>Contact for 6+ Month Stays</strong>
+                            <span>Long-term availability, pricing &amp; lease info.</span>
                         </a>
                     ` : ''}
                 </div>
             </div>
         </div>
-    `;
-}
-
-function renderCTASection(property) {
-    return `
-        <section class="contact-section py-5">
-            <div class="container text-center">
-                <h2 class="mb-3">Questions or Ready to Book?</h2>
-                <p class="opacity-75 mb-4">Contact us for details, questions, and availability</p>
-                <div class="d-flex flex-wrap justify-content-center gap-4">
-                    <a href="tel:+1-850-912-9225" onclick="return trackConversion(conversionTags.phoneCall, 'tel:+1-850-912-9225')" class="contact-link">
-                        <span class="me-2">📞</span> (850) 912-9225
-                    </a>
-                    <a href="mailto:rentalspcola@gmail.com" onclick="return trackConversion(conversionTags.emailClick, 'mailto:rentalspcola@gmail.com')" class="contact-link">
-                        <span class="me-2">✉️</span> rentalspcola@gmail.com
-                    </a>
-                </div>
-            </div>
-        </section>
     `;
 }
 

@@ -501,6 +501,103 @@ footer a:hover {
     background: #000;
 }
 
+/* ── Airbnb Booking Box ──────────────────────────────────────────── */
+.airbnb-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    background: rgba(132, 210, 216, 0.12);
+    border: 1px solid var(--accent-color);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+}
+
+.airbnb-box-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+}
+
+.airbnb-box-icon {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #FFE4E9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.airbnb-box-text strong {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-dark);
+}
+
+.airbnb-box-text span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-mid);
+}
+
+.btn-airbnb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    border: 1.5px solid #FF385C;
+    color: #FF385C;
+    background: #fff;
+    border-radius: 10px;
+    padding: 0.5rem 0.75rem;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-decoration: none;
+    width: 100%;
+    transition: all 0.2s;
+}
+
+.btn-airbnb:hover {
+    background: #FF385C;
+    color: #fff;
+}
+
+.btn-airbnb.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+/* ── Long-Term Stay CTA Button ───────────────────────────────────── */
+.longterm-cta-btn {
+    display: block;
+    text-decoration: none;
+    background: var(--secondary-color);
+    color: #fff;
+    border-radius: 12px;
+    padding: 0.65rem 1rem;
+    text-align: center;
+    transition: background 0.2s;
+}
+
+.longterm-cta-btn:hover {
+    background: var(--secondary-dark);
+    color: #fff;
+}
+
+.longterm-cta-btn strong {
+    display: block;
+    font-size: 0.95rem;
+}
+
+.longterm-cta-btn span {
+    display: block;
+    opacity: 0.9;
+    font-size: 0.75rem;
+}
+
 /* ── Video Tour Button ───────────────────────────────────────────── */
 .video-tour-btn {
     background: var(--bg-sand);

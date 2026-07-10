@@ -67,6 +67,8 @@
             </div>
         </section>
 
+        <?php include 'components/cta-section.php'; ?>
+
         <!-- Bedroom Filter Section -->
         <section id="filter" class="py-5">
             <div class="container">

@@ -27,7 +27,7 @@
       "mapInfo": { "title": "1625 Rebecca St", "type": "apartments" },
       "petPolicy": "Pets approved case by case",
       "parking": "Street parking",
-      "utilityBundle": { "price": 280, "includes": ["Power", "Water", "Trash", "Sanitation", "Internet"] },
+      "utilityBundle": { "price": 280, "utilitiesIncluded": true, "includes": ["Power", "Water", "Trash", "Sanitation", "Internet"] },
       "amenities": ["Price for 6 months lease","Pergola", "Large peaceful yard", "Fully furnished", "All utilities included in rent"],
       "units": [
         {
@@ -42,6 +42,7 @@
           "featured": false,
           "images": ["assets/slider/image1.jpeg"],
           "videoTour": "https://youtu.be/8x_hrrqkpfs",
+          "airbnb": "https://airbnb.com/h/cozypcola",
           "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192561"
         },
         {
@@ -56,6 +57,7 @@
           "featured": false,
           "images": ["assets/slider/image3.jpeg"],
           "videoTour": "https://youtu.be/1Mcm02yAoEs",
+          "airbnb": "https://airbnb.com/h/cozypcola2",
           "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192560"
         },
         {
@@ -70,6 +72,7 @@
           "featured": true,
           "images": ["assets/slider/image15.jpeg"],
           "videoTour": "https://youtu.be/Rd2HIVCPjTo",
+          "airbnb": "https://airbnb.com/h/cozypcola3",
           "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192560"
         },
         {
@@ -84,6 +87,7 @@
           "featured": false,
           "images": ["assets/slider/image13.jpeg","assets/slider/image16.jpeg"],
           "videoTour": "https://youtu.be/r1nkbInTI8k",
+          "airbnb": "https://airbnb.com/h/cozypcola4",
           "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192561"
         }
       ]
@@ -116,7 +120,7 @@
       "petPolicy": "Contact for details",
       "parking": "Garage parking",
       "mapInfo": { "title": "1810 W Gadsden Community", "type": "gated" },
-      "utilityBundle": { "price": 400, "includes": ["Power", "Water", "Trash", "Sanitation", "Internet"] },
+      "utilityBundle": { "price": 400, "utilitiesIncluded": false, "includes": ["Power", "Water", "Trash", "Sanitation", "Internet"] },
       "amenities": ["Utilities not included", "Price for 6 months lease","Garage parking (1810, 1816, 1818)", "Private parking for residents only", "Large backyard with Pergola Gazebo", "Firepit", "Grill", "Palm trees"],
       "units": [
         {
@@ -125,10 +129,13 @@
           "bedrooms": 3,
           "bathrooms": 2,
           "rent": 1950,
+          "sleeps": 6,
           "availableDate": "2026-08-10",
           "status": "available",
           "featured": false,
           "images": ["assets/slider/image2.jpeg", "assets/slider/image17.jpeg", "assets/slider/image18.jpeg"],
+          "videoTour": null,
+          "airbnb": "https://airbnb.com/h/pcoladowntown1810",
           "bookingUrl": "https://www.zillow.com/homedetails/1818-W-Gadsden-St-Pensacola-FL-32501/447132368_zpid/?utm_campaign=zillowwebmessage&utm_medium=referral&utm_source=txtshare"
         },
         {
@@ -137,10 +144,13 @@
           "bedrooms": 3,
           "bathrooms": 2,
           "rent": 2100,
+          "sleeps": 6,
           "availableDate": "2026-12-01",
           "status": "available",
           "featured": false,
           "images": ["assets/slider/image10.jpeg", "assets/slider/image20.jpeg", "assets/slider/image21.jpeg"],
+          "videoTour": null,
+          "airbnb": "https://airbnb.com/h/pcola12",
           "bookingUrl": "https://www.zillow.com/homedetails/1812-W-Gadsden-St-Pensacola-FL-32501/2060531734_zpid/?utm_campaign=zillowwebmessage&utm_medium=referral&utm_source=txtshare"
         },
         {
@@ -149,10 +159,13 @@
           "bedrooms": 3,
           "bathrooms": 2,
           "rent": 1950,
+          "sleeps": 6,
           "availableDate": "2026-12-23",
           "status": "available",
           "featured": false,
           "images": ["assets/slider/image6.jpeg", "assets/slider/image19.jpeg", "assets/slider/image22.jpeg"],
+          "videoTour": null,
+          "airbnb": "https://airbnb.com/h/pcola6",
           "bookingUrl": "https://www.zillow.com/homedetails/44723225_zpid/?view=public"
         },
         {
@@ -161,10 +174,13 @@
           "bedrooms": 3,
           "bathrooms": 2,
           "rent": 1950,
+          "sleeps": 6,
           "availableDate": "2026-11-22",
           "status": "available",
           "featured": false,
           "images": ["assets/slider/image8.jpeg", "assets/slider/image23.jpeg", "assets/slider/image24.jpeg"],
+          "videoTour": null,
+          "airbnb": "https://airbnb.com/h/pcola8",
           "bookingUrl": "https://www.zillow.com/homedetails/1818-W-Gadsden-St-Pensacola-FL-32501/447132368_zpid/?utm_campaign=zillowwebmessage&utm_medium=referral&utm_source=txtshare"
         }
       ]
@@ -196,7 +212,7 @@
       "petPolicy": "Contact for details",
       "parking": "Garage parking",
       "mapInfo": { "title": "1918 W Gadsden Duplex", "type": "duplex" },
-      "utilityBundle": { "price": 400, "includes": ["Power", "Water", "Trash", "Sanitation", "Internet"] },
+      "utilityBundle": { "price": 400, "utilitiesIncluded": false, "includes": ["Power", "Water", "Trash", "Sanitation", "Internet"] },
       "amenities": ["Garage parking", "Fenced backyard","Utilities not included", "Price for 6 months lease"],
       "units": [
         {
@@ -205,10 +221,13 @@
           "bedrooms": 3,
           "bathrooms": 2,
           "rent": 1950,
+          "sleeps": 7,
           "availableDate": "2027-08-01",
           "status": "available",
           "featured": false,
           "images": ["assets/slider/image7.jpeg"],
+          "videoTour": null,
+          "airbnb": "https://airbnb.com/h/pcoladowntown1",
           "bookingUrl": "https://www.avail.co/l/60493799"
         },
         {
@@ -217,10 +236,13 @@
           "bedrooms": 3,
           "bathrooms": 2,
           "rent": 2150,
+          "sleeps": 6,
           "availableDate": "2027-09-01",
           "status": "available",
           "featured": false,
           "images": ["assets/slider/image7.jpeg"],
+          "videoTour": null,
+          "airbnb": null,
           "bookingUrl": "https://www.avail.co/l/60493799"
         }
       ]
@@ -252,7 +274,7 @@
       "petPolicy": "Contact for details",
       "parking": "Driveway parking",
       "mapInfo": { "title": "4969 Yacht Harbor Dr", "type": "single" },
-      "utilityBundle": { "price": 250, "includes": ["Power", "Water", "Trash", "Sanitation", "Internet"] },
+      "utilityBundle": { "price": 250, "utilitiesIncluded": false, "includes": ["Power", "Water", "Trash", "Sanitation", "Internet"] },
       "amenities": ["Large fenced backyard","Utilities not included", "Price for 6 months lease"],
       "units": [
         {
@@ -261,10 +283,13 @@
           "bedrooms": 2,
           "bathrooms": 1,
           "rent": 1700,
+          "sleeps": null,
           "availableDate": "2026-09-01",
           "status": "available",
           "featured": false,
           "images": ["assets/slider/image5.jpeg"],
+          "videoTour": null,
+          "airbnb": "https://airbnb.com/h/uwfpcola1",
           "bookingUrl": "https://www.avail.co/companies/micasa"
         },
         {
@@ -273,10 +298,13 @@
           "bedrooms": 2,
           "bathrooms": 1,
           "rent": 1700,
+          "sleeps": 6,
           "availableDate": "2026-08-01",
           "status": "available",
           "featured": false,
           "images": ["assets/slider/image5.jpeg"],
+          "videoTour": null,
+          "airbnb": "https://airbnb.com/h/uwfpcola2",
           "bookingUrl": "https://www.avail.co/companies/micasa"
         }
       ]

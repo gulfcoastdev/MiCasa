@@ -49,6 +49,8 @@ if ($slug && $propertyData) {
             </div>
         </div>
 
+        <?php include 'components/cta-section.php'; ?>
+
         <!-- Marketing Component -->
         <?php include 'components/marketing.php'; ?>
     </main>
