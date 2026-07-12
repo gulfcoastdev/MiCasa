@@ -1,57 +1,110 @@
 /* Mi Casa Rentals - Custom Branding Styles */
-/* Bootstrap 5 handles all layout - this file is for branding only */
+/* Bootstrap 5 handles layout — this file applies the Mi Casa design system */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
-    --primary-color: #1a5490;
-    --primary-dark: #14406e;
-    --secondary-color: #3498db;
-    --accent-color: #1abc9c;
-    --text-dark: #2c3e50;
-    --text-muted: #6c757d;
-    --bg-light: #f7fbff;
-    --success-color: #28a745;
-    --warning-color: #f1c40f;
+    --primary-color: #0B8266;
+    --primary-dark: #096b54;
+    --secondary-color: #E07A52;
+    --secondary-dark: #c96840;
+    --accent-color: #84D2D8;
+    --text-dark: #1E2A2A;
+    --text-mid: #33403F;
+    --text-muted: #7E8B89;
+    --text-light: #9A9F95;
+    --bg-sand: #F4F1E8;
+    --bg-sand-light: #F7F4EC;
+    --bg-warm: #FBFAF4;
+    --border-warm: #E8E3D6;
+    --border-light: #DAD3C3;
+    --success-color: var(--primary-color);
+    --warning-color: #E07A52;
 }
 
-/* Typography */
+/* ── Typography ─────────────────────────────────────────────────── */
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Hanken Grotesk', 'Segoe UI', sans-serif;
     color: var(--text-dark);
+    background: #fff;
 }
 
 h1, h2, h3, h4, h5, h6 {
-    color: var(--primary-color);
-    font-weight: 700;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--text-dark);
+    font-weight: 600;
 }
 
-/* Header */
+/* ── Navbar ─────────────────────────────────────────────────────── */
 .navbar {
-    background: var(--bg-light) !important;
-    border-bottom: 1px solid rgba(52, 152, 219, 0.1);
+    background: var(--bg-sand) !important;
+    border-bottom: 1px solid var(--border-warm);
 }
 
 .navbar-brand {
-    color: var(--primary-color) !important;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--text-dark) !important;
     font-weight: 700;
     font-size: 1.5rem;
+    letter-spacing: -0.01em;
 }
 
 .nav-link {
-    color: var(--text-dark) !important;
+    color: var(--text-mid) !important;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.01em;
 }
 
-.nav-link:hover {
-    color: var(--secondary-color) !important;
+.nav-link:hover,
+.nav-link:focus {
+    color: var(--primary-color) !important;
 }
 
-/* Hero Section */
+.dropdown-menu {
+    border: 1px solid var(--border-warm);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    background: #fff;
+}
+
+.dropdown-item {
+    color: var(--text-mid);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.dropdown-item:hover {
+    background: var(--bg-sand);
+    color: var(--primary-color);
+}
+
+.navbar-toggler {
+    border-color: var(--border-warm);
+}
+
+/* ── Header contact ──────────────────────────────────────────────── */
+.header-contact a {
+    color: var(--text-mid);
+    text-decoration: none;
+    margin-left: 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.header-contact a:hover {
+    color: var(--primary-color);
+}
+
+/* ── Hero ────────────────────────────────────────────────────────── */
 .hero-section {
     position: relative;
-    min-height: 500px;
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    min-height: 520px;
+    background: linear-gradient(135deg, var(--text-dark) 0%, #2A3534 100%);
     color: white;
     display: flex;
     align-items: center;
+    overflow: hidden;
 }
 
 .hero-section.with-image {
@@ -61,35 +114,31 @@ h1, h2, h3, h4, h5, h6 {
 
 .hero-section .hero-overlay {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(11, 35, 30, 0.52);
 }
 
 .hero-section h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
     color: white;
-    font-size: 2.5rem;
+    font-size: 3rem;
+    font-weight: 600;
+    line-height: 1.15;
 }
 
 .hero-section p {
-    font-size: 1.25rem;
-    opacity: 0.9;
+    font-size: 1.15rem;
+    opacity: 0.88;
 }
 
-/* Hero Carousel */
 .hero-carousel {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    top: 0; left: 0; right: 0; bottom: 0;
 }
 
 .hero-carousel .carousel-item img {
     width: 100%;
-    height: 500px;
+    height: 520px;
     object-fit: cover;
 }
 
@@ -98,39 +147,89 @@ h1, h2, h3, h4, h5, h6 {
     z-index: 10;
 }
 
-/* Buttons */
+/* ── Buttons ─────────────────────────────────────────────────────── */
 .btn-primary {
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
-    border: none;
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 10px;
+    letter-spacing: 0.01em;
 }
 
-.btn-primary:hover {
-    background: linear-gradient(135deg, var(--primary-dark) 0%, #0d2e4a 100%);
+.btn-primary:hover,
+.btn-primary:focus {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
 }
 
 .btn-success {
-    background: linear-gradient(135deg, var(--success-color) 0%, #1e7e34 100%);
-    border: none;
+    background: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 10px;
+}
+
+.btn-success:hover,
+.btn-success:focus {
+    background: var(--secondary-dark);
+    border-color: var(--secondary-dark);
+}
+
+.btn-outline-primary {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    font-weight: 600;
+    border-radius: 10px;
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #fff;
+}
+
+.btn-light {
+    background: #fff;
+    border-color: rgba(255,255,255,0.6);
+    color: var(--text-dark);
+    font-weight: 600;
+    border-radius: 10px;
+}
+
+.btn-light:hover {
+    background: var(--bg-sand);
+}
+
+.btn-outline-light {
+    border-color: rgba(255,255,255,0.7);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 10px;
 }
 
 .btn-outline-light:hover {
-    background: white;
-    color: var(--primary-color);
+    background: rgba(255,255,255,0.15);
+    color: #fff;
 }
 
-/* Cards */
+/* ── Cards ───────────────────────────────────────────────────────── */
 .card {
-    border: none;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--border-warm);
+    border-radius: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
 }
 
 .card-title {
-    color: var(--primary-color);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--text-dark);
+    font-weight: 600;
 }
 
-/* Property Cards */
+/* ── Property Cards ──────────────────────────────────────────────── */
 .property-card {
-    border: 1px solid #e8f4fc;
+    border: 1px solid var(--border-warm);
 }
 
 .property-card .card-img-top {
@@ -144,14 +243,14 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 700;
 }
 
-/* Featured Cards */
+/* ── Featured Cards ──────────────────────────────────────────────── */
 .featured-card {
-    border: 2px solid var(--secondary-color);
+    border: 2px solid var(--border-warm);
 }
 
-/* Unit Cards */
+/* ── Unit Cards ──────────────────────────────────────────────────── */
 .unit-card {
-    border: 1px solid #e8f4fc;
+    border: 1px solid var(--border-warm);
 }
 
 .unit-card .card-img-top {
@@ -159,87 +258,136 @@ h1, h2, h3, h4, h5, h6 {
     object-fit: cover;
 }
 
-/* Benefits Section */
-.benefits-section {
-    background: var(--bg-light);
+/* ── Badges ──────────────────────────────────────────────────────── */
+.badge.bg-success {
+    background: var(--primary-color) !important;
 }
 
-.benefit-icon {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
+.badge.bg-info {
+    background: var(--accent-color) !important;
+    color: var(--text-dark) !important;
 }
 
-/* Testimonials */
+/* ── Amenity Badges ──────────────────────────────────────────────── */
+.amenity-badge {
+    background: var(--bg-sand);
+    color: var(--text-mid);
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: 1px solid var(--border-warm);
+    display: inline-block;
+    margin: 2px;
+}
+
+/* ── Military Banner ─────────────────────────────────────────────── */
+.military-banner {
+    background: var(--text-dark);
+    color: #fff;
+    padding: 0.75rem 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+/* ── Section backgrounds ─────────────────────────────────────────── */
+.bg-light {
+    background: var(--bg-sand) !important;
+}
+
+/* ── Pricing Info ────────────────────────────────────────────────── */
+.pricing-info {
+    background: var(--bg-warm);
+    border-left: 4px solid var(--secondary-color);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.25rem;
+    margin-bottom: 2rem;
+    color: var(--text-mid);
+}
+
+/* ── Testimonials ────────────────────────────────────────────────── */
 .testimonial-card {
     background: white;
-    border-left: 4px solid var(--secondary-color);
+    border: 1px solid var(--border-warm);
+    border-left: 4px solid var(--accent-color);
+    border-radius: 16px;
 }
 
 .testimonial-card.featured {
-    border-left-color: var(--warning-color);
-    background: linear-gradient(135deg, #fffbeb 0%, #fff 100%);
+    border-left-color: var(--secondary-color);
+    background: var(--bg-warm);
 }
 
 .testimonial-rating {
-    color: var(--warning-color);
+    color: var(--secondary-color);
     font-size: 1.1rem;
 }
 
-/* Contact Section */
+/* ── Benefits Section ────────────────────────────────────────────── */
+.benefits-section {
+    background: var(--bg-sand);
+}
+
+.benefit-icon {
+    font-size: 2.25rem;
+    margin-bottom: 0.75rem;
+    display: block;
+}
+
+/* ── Contact Section ─────────────────────────────────────────────── */
 .contact-section {
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    background: var(--text-dark);
     color: white;
 }
 
 .contact-section h2,
 .contact-section h4 {
     color: white;
+    font-family: 'Cormorant Garamond', Georgia, serif;
 }
 
 .contact-card {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
     padding: 2rem;
     text-align: center;
 }
 
 .contact-icon {
-    font-size: 2.5rem;
+    font-size: 2.25rem;
     margin-bottom: 1rem;
+    display: block;
 }
 
 .contact-link {
     color: white;
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     text-decoration: none;
+    font-weight: 600;
 }
 
 .contact-link:hover {
     color: var(--accent-color);
 }
 
-/* CTA Section */
+/* ── CTA Section ─────────────────────────────────────────────────── */
 .cta-section {
-    background: var(--bg-light);
+    background: var(--bg-sand);
 }
 
 .cta-section .contact-link {
     color: var(--primary-color);
+    font-weight: 600;
 }
 
 .cta-section .contact-link:hover {
     color: var(--primary-dark);
 }
 
-/* Military Banner */
-.military-banner {
-    background: linear-gradient(135deg, #1a3a5c 0%, #2c5282 100%);
-    color: white;
-    padding: 1rem;
-    text-align: center;
-}
-
-/* Requirements Section */
+/* ── Requirements ────────────────────────────────────────────────── */
 .requirements-section {
     background: #fff;
 }
@@ -253,32 +401,91 @@ h1, h2, h3, h4, h5, h6 {
     padding: 0.5rem 0;
     padding-left: 2rem;
     position: relative;
+    color: var(--text-mid);
+    border-bottom: 1px solid var(--border-warm);
+}
+
+.requirements-list li:last-child {
+    border-bottom: none;
 }
 
 .requirements-list li::before {
     content: "✓";
     position: absolute;
     left: 0;
-    color: var(--success-color);
-    font-weight: bold;
+    color: var(--primary-color);
+    font-weight: 700;
 }
 
-/* Footer */
+/* ── Footer ──────────────────────────────────────────────────────── */
 footer {
-    background: var(--primary-dark);
-    color: white;
+    background: var(--text-dark);
+    color: rgba(255,255,255,0.75);
     padding: 2rem 0;
 }
 
 footer a {
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 255, 255, 0.7);
 }
 
 footer a:hover {
     color: white;
 }
 
-/* Video Modal */
+/* ── Social Media ────────────────────────────────────────────────── */
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: background 0.2s;
+}
+
+.social-link:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* ── Filter Buttons ──────────────────────────────────────────────── */
+.filter-btn {
+    border: 1.5px solid var(--border-warm);
+    color: var(--text-mid);
+    background: #fff;
+    border-radius: 999px;
+    padding: 0.45rem 1.1rem;
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: all 0.2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+/* ── Map ─────────────────────────────────────────────────────────── */
+.map-container {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border-warm);
+}
+
+.map-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ── Video Modal ─────────────────────────────────────────────────── */
 .video-modal .modal-content {
     background: #000;
 }
@@ -295,113 +502,190 @@ footer a:hover {
     background: #000;
 }
 
-/* Filter Buttons */
-.filter-btn {
-    border: 2px solid var(--secondary-color);
-    color: var(--secondary-color);
-    background: white;
+/* ── Airbnb Booking Box ──────────────────────────────────────────── */
+.airbnb-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    background: rgba(132, 210, 216, 0.12);
+    border: 1px solid var(--accent-color);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
 }
 
-.filter-btn:hover,
-.filter-btn.active {
-    background: var(--secondary-color);
-    color: white;
+.airbnb-box-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
 }
 
-/* Map Section */
-.map-container {
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-.map-image {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-/* Amenities */
-.amenity-badge {
-    background: var(--bg-light);
-    color: var(--text-dark);
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    font-size: 0.9rem;
-}
-
-/* Social Media */
-.social-link {
-    display: inline-flex;
+.airbnb-box-icon {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #FFE4E9;
+    display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.1);
-    color: white;
-    text-decoration: none;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
 }
 
-.social-link:hover {
-    background: var(--secondary-color);
-    color: white;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    .hero-section {
-        min-height: 400px;
-    }
-
-    .hero-section h1 {
-        font-size: 1.75rem;
-    }
-
-    .hero-carousel .carousel-item img {
-        height: 400px;
-    }
-}
-
-/* Header Contact Info */
-.header-contact a {
+.airbnb-box-text strong {
+    display: block;
+    font-size: 0.85rem;
     color: var(--text-dark);
+}
+
+.airbnb-box-text span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-mid);
+}
+
+.btn-airbnb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    border: 1.5px solid #FF385C;
+    color: #FF385C;
+    background: #fff;
+    border-radius: 10px;
+    padding: 0.5rem 0.75rem;
+    font-weight: 700;
+    font-size: 0.85rem;
     text-decoration: none;
-    margin-left: 1rem;
+    width: 100%;
+    transition: all 0.2s;
 }
 
-.header-contact a:hover {
-    color: var(--secondary-color);
+.btn-airbnb:hover {
+    background: #FF385C;
+    color: #fff;
 }
 
-/* Pricing Info */
-.pricing-info {
-    background: #fff3cd;
-    border-left: 4px solid var(--warning-color);
-    padding: 1rem;
-    margin-bottom: 2rem;
+.btn-airbnb.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: not-allowed;
 }
 
-/* Video Tour Button */
+/* ── Long-Term Stay Box ──────────────────────────────────────────── */
+.longterm-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    background: rgba(224, 122, 82, 0.1);
+    border: 1px solid var(--secondary-color);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+}
+
+.longterm-box-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+}
+
+.longterm-box-icon {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #FBE3D6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.longterm-box-text strong {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-dark);
+}
+
+.longterm-box-text span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-mid);
+}
+
+.btn-longterm {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: var(--secondary-color);
+    color: #fff;
+    border-radius: 10px;
+    padding: 0.5rem 0.75rem;
+    font-weight: 700;
+    font-size: 0.85rem;
+    width: 100%;
+    transition: background 0.2s;
+}
+
+.btn-longterm:hover {
+    background: var(--secondary-dark);
+    color: #fff;
+}
+
+/* ── Video Tour Button ───────────────────────────────────────────── */
 .video-tour-btn {
-    background: linear-gradient(135deg, #e3f4ff 0%, #d6f0ff 100%);
-    border: 2px solid var(--secondary-color);
-    color: var(--primary-color);
+    background: var(--bg-sand);
+    border: 1.5px solid var(--border-warm);
+    color: var(--text-mid);
     padding: 0.5rem 1rem;
-    border-radius: 5px;
+    border-radius: 10px;
     cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s;
 }
 
 .video-tour-btn:hover {
-    background: var(--secondary-color);
+    background: var(--primary-color);
+    border-color: var(--primary-color);
     color: white;
 }
 
-/* Hidden testimonials for JS toggle */
+/* ── Alert overrides ─────────────────────────────────────────────── */
+.alert-info {
+    background: var(--bg-sand);
+    border: 1px solid var(--border-warm);
+    color: var(--text-mid);
+    border-radius: 12px;
+}
+
+/* ── Hidden testimonials ─────────────────────────────────────────── */
 .hidden-testimonial {
     display: none;
 }
 
 .hidden-testimonial.show {
     display: block;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: 400px;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+
+    .hero-carousel .carousel-item img {
+        height: 400px;
+    }
+
+    /* Hide carousel prev/next buttons on the listing page for mobile
+       (touch swipe still works; buttons are unreliable on touch devices) */
+    #property-detail-container .carousel-control-prev,
+    #property-detail-container .carousel-control-next {
+        display: none;
+    }
 }

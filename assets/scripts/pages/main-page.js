@@ -40,7 +40,7 @@ function renderProperty(property) {
                         <div class="col-md-8">
                             <h4 class="card-title">${property.name}</h4>
                             <p class="text-muted mb-2">${property.description}</p>
-                            <p class="small text-muted mb-2">${property.address}</p>
+                            <p class="small text-muted mb-2">${property.address.display}</p>
                             <p class="small mb-3">${property.squareFootage} sq ft per unit</p>
                             <div class="d-flex flex-wrap gap-2">
                                 ${(property.pageUrl || property.slug) ? `<a href="${property.pageUrl || 'listing.php?slug=' + property.slug}" class="btn btn-primary btn-sm">View Full Details</a>` : ''}
@@ -67,7 +67,7 @@ function renderProperty(property) {
                     </div>
 
                     <div class="alert alert-info mt-3 mb-3">
-                        ${property.id === 'rebecca-street'
+                        ${property.utilityBundle.utilitiesIncluded
                             ? `<strong>All utilities included in rent!</strong> Includes: ${property.utilityBundle.includes.join(', ')} (${formatCurrency(property.utilityBundle.price)}/month value)`
                             : `<strong>Utility Bundle Available:</strong> ${formatCurrency(property.utilityBundle.price)}/month (${property.utilityBundle.includes.join(', ')})`
                         }
@@ -138,7 +138,7 @@ function renderFeaturedUnit(unit, property) {
 
     const amenitiesHTML = property.amenities.slice(0, 4).map(a => `<span class="amenity-badge me-1 mb-1">${a}</span>`).join('');
 
-    const utilityInfo = property.id === 'rebecca-street'
+    const utilityInfo = property.utilityBundle.utilitiesIncluded
         ? `<span class="badge bg-success">All utilities included!</span>`
         : `<span class="badge bg-info">Utility Bundle: ${formatCurrency(property.utilityBundle.price)}/mo</span>`;
 
@@ -150,7 +150,7 @@ function renderFeaturedUnit(unit, property) {
                 </a>
                 <div class="card-body d-flex flex-column">
                     <h5 class="card-title">${property.name}</h5>
-                    <p class="text-muted small mb-2">${unit.name} - ${property.address}</p>
+                    <p class="text-muted small mb-2">${unit.name} - ${property.address.display}</p>
                     <div class="d-flex gap-2 mb-2">
                         <span class="badge bg-light text-dark">${unit.bedrooms} Bed</span>
                         <span class="badge bg-light text-dark">${unit.bathrooms} Bath</span>

@@ -31,16 +31,12 @@ function renderPropertyDetail(property) {
     // Property Overview
     const overviewHTML = renderPropertyOverview(property);
 
-    // CTA Section
-    const ctaHTML = renderCTASection(property);
-
     // Units Section
     const unitsHTML = renderUnitsSection(property);
 
     container.innerHTML = `
         ${heroHTML}
         ${overviewHTML}
-        ${ctaHTML}
         ${unitsHTML}
     `;
 }
@@ -54,7 +50,7 @@ function renderHeroVideo(property) {
             <div class="hero-overlay"></div>
             <div class="container hero-content text-center py-5">
                 <h1 class="display-4 fw-bold mb-2">${property.name}</h1>
-                <p class="lead mb-4">${property.location.city}, ${property.location.state}</p>
+                <p class="lead mb-4">${property.address.city}, ${property.address.state}</p>
                 <div class="d-flex flex-wrap justify-content-center gap-3">
                     ${property.bookingUrl ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${property.bookingUrl}')" class="btn btn-primary btn-lg">Book Now</a>` : ''}
                     <button class="btn btn-outline-light btn-lg" onclick="document.getElementById('units-section').scrollIntoView({behavior: 'smooth'})">View Units</button>
@@ -69,7 +65,7 @@ function renderHeroCarousel(property) {
 
     const slidesHTML = allImages.map((img, index) => `
         <div class="carousel-item${index === 0 ? ' active' : ''}">
-            <img src="${img}" class="d-block w-100" alt="${property.name}" loading="${index === 0 ? 'eager' : 'lazy'}" style="height: 500px; object-fit: cover;">
+            <img src="${img}" class="d-block w-100" alt="${property.name}" loading="${index === 0 ? 'eager' : 'lazy'}">
         </div>
     `).join('');
 
@@ -93,7 +89,7 @@ function renderHeroCarousel(property) {
             <div class="hero-overlay"></div>
             <div class="container hero-content text-center py-5">
                 <h1 class="display-4 fw-bold mb-2">${property.name}</h1>
-                <p class="lead mb-4">${property.location.city}, ${property.location.state}</p>
+                <p class="lead mb-4">${property.address.city}, ${property.address.state}</p>
                 <div class="d-flex flex-wrap justify-content-center gap-3">
                     ${property.bookingUrl ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${property.bookingUrl}')" class="btn btn-primary btn-lg">Book Now</a>` : ''}
                     <button class="btn btn-outline-light btn-lg" onclick="document.getElementById('units-section').scrollIntoView({behavior: 'smooth'})">View Units</button>
@@ -208,38 +204,41 @@ function renderUnitCard(unit, index, property) {
                     <p class="small text-muted mb-3">
                         <strong>Available:</strong> ${formatAvailabilityDate(unit.availableDate)}
                     </p>
+
+                    <div class="airbnb-box mb-2">
+                        <div class="airbnb-box-top">
+                            <div class="airbnb-box-icon">🏡</div>
+                            <div class="airbnb-box-text">
+                                <strong>Stays under 6 months? Book on Airbnb</strong>
+                                <span>For a secure, easy booking experience, updated photos and reviews.</span>
+                            </div>
+                        </div>
+                        ${unit.airbnb
+                            ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${unit.airbnb}')" class="btn-airbnb">View on Airbnb <span>↗</span></a>`
+                            : `<span class="btn-airbnb disabled" aria-disabled="true">View on Airbnb <span>↗</span></span>`
+                        }
+                    </div>
+
                     ${unit.videoTour || property.propertyVideoTour ? `
                         <button class="video-tour-btn w-100 mb-2" onclick="openVideoTour('${unit.videoTour || property.propertyVideoTour}', '${unit.name} - Virtual Tour')">
                             <span class="me-2">🎥</span> Watch Video Tour
                         </button>
                     ` : ''}
                     ${unit.bookingUrl || property.bookingUrl ? `
-                        <a href="#" onclick="return trackConversion(conversionTags.bookNow, '${unit.bookingUrl || property.bookingUrl}')" class="btn btn-success w-100">
-                            Book This Unit
-                        </a>
+                        <div class="longterm-box">
+                            <div class="longterm-box-top">
+                                <div class="longterm-box-icon">📋</div>
+                                <div class="longterm-box-text">
+                                    <strong>Stays longer than 6 months?</strong>
+                                    <span>Contact us for availability, pricing &amp; lease info or Apply Now.</span>
+                                </div>
+                            </div>
+                            <a href="#" onclick="return trackConversion(conversionTags.bookNow, '${unit.bookingUrl || property.bookingUrl}')" class="btn-longterm">Apply Now</a>
+                        </div>
                     ` : ''}
                 </div>
             </div>
         </div>
-    `;
-}
-
-function renderCTASection(property) {
-    return `
-        <section class="contact-section py-5">
-            <div class="container text-center">
-                <h2 class="mb-3">Questions or Ready to Book?</h2>
-                <p class="opacity-75 mb-4">Contact us for details, questions, and availability</p>
-                <div class="d-flex flex-wrap justify-content-center gap-4">
-                    <a href="tel:+1-850-912-9225" onclick="return trackConversion(conversionTags.phoneCall, 'tel:+1-850-912-9225')" class="contact-link">
-                        <span class="me-2">📞</span> (850) 912-9225
-                    </a>
-                    <a href="mailto:rentalspcola@gmail.com" onclick="return trackConversion(conversionTags.emailClick, 'mailto:rentalspcola@gmail.com')" class="contact-link">
-                        <span class="me-2">✉️</span> rentalspcola@gmail.com
-                    </a>
-                </div>
-            </div>
-        </section>
     `;
 }
 

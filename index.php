@@ -67,6 +67,8 @@
             </div>
         </section>
 
+        <?php include 'components/cta-section.php'; ?>
+
         <!-- Bedroom Filter Section -->
         <section id="filter" class="py-5">
             <div class="container">
@@ -90,7 +92,7 @@
                 <!-- Lease Terms -->
                 <div class="pricing-info mb-4">
                     <h5 class="mb-2">Lease Terms & Pricing</h5>
-                    <p class="mb-0"><strong>Listed prices are for 6+ month leases.</strong> Shorter-term rentals (month-to-month) are 20% higher than listed rates.</p>
+                    <p class="mb-0"><strong>Listed prices are for 6+ month leases.</strong> Shorter-term rentals are most often handled on platforms like Airbnb &mdash; please inquire for details.</p>
                 </div>
 
                 <!-- Dynamic Properties Content -->

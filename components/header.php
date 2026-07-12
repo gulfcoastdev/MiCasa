@@ -14,8 +14,10 @@ require_once __DIR__ . '/email-link.php';
 <!-- Bootstrap Navbar -->
 <nav class="navbar navbar-expand-lg navbar-light sticky-top">
     <div class="container">
-        <a class="navbar-brand" href="index.php">
-            <img id="site-logo" src="" alt="Mi Casa Rentals" class="d-none" style="max-height: 40px;">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.php">
+            <span style="width:36px;height:36px;border-radius:10px;background:#0B8266;display:inline-flex;align-items:center;justify-content:center;flex:none;">
+                <span style="font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:700;color:#F4F1E8;line-height:1;">M</span>
+            </span>
             <span class="logo-text">Mi Casa Rentals</span>
         </a>
 
