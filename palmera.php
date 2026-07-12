@@ -72,7 +72,7 @@
 </header>
 
 <!-- ─── HERO ──────────────────────────────────────────────────── -->
-<section id="top" style="position:relative;min-height:clamp(580px,93vh,880px);display:flex;align-items:flex-end;background:#0B8266 url('photos/ddf9e77d-57ea-45ff-bdac-2c9d552c3456.jpg') center 38%/cover no-repeat;overflow:hidden;">
+<section id="top" style="position:relative;min-height:clamp(580px,93vh,880px);display:flex;align-items:flex-end;background:#0B8266 url('assets/images/palmera/ddf9e77d-57ea-45ff-bdac-2c9d552c3456.jpg') center 38%/cover no-repeat;overflow:hidden;">
   <div style="position:absolute;inset:0;background:linear-gradient(178deg,rgba(6,52,41,.28) 0%,rgba(6,52,41,.04) 26%,rgba(5,44,35,.58) 72%,rgba(5,42,33,.92) 100%),linear-gradient(90deg,rgba(5,44,35,.64) 0%,rgba(5,44,35,.22) 48%,rgba(5,44,35,0) 76%);"></div>
   <div style="position:relative;max-width:1200px;margin:0 auto;width:100%;padding:0 clamp(18px,4vw,40px) clamp(44px,6vw,78px);">
     <div style="display:inline-flex;align-items:center;gap:9px;background:rgba(244,241,232,.14);border:1px solid rgba(244,241,232,.28);backdrop-filter:blur(4px);padding:7px 14px;border-radius:999px;margin-bottom:22px;">
@@ -119,97 +119,97 @@
     </div>
     <div style="columns:268px;column-gap:18px;">
 
-      <div class="gallery-tile" onclick="openLightbox('photos/ddf9e77d-57ea-45ff-bdac-2c9d552c3456.jpg','image')">
+      <div class="gallery-tile" onclick="openLightbox('assets/images/palmera/ddf9e77d-57ea-45ff-bdac-2c9d552c3456.jpg','image')">
         <div style="position:relative;height:380px;border-radius:15px;overflow:hidden;border:1px solid #0c6657;">
-          <div class="tile-inner" style="position:absolute;inset:0;background:url('photos/ddf9e77d-57ea-45ff-bdac-2c9d552c3456.jpg') center/cover no-repeat;"></div>
+          <div class="tile-inner" style="position:absolute;inset:0;background:url('assets/images/palmera/ddf9e77d-57ea-45ff-bdac-2c9d552c3456.jpg') center/cover no-repeat;"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(5,44,35,.62));pointer-events:none;"></div>
           <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Volleyball net &amp; gazebo</span>
         </div>
       </div>
 
-      <div class="gallery-tile" onclick="openLightbox('photos/6cb4acd1-fbd8-4b8c-bd00-e37ff61c5b10.jpeg','image')">
+      <div class="gallery-tile" onclick="openLightbox('assets/images/palmera/6cb4acd1-fbd8-4b8c-bd00-e37ff61c5b10.jpeg','image')">
         <div style="position:relative;height:260px;border-radius:15px;overflow:hidden;border:1px solid #E2D8C6;">
-          <div class="tile-inner" style="position:absolute;inset:0;background:url('photos/6cb4acd1-fbd8-4b8c-bd00-e37ff61c5b10.jpeg') center/cover no-repeat;"></div>
+          <div class="tile-inner" style="position:absolute;inset:0;background:url('assets/images/palmera/6cb4acd1-fbd8-4b8c-bd00-e37ff61c5b10.jpeg') center/cover no-repeat;"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(5,44,35,.58));pointer-events:none;"></div>
           <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Kitchen &amp; dining area</span>
         </div>
       </div>
 
-      <div class="gallery-tile" onclick="openLightbox('photos/aa6eb02c-5982-4509-bf52-1ec809ef1763.jpeg','image')">
+      <div class="gallery-tile" onclick="openLightbox('assets/images/palmera/aa6eb02c-5982-4509-bf52-1ec809ef1763.jpeg','image')">
         <div style="position:relative;height:300px;border-radius:15px;overflow:hidden;border:1px solid #E2D8C6;">
-          <div class="tile-inner" style="position:absolute;inset:0;background:url('photos/aa6eb02c-5982-4509-bf52-1ec809ef1763.jpeg') center/cover no-repeat;"></div>
+          <div class="tile-inner" style="position:absolute;inset:0;background:url('assets/images/palmera/aa6eb02c-5982-4509-bf52-1ec809ef1763.jpeg') center/cover no-repeat;"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(5,44,35,.58));pointer-events:none;"></div>
           <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Living room · open plan</span>
         </div>
       </div>
 
-      <div class="gallery-tile" onclick="openLightbox('photos/ce5e0e96-97d4-47db-802a-38f127284bf4.jpeg','image')">
+      <div class="gallery-tile" onclick="openLightbox('assets/images/palmera/ce5e0e96-97d4-47db-802a-38f127284bf4.jpeg','image')">
         <div style="position:relative;height:360px;border-radius:15px;overflow:hidden;border:1px solid #0c7d68;">
-          <div class="tile-inner" style="position:absolute;inset:0;background:url('photos/ce5e0e96-97d4-47db-802a-38f127284bf4.jpeg') center/cover no-repeat;"></div>
+          <div class="tile-inner" style="position:absolute;inset:0;background:url('assets/images/palmera/ce5e0e96-97d4-47db-802a-38f127284bf4.jpeg') center/cover no-repeat;"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(5,44,35,.62));pointer-events:none;"></div>
           <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Garden &amp; outdoor seating</span>
         </div>
       </div>
 
-      <div class="gallery-tile" onclick="openLightbox('photos/ac46ac0a-0d2b-453a-ad15-29e1849c0f92.jpeg','image')">
+      <div class="gallery-tile" onclick="openLightbox('assets/images/palmera/ac46ac0a-0d2b-453a-ad15-29e1849c0f92.jpeg','image')">
         <div style="position:relative;height:268px;border-radius:15px;overflow:hidden;border:1px solid #E2D8C6;">
-          <div class="tile-inner" style="position:absolute;inset:0;background:url('photos/ac46ac0a-0d2b-453a-ad15-29e1849c0f92.jpeg') center/cover no-repeat;"></div>
+          <div class="tile-inner" style="position:absolute;inset:0;background:url('assets/images/palmera/ac46ac0a-0d2b-453a-ad15-29e1849c0f92.jpeg') center/cover no-repeat;"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(5,44,35,.58));pointer-events:none;"></div>
           <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Gazebo lounge seating</span>
         </div>
       </div>
 
-      <div class="gallery-tile" onclick="openLightbox('photos/82415871-3e28-4483-8298-7ec97a249531.jpeg','image')">
+      <div class="gallery-tile" onclick="openLightbox('assets/images/palmera/82415871-3e28-4483-8298-7ec97a249531.jpeg','image')">
         <div style="position:relative;height:316px;border-radius:15px;overflow:hidden;border:1px solid #DBDBCB;">
-          <div class="tile-inner" style="position:absolute;inset:0;background:url('photos/82415871-3e28-4483-8298-7ec97a249531.jpeg') center/cover no-repeat;"></div>
+          <div class="tile-inner" style="position:absolute;inset:0;background:url('assets/images/palmera/82415871-3e28-4483-8298-7ec97a249531.jpeg') center/cover no-repeat;"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(5,44,35,.58));pointer-events:none;"></div>
           <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Furnished primary bedroom</span>
         </div>
       </div>
 
-      <div class="gallery-tile" onclick="openLightbox('photos/76d5d81d-30a6-498f-abf0-f6e573eb9f45.jpeg','image')">
+      <div class="gallery-tile" onclick="openLightbox('assets/images/palmera/76d5d81d-30a6-498f-abf0-f6e573eb9f45.jpeg','image')">
         <div style="position:relative;height:244px;border-radius:15px;overflow:hidden;border:1px solid #E2D8C6;">
-          <div class="tile-inner" style="position:absolute;inset:0;background:url('photos/76d5d81d-30a6-498f-abf0-f6e573eb9f45.jpeg') center/cover no-repeat;"></div>
+          <div class="tile-inner" style="position:absolute;inset:0;background:url('assets/images/palmera/76d5d81d-30a6-498f-abf0-f6e573eb9f45.jpeg') center/cover no-repeat;"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(5,44,35,.58));pointer-events:none;"></div>
           <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Gated entrance &amp; exterior</span>
         </div>
       </div>
 
-      <div class="gallery-tile" onclick="openLightbox('photos/d467f0be-494a-48c2-8a0e-90d30b2f4a08.jpeg','image')">
+      <div class="gallery-tile" onclick="openLightbox('assets/images/palmera/d467f0be-494a-48c2-8a0e-90d30b2f4a08.jpeg','image')">
         <div style="position:relative;height:288px;border-radius:15px;overflow:hidden;border:1px solid #DBDBCB;">
-          <div class="tile-inner" style="position:absolute;inset:0;background:url('photos/d467f0be-494a-48c2-8a0e-90d30b2f4a08.jpeg') center/cover no-repeat;"></div>
+          <div class="tile-inner" style="position:absolute;inset:0;background:url('assets/images/palmera/d467f0be-494a-48c2-8a0e-90d30b2f4a08.jpeg') center/cover no-repeat;"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(5,44,35,.58));pointer-events:none;"></div>
           <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Backyard &amp; volleyball net</span>
         </div>
       </div>
 
-      <div class="gallery-tile" onclick="openLightbox('photos/4ec7367d-8a47-48bd-82cb-3f90d466acf9.jpg','image')">
+      <div class="gallery-tile" onclick="openLightbox('assets/images/palmera/4ec7367d-8a47-48bd-82cb-3f90d466acf9.jpg','image')">
         <div style="position:relative;height:340px;border-radius:15px;overflow:hidden;border:1px solid #E2D8C6;">
-          <div class="tile-inner" style="position:absolute;inset:0;background:url('photos/4ec7367d-8a47-48bd-82cb-3f90d466acf9.jpg') center/cover no-repeat;"></div>
+          <div class="tile-inner" style="position:absolute;inset:0;background:url('assets/images/palmera/4ec7367d-8a47-48bd-82cb-3f90d466acf9.jpg') center/cover no-repeat;"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(5,44,35,.58));pointer-events:none;"></div>
           <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Pergola &amp; shaded seating</span>
         </div>
       </div>
 
-      <div class="gallery-tile" onclick="openLightbox('photos/59268467-0189-4649-9578-d2548bc21fc8.jpeg','image')">
+      <div class="gallery-tile" onclick="openLightbox('assets/images/palmera/59268467-0189-4649-9578-d2548bc21fc8.jpeg','image')">
         <div style="position:relative;height:260px;border-radius:15px;overflow:hidden;border:1px solid #DBDBCB;">
-          <div class="tile-inner" style="position:absolute;inset:0;background:url('photos/59268467-0189-4649-9578-d2548bc21fc8.jpeg') center/cover no-repeat;"></div>
+          <div class="tile-inner" style="position:absolute;inset:0;background:url('assets/images/palmera/59268467-0189-4649-9578-d2548bc21fc8.jpeg') center/cover no-repeat;"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(5,44,35,.58));pointer-events:none;"></div>
           <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Flex room · home office</span>
         </div>
       </div>
 
-      <div class="gallery-tile" onclick="openLightbox('photos/8be17d43-95cc-4e17-a976-f2461e6d7a33.jpeg','image')">
+      <div class="gallery-tile" onclick="openLightbox('assets/images/palmera/8be17d43-95cc-4e17-a976-f2461e6d7a33.jpeg','image')">
         <div style="position:relative;height:300px;border-radius:15px;overflow:hidden;border:1px solid #E2D8C6;">
-          <div class="tile-inner" style="position:absolute;inset:0;background:url('photos/8be17d43-95cc-4e17-a976-f2461e6d7a33.jpeg') center/cover no-repeat;"></div>
+          <div class="tile-inner" style="position:absolute;inset:0;background:url('assets/images/palmera/8be17d43-95cc-4e17-a976-f2461e6d7a33.jpeg') center/cover no-repeat;"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(5,44,35,.58));pointer-events:none;"></div>
           <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Garden at night · string lights</span>
         </div>
       </div>
 
-      <div class="gallery-tile" onclick="openLightbox('photos/f31678a2-b9f9-4525-9b53-f17215b65f09.jpeg','image')">
+      <div class="gallery-tile" onclick="openLightbox('assets/images/palmera/f31678a2-b9f9-4525-9b53-f17215b65f09.jpeg','image')">
         <div style="position:relative;height:280px;border-radius:15px;overflow:hidden;border:1px solid #DBDBCB;">
-          <div class="tile-inner" style="position:absolute;inset:0;background:url('photos/f31678a2-b9f9-4525-9b53-f17215b65f09.jpeg') center/cover no-repeat;"></div>
+          <div class="tile-inner" style="position:absolute;inset:0;background:url('assets/images/palmera/f31678a2-b9f9-4525-9b53-f17215b65f09.jpeg') center/cover no-repeat;"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(5,44,35,.58));pointer-events:none;"></div>
           <span style="position:absolute;bottom:13px;left:13px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);">Furnished bedroom</span>
         </div>
@@ -225,7 +225,7 @@
     <span style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#F2A578;font-weight:700;">Video Tour</span>
     <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,58px);line-height:1.04;font-weight:600;color:#F4F1E8;margin:13px auto 0;max-width:18ch;letter-spacing:-.5px;">Walk the garden before you visit.</h2>
     <p style="color:rgba(236,243,239,.78);font-size:16px;line-height:1.6;max-width:50ch;margin:18px auto 0;">A full walkthrough of the homes, the gated grounds, and the resort-style backyard.</p>
-    <div id="video-thumb" onclick="openVideo()" style="position:relative;margin-top:clamp(34px,5vw,52px);aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#095E4A url('photos/ddf9e77d-57ea-45ff-bdac-2c9d552c3456.jpg') center/cover no-repeat;border:1px solid rgba(244,241,232,.14);cursor:pointer;box-shadow:0 30px 70px rgba(0,0,0,.35);">
+    <div id="video-thumb" onclick="openVideo()" style="position:relative;margin-top:clamp(34px,5vw,52px);aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#095E4A url('assets/images/palmera/ddf9e77d-57ea-45ff-bdac-2c9d552c3456.jpg') center/cover no-repeat;border:1px solid rgba(244,241,232,.14);cursor:pointer;box-shadow:0 30px 70px rgba(0,0,0,.35);">
       <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,36,42,.25),rgba(7,36,42,.6));"></div>
       <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;">
         <div style="position:relative;width:84px;height:84px;">
@@ -306,8 +306,8 @@
         <div><div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:#0B8266;line-height:1;">~1,600</div><div style="font-size:13.5px;color:#66706E;margin-top:5px;">Sq ft per unit</div></div>
       </div>
     </div>
-    <div onclick="openLightbox('photos/6f3a7135-622e-48ec-8843-17e931667095.jpeg','image')" style="position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:1px solid #D7CDB7;cursor:pointer;box-shadow:0 20px 50px rgba(11,130,102,.12);">
-      <div style="position:absolute;inset:0;background:url('photos/6f3a7135-622e-48ec-8843-17e931667095.jpeg') center/cover no-repeat;transition:transform .55s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></div>
+    <div onclick="openLightbox('assets/images/palmera/6f3a7135-622e-48ec-8843-17e931667095.jpeg','image')" style="position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:1px solid #D7CDB7;cursor:pointer;box-shadow:0 20px 50px rgba(11,130,102,.12);">
+      <div style="position:absolute;inset:0;background:url('assets/images/palmera/6f3a7135-622e-48ec-8843-17e931667095.jpeg') center/cover no-repeat;transition:transform .55s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></div>
     </div>
   </div>
 </section>

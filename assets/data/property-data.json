@@ -110,9 +110,9 @@
           "bathrooms": 1,
           "rent": 1595,
           "sleeps": 4,
-          "availableDate": "2026-07-10",
+          "availableDate": "2026-07-15",
           "status": "available",
-          "featured": false,
+          "featured": true,
           "images": [
             "assets/slider/image13.jpeg",
             "assets/slider/image16.jpeg"

@@ -3,12 +3,12 @@
 
 // ─── AVAILABILITY ────────────────────────────────────────────────
 
-// Photos from /photos/ folder — separate from the slider images in property-data.json
+// Photos from /assets/images/palmera/ folder — separate from the slider images in property-data.json
 const palmeraUnitPhotos = {
-  'gadsden-1810': 'photos/5ccb0ee1-9e41-43e6-8238-3f0c934f412a.jpeg',
-  'gadsden-1812': 'photos/2bb4128c-eedc-4949-8a66-a3f225a447e6.jpeg',
-  'gadsden-1816': 'photos/423958fb-f499-44a1-94a4-c3cef13e887d.jpeg',
-  'gadsden-1818': 'photos/6fd9740e-5aef-45ee-9996-26488299e036.jpeg',
+  'gadsden-1810': 'assets/images/palmera/5ccb0ee1-9e41-43e6-8238-3f0c934f412a.jpeg',
+  'gadsden-1812': 'assets/images/palmera/2bb4128c-eedc-4949-8a66-a3f225a447e6.jpeg',
+  'gadsden-1816': 'assets/images/palmera/423958fb-f499-44a1-94a4-c3cef13e887d.jpeg',
+  'gadsden-1818': 'assets/images/palmera/6fd9740e-5aef-45ee-9996-26488299e036.jpeg',
 };
 
 const garageUnits = new Set(['gadsden-1810', 'gadsden-1816', 'gadsden-1818']);
