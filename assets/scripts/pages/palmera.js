@@ -29,12 +29,30 @@ function getAvailabilityBadge(availableDate) {
   return { label: 'Leasing ' + label, bg: '#D8DED4', color: '#7E8B89', waitlist: true };
 }
 
-function buildAvailabilityCard(unit) {
+function buildAvailabilityCard(unit, availDate) {
   const photo = palmeraUnitPhotos[unit.id] || unit.images[0];
-  const badge = getAvailabilityBadge(unit.availableDate);
   const specs = `${unit.bedrooms} Bed · ${unit.bathrooms} Bath · Furnished${garageUnits.has(unit.id) ? ' · Garage' : ''}`;
   const price = '$' + unit.rent.toLocaleString();
-  const availMonth = new Date(unit.availableDate + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+  // No known availability date -> Inquire for availability.
+  if (!availDate) {
+    return `
+      <div style="background:#FBFAF4;border:1px solid #E8E3D6;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;">
+        <div style="position:relative;height:160px;overflow:hidden;border-bottom:1px solid #E8E3D6;">
+          <div style="position:absolute;inset:0;background:url('${photo}') center/cover no-repeat;"></div>
+          <span style="position:absolute;top:10px;right:10px;background:#D8DED4;color:#7E8B89;font-size:11px;font-weight:700;letter-spacing:.5px;padding:5px 11px;border-radius:999px;white-space:nowrap;">Inquire</span>
+        </div>
+        <div style="padding:22px;display:flex;flex-direction:column;flex:1;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#1E2A2A;line-height:1;">${unit.name}</div>
+          <div style="font-size:13.5px;color:#66706E;margin:8px 0 14px;">${specs}</div>
+          <div style="font-size:14px;color:#33403F;font-weight:600;margin-bottom:18px;">From <span style="font-family:ui-monospace,monospace;color:#E07A52;">${price}</span>/mo</div>
+          <a href="#inquire" class="btn-orange" style="margin-top:auto;text-align:center;padding:12px;border-radius:11px;font-size:14.5px;display:block;">Inquire for availability</a>
+        </div>
+      </div>`;
+  }
+
+  const badge = getAvailabilityBadge(availDate);
+  const availMonth = new Date(availDate + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
   if (badge.waitlist) {
     return `
@@ -74,7 +92,9 @@ function renderAvailability() {
   const property = propertyData.properties.find(p => p.id === 'gadsden-community');
   if (!property) return;
 
-  grid.innerHTML = property.units.map(buildAvailabilityCard).join('');
+  // availableDate is the live Hospitable date (merged in by property-data.php),
+  // or null -> "Inquire for availability".
+  grid.innerHTML = property.units.map(u => buildAvailabilityCard(u, u.availableDate)).join('');
 
   const minRent = Math.min(...property.units.map(u => u.rent));
   const rentEl = document.getElementById('palmera-min-rent');

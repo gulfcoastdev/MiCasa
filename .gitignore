@@ -157,3 +157,6 @@ test-results/
 
 # Local secrets — never commit (use config/hospitable.example.php as template)
 config/hospitable.php
+
+# Hospitable API local cache (regenerated at runtime)
+cache/hospitable/

@@ -10,7 +10,7 @@ function renderProperty(property) {
             <td>${unit.name}</td>
             <td>${unit.bedrooms} bed / ${unit.bathrooms} bath</td>
             <td>${formatCurrency(unit.rent)}/month</td>
-            <td>${formatAvailabilityDate(unit.availableDate)}</td>
+            <td>${unitAvailabilityHTML(unit)}</td>
             ${hasVideoTour ? `
                 <td>
                     ${unit.videoTour || property.propertyVideoTour ? `
@@ -160,7 +160,7 @@ function renderFeaturedUnit(unit, property) {
                         <span class="fs-4 fw-bold text-primary">${formatCurrency(unit.rent)}</span>
                         <span class="text-muted">/month</span>
                     </div>
-                    <p class="small text-muted mb-2">Available: ${formatAvailabilityDate(unit.availableDate)}</p>
+                    <p class="small text-muted mb-2">${unitAvailabilityHTML(unit)}</p>
                     <div class="mb-3">${utilityInfo}</div>
                     <div class="mb-3">${amenitiesHTML}</div>
                     <div class="mt-auto d-flex flex-column gap-2">

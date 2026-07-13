@@ -202,7 +202,7 @@ function renderUnitCard(unit, index, property) {
                         <span class="text-muted">/month</span>
                     </div>
                     <p class="small text-muted mb-3">
-                        <strong>Available:</strong> ${formatAvailabilityDate(unit.availableDate)}
+                        <strong>Availability:</strong> ${unitAvailabilityHTML(unit)}
                     </p>
 
                     <div class="airbnb-box mb-2">

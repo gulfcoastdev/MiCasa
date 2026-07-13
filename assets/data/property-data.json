@@ -67,6 +67,7 @@
           ],
           "videoTour": "https://youtu.be/8x_hrrqkpfs",
           "airbnb": "https://airbnb.com/h/cozypcola",
+          "hospitableId": "86c11b2b-8771-40a8-98cc-d5a0b5dbfd8c",
           "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192561"
         },
         {
@@ -84,6 +85,7 @@
           ],
           "videoTour": "https://youtu.be/1Mcm02yAoEs",
           "airbnb": "https://airbnb.com/h/cozypcola2",
+          "hospitableId": "36c49551-aefc-4b47-88de-3c70d65dceda",
           "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192560"
         },
         {
@@ -95,12 +97,13 @@
           "sleeps": 4,
           "availableDate": "2026-08-31",
           "status": "available",
-          "featured": true,
+          "featured": false,
           "images": [
             "assets/slider/image15.jpeg"
           ],
           "videoTour": "https://youtu.be/Rd2HIVCPjTo",
           "airbnb": "https://airbnb.com/h/cozypcola3",
+          "hospitableId": "95554a44-00b7-45be-998d-187e68d70d9c",
           "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192560"
         },
         {
@@ -119,6 +122,7 @@
           ],
           "videoTour": "https://youtu.be/r1nkbInTI8k",
           "airbnb": "https://airbnb.com/h/cozypcola4",
+          "hospitableId": "0ed6a72c-6647-4b19-8ee1-895f135422a6",
           "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192561"
         }
       ]
@@ -188,7 +192,7 @@
           "sleeps": 6,
           "availableDate": "2026-08-10",
           "status": "available",
-          "featured": false,
+          "featured": true,
           "images": [
             "assets/slider/image2.jpeg",
             "assets/slider/image17.jpeg",
@@ -196,6 +200,7 @@
           ],
           "videoTour": null,
           "airbnb": "https://airbnb.com/h/pcoladowntown1810",
+          "hospitableId": "dadd794d-752d-4c32-b848-86e348089744",
           "bookingUrl": "https://www.zillow.com/homedetails/1818-W-Gadsden-St-Pensacola-FL-32501/447132368_zpid/?utm_campaign=zillowwebmessage&utm_medium=referral&utm_source=txtshare"
         },
         {
@@ -215,6 +220,7 @@
           ],
           "videoTour": null,
           "airbnb": "https://airbnb.com/h/pcola12",
+          "hospitableId": "87ff7fb1-0b3e-4167-90b6-552cd4a44bf9",
           "bookingUrl": "https://www.zillow.com/homedetails/1812-W-Gadsden-St-Pensacola-FL-32501/2060531734_zpid/?utm_campaign=zillowwebmessage&utm_medium=referral&utm_source=txtshare"
         },
         {
@@ -234,6 +240,7 @@
           ],
           "videoTour": null,
           "airbnb": "https://airbnb.com/h/pcola6",
+          "hospitableId": null,
           "bookingUrl": "https://www.zillow.com/homedetails/44723225_zpid/?view=public"
         },
         {
@@ -253,6 +260,7 @@
           ],
           "videoTour": null,
           "airbnb": "https://airbnb.com/h/pcola8",
+          "hospitableId": "e1042daf-bbc4-49bb-aacb-b50c754b93f1",
           "bookingUrl": "https://www.zillow.com/homedetails/1818-W-Gadsden-St-Pensacola-FL-32501/447132368_zpid/?utm_campaign=zillowwebmessage&utm_medium=referral&utm_source=txtshare"
         }
       ]
@@ -329,6 +337,7 @@
           ],
           "videoTour": "https://www.youtube.com/watch?v=M9pWy3jKBSw",
           "airbnb": "https://airbnb.com/h/uwfpcola1",
+          "hospitableId": "65b8c760-8c97-43ee-b55a-803431dcdca4",
           "bookingUrl": "https://www.avail.co/companies/micasa"
         },
         {
@@ -352,6 +361,7 @@
           ],
           "videoTour": "https://www.youtube.com/watch?v=M9pWy3jKBSw",
           "airbnb": "https://airbnb.com/h/uwfpcola2",
+          "hospitableId": "ae93b94e-6902-4f82-83e5-8342cb52155d",
           "bookingUrl": "https://www.avail.co/companies/micasa"
         }
       ]
@@ -422,6 +432,7 @@
           ],
           "videoTour": null,
           "airbnb": "https://airbnb.com/h/pcoladowntown1",
+          "hospitableId": null,
           "bookingUrl": "https://www.avail.co/l/60493799"
         },
         {
@@ -439,6 +450,7 @@
           ],
           "videoTour": null,
           "airbnb": null,
+          "hospitableId": null,
           "bookingUrl": "https://www.avail.co/l/60493799"
         }
       ]
