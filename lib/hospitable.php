@@ -1,7 +1,7 @@
 <?php
 // Shared Hospitable helpers: HTTP, local file cache, calendar + availability.
-// Used by api/hospitableapi.php (HTTP endpoints) and assets/scripts/data/property-data.php
-// (server-side merge of live availability into propertyData).
+// Used by assets/scripts/data/property-data.php to merge live availability into
+// the propertyData object every page reads.
 
 require_once __DIR__ . '/../config/hospitable.php';
 
@@ -178,55 +178,4 @@ function hospitableAvailabilityMap(): array {
     $stale = readCache($cacheKey, PHP_INT_MAX);
     if (is_array($stale) && isset($stale['units'])) return $stale['units'];
     return [];
-}
-
-// ─── Address matching (used by the HTTP endpoints) ────────────────────────────
-
-function fetchAllProperties(): ?array {
-    $cacheKey = 'all_properties';
-    $cached = readCache($cacheKey, 86400);
-    if ($cached !== null) return $cached;
-
-    $all  = [];
-    $page = 1;
-    while (true) {
-        $data = hospRequest("/properties?page={$page}&per_page=100");
-        if ($data === null) return count($all) ? $all : null;
-
-        $items = $data['data'] ?? [];
-        foreach ($items as $item) $all[] = $item;
-
-        $lastPage = $data['meta']['last_page'] ?? $data['meta']['total_pages'] ?? null;
-        if ($lastPage === null || $page >= $lastPage) break;
-        $page++;
-    }
-
-    writeCache($cacheKey, $all);
-    return $all;
-}
-
-function findHospitableId(string $streetNum, string $unitLetter, array $properties, array $blocklist): ?string {
-    $candidates = [];
-    foreach ($properties as $prop) {
-        if (in_array($prop['id'], $blocklist)) continue;
-
-        $propStreet = $prop['address']['street'] ?? $prop['address']['line1'] ?? '';
-        $propUnit   = strtoupper($prop['address']['number'] ?? $prop['address']['unit'] ?? '');
-
-        if ($streetNum && strpos($propStreet, $streetNum) === false) continue;
-        if ($unitLetter && $propUnit !== $unitLetter) continue;
-
-        $candidates[] = $prop;
-    }
-
-    if (count($candidates) === 0) return null;
-    if (count($candidates) === 1) return $candidates[0]['id'];
-
-    if ($unitLetter) {
-        foreach ($candidates as $c) {
-            if (stripos($c['name'], $unitLetter) !== false) return $c['id'];
-        }
-    }
-
-    return $candidates[0]['id'];
 }
