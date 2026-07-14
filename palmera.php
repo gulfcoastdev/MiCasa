@@ -46,7 +46,7 @@
 
     <div class="pm-header-actions">
       <a href="tel:+18509129225" class="pm-phone">(850) 912-9225</a>
-      <a href="#inquire" class="btn-orange pm-cta">Check Availability</a>
+      <a href="#availability" class="btn-orange pm-cta">Check Availability</a>
       <button class="pm-hamburger" id="pm-hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="pm-mobile-nav">
         <span></span><span></span><span></span>
       </button>
@@ -66,7 +66,7 @@
     <a href="index.php#contact" class="pm-mobile-link" style="border-top:1px solid #F0ECE2;">Contact</a>
     <div class="pm-mobile-contact">
       <a href="tel:+18509129225" class="pm-mobile-phone">(850) 912-9225</a>
-      <a href="#inquire" class="btn-orange" style="padding:12px 22px;font-size:14.5px;">Check availability</a>
+      <a href="#availability" class="btn-orange" style="padding:12px 22px;font-size:14.5px;">Check availability</a>
     </div>
   </div>
 </header>
@@ -82,7 +82,7 @@
     <h1 style="font-family:'Cormorant Garamond',serif;color:#F7F4EC;font-size:clamp(42px,7vw,84px);line-height:1.0;font-weight:600;max-width:15ch;margin:0;letter-spacing:-.5px;">A furnished downtown retreat, minutes from the beach.</h1>
     <p style="color:rgba(242,239,229,.9);font-size:clamp(16px,1.7vw,20px);line-height:1.55;max-width:55ch;margin:22px 0 0;">Four spacious 3-bed, 2-bath fully furnished homes in a secure, resort-style setting — in the heart of downtown Pensacola, under 20 minutes from the sand.</p>
     <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:30px;">
-      <a href="#inquire" class="btn-orange" style="padding:16px 30px;font-size:16px;box-shadow:0 10px 28px rgba(224,122,82,.38);">Check availability</a>
+      <a href="#availability" class="btn-orange" style="padding:16px 30px;font-size:16px;box-shadow:0 10px 28px rgba(224,122,82,.38);">Check availability</a>
       <a href="#amenities" style="background:rgba(244,241,232,.10);border:1px solid rgba(244,241,232,.4);color:#F4F1E8;padding:16px 28px;border-radius:999px;text-decoration:none;font-size:16px;font-weight:600;backdrop-filter:blur(4px);transition:background .2s;" onmouseover="this.style.background='rgba(244,241,232,.18)'" onmouseout="this.style.background='rgba(244,241,232,.10)'">Watch the backyard tour</a>
     </div>
     <div class="hero-stats" style="display:flex;flex-wrap:wrap;align-items:center;gap:clamp(16px,3vw,38px);margin-top:42px;padding-top:26px;border-top:1px solid rgba(244,241,232,.18);">
@@ -222,11 +222,34 @@
 <!-- ─── AVAILABILITY ───────────────────────────────────────────── -->
 <section id="availability" style="background:#84D2D8;padding:clamp(60px,9vw,118px) clamp(18px,4vw,40px);">
   <div style="max-width:1200px;margin:0 auto;">
-    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:clamp(32px,5vw,52px);">
-      <div>
-        <span style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#E07A52;font-weight:700;">Availability</span>
-        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,58px);line-height:1.04;font-weight:600;color:#1E2A2A;margin:13px 0 0;max-width:16ch;letter-spacing:-.5px;">Four homes. See what's open.</h2>
+
+    <!-- Check Availability header -->
+    <div style="max-width:760px;margin:0 auto clamp(44px,6vw,68px);text-align:center;">
+      <span style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#E07A52;font-weight:700;">Check Availability</span>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,56px);line-height:1.03;font-weight:600;color:#1E2A2A;margin:13px 0 0;letter-spacing:-.5px;">Reserve your home in downtown Pensacola.</h2>
+      <p style="font-size:16px;line-height:1.65;color:#33403F;margin:20px auto 32px;max-width:48ch;">Reach out directly — we'll get back to you with availability, pricing, and a private tour of the garden.</p>
+
+      <div style="background:#FFFFFF;border:1px solid #E8E3D6;border-radius:18px;padding:28px 32px;margin-bottom:28px;text-align:left;">
+        <div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#9A9F95;font-weight:700;margin-bottom:6px;">Furnished 3BR · 2BA</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:#0B8266;line-height:1;">From <span id="palmera-min-rent" style="font-family:ui-monospace,monospace;font-size:22px;color:#E07A52;">&hellip;</span> / mo</div>
+        <p style="font-size:13.5px;color:#66706E;line-height:1.55;margin:14px 0 0;">Utilities not included. Optional bundle — power, water, trash, sanitation &amp; internet — available for <strong style="color:#33403F;"><span id="palmera-util-price">&hellip;</span>/mo</strong>.</p>
       </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px;">
+        <a href="tel:+18509129225" class="btn-orange" style="display:inline-flex;align-items:center;gap:10px;padding:15px 28px;font-size:16px;border-radius:999px;box-shadow:0 8px 22px rgba(224,122,82,.28);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.09 1.22 2 2 0 012.08 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.27 7.64a16 16 0 006.09 6.09l1.01-1.01a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          (850) 912-9225
+        </a>
+        <a href="mailto:rentalspcola@gmail.com" style="display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font-size:16px;font-weight:700;text-decoration:none;color:#1E2A2A;background:#FFFFFF;border:1.5px solid #D9D3C4;transition:border-color .2s;" onmouseover="this.style.borderColor='#0B8266'" onmouseout="this.style.borderColor='#D9D3C4'">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+          rentalspcola@gmail.com
+        </a>
+      </div>
+    </div>
+
+    <!-- Units grid -->
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:clamp(32px,5vw,52px);">
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4.4vw,50px);line-height:1.04;font-weight:600;color:#1E2A2A;margin:0;max-width:16ch;letter-spacing:-.5px;">Four homes. See what's open.</h2>
       <p style="font-size:15.5px;line-height:1.6;color:#56605E;max-width:32ch;margin:0;">Each home is a furnished 3-bed, 2-bath. Contact us about current availability and pricing.</p>
     </div>
     <div id="palmera-availability-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:18px;"></div>
@@ -407,32 +430,6 @@
   </div>
 </section>
 
-<!-- ─── INQUIRE ────────────────────────────────────────────────── -->
-<section id="inquire" style="background:#F4F1E8;padding:clamp(60px,9vw,120px) clamp(18px,4vw,40px);">
-  <div style="max-width:760px;margin:0 auto;text-align:center;">
-    <span style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#E07A52;font-weight:700;">Check Availability</span>
-    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,56px);line-height:1.03;font-weight:600;color:#1E2A2A;margin:13px 0 0;letter-spacing:-.5px;">Reserve your home in downtown Pensacola.</h2>
-    <p style="font-size:16px;line-height:1.65;color:#56605E;margin:20px auto 36px;max-width:48ch;">Reach out directly — we'll get back to you with availability, pricing, and a private tour of the garden.</p>
-
-    <div style="background:#FFFFFF;border:1px solid #E8E3D6;border-radius:18px;padding:28px 32px;margin-bottom:28px;text-align:left;">
-      <div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#9A9F95;font-weight:700;margin-bottom:6px;">Furnished 3BR · 2BA</div>
-      <div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:#0B8266;line-height:1;">From <span id="palmera-min-rent" style="font-family:ui-monospace,monospace;font-size:22px;color:#E07A52;">&hellip;</span> / mo</div>
-      <p style="font-size:13.5px;color:#66706E;line-height:1.55;margin:14px 0 0;">Utilities not included. Optional bundle — power, water, trash, sanitation &amp; internet — available for <strong style="color:#33403F;"><span id="palmera-util-price">&hellip;</span>/mo</strong>.</p>
-    </div>
-
-    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px;">
-      <a href="tel:+18509129225" class="btn-orange" style="display:inline-flex;align-items:center;gap:10px;padding:15px 28px;font-size:16px;border-radius:999px;box-shadow:0 8px 22px rgba(224,122,82,.28);">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.09 1.22 2 2 0 012.08 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.27 7.64a16 16 0 006.09 6.09l1.01-1.01a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
-        (850) 912-9225
-      </a>
-      <a href="mailto:rentalspcola@gmail.com" style="display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font-size:16px;font-weight:700;text-decoration:none;color:#1E2A2A;background:#FFFFFF;border:1.5px solid #D9D3C4;transition:border-color .2s;" onmouseover="this.style.borderColor='#0B8266'" onmouseout="this.style.borderColor='#D9D3C4'">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
-        rentalspcola@gmail.com
-      </a>
-    </div>
-  </div>
-</section>
-
 <!-- ─── FOOTER ────────────────────────────────────────────────── -->
 <footer style="background:#095E4A;padding:clamp(46px,6vw,72px) clamp(18px,4vw,40px) 36px;">
   <div style="max-width:1200px;margin:0 auto;">
@@ -457,7 +454,7 @@
       </div>
       <div>
         <div style="font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(242,165,120,.9);font-weight:700;margin-bottom:14px;">Ready?</div>
-        <a href="#inquire" class="btn-orange" style="display:inline-block;padding:12px 22px;border-radius:999px;font-size:14.5px;">Check availability</a>
+        <a href="#availability" class="btn-orange" style="display:inline-block;padding:12px 22px;border-radius:999px;font-size:14.5px;">Check availability</a>
       </div>
     </div>
     <div style="margin-top:38px;padding-top:22px;border-top:1px solid rgba(244,241,232,.12);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
