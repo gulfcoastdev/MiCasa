@@ -3,11 +3,18 @@
 
 // Render property HTML for main page. `targetDate` (optional YYYY-MM-DD) adds a
 // "matches your date" / "close to your date" badge to each unit's availability.
-function renderProperty(property, targetDate) {
-    const hasVideoTour = property.propertyVideoTour || property.units.some(u => u.videoTour);
+function renderProperty(property, targetDate, bedroomCount) {
+    // When a search is active (date and/or a specific bedroom count), show only
+    // the units that match; otherwise show every unit in the property.
+    const searchActive = targetDate || (bedroomCount && bedroomCount !== 'all');
+    const units = searchActive
+        ? property.units.filter(u => unitPassesFilter(u, bedroomCount || 'all', targetDate))
+        : property.units;
+
+    const hasVideoTour = property.propertyVideoTour || units.some(u => u.videoTour);
     const colspan = 4 + (hasVideoTour ? 1 : 0);
 
-    const unitsTableHTML = property.units.map(unit => {
+    const unitsTableHTML = units.map(unit => {
         const airbnbBtn = unit.airbnb
             ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${unit.airbnb}')" class="btn btn-sm btn-danger text-white">View on Airbnb</a>`
             : '';
@@ -205,8 +212,8 @@ function renderFeaturedUnit(unit, property) {
 const AVAILABILITY_NEAR_DAYS = 14;
 
 // Classify a unit against a target move-in date:
-//   'ready'   - available comfortably before the date (> 2 weeks earlier)
-//   'near'    - available within 2 weeks before or after the date
+//   'ready'   - available on or before the requested date (you can move in)
+//   'near'    - opens up shortly AFTER the date (within 2 weeks)
 //   'no'      - opens up more than 2 weeks after the date
 //   'unknown' - no live date (Inquire for availability)
 function availabilityMatch(unit, targetDate) {
@@ -214,7 +221,7 @@ function availabilityMatch(unit, targetDate) {
     const target = new Date(targetDate + 'T00:00:00');
     const avail = new Date(unit.availableDate + 'T00:00:00');
     const diffDays = Math.round((avail - target) / 86400000);
-    if (diffDays < -AVAILABILITY_NEAR_DAYS) return 'ready';
+    if (diffDays <= 0) return 'ready';
     if (diffDays <= AVAILABILITY_NEAR_DAYS) return 'near';
     return 'no';
 }
@@ -222,7 +229,7 @@ function availabilityMatch(unit, targetDate) {
 function availabilityMatchBadge(unit, targetDate) {
     if (!targetDate) return '';
     const m = availabilityMatch(unit, targetDate);
-    if (m === 'ready') return ' <span class="badge bg-success">Matches your date</span>';
+    if (m === 'ready') return ' <span class="badge bg-success fs-6">✓ Available!</span>';
     if (m === 'near') return ' <span class="badge bg-warning text-dark">Close to your date</span>';
     return '';
 }
@@ -255,7 +262,7 @@ function renderFilteredProperties(bedroomCount, targetDate) {
         propertiesContainer.innerHTML = `<div class="col-12"><p class="text-center text-muted py-5">No rentals${dateNote} match your search. Try a different date or contact us — new openings come up often.</p></div>`;
         if (filterResultsInfo) filterResultsInfo.textContent = 'No matches';
     } else {
-        propertiesContainer.innerHTML = filteredProperties.map(property => renderProperty(property, targetDate)).join('');
+        propertiesContainer.innerHTML = filteredProperties.map(property => renderProperty(property, targetDate, bedroomCount)).join('');
 
         if (filterResultsInfo) {
             const matchingUnits = filteredProperties.reduce((sum, prop) =>
