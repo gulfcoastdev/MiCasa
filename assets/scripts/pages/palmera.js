@@ -13,74 +13,71 @@ const palmeraUnitPhotos = {
 
 const garageUnits = new Set(['gadsden-1810', 'gadsden-1816', 'gadsden-1818']);
 
-function getAvailabilityBadge(availableDate) {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const avail = new Date(availableDate + 'T00:00:00');
-  const daysOut = Math.round((avail - today) / 86400000);
-
-  if (daysOut <= 0) {
-    return { label: 'Available now', bg: '#0B8266', color: '#E6EFEC', waitlist: false };
-  }
-  const label = avail.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-  if (daysOut <= 90) {
-    return { label: 'Available ' + label, bg: '#E07A52', color: '#FFF8EF', waitlist: false };
-  }
-  return { label: 'Leasing ' + label, bg: '#D8DED4', color: '#7E8B89', waitlist: true };
+// Utility line from the property's utilityBundle (referenced in property-data.json).
+function palmeraUtilityLine(property) {
+  const b = property.utilityBundle;
+  if (!b) return '';
+  if (b.utilitiesIncluded) return 'All utilities included in rent';
+  return `Utilities not included &middot; Optional bundle $${b.price.toLocaleString()}/mo`;
 }
 
-function buildAvailabilityCard(unit, availDate) {
+// Unit card, mirroring the property-detail (Rebecca) cards: availability line,
+// Airbnb box, video tour, and long-term "Apply Now" box — in the Palmera style.
+function buildAvailabilityCard(unit, property) {
   const photo = palmeraUnitPhotos[unit.id] || unit.images[0];
   const specs = `${unit.bedrooms} Bed · ${unit.bathrooms} Bath · Furnished${garageUnits.has(unit.id) ? ' · Garage' : ''}`;
   const price = '$' + unit.rent.toLocaleString();
+  const availDate = unit.availableDate;
+  const utility = palmeraUtilityLine(property);
+  const videoUrl = unit.videoTour || property.propertyVideoTour;
 
-  // No known availability date -> Inquire for availability.
-  if (!availDate) {
-    return `
-      <div style="background:#FBFAF4;border:1px solid #E8E3D6;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;">
-        <div style="position:relative;height:160px;overflow:hidden;border-bottom:1px solid #E8E3D6;">
-          <div style="position:absolute;inset:0;background:url('${photo}') center/cover no-repeat;"></div>
-          <span style="position:absolute;top:10px;right:10px;background:#D8DED4;color:#7E8B89;font-size:11px;font-weight:700;letter-spacing:.5px;padding:5px 11px;border-radius:999px;white-space:nowrap;">Inquire</span>
-        </div>
-        <div style="padding:22px;display:flex;flex-direction:column;flex:1;">
-          <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#1E2A2A;line-height:1;">${unit.name}</div>
-          <div style="font-size:13.5px;color:#66706E;margin:8px 0 14px;">${specs}</div>
-          <div style="font-size:14px;color:#33403F;font-weight:600;margin-bottom:18px;">From <span style="font-family:ui-monospace,monospace;color:#E07A52;">${price}</span>/mo</div>
-          <a href="#inquire" class="btn-orange" style="margin-top:auto;text-align:center;padding:12px;border-radius:11px;font-size:14.5px;display:block;">Inquire for availability</a>
-        </div>
-      </div>`;
-  }
+  const availHTML = availDate
+    ? `<span style="color:#0B8266;font-weight:700;">Available ${new Date(availDate + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>`
+    : `<span style="color:#7E8B89;font-weight:600;">Inquire for availability</span>`;
 
-  const badge = getAvailabilityBadge(availDate);
-  const availMonth = new Date(availDate + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  // When availability is unknown ("Inquire for availability"), hide the booking
+  // boxes — only the video tour button remains.
+  const airbnbBox = (availDate && unit.airbnb) ? `
+        <div style="background:rgba(132,210,216,.14);border:1px solid #84D2D8;border-radius:12px;padding:14px;margin-top:14px;">
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <div style="flex:none;width:34px;height:34px;border-radius:50%;background:#FFE4E9;display:flex;align-items:center;justify-content:center;font-size:16px;">🏡</div>
+            <div>
+              <div style="font-size:13.5px;font-weight:700;color:#1E2A2A;">Stays under 6 months? Book on Airbnb</div>
+              <div style="font-size:12.5px;color:#56605E;">For a secure, easy booking experience, updated photos and reviews.</div>
+            </div>
+          </div>
+          <a href="${unit.airbnb}" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:12px;padding:11px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;border:1.5px solid #FF385C;color:#FF385C;background:#fff;">View on Airbnb ↗</a>
+        </div>` : '';
 
-  if (badge.waitlist) {
-    return `
-      <div style="background:#FBFAF4;border:1px solid #E8E3D6;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;">
-        <div style="position:relative;height:160px;overflow:hidden;border-bottom:1px solid #E8E3D6;filter:saturate(.65);">
-          <div style="position:absolute;inset:0;background:url('${photo}') center/cover no-repeat;"></div>
-          <span style="position:absolute;top:10px;right:10px;background:${badge.bg};color:${badge.color};font-size:11px;font-weight:700;letter-spacing:.5px;padding:5px 11px;border-radius:999px;white-space:nowrap;">${badge.label}</span>
-        </div>
-        <div style="padding:22px;display:flex;flex-direction:column;flex:1;">
-          <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#66706E;line-height:1;">${unit.name}</div>
-          <div style="font-size:13.5px;color:#9A9F95;margin:8px 0 14px;">${specs}</div>
-          <div style="font-size:14px;color:#7E8B89;font-weight:600;margin-bottom:18px;">Available ${availMonth}</div>
-          <a href="#inquire" style="margin-top:auto;text-align:center;background:#FFFFFF;color:#33403F;border:1px solid #D7CFBE;padding:12px;border-radius:11px;text-decoration:none;font-size:14.5px;font-weight:700;display:block;">Join waitlist</a>
-        </div>
-      </div>`;
-  }
+  const videoBtn = videoUrl ? `
+        <button onclick="watchTour()" style="width:100%;margin-top:12px;padding:11px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;background:#F4F1E8;border:1.5px solid #E8E3D6;color:#33403F;">🎥 Watch Video Tour</button>` : '';
+
+  const longTermBox = (availDate && unit.bookingUrl) ? `
+        <div style="background:rgba(224,122,82,.1);border:1px solid #E07A52;border-radius:12px;padding:14px;margin-top:12px;">
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <div style="flex:none;width:34px;height:34px;border-radius:50%;background:#FBE3D6;display:flex;align-items:center;justify-content:center;font-size:16px;">📋</div>
+            <div>
+              <div style="font-size:13.5px;font-weight:700;color:#1E2A2A;">Stays longer than 6 months?</div>
+              <div style="font-size:12.5px;color:#56605E;">Contact us for availability, pricing &amp; lease info or Apply Now.</div>
+            </div>
+          </div>
+          <a href="${unit.bookingUrl}" target="_blank" rel="noopener" class="btn-orange" style="display:block;text-align:center;margin-top:12px;padding:11px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;">Apply Now</a>
+        </div>` : '';
 
   return `
-    <div style="background:#FFFFFF;border:1px solid #E8E3D6;border-radius:20px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.02);display:flex;flex-direction:column;">
-      <div style="position:relative;height:160px;overflow:hidden;border-bottom:1px solid #E8E3D6;">
+    <div style="background:#FFFFFF;border:1px solid #E8E3D6;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;">
+      <div style="position:relative;height:170px;overflow:hidden;border-bottom:1px solid #E8E3D6;">
         <div style="position:absolute;inset:0;background:url('${photo}') center/cover no-repeat;transition:transform .55s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></div>
-        <span style="position:absolute;top:10px;right:10px;background:${badge.bg};color:${badge.color};font-size:11px;font-weight:700;letter-spacing:.5px;padding:5px 11px;border-radius:999px;white-space:nowrap;">${badge.label}</span>
       </div>
       <div style="padding:22px;display:flex;flex-direction:column;flex:1;">
         <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#1E2A2A;line-height:1;">${unit.name}</div>
-        <div style="font-size:13.5px;color:#66706E;margin:8px 0 14px;">${specs}</div>
-        <div style="font-size:14px;color:#33403F;font-weight:600;margin-bottom:18px;">From <span style="font-family:ui-monospace,monospace;color:#E07A52;">${price}</span>/mo</div>
-        <a href="#inquire" class="btn-orange" style="margin-top:auto;text-align:center;padding:12px;border-radius:11px;font-size:14.5px;display:block;">Inquire</a>
+        <div style="font-size:13.5px;color:#66706E;margin:8px 0 12px;">${specs}</div>
+        <div style="font-size:14px;color:#33403F;font-weight:600;">From <span style="font-family:ui-monospace,monospace;color:#E07A52;">${price}</span>/mo</div>
+        ${utility ? `<div style="font-size:12.5px;color:#66706E;margin-top:6px;">${utility}</div>` : ''}
+        <div style="font-size:13.5px;margin-top:12px;"><strong style="color:#33403F;">Availability:</strong> ${availHTML}</div>
+        ${airbnbBox}
+        ${videoBtn}
+        ${longTermBox}
       </div>
     </div>`;
 }
@@ -92,9 +89,9 @@ function renderAvailability() {
   const property = propertyData.properties.find(p => p.id === 'gadsden-community');
   if (!property) return;
 
-  // availableDate is the live Hospitable date (merged in by property-data.php),
-  // or null -> "Inquire for availability".
-  grid.innerHTML = property.units.map(u => buildAvailabilityCard(u, u.availableDate)).join('');
+  // Each unit's availableDate is the live Hospitable date (merged in by
+  // property-data.php), or null -> "Inquire for availability".
+  grid.innerHTML = property.units.map(u => buildAvailabilityCard(u, property)).join('');
 
   const minRent = Math.min(...property.units.map(u => u.rent));
   const rentEl = document.getElementById('palmera-min-rent');

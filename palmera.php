@@ -219,6 +219,20 @@
   </div>
 </section>
 
+<!-- ─── AVAILABILITY ───────────────────────────────────────────── -->
+<section id="availability" style="background:#84D2D8;padding:clamp(60px,9vw,118px) clamp(18px,4vw,40px);">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:clamp(32px,5vw,52px);">
+      <div>
+        <span style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#E07A52;font-weight:700;">Availability</span>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,58px);line-height:1.04;font-weight:600;color:#1E2A2A;margin:13px 0 0;max-width:16ch;letter-spacing:-.5px;">Four homes. See what's open.</h2>
+      </div>
+      <p style="font-size:15.5px;line-height:1.6;color:#56605E;max-width:32ch;margin:0;">Each home is a furnished 3-bed, 2-bath. Contact us about current availability and pricing.</p>
+    </div>
+    <div id="palmera-availability-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:18px;"></div>
+  </div>
+</section>
+
 <!-- ─── VIDEO ─────────────────────────────────────────────────── -->
 <section id="video" style="background:#0B8266;padding:clamp(60px,9vw,118px) clamp(18px,4vw,40px);">
   <div style="max-width:1100px;margin:0 auto;text-align:center;">
@@ -338,20 +352,6 @@
       </div>
     </div>
 
-  </div>
-</section>
-
-<!-- ─── AVAILABILITY ───────────────────────────────────────────── -->
-<section id="availability" style="background:#84D2D8;padding:clamp(60px,9vw,118px) clamp(18px,4vw,40px);">
-  <div style="max-width:1200px;margin:0 auto;">
-    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:clamp(32px,5vw,52px);">
-      <div>
-        <span style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#E07A52;font-weight:700;">Availability</span>
-        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,58px);line-height:1.04;font-weight:600;color:#1E2A2A;margin:13px 0 0;max-width:16ch;letter-spacing:-.5px;">Four homes. See what's open.</h2>
-      </div>
-      <p style="font-size:15.5px;line-height:1.6;color:#56605E;max-width:32ch;margin:0;">Each home is a furnished 3-bed, 2-bath. Contact us about current availability and pricing.</p>
-    </div>
-    <div id="palmera-availability-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:18px;"></div>
   </div>
 </section>
 
@@ -541,6 +541,13 @@
     const embed = document.getElementById('video-embed');
     embed.style.display = 'block';
     document.getElementById('yt-iframe').src = 'https://www.youtube.com/embed/CV8CIkuKBWA?autoplay=1';
+  }
+
+  // Play the tour and scroll to the video section (used by the unit cards, which
+  // sit above the video section).
+  function watchTour() {
+    openVideo();
+    document.getElementById('video').scrollIntoView({ behavior: 'smooth' });
   }
 
 </script>
