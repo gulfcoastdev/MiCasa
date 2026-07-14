@@ -5,8 +5,26 @@
 // "matches your date" / "close to your date" badge to each unit's availability.
 function renderProperty(property, targetDate) {
     const hasVideoTour = property.propertyVideoTour || property.units.some(u => u.videoTour);
+    const colspan = 4 + (hasVideoTour ? 1 : 0);
 
-    const unitsTableHTML = property.units.map(unit => `
+    const unitsTableHTML = property.units.map(unit => {
+        const airbnbBtn = unit.airbnb
+            ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${unit.airbnb}')" class="btn btn-sm btn-danger text-white">View on Airbnb</a>`
+            : '';
+        const applyBtn = unit.bookingUrl
+            ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${unit.bookingUrl}')" class="btn btn-sm btn-primary">Apply Now</a>`
+            : '';
+        const ctaRow = (airbnbBtn || applyBtn) ? `
+        <tr class="unit-cta-row">
+            <td colspan="${colspan}" class="border-top-0">
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    ${airbnbBtn ? `<span class="small text-muted">Under 6 months?</span>${airbnbBtn}` : ''}
+                    ${applyBtn ? `<span class="small text-muted ms-3">6 months+?</span>${applyBtn}` : ''}
+                </div>
+            </td>
+        </tr>` : '';
+
+        return `
         <tr>
             <td>${unit.name}</td>
             <td>${unit.bedrooms} bed / ${unit.bathrooms} bath</td>
@@ -22,7 +40,9 @@ function renderProperty(property, targetDate) {
                 </td>
             ` : ''}
         </tr>
-    `).join('');
+        ${ctaRow}
+    `;
+    }).join('');
 
     const amenitiesHTML = property.amenities.slice(0, 6).map(amenity => `
         <span class="amenity-badge">${amenity}</span>

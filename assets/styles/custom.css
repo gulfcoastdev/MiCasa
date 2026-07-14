@@ -651,6 +651,17 @@ footer a:hover {
     color: white;
 }
 
+/* ── Main-page unit CTA row (Airbnb / Apply Now) ─────────────────── */
+.unit-cta-row td {
+    padding-top: 0.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--border-light) !important;
+}
+
+.unit-cta-row .btn-danger {
+    border-radius: 10px;
+}
+
 /* ── Alert overrides ─────────────────────────────────────────────── */
 .alert-info {
     background: var(--bg-sand);
