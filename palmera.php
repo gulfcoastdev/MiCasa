@@ -343,8 +343,8 @@
         <div><div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:#0B8266;line-height:1;">~1,600</div><div style="font-size:13.5px;color:#66706E;margin-top:5px;">Sq ft per unit</div></div>
       </div>
     </div>
-    <div onclick="openLightbox('assets/images/palmera/6f3a7135-622e-48ec-8843-17e931667095.jpeg','image')" style="position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:1px solid #D7CDB7;cursor:pointer;box-shadow:0 20px 50px rgba(11,130,102,.12);">
-      <div style="position:absolute;inset:0;background:url('assets/images/palmera/6f3a7135-622e-48ec-8843-17e931667095.jpeg') center/cover no-repeat;transition:transform .55s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></div>
+    <div onclick="openLightbox('assets/images/palmera/floorplan.jpeg','image')" style="position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:1px solid #D7CDB7;cursor:pointer;box-shadow:0 20px 50px rgba(11,130,102,.12);">
+      <div style="position:absolute;inset:0;background:url('assets/images/palmera/floorplan.jpeg') center/cover no-repeat;transition:transform .55s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></div>
     </div>
   </div>
 </section>

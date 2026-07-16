@@ -11,44 +11,49 @@ function renderProperty(property, targetDate, bedroomCount) {
         ? property.units.filter(u => unitPassesFilter(u, bedroomCount || 'all', targetDate))
         : property.units;
 
-    const hasVideoTour = property.propertyVideoTour || units.some(u => u.videoTour);
-    const colspan = 4 + (hasVideoTour ? 1 : 0);
+    const unitsHTML = units.map(unit => {
+        const videoUrl = unit.videoTour || property.propertyVideoTour;
+        const videoTitle = unit.videoTour ? `${unit.name} - ${property.name}` : property.name;
+        const videoBtn = videoUrl
+            ? `<button class="unit-btn unit-btn-video" onclick="openVideoTour('${videoUrl}', '${videoTitle}')"><span class="unit-btn-icon">🎥</span>Video tour</button>`
+            : '';
 
-    const unitsTableHTML = units.map(unit => {
         const airbnbBtn = unit.airbnb
-            ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${unit.airbnb}')" class="btn btn-sm btn-danger text-white">View on Airbnb</a>`
+            ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${unit.airbnb}')" class="unit-btn unit-btn-airbnb"><span class="unit-btn-main">View on Airbnb</span><span class="unit-btn-sub">Under 6 months</span></a>`
             : '';
         const applyBtn = unit.bookingUrl
-            ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${unit.bookingUrl}')" class="btn btn-sm btn-primary">Apply Now</a>`
+            ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${unit.bookingUrl}')" class="unit-btn unit-btn-apply"><span class="unit-btn-main">Apply now</span><span class="unit-btn-sub">6 months or longer</span></a>`
             : '';
-        const ctaRow = (airbnbBtn || applyBtn) ? `
-        <tr class="unit-cta-row">
-            <td colspan="${colspan}" class="border-top-0">
-                <div class="d-flex flex-wrap align-items-center gap-2">
-                    ${airbnbBtn ? `<span class="small text-muted">Under 6 months?</span>${airbnbBtn}` : ''}
-                    ${applyBtn ? `<span class="small text-muted ms-3">6 months+?</span>${applyBtn}` : ''}
-                </div>
-            </td>
-        </tr>` : '';
+
+        // Highlight ("matches your search") when a search is active and this unit
+        // is a solid match: exact bedroom-only searches highlight all shown units;
+        // date searches highlight only units ready by the requested date.
+        const matched = searchActive && (!targetDate || availabilityMatch(unit, targetDate) === 'ready');
+        const matchInline = matched
+            ? `<span class="unit-match-inline"><span class="unit-check"></span>Matches your search</span>`
+            : '';
+        const matchBar = matched
+            ? `<div class="unit-match-bar"><span class="unit-check light"></span>Matches your search</div>`
+            : '';
+
+        const hasActions = videoBtn || airbnbBtn || applyBtn || matchInline;
+        const actions = hasActions
+            ? `<div class="unit-card-actions">${matchInline}<span class="unit-actions-spacer"></span>${videoBtn}${airbnbBtn}${applyBtn}</div>`
+            : '';
+
+        const availClass = unit.availableDate ? 'unit-avail has-dot' : 'unit-avail';
 
         return `
-        <tr>
-            <td>${unit.name}</td>
-            <td>${unit.bedrooms} bed / ${unit.bathrooms} bath</td>
-            <td>${formatCurrency(unit.rent)}/month</td>
-            <td>${unitAvailabilityHTML(unit)}${availabilityMatchBadge(unit, targetDate)}</td>
-            ${hasVideoTour ? `
-                <td>
-                    ${unit.videoTour || property.propertyVideoTour ? `
-                        <button class="video-tour-btn btn-sm" onclick="openVideoTour('${unit.videoTour || property.propertyVideoTour}', '${unit.videoTour ? unit.name + ' - ' + property.name : property.name}')">
-                            🎥 Video Tour
-                        </button>
-                    ` : '—'}
-                </td>
-            ` : ''}
-        </tr>
-        ${ctaRow}
-    `;
+        <div class="unit-card${matched ? ' matched' : ''}">
+            <div class="unit-card-head">
+                <span class="unit-name">${unit.name}</span>
+                <span class="unit-specs">${unit.bedrooms} bed / ${unit.bathrooms} bath</span>
+                <span class="unit-rent">${formatCurrency(unit.rent)}/mo</span>
+                <span class="${availClass}">${unitAvailabilityHTML(unit)}${matched ? '' : availabilityMatchBadge(unit, targetDate)}</span>
+            </div>
+            ${actions}
+            ${matchBar}
+        </div>`;
     }).join('');
 
     const amenitiesHTML = property.amenities.slice(0, 6).map(amenity => `
@@ -77,21 +82,8 @@ function renderProperty(property, targetDate, bedroomCount) {
                         </div>
                     </div>
 
-                    <div class="table-responsive mt-4">
-                        <table class="table table-sm table-hover">
-                            <thead class="table-light">
-                                <tr>
-                                    <th>Unit</th>
-                                    <th>Bed/Bath</th>
-                                    <th>Rent</th>
-                                    <th>Available</th>
-                                    ${hasVideoTour ? '<th>Video Tour</th>' : ''}
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${unitsTableHTML}
-                            </tbody>
-                        </table>
+                    <div class="units-list mt-4">
+                        ${unitsHTML}
                     </div>
 
                     <div class="alert alert-info mt-3 mb-3">
