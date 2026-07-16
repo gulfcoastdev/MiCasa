@@ -17,3 +17,7 @@ Allow: /assets/
 
 # Sitemap location
 Sitemap: https://www.micasa.rentals/sitemap.xml
+
+# LLM-friendly site guide (llms.txt convention — https://llmstxt.org)
+# https://www.micasa.rentals/llms.txt
+# https://www.micasa.rentals/llms-full.txt

@@ -1,0 +1,84 @@
+# Mi Casa Rentals — Full Property Details
+
+> Fully furnished short- and long-term rentals in Pensacola, Florida. This file expands on /llms.txt with descriptions, amenities, per-unit pricing, and what's included.
+
+Listed prices are for leases of 6 months or longer; shorter stays are typically booked via Airbnb. Live availability is shown on each property page.
+
+All properties include: High-Speed Internet (included with utility package), 55+ Inch Smart TV, Landscaping, Pest Control.
+
+## Cozy Furnished One Bedroom Apartments
+
+- URL: https://www.micasa.rentals/listing.php?slug=pensacola-rebecca-street-one-bedroom
+- Address: 1625 Rebecca Street, Pensacola, FL 32534
+- Layout: 1-bed / 1-bath · 4 unit(s) · 550 sq ft
+- Parking: Driveway & Street parking
+- Pets: Pets approved case by case
+- Utilities included in rent: Power, Water, Trash, Sanitation, Internet
+- Amenities: Price for 6 months lease, Pergola, Large peaceful yard, Fully furnished, All utilities included in rent
+
+This quiet, newly renovated four-unit furnished apartment community offers comfortable, stress-free living in a peaceful Pensacola neighborhood. Located on a cul-de-sac and situated on nearly half an acre, the property combines a relaxed residential setting with convenient access to major employers, military bases, hospitals, shopping, beaches, and downtown Pensacola. Each apartment is fully furnished and move-in ready, making it a great choice for travel nurses, military personnel, remote workers, business travelers, and professionals seeking flexible monthly housing. Residents enjoy a clean, quiet community with shared amenities including a spacious tree-lined yard, gazebo, fire pit, grill, volleyball net, and on-site shared laundry. Conveniently located just minutes from Navy Federal Credit Union, the University of West Florida, West Florida Hospital, and NAS Pensacola, the property is also approximately 25 minutes from Pensacola Beach. Monthly rent includes utilities and internet, providing a simple, all-inclusive furnished rental option in Pensacola.
+
+Units:
+- Unit A: 1 bed / 1 bath, sleeps 4 — $1,595/month
+- Unit B: 1 bed / 1 bath, sleeps 4 — $1,595/month
+- Unit C: 1 bed / 1 bath, sleeps 4 — $1,550/month
+- Unit D: 1 bed / 1 bath, sleeps 4 — $1,595/month
+
+## Downtown Palmera Furnished Apartments
+
+- URL: https://www.micasa.rentals/palmera.php
+- Address: 1810 W Gadsden St, Pensacola, FL 32501
+- Layout: 3-bed / 2-bath · 4 unit(s) · 1600 sq ft
+- Parking: Garage parking
+- Pets: Contact for details
+- Utility bundle available: $400/month (Power, Water, Trash, Sanitation, Internet)
+- Amenities: Utilities not included, Price for 6 months lease, Garage parking (1810, 1816, 1818), Private parking for residents only, Large backyard with Pergola Gazebo, Firepit, Grill, Palm trees
+
+This exclusive gated four-unit community, built in 2022–2023, features spacious fully furnished three-bedroom, two-bath apartments designed for comfortable short- and mid-term stays. Located just minutes from downtown Pensacola, Oar House Marina, local restaurants, and less than 20 minutes from Pensacola Beach, the community offers a convenient location for both work and leisure. Each apartment includes high ceilings, abundant natural light, modern furnishings, smart TVs, a fully equipped kitchen with stainless steel appliances, and a Keurig coffee maker. Residents enjoy a fully fenced shared backyard with two grills, a gazebo, pergola, fire pit, volleyball net, cornhole, and outdoor dining areas surrounded by mature palm trees. The outdoor space is designed to accommodate multiple groups while maintaining a comfortable, relaxed atmosphere. Secure rear parking accommodates up to three vehicles per unit, with garage parking available for select apartments. The location provides quick access to NAS Pensacola, downtown employers, hospitals, and major roads, making it well suited for military personnel, travel nurses, remote workers, families, and professionals. Advertised rent does not include utilities. A utility bundle is available for $400 per month and includes power, water, trash, sanitation, and internet.
+
+Units:
+- 1810 W Gadsden: 3 bed / 2 bath, sleeps 6 — $2,150/month
+- 1812 W Gadsden: 3 bed / 2 bath, sleeps 6 — $2,150/month
+- 1816 W Gadsden: 3 bed / 2 bath, sleeps 6 — $2,150/month
+- 1818 W Gadsden: 3 bed / 2 bath, sleeps 6 — $2,150/month
+
+Guest reviews: 4.9★ average from 21 reviews.
+
+## Furnished Duplex Near UWF & West Florida Hospital | Pet Friendly
+
+- URL: https://www.micasa.rentals/listing.php?slug=pensacola-west-florida-hospital-two-bedroom
+- Address: 4969 Yacht Harbor Drive, Pensacola, FL 32514
+- Layout: 2-bed / 1-bath · 2 unit(s) · 850 sq ft
+- Parking: Driveway parking
+- Pets: Contact for details
+- Utility bundle available: $300/month (Power, Water, Trash, Sanitation, Internet, Landscaping)
+- Amenities: Large fenced backyard, Utilities not included, Price for 6 months lease
+
+This quiet two-unit duplex offers comfortable fully furnished two-bedroom apartments in Pensacola's Yacht Harbor area. Conveniently located near the University of West Florida, West Florida Hospital, Navy Federal Credit Union, shopping, restaurants, and local beaches, it provides an excellent location for professionals, travel nurses, military personnel, remote workers, and extended stays. Each single-story apartment features two king-size beds, a fully equipped kitchen, fast Wi-Fi, a 58-inch smart TV, two dedicated workspaces, a dining area, and a private in-unit washer and dryer. Residents enjoy access to a fully fenced backyard with mature shade trees, a small patio, and a grill, creating a comfortable outdoor space to relax. Free driveway parking is available for two or more vehicles per unit. Recent updates include granite countertops, refreshed cabinets, updated appliances, and fresh paint. Advertised rent does not include utilities. A utility bundle is available for $250 per month and includes power, water, trash, sanitation, and internet.
+
+Units:
+- 4969: 2 bed / 1 bath — $1,700/month
+- 4971: 2 bed / 1 bath, sleeps 6 — $1,700/month
+
+## Downtown Furnished Duplex with Garage and Private Backyard
+
+- URL: https://www.micasa.rentals/listing.php?slug=pensacola-downtown-three-bedroom
+- Address: 1918 W Gadsden St, Pensacola, FL 32501
+- Layout: 3-bed / 2-bath · 2 unit(s) · 1200 sq ft
+- Parking: Garage parking
+- Pets: Contact for details
+- Utility bundle available: $400/month (Power, Water, Trash, Sanitation, Internet)
+- Amenities: Garage parking, Fenced backyard, Utilities not included, Price for 6 months lease
+
+Spacious fully furnished three-bedroom, two-bath duplex apartments with garage parking and a private fenced backyard for each unit. Located near downtown Pensacola, NAS Pensacola, Oar House Marina, local restaurants, and major employment centers, these homes are well suited for families, military personnel, travel nurses, remote workers, and professionals seeking flexible furnished housing. Each unit offers comfortable living space, convenient parking, and a private outdoor area. Advertised rent does not include utilities. A utility bundle is available for $400 per month and includes power, water, trash, sanitation, and internet.
+
+Units:
+- Unit A: 3 bed / 2 bath, sleeps 7 — $1,950/month
+- Unit B: 3 bed / 2 bath, sleeps 6 — $2,150/month
+
+## Contact
+
+- Phone: (850) 912-9225
+- Email: rentalspcola@gmail.com
+- Short-term bookings: https://micasa.directstays.com/
+- Long-term rentals & applications: https://www.avail.co/companies/micasa

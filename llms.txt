@@ -1,0 +1,28 @@
+# Mi Casa Rentals
+
+> Fully furnished short- and long-term rental homes and apartments in Pensacola, Florida. Flexible lease terms, utilities available, and move-in-ready comfort — popular with travel nurses, military personnel, remote workers, business travelers, and relocating professionals.
+
+Mi Casa Rentals manages 4 furnished rental properties across Pensacola, FL, from single 1-bedroom apartments to a private downtown 3-bedroom home community. Listed prices are for 6+ month leases; shorter stays are typically booked via Airbnb. Live availability and current pricing are shown on each property page linked below.
+
+## Properties
+
+- [Cozy Furnished One Bedroom Apartments](https://www.micasa.rentals/listing.php?slug=pensacola-rebecca-street-one-bedroom): 1-bed / 1-bath furnished homes, at 1625 Rebecca Street, Pensacola, FL 32534, from $1,550/month, utilities included.
+- [Downtown Palmera Furnished Apartments](https://www.micasa.rentals/palmera.php): 3-bed / 2-bath furnished homes, at 1810 W Gadsden St, Pensacola, FL 32501, from $2,150/month. Rated 4.9★ across 21 guest reviews.
+- [Furnished Duplex Near UWF & West Florida Hospital | Pet Friendly](https://www.micasa.rentals/listing.php?slug=pensacola-west-florida-hospital-two-bedroom): 2-bed / 1-bath furnished homes, at 4969 Yacht Harbor Drive, Pensacola, FL 32514, from $1,700/month.
+- [Downtown Furnished Duplex with Garage and Private Backyard](https://www.micasa.rentals/listing.php?slug=pensacola-downtown-three-bedroom): 3-bed / 2-bath furnished homes, at 1918 W Gadsden St, Pensacola, FL 32501, from $1,950/month.
+
+## Key pages
+
+- [All rentals](https://www.micasa.rentals/): Browse every furnished property; search by move-in date and bedrooms.
+
+## Contact
+
+- Phone: (850) 912-9225
+- Email: rentalspcola@gmail.com
+- Short-term bookings: https://micasa.directstays.com/
+- Long-term rentals & applications: https://www.avail.co/companies/micasa
+
+## Optional
+
+- [Full site details for LLMs](https://www.micasa.rentals/llms-full.txt): Expanded descriptions, amenities, per-unit pricing, and utilities.
+- [Sitemap](https://www.micasa.rentals/sitemap.xml)
