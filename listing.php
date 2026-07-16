@@ -50,6 +50,7 @@ if ($property) {
     if ($property) {
         renderJsonLd(jsonLdProperty($property));
         renderJsonLd(jsonLdBreadcrumb($property));
+        if ($faq = jsonLdPropertyFAQ($property)) renderJsonLd($faq);
     }
     ?>
 

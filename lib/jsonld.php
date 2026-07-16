@@ -34,6 +34,14 @@ function imageUrls(array ...$lists): array {
     return array_keys($urls);
 }
 
+// Canonical absolute URL for a property: its pageUrl override (e.g. palmera.php)
+// if set, else listing.php?slug=…. Shared by the sitemap, ItemList, and llms.txt.
+function propertyCanonicalUrl(array $p): string {
+    return !empty($p['pageUrl'])
+        ? absUrl($p['pageUrl'])
+        : absUrl('listing.php?slug=' . rawurlencode($p['slug'] ?? $p['id']));
+}
+
 // The company as a RealEstateAgent (a LocalBusiness subtype). Reused across pages
 // via @id so crawlers resolve every page's publisher to one entity.
 function jsonLdOrganization(): array {
@@ -263,13 +271,10 @@ function jsonLdPropertyList(): array {
     $items = [];
     $pos = 1;
     foreach (getPropertyStore()['properties'] as $property) {
-        $url = !empty($property['pageUrl'])
-            ? absUrl($property['pageUrl'])
-            : absUrl('listing.php?slug=' . rawurlencode($property['slug'] ?? $property['id']));
         $items[] = [
             '@type'    => 'ListItem',
             'position' => $pos++,
-            'url'      => $url,
+            'url'      => propertyCanonicalUrl($property),
             'name'     => $property['name'],
         ];
     }
@@ -278,5 +283,104 @@ function jsonLdPropertyList(): array {
         '@type'           => 'ItemList',
         'name'            => 'Furnished rentals in Pensacola, FL',
         'itemListElement' => $items,
+    ];
+}
+
+// ── FAQ ──────────────────────────────────────────────────────────────────────
+// LLMs and search engines lift these Q&As directly into answers. Built from the
+// property data so the facts (utilities, pricing, pets) stay correct.
+
+function faqQuestion(string $q, string $a): array {
+    return [
+        '@type'          => 'Question',
+        'name'           => $q,
+        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a],
+    ];
+}
+
+// Property-specific FAQ for listing.php / palmera.php.
+function jsonLdPropertyFAQ(array $property): ?array {
+    $name  = $property['name'];
+    $units = $property['units'] ?? [];
+    $q = [];
+
+    // Utilities.
+    $ub = $property['utilityBundle'] ?? [];
+    $incl = implode(', ', $ub['includes'] ?? []);
+    if (!empty($ub['utilitiesIncluded'])) {
+        $q[] = faqQuestion(
+            "Are utilities included at $name?",
+            "Yes. Rent includes " . ($incl ?: 'utilities') . " at no extra charge."
+        );
+    } elseif (!empty($ub['price'])) {
+        $q[] = faqQuestion(
+            "Are utilities included at $name?",
+            "Utilities are not included in the listed rent. An optional utility bundle is available for $"
+            . number_format($ub['price']) . "/month covering " . ($incl ?: 'core utilities') . "."
+        );
+    }
+
+    // Furnished.
+    $q[] = faqQuestion(
+        "Is $name furnished?",
+        "Yes. Every unit is fully furnished and move-in ready, with furniture, a fully equipped kitchen, linens, and Wi-Fi."
+    );
+
+    // Pets.
+    if (!empty($property['petPolicy'])) {
+        $q[] = faqQuestion("What is the pet policy at $name?", rtrim($property['petPolicy'], '.') . ".");
+    }
+
+    // Lease term.
+    $q[] = faqQuestion(
+        "What is the minimum lease term at $name?",
+        "Listed prices are for leases of 6 months or longer. Shorter furnished stays are typically booked via Airbnb — contact Mi Casa Rentals for details."
+    );
+
+    // Pricing.
+    $rents = array_filter(array_map(fn($u) => $u['rent'] ?? null, $units), 'is_numeric');
+    if ($rents) {
+        $q[] = faqQuestion(
+            "How much is rent at $name?",
+            "Rent starts at $" . number_format((int) min($rents)) . "/month. Current pricing and live availability are shown on the property page."
+        );
+    }
+
+    // Location.
+    if (!empty($property['address']['display'])) {
+        $q[] = faqQuestion("Where is $name located?", "$name is located at {$property['address']['display']}.");
+    }
+
+    if (!$q) return null;
+    return ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $q];
+}
+
+// Site-wide FAQ for the home page.
+function jsonLdSiteFAQ(): array {
+    return [
+        '@context'   => 'https://schema.org',
+        '@type'      => 'FAQPage',
+        'mainEntity' => [
+            faqQuestion(
+                "Does Mi Casa Rentals offer short-term rentals?",
+                "Yes. Leases of 6 months or longer are listed on our site; shorter furnished stays are available via Airbnb. Contact us to arrange a stay."
+            ),
+            faqQuestion(
+                "Are Mi Casa rentals furnished?",
+                "Yes. Every rental is fully furnished and move-in ready — furniture, a fully equipped kitchen, linens, smart TVs, and Wi-Fi."
+            ),
+            faqQuestion(
+                "What areas does Mi Casa Rentals serve?",
+                "Pensacola, Florida — including downtown, and areas near the University of West Florida, Navy Federal Credit Union, West Florida Hospital, and NAS Pensacola."
+            ),
+            faqQuestion(
+                "Do the rentals include utilities?",
+                "It varies by property. Some include all utilities in the rent; others offer an optional utility bundle covering power, water, trash, sanitation, and internet. Each property page lists the details."
+            ),
+            faqQuestion(
+                "Who are Mi Casa rentals best suited for?",
+                "Travel nurses, military personnel, remote workers, business travelers, and professionals relocating to Pensacola who want flexible, move-in-ready furnished housing."
+            ),
+        ],
     ];
 }

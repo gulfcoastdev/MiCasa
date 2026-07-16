@@ -39,6 +39,7 @@ renderJsonLd(['@context' => 'https://schema.org', '@graph' => [jsonLdOrganizatio
 if ($pmProperty) {
     renderJsonLd(jsonLdProperty($pmProperty, 'palmera.php'));
     renderJsonLd(jsonLdBreadcrumb($pmProperty, 'palmera.php'));
+    if ($faq = jsonLdPropertyFAQ($pmProperty)) renderJsonLd($faq);
 }
 ?>
 

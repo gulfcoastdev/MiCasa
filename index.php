@@ -34,6 +34,7 @@ $ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
     <?php
     renderJsonLd(['@context' => 'https://schema.org', '@graph' => [jsonLdOrganization()]]);
     renderJsonLd(jsonLdPropertyList());
+    renderJsonLd(jsonLdSiteFAQ());
     ?>
 
     <?php include 'components/analytics.php'; ?>
