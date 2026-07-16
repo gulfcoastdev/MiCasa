@@ -10,12 +10,22 @@ function formatCurrency(amount) {
 }
 
 function formatAvailabilityDate(dateString) {
-    const date = new Date(dateString);
-    if (date.getDate() === 1) {
-        return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
-    } else {
-        return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    // Parse plain YYYY-MM-DD as LOCAL midnight, not UTC, to avoid an off-by-one
+    // day when rendering in a timezone behind UTC.
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(dateString)
+        ? new Date(dateString + 'T00:00:00')
+        : new Date(dateString);
+    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+
+// Availability label from a unit's live Hospitable fields (availableDate / availableNow,
+// injected server-side by property-data.php). No date known -> "Inquire for availability".
+function unitAvailabilityHTML(unit) {
+    if (!unit || !unit.availableDate) {
+        return '<span class="text-muted">Inquire for availability</span>';
     }
+    const text = unit.availableNow ? 'Available now' : 'Available ' + formatAvailabilityDate(unit.availableDate);
+    return '<span class="text-success fw-semibold">' + text + '</span>';
 }
 
 function getAmenityIcon(amenity) {

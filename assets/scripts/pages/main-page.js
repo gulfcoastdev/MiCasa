@@ -1,27 +1,60 @@
 // Main Page (index.php) Rendering and Functionality - Bootstrap Version
 // Requires: property-data.js, formatters.js
 
-// Render property HTML for main page
-function renderProperty(property) {
-    const hasVideoTour = property.propertyVideoTour || property.units.some(u => u.videoTour);
+// Render property HTML for main page. `targetDate` (optional YYYY-MM-DD) adds a
+// "matches your date" / "close to your date" badge to each unit's availability.
+function renderProperty(property, targetDate, bedroomCount) {
+    // When a search is active (date and/or a specific bedroom count), show only
+    // the units that match; otherwise show every unit in the property.
+    const searchActive = targetDate || (bedroomCount && bedroomCount !== 'all');
+    const units = searchActive
+        ? property.units.filter(u => unitPassesFilter(u, bedroomCount || 'all', targetDate))
+        : property.units;
 
-    const unitsTableHTML = property.units.map(unit => `
-        <tr>
-            <td>${unit.name}</td>
-            <td>${unit.bedrooms} bed / ${unit.bathrooms} bath</td>
-            <td>${formatCurrency(unit.rent)}/month</td>
-            <td>${formatAvailabilityDate(unit.availableDate)}</td>
-            ${hasVideoTour ? `
-                <td>
-                    ${unit.videoTour || property.propertyVideoTour ? `
-                        <button class="video-tour-btn btn-sm" onclick="openVideoTour('${unit.videoTour || property.propertyVideoTour}', '${unit.videoTour ? unit.name + ' - ' + property.name : property.name}')">
-                            🎥 Video Tour
-                        </button>
-                    ` : '—'}
-                </td>
-            ` : ''}
-        </tr>
-    `).join('');
+    const unitsHTML = units.map(unit => {
+        const videoUrl = unit.videoTour || property.propertyVideoTour;
+        const videoTitle = unit.videoTour ? `${unit.name} - ${property.name}` : property.name;
+        const videoBtn = videoUrl
+            ? `<button class="unit-btn unit-btn-video" onclick="openVideoTour('${videoUrl}', '${videoTitle}')"><span class="unit-btn-icon">🎥</span>Video tour</button>`
+            : '';
+
+        const airbnbBtn = unit.airbnb
+            ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${unit.airbnb}')" class="unit-btn unit-btn-airbnb"><span class="unit-btn-main">View on Airbnb</span><span class="unit-btn-sub">Under 6 months</span></a>`
+            : '';
+        const applyBtn = unit.bookingUrl
+            ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${unit.bookingUrl}')" class="unit-btn unit-btn-apply"><span class="unit-btn-main">Apply now</span><span class="unit-btn-sub">6 months or longer</span></a>`
+            : '';
+
+        // Highlight ("matches your search") when a search is active and this unit
+        // is a solid match: exact bedroom-only searches highlight all shown units;
+        // date searches highlight only units ready by the requested date.
+        const matched = searchActive && (!targetDate || availabilityMatch(unit, targetDate) === 'ready');
+        const matchInline = matched
+            ? `<span class="unit-match-inline"><span class="unit-check"></span>Matches your search</span>`
+            : '';
+        const matchBar = matched
+            ? `<div class="unit-match-bar"><span class="unit-check light"></span>Matches your search</div>`
+            : '';
+
+        const hasActions = videoBtn || airbnbBtn || applyBtn || matchInline;
+        const actions = hasActions
+            ? `<div class="unit-card-actions">${matchInline}<span class="unit-actions-spacer"></span>${videoBtn}${airbnbBtn}${applyBtn}</div>`
+            : '';
+
+        const availClass = unit.availableDate ? 'unit-avail has-dot' : 'unit-avail';
+
+        return `
+        <div class="unit-card${matched ? ' matched' : ''}">
+            <div class="unit-card-head">
+                <span class="unit-name">${unit.name}</span>
+                <span class="unit-specs">${unit.bedrooms} bed / ${unit.bathrooms} bath</span>
+                <span class="unit-rent">${formatCurrency(unit.rent)}/mo</span>
+                <span class="${availClass}">${unitAvailabilityHTML(unit)}${matched ? '' : availabilityMatchBadge(unit, targetDate)}</span>
+            </div>
+            ${actions}
+            ${matchBar}
+        </div>`;
+    }).join('');
 
     const amenitiesHTML = property.amenities.slice(0, 6).map(amenity => `
         <span class="amenity-badge">${amenity}</span>
@@ -49,21 +82,8 @@ function renderProperty(property) {
                         </div>
                     </div>
 
-                    <div class="table-responsive mt-4">
-                        <table class="table table-sm table-hover">
-                            <thead class="table-light">
-                                <tr>
-                                    <th>Unit</th>
-                                    <th>Bed/Bath</th>
-                                    <th>Rent</th>
-                                    <th>Available</th>
-                                    ${hasVideoTour ? '<th>Video Tour</th>' : ''}
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${unitsTableHTML}
-                            </tbody>
-                        </table>
+                    <div class="units-list mt-4">
+                        ${unitsHTML}
                     </div>
 
                     <div class="alert alert-info mt-3 mb-3">
@@ -160,7 +180,7 @@ function renderFeaturedUnit(unit, property) {
                         <span class="fs-4 fw-bold text-primary">${formatCurrency(unit.rent)}</span>
                         <span class="text-muted">/month</span>
                     </div>
-                    <p class="small text-muted mb-2">Available: ${formatAvailabilityDate(unit.availableDate)}</p>
+                    <p class="small text-muted mb-2">${unitAvailabilityHTML(unit)}</p>
                     <div class="mb-3">${utilityInfo}</div>
                     <div class="mb-3">${amenitiesHTML}</div>
                     <div class="mt-auto d-flex flex-column gap-2">
@@ -178,49 +198,80 @@ function renderFeaturedUnit(unit, property) {
     `;
 }
 
-// Bedroom Filter functionality
-function filterPropertiesByBedrooms(bedroomCount) {
-    if (bedroomCount === 'all') {
-        return propertyData.properties;
-    }
-    const count = parseInt(bedroomCount);
-    return propertyData.properties.filter(property => {
-        return property.units.some(unit => unit.bedrooms === count);
-    });
+// ─── Filtering (bedrooms + move-in date) ─────────────────────────
+// A unit whose availability falls within this many days on EITHER side of the
+// requested move-in date is treated as "close to your date" (shown + flagged).
+const AVAILABILITY_NEAR_DAYS = 14;
+
+// Classify a unit against a target move-in date:
+//   'ready'   - available on or before the requested date (you can move in)
+//   'near'    - opens up shortly AFTER the date (within 2 weeks)
+//   'no'      - opens up more than 2 weeks after the date
+//   'unknown' - no live date (Inquire for availability)
+function availabilityMatch(unit, targetDate) {
+    if (!unit.availableDate) return 'unknown';
+    const target = new Date(targetDate + 'T00:00:00');
+    const avail = new Date(unit.availableDate + 'T00:00:00');
+    const diffDays = Math.round((avail - target) / 86400000);
+    if (diffDays <= 0) return 'ready';
+    if (diffDays <= AVAILABILITY_NEAR_DAYS) return 'near';
+    return 'no';
 }
 
-function renderFilteredProperties(bedroomCount) {
+function availabilityMatchBadge(unit, targetDate) {
+    if (!targetDate) return '';
+    const m = availabilityMatch(unit, targetDate);
+    if (m === 'ready') return ' <span class="badge bg-success fs-6">✓ Available!</span>';
+    if (m === 'near') return ' <span class="badge bg-warning text-dark">Close to your date</span>';
+    return '';
+}
+
+// A unit passes the filter when it matches the bedroom choice AND (no date set,
+// or it's available by / close to the requested date).
+function unitPassesFilter(unit, bedroomCount, targetDate) {
+    if (bedroomCount !== 'all' && unit.bedrooms !== parseInt(bedroomCount)) return false;
+    if (!targetDate) return true;
+    const m = availabilityMatch(unit, targetDate);
+    return m === 'ready' || m === 'near';
+}
+
+function filterProperties(bedroomCount, targetDate) {
+    return propertyData.properties.filter(property =>
+        property.units.some(unit => unitPassesFilter(unit, bedroomCount, targetDate))
+    );
+}
+
+function renderFilteredProperties(bedroomCount, targetDate) {
     const propertiesContainer = document.getElementById('properties-container');
     const filterResultsInfo = document.getElementById('filter-results');
 
     if (!propertiesContainer) return;
 
-    const filteredProperties = filterPropertiesByBedrooms(bedroomCount);
+    const filteredProperties = filterProperties(bedroomCount, targetDate);
 
     if (filteredProperties.length === 0) {
-        propertiesContainer.innerHTML = '<div class="col-12"><p class="text-center text-muted py-5">No properties found with the selected criteria.</p></div>';
-        if (filterResultsInfo) {
-            filterResultsInfo.textContent = 'No properties match your search';
-        }
+        const dateNote = targetDate ? ` available near ${formatAvailabilityDate(targetDate)}` : '';
+        propertiesContainer.innerHTML = `<div class="col-12"><p class="text-center text-muted py-5">No rentals${dateNote} match your search. Try a different date or contact us — new openings come up often.</p></div>`;
+        if (filterResultsInfo) filterResultsInfo.textContent = 'No matches';
     } else {
-        const propertiesHTML = filteredProperties.map(property => renderProperty(property)).join('');
-        propertiesContainer.innerHTML = propertiesHTML;
+        propertiesContainer.innerHTML = filteredProperties.map(property => renderProperty(property, targetDate, bedroomCount)).join('');
 
         if (filterResultsInfo) {
-            const totalUnits = filteredProperties.reduce((sum, prop) => {
-                if (bedroomCount === 'all') {
-                    return sum + prop.units.length;
-                } else {
-                    const count = parseInt(bedroomCount);
-                    return sum + prop.units.filter(unit => unit.bedrooms === count).length;
-                }
-            }, 0);
+            const matchingUnits = filteredProperties.reduce((sum, prop) =>
+                sum + prop.units.filter(unit => unitPassesFilter(unit, bedroomCount, targetDate)).length, 0);
+            const nearCount = targetDate ? filteredProperties.reduce((sum, prop) =>
+                sum + prop.units.filter(u => availabilityMatch(u, targetDate) === 'near').length, 0) : 0;
 
-            if (bedroomCount === 'all') {
-                filterResultsInfo.textContent = `Showing all ${filteredProperties.length} properties with ${totalUnits} total units`;
+            let msg;
+            if (targetDate) {
+                msg = `Found ${matchingUnits} ${matchingUnits === 1 ? 'unit' : 'units'} available around ${formatAvailabilityDate(targetDate)}`;
+                if (nearCount > 0) msg += ` — ${nearCount} marked "Close to your date" open up shortly after`;
+            } else if (bedroomCount === 'all') {
+                msg = `Showing all ${filteredProperties.length} properties with ${matchingUnits} total units`;
             } else {
-                filterResultsInfo.textContent = `Found ${filteredProperties.length} ${filteredProperties.length === 1 ? 'property' : 'properties'} with ${totalUnits} ${bedroomCount}-bedroom ${totalUnits === 1 ? 'unit' : 'units'}`;
+                msg = `Found ${filteredProperties.length} ${filteredProperties.length === 1 ? 'property' : 'properties'} with ${matchingUnits} ${bedroomCount}-bedroom ${matchingUnits === 1 ? 'unit' : 'units'}`;
             }
+            filterResultsInfo.textContent = msg;
         }
     }
 
@@ -260,16 +311,38 @@ document.addEventListener('DOMContentLoaded', function() {
         socialMediaContainer.innerHTML = renderSocialMedia();
     }
 
+    // Filter state (bedrooms + move-in date)
+    let currentBedrooms = 'all';
+    let currentDate = '';
+
     // Set up bedroom filter buttons
     const filterButtons = document.querySelectorAll('.filter-btn');
     filterButtons.forEach(button => {
         button.addEventListener('click', function() {
             filterButtons.forEach(btn => btn.classList.remove('active'));
             this.classList.add('active');
-            const bedroomCount = this.getAttribute('data-bedrooms');
-            renderFilteredProperties(bedroomCount);
+            currentBedrooms = this.getAttribute('data-bedrooms');
+            renderFilteredProperties(currentBedrooms, currentDate);
         });
     });
+
+    // Set up move-in date filter
+    const dateInput = document.getElementById('availability-date');
+    if (dateInput) {
+        dateInput.min = new Date().toISOString().slice(0, 10);
+        dateInput.addEventListener('change', function() {
+            currentDate = this.value;
+            renderFilteredProperties(currentBedrooms, currentDate);
+        });
+    }
+    const clearDateBtn = document.getElementById('clear-date');
+    if (clearDateBtn) {
+        clearDateBtn.addEventListener('click', function() {
+            currentDate = '';
+            if (dateInput) dateInput.value = '';
+            renderFilteredProperties(currentBedrooms, currentDate);
+        });
+    }
 
     // Initialize filter results info
     const filterResultsInfo = document.getElementById('filter-results');

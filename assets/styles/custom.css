@@ -651,6 +651,270 @@ footer a:hover {
     color: white;
 }
 
+/* ── Main-page unit cards (per-unit actions + search highlight) ──── */
+.units-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+}
+
+.unit-card {
+    border: 1px solid #EDE8DB;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Highlighted "matches your search" state */
+.unit-card.matched {
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 12px 30px rgba(11, 130, 102, 0.20);
+}
+
+.unit-card-head {
+    display: grid;
+    grid-template-columns: 0.7fr 1fr 0.9fr 1.3fr;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    background: var(--bg-warm);
+}
+
+.unit-card.matched .unit-card-head {
+    background: #DDF0E5;
+}
+
+.unit-name {
+    font-weight: 700;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+}
+
+.unit-specs {
+    color: #48514F;
+    font-size: 0.9rem;
+}
+
+.unit-rent {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--primary-color);
+}
+
+.unit-avail {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.unit-avail.has-dot::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    flex: none;
+}
+
+.unit-avail .text-success {
+    color: var(--primary-color) !important;
+    font-weight: 600;
+}
+
+.unit-avail .text-muted {
+    color: var(--text-muted) !important;
+    font-weight: 500;
+}
+
+/* Actions row (video tour + Airbnb + Apply) */
+.unit-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.875rem 1.25rem;
+    border-top: 1px solid #F0EBDE;
+}
+
+.unit-card.matched .unit-card-actions {
+    background: #EAF6EF;
+}
+
+.unit-actions-spacer {
+    flex: 1;
+    min-width: 0;
+}
+
+.unit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.unit-btn-video {
+    gap: 0.5rem;
+    background: #fff;
+    color: var(--primary-color);
+    border: 1.5px solid #BFE0DD;
+    padding: 0.7rem 1.125rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.unit-btn-video:hover {
+    background: #EAF6F4;
+    border-color: var(--primary-color);
+}
+
+.unit-btn-icon {
+    font-size: 0.9rem;
+    line-height: 1;
+}
+
+.unit-btn-airbnb,
+.unit-btn-apply {
+    flex-direction: column;
+    gap: 1px;
+    padding: 0.6rem 1.25rem;
+}
+
+.unit-btn-airbnb {
+    background: #E0564B;
+    color: #FFF6F3;
+    box-shadow: 0 8px 20px rgba(224, 86, 75, 0.24);
+}
+
+.unit-btn-apply {
+    background: var(--primary-color);
+    color: #F4F1E8;
+    box-shadow: 0 8px 20px rgba(11, 130, 102, 0.24);
+}
+
+.unit-btn-airbnb:hover,
+.unit-btn-apply:hover {
+    transform: translateY(-1px);
+    color: #fff;
+}
+
+.unit-btn-main {
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.unit-btn-sub {
+    font-size: 0.7rem;
+    opacity: 0.85;
+}
+
+/* "Matches your search" indicator — inline on desktop, full-width bar on mobile */
+.unit-match-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary-color);
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+.unit-match-bar {
+    display: none;
+}
+
+.unit-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+}
+
+.unit-check::after {
+    content: '';
+    width: 8px;
+    height: 4px;
+    border-left: 2px solid #F4F1E8;
+    border-bottom: 2px solid #F4F1E8;
+    transform: rotate(-45deg);
+    margin-top: -2px;
+}
+
+.unit-check.light {
+    background: rgba(244, 241, 232, 0.22);
+}
+
+/* Mobile: stack head, stack buttons full-width, matches-bar at card bottom */
+@media (max-width: 768px) {
+    .unit-card-head {
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+            "name  rent"
+            "specs avail";
+        row-gap: 0.5rem;
+    }
+
+    .unit-name  { grid-area: name; }
+    .unit-rent  { grid-area: rent; justify-self: end; }
+    .unit-specs { grid-area: specs; }
+    .unit-avail { grid-area: avail; justify-self: start; }
+
+    .unit-rent {
+        font-size: 1.375rem;
+    }
+
+    .unit-card-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.625rem;
+    }
+
+    .unit-actions-spacer,
+    .unit-match-inline {
+        display: none;
+    }
+
+    .unit-btn {
+        width: 100%;
+        padding: 0.8rem 1rem;
+    }
+
+    .unit-btn-video {
+        justify-content: center;
+    }
+
+    .unit-btn-airbnb,
+    .unit-btn-apply {
+        align-items: flex-start;
+    }
+
+    .unit-btn-main { font-size: 0.925rem; }
+    .unit-btn-sub  { font-size: 0.75rem; }
+
+    .unit-match-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+        background: var(--primary-color);
+        color: #F4F1E8;
+        font-size: 0.84rem;
+        font-weight: 700;
+    }
+}
+
 /* ── Alert overrides ─────────────────────────────────────────────── */
 .alert-info {
     background: var(--bg-sand);
