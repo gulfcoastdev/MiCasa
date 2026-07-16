@@ -11,6 +11,14 @@ function renderProperty(property, targetDate, bedroomCount) {
         ? property.units.filter(u => unitPassesFilter(u, bedroomCount || 'all', targetDate))
         : property.units;
 
+    // Utility line shown on each unit card (property-level, from property-data.json).
+    const ub = property.utilityBundle || {};
+    const utilitiesLine = ub.utilitiesIncluded
+        ? `<div class="unit-utilities included">✅ All utilities included in rent${ub.includes && ub.includes.length ? ` — ${ub.includes.join(', ')}` : ''}</div>`
+        : (ub.price
+            ? `<div class="unit-utilities">💡 Utility bundle available — ${formatCurrency(ub.price)}/mo${ub.includes && ub.includes.length ? ` <span class="unit-utilities-list">(${ub.includes.join(', ')})</span>` : ''}</div>`
+            : '');
+
     const unitsHTML = units.map(unit => {
         const videoUrl = unit.videoTour || property.propertyVideoTour;
         const videoTitle = unit.videoTour ? `${unit.name} - ${property.name}` : property.name;
@@ -51,6 +59,7 @@ function renderProperty(property, targetDate, bedroomCount) {
                 <span class="unit-rent">${formatCurrency(unit.rent)}/mo</span>
                 <span class="${availClass}">${unitAvailabilityHTML(unit)}${matched ? '' : availabilityMatchBadge(unit, targetDate)}</span>
             </div>
+            ${utilitiesLine}
             ${actions}
             ${matchBar}
         </div>`;
@@ -84,13 +93,6 @@ function renderProperty(property, targetDate, bedroomCount) {
 
                     <div class="units-list mt-4">
                         ${unitsHTML}
-                    </div>
-
-                    <div class="alert alert-info mt-3 mb-3">
-                        ${property.utilityBundle.utilitiesIncluded
-                            ? `<strong>All utilities included in rent!</strong> Includes: ${property.utilityBundle.includes.join(', ')} (${formatCurrency(property.utilityBundle.price)}/month value)`
-                            : `<strong>Utility Bundle Available:</strong> ${formatCurrency(property.utilityBundle.price)}/month (${property.utilityBundle.includes.join(', ')})`
-                        }
                     </div>
 
                     <div class="mb-3">

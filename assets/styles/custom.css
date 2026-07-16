@@ -731,6 +731,23 @@ footer a:hover {
 }
 
 /* Actions row (video tour + Airbnb + Apply) */
+.unit-utilities {
+    padding: 0.6rem 1.25rem;
+    border-top: 1px solid #F0EBDE;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-mid);
+}
+
+.unit-utilities.included {
+    color: var(--primary-color);
+}
+
+.unit-utilities-list {
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
 .unit-card-actions {
     display: flex;
     flex-wrap: wrap;

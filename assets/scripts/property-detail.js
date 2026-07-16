@@ -205,6 +205,17 @@ function renderUnitCard(unit, index, property) {
                         <strong>Availability:</strong> ${unitAvailabilityHTML(unit)}
                     </p>
 
+                    ${property.utilityBundle ? `
+                        <p class="small mb-3">
+                            ${property.utilityBundle.utilitiesIncluded
+                                ? `<span class="text-success">✅ <strong>All utilities included in rent</strong>${property.utilityBundle.includes && property.utilityBundle.includes.length ? ` — ${property.utilityBundle.includes.join(', ')}` : ''}</span>`
+                                : (property.utilityBundle.price
+                                    ? `💡 <strong>Utility bundle available</strong> — ${formatCurrency(property.utilityBundle.price)}/mo <span class="text-muted">(${(property.utilityBundle.includes || []).join(', ')})</span>`
+                                    : '')
+                            }
+                        </p>
+                    ` : ''}
+
                     <div class="airbnb-box mb-2">
                         <div class="airbnb-box-top">
                             <div class="airbnb-box-icon">🏡</div>
