@@ -1,13 +1,40 @@
+<?php
+require_once __DIR__ . '/lib/jsonld.php';
+require_once __DIR__ . '/lib/seo-content.php';
+
+$pageTitle = 'Furnished Rentals Pensacola FL | Mi Casa Rentals - Short & Long-Term';
+$pageDescription = 'Fully furnished apartments in Pensacola FL for short-term stays and long-term leases. Move-in ready corporate housing with WiFi. Book online or apply today!';
+$ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Furnished Rentals Pensacola FL | Mi Casa Rentals - Short & Long-Term</title>
-    <meta name="description" content="Fully furnished apartments in Pensacola FL for short-term stays and long-term leases. Move-in ready corporate housing with WiFi. Book online or apply today!">
+    <title><?php echo htmlspecialchars($pageTitle); ?></title>
+    <meta name="description" content="<?php echo htmlspecialchars($pageDescription); ?>">
     <link rel="canonical" href="https://www.micasa.rentals/">
+
+    <!-- Open Graph / Twitter (link previews in AI chats & social) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mi Casa Rentals">
+    <meta property="og:title" content="<?php echo htmlspecialchars($pageTitle); ?>">
+    <meta property="og:description" content="<?php echo htmlspecialchars($pageDescription); ?>">
+    <meta property="og:url" content="https://www.micasa.rentals/">
+    <meta property="og:image" content="<?php echo htmlspecialchars($ogImage); ?>">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?php echo htmlspecialchars($pageTitle); ?>">
+    <meta name="twitter:description" content="<?php echo htmlspecialchars($pageDescription); ?>">
+    <meta name="twitter:image" content="<?php echo htmlspecialchars($ogImage); ?>">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="assets/styles/custom.css">
+
+    <!-- Structured data (server-rendered so no-JS AI crawlers see it) -->
+    <?php
+    renderJsonLd(['@context' => 'https://schema.org', '@graph' => [jsonLdOrganization()]]);
+    renderJsonLd(jsonLdPropertyList());
+    ?>
 
     <?php include 'components/analytics.php'; ?>
 </head>
@@ -101,9 +128,10 @@
 
                 <h2 class="text-center mb-4">Property Details, Amenities & Availability</h2>
 
-                <!-- Dynamic Properties Content -->
+                <!-- Server-rendered directory for AI/search crawlers & no-JS fallback;
+                     main-page.js replaces this with the interactive cards on load. -->
                 <div id="properties-container" class="row g-4">
-                    <!-- Properties loaded dynamically -->
+                    <?php echo renderPropertyDirectorySSR(); ?>
                 </div>
 
                 <!-- Universal Amenities -->

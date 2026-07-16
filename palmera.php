@@ -1,15 +1,47 @@
+<?php
+require_once __DIR__ . '/lib/jsonld.php';
+
+$pmTitle = 'Mi Casa Palmera · Private 3BR Community · Downtown Pensacola, FL';
+$pmDescription = 'Modern private 4-home community in downtown Pensacola. Four furnished 3-bed, 2-bath homes with a resort-style shared backyard. Built 2022–2023. Minutes from Pensacola Beach.';
+$pmUrl = 'https://www.micasa.rentals/palmera.php';
+$pmProperty = getPropertyBySlugPHP('gadsden-community');
+$pmImage = absUrl($pmProperty['image'] ?? 'assets/slider/image8.jpeg');
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mi Casa Palmera · Private 3BR Community · Downtown Pensacola, FL</title>
-<meta name="description" content="Modern private 4-home community in downtown Pensacola. Four furnished 3-bed, 2-bath homes with a resort-style shared backyard. Built 2022–2023. Minutes from Pensacola Beach.">
-<link rel="canonical" href="https://www.micasa.rentals/palmera.php">
+<title><?php echo htmlspecialchars($pmTitle); ?></title>
+<meta name="description" content="<?php echo htmlspecialchars($pmDescription); ?>">
+<link rel="canonical" href="<?php echo $pmUrl; ?>">
+
+<!-- Open Graph / Twitter (link previews in AI chats & social) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mi Casa Rentals">
+<meta property="og:title" content="<?php echo htmlspecialchars($pmTitle); ?>">
+<meta property="og:description" content="<?php echo htmlspecialchars($pmDescription); ?>">
+<meta property="og:url" content="<?php echo $pmUrl; ?>">
+<meta property="og:image" content="<?php echo htmlspecialchars($pmImage); ?>">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<?php echo htmlspecialchars($pmTitle); ?>">
+<meta name="twitter:description" content="<?php echo htmlspecialchars($pmDescription); ?>">
+<meta name="twitter:image" content="<?php echo htmlspecialchars($pmImage); ?>">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles/palmera.css">
+
+<!-- Structured data: premium property + guest reviews (server-rendered) -->
+<?php
+renderJsonLd(['@context' => 'https://schema.org', '@graph' => [jsonLdOrganization()]]);
+if ($pmProperty) {
+    renderJsonLd(jsonLdProperty($pmProperty, 'palmera.php'));
+    renderJsonLd(jsonLdBreadcrumb($pmProperty, 'palmera.php'));
+}
+?>
+
 <?php include 'components/analytics.php'; ?>
 </head>
 <body>
@@ -550,7 +582,6 @@
 </script>
 
 <script><?php include 'assets/scripts/data/property-data.php'; ?></script>
-<script src="assets/scripts/data/palmera-testimonials.js"></script>
 <script src="assets/scripts/pages/palmera.js"></script>
 </div>
 </body>

@@ -1,5 +1,6 @@
 // Palmera page — availability + testimonials renderer
-// Requires: property-data.php (propertyData) and palmera-testimonials.js loaded before this script
+// Requires: property-data.php (propertyData) loaded before this script.
+// Reviews are read from propertyData (gadsden-community.reviews).
 
 // ─── AVAILABILITY ────────────────────────────────────────────────
 
@@ -136,12 +137,17 @@ function buildCard(t) {
 function renderTestimonials() {
   const grid = document.getElementById('testimonials-grid');
   const moreBtn = document.getElementById('testimonials-more-btn');
-  if (!grid) return;
+  if (!grid || typeof propertyData === 'undefined') return;
+
+  // Reviews live on the Palmera property in property-data.json (single source of truth).
+  const property = propertyData.properties.find(p => p.id === 'gadsden-community');
+  const reviews = (property && property.reviews) || [];
+  if (reviews.length === 0) return;
 
   let showing = 0;
 
   function showMore() {
-    const batch = palmeraTestimonials.slice(showing, showing + REVIEWS_PER_PAGE);
+    const batch = reviews.slice(showing, showing + REVIEWS_PER_PAGE);
     batch.forEach(t => {
       const el = document.createElement('div');
       el.innerHTML = buildCard(t).trim();
@@ -149,7 +155,7 @@ function renderTestimonials() {
     });
     showing += batch.length;
     if (moreBtn) {
-      const remaining = palmeraTestimonials.length - showing;
+      const remaining = reviews.length - showing;
       if (remaining <= 0) {
         moreBtn.style.display = 'none';
       } else {

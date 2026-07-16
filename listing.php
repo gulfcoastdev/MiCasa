@@ -1,24 +1,23 @@
 <?php
+require_once __DIR__ . '/lib/jsonld.php';
+require_once __DIR__ . '/lib/seo-content.php';
+
 // Get slug from URL parameter
 $slug = isset($_GET['slug']) ? htmlspecialchars($_GET['slug']) : '';
 $canonical_url = $slug ? "https://www.micasa.rentals/listing.php?slug=" . urlencode($slug) : "https://www.micasa.rentals/";
 
-// Load property data from JSON
-$jsonFile = __DIR__ . '/assets/data/property-data.json';
-$propertyData = json_decode(file_get_contents($jsonFile), true);
+// Load the matching property (with live Hospitable availability merged in).
+$property = $slug ? getPropertyBySlugPHP($slug) : null;
 
 // Get property-specific SEO data
 $pageTitle = 'Property Details | Mi Casa Rentals';
 $pageDescription = 'View detailed information about this furnished rental property in Pensacola, FL';
+$ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
 
-if ($slug && $propertyData) {
-    foreach ($propertyData['properties'] as $property) {
-        if ($property['slug'] === $slug) {
-            $pageTitle = $property['seoTitle'] ?? $pageTitle;
-            $pageDescription = $property['seoDescription'] ?? $pageDescription;
-            break;
-        }
-    }
+if ($property) {
+    $pageTitle = $property['seoTitle'] ?? $pageTitle;
+    $pageDescription = $property['seoDescription'] ?? $pageDescription;
+    if (!empty($property['image'])) $ogImage = absUrl($property['image']);
 }
 ?>
 <!DOCTYPE html>
@@ -29,8 +28,30 @@ if ($slug && $propertyData) {
     <title><?php echo htmlspecialchars($pageTitle); ?></title>
     <meta name="description" content="<?php echo htmlspecialchars($pageDescription); ?>">
     <link rel="canonical" href="<?php echo $canonical_url; ?>">
+
+    <!-- Open Graph / Twitter (link previews in AI chats & social) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mi Casa Rentals">
+    <meta property="og:title" content="<?php echo htmlspecialchars($pageTitle); ?>">
+    <meta property="og:description" content="<?php echo htmlspecialchars($pageDescription); ?>">
+    <meta property="og:url" content="<?php echo $canonical_url; ?>">
+    <meta property="og:image" content="<?php echo htmlspecialchars($ogImage); ?>">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?php echo htmlspecialchars($pageTitle); ?>">
+    <meta name="twitter:description" content="<?php echo htmlspecialchars($pageDescription); ?>">
+    <meta name="twitter:image" content="<?php echo htmlspecialchars($ogImage); ?>">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="assets/styles/custom.css">
+
+    <!-- Structured data (server-rendered so no-JS AI crawlers see it) -->
+    <?php
+    renderJsonLd(['@context' => 'https://schema.org', '@graph' => [jsonLdOrganization()]]);
+    if ($property) {
+        renderJsonLd(jsonLdProperty($property));
+        renderJsonLd(jsonLdBreadcrumb($property));
+    }
+    ?>
 
     <?php include 'components/analytics.php'; ?>
 </head>
@@ -38,15 +59,17 @@ if ($slug && $propertyData) {
     <?php include 'components/header.php'; ?>
 
     <main>
-        <!-- Property detail content will be loaded by JavaScript -->
+        <!-- Server-rendered content: real, factual HTML for AI/search crawlers and
+             the no-JS fallback. property-detail.js replaces this in-place with the
+             interactive version for visitors who have JavaScript. -->
         <div id="property-detail-container">
-            <!-- Loading state -->
-            <div class="d-flex justify-content-center align-items-center py-5">
-                <div class="spinner-border text-primary" role="status">
-                    <span class="visually-hidden">Loading...</span>
-                </div>
-                <span class="ms-3">Loading property details...</span>
-            </div>
+            <?php
+            if ($property) {
+                echo renderPropertyContentSSR($property);
+            } else {
+                echo '<div class="container py-5"><p>Property not found. <a href="/">Browse all rentals</a>.</p></div>';
+            }
+            ?>
         </div>
 
         <?php include 'components/cta-section.php'; ?>
