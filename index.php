@@ -46,6 +46,27 @@ $ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
     include 'components/header.php';
     ?>
 
+    <!-- Sticky Search / Filter Bar — stays visible so users can filter as they scroll -->
+    <div class="search-bar-sticky" id="search-bar">
+        <div class="container">
+            <div class="search-bar-inner">
+                <span class="search-bar-label">🔎 Find your rental</span>
+                <div class="search-bar-pills">
+                    <button class="btn filter-btn active" data-bedrooms="all">All</button>
+                    <button class="btn filter-btn" data-bedrooms="1">1 Bed</button>
+                    <button class="btn filter-btn" data-bedrooms="2">2 Bed</button>
+                    <button class="btn filter-btn" data-bedrooms="3">3 Bed</button>
+                </div>
+                <div class="search-bar-date">
+                    <label for="availability-date" class="search-bar-date-label">Move-in</label>
+                    <input type="date" id="availability-date" class="form-control form-control-sm">
+                    <button id="clear-date" class="btn btn-sm search-bar-clear">Clear</button>
+                </div>
+                <span id="filter-results" class="search-bar-results text-muted small"></span>
+            </div>
+        </div>
+    </div>
+
     <main>
         <!-- Hero Section with Carousel -->
         <section class="hero-section with-image">
@@ -96,26 +117,6 @@ $ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
         </section>
 
         <?php include 'components/cta-section.php'; ?>
-
-        <!-- Bedroom Filter Section -->
-        <section id="filter" class="py-5">
-            <div class="container">
-                <h2 class="text-center mb-2">Find Your Perfect Rental</h2>
-                <p class="text-center text-muted mb-4">Filter by number of bedrooms and your move-in date</p>
-                <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
-                    <button class="btn filter-btn active" data-bedrooms="all">All Properties</button>
-                    <button class="btn filter-btn" data-bedrooms="1">1 Bedroom</button>
-                    <button class="btn filter-btn" data-bedrooms="2">2 Bedrooms</button>
-                    <button class="btn filter-btn" data-bedrooms="3">3 Bedrooms</button>
-                </div>
-                <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mb-4">
-                    <label for="availability-date" class="text-muted small mb-0">Move-in date:</label>
-                    <input type="date" id="availability-date" class="form-control form-control-sm" style="max-width: 190px;">
-                    <button id="clear-date" class="btn btn-sm btn-outline-secondary">Clear date</button>
-                </div>
-                <div id="filter-results" class="text-center text-muted"></div>
-            </div>
-        </section>
 
         <!-- Property Details Section -->
         <section id="properties" class="py-5 bg-light">

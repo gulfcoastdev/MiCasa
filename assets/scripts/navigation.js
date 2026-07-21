@@ -1,5 +1,16 @@
 // Navigation Handler for Bootstrap navbar
 document.addEventListener('DOMContentLoaded', function() {
+    // Expose the navbar height as a CSS variable so the sticky search bar can
+    // pin itself directly beneath the navbar on every breakpoint.
+    function setNavbarHeightVar() {
+        const navbar = document.querySelector('.navbar');
+        if (navbar) {
+            document.documentElement.style.setProperty('--navbar-height', navbar.offsetHeight + 'px');
+        }
+    }
+    setNavbarHeightVar();
+    window.addEventListener('resize', setNavbarHeightVar);
+
     // Smooth scroll for navigation links with hash
     const navLinks = document.querySelectorAll('.nav-link[href*="#"]');
 
