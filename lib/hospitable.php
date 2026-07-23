@@ -65,29 +65,51 @@ function writeCache(string $key, array $data): void {
 
 // ─── HTTP ─────────────────────────────────────────────────────────────────────
 
-function hospRequest(string $path, bool $debug = false): ?array {
-    $url = HOSPITABLE_BASE_URL . $path;
-    $ch  = curl_init($url);
-    curl_setopt_array($ch, [
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_TIMEOUT        => 15,
-        CURLOPT_HTTPHEADER     => [
-            'Authorization: Bearer ' . HOSPITABLE_PAT,
-            'Accept: application/json',
-        ],
-    ]);
-    $body = curl_exec($ch);
-    $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    // curl_close() deprecated in PHP 8.5 — omitted intentionally
+// Run several Hospitable GETs concurrently.
+//
+// Takes [ key => path ], returns [ key => decoded body | null ] with the same keys.
+// Concurrent because these calls are the whole cost of a refresh: one request per
+// unit, ~2s each. Run in sequence that is ~20s on whichever page load finds the
+// map expired; run together it is as slow as the single slowest request.
+//
+// A request that fails (transport error, non-2xx, unparseable body) yields null
+// for its key. It never throws and never blocks the others.
+function hospRequestMulti(array $pathsByKey): array {
+    if (!$pathsByKey) return [];
 
-    if ($debug) {
-        echo json_encode(['url' => $url, 'http_code' => $code, 'body_preview' => substr($body ?: '', 0, 500)]);
-        exit;
+    $mh = curl_multi_init();
+    $handles = [];
+    foreach ($pathsByKey as $key => $path) {
+        $ch = curl_init(HOSPITABLE_BASE_URL . $path);
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT        => 15,
+            CURLOPT_HTTPHEADER     => [
+                'Authorization: Bearer ' . HOSPITABLE_PAT,
+                'Accept: application/json',
+            ],
+        ]);
+        curl_multi_add_handle($mh, $ch);
+        $handles[$key] = $ch;
     }
 
-    if ($body === false || $code < 200 || $code >= 300) return null;
-    $decoded = json_decode($body, true);
-    return is_array($decoded) ? $decoded : null;
+    do {
+        $status = curl_multi_exec($mh, $running);
+        // Block until something happens rather than spinning on the CPU.
+        if ($running) curl_multi_select($mh, 1.0);
+    } while ($running && $status === CURLM_OK);
+
+    $out = [];
+    foreach ($handles as $key => $ch) {
+        $body = curl_multi_getcontent($ch);
+        $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $decoded = ($body !== null && $code >= 200 && $code < 300) ? json_decode((string) $body, true) : null;
+        $out[$key] = is_array($decoded) ? $decoded : null;
+        curl_multi_remove_handle($mh, $ch);
+    }
+    curl_multi_close($mh);
+
+    return $out;
 }
 
 // ─── Calendar + availability ────────────────────────────────────────────────
@@ -110,31 +132,43 @@ function calendarCacheKey(string $id): string {
     return 'calendar_' . preg_replace('/[^a-z0-9\-]/', '', $id);
 }
 
-// Fetch a property's calendar days, served from a local cache per property.
-// Fresh within TTL -> serve. Else fetch -> verify integrity -> save atomically.
-// On failure, reuse the last good cache instead of overwriting or returning empty.
-function fetchCalendarDays(string $id, string $start, string $end): array {
-    $ttl = defined('HOSPITABLE_CALENDAR_TTL') ? HOSPITABLE_CALENDAR_TTL : 3600;
-    $cacheKey = calendarCacheKey($id);
+// Fetch calendars for several properties at once, saving each result.
+// Returns [ propertyId => days[] ], one entry per requested id.
+//
+// This always calls the API — it has no TTL of its own. Freshness is decided in
+// one place only: availability_map.json. This runs solely when that map has
+// expired, so a second TTL here would just mean a backdated map appeared to do
+// nothing (it would rebuild from calendars that considered themselves current).
+//
+// The saved calendars are therefore a failure fallback, not a TTL cache: if the
+// API is unreachable we keep serving the last good copy rather than dropping to
+// "Inquire for availability". The fallback is per property, so one failed request
+// cannot discard the other units' fresh data.
+function fetchCalendars(array $ids, string $start, string $end): array {
+    $paths = [];
+    foreach ($ids as $id) {
+        $paths[$id] = "/properties/{$id}/calendar?start_date={$start}&end_date={$end}";
+    }
+    $responses = hospRequestMulti($paths);
 
-    $fresh = readCache($cacheKey, $ttl);
-    if (validCalendarDays($fresh['days'] ?? null)) return $fresh['days'];
+    $out = [];
+    foreach ($ids as $id) {
+        $data = $responses[$id] ?? null;
+        // Response shape: { data: { listing_id, provider, start_date, end_date, days: [...] } }
+        $days = $data['data']['days'] ?? $data['data'] ?? $data['days'] ?? null;
 
-    $data = hospRequest("/properties/{$id}/calendar?start_date={$start}&end_date={$end}");
-    // Response shape: { data: { listing_id, provider, start_date, end_date, days: [...] } }
-    $days = $data['data']['days'] ?? $data['data'] ?? $data['days'] ?? null;
+        if (validCalendarDays($days)) {
+            writeCache(calendarCacheKey($id), ['start' => $start, 'end' => $end, 'days' => $days]);
+            $out[$id] = $days;
+            continue;
+        }
 
-    if (validCalendarDays($days)) {
-        writeCache($cacheKey, ['start' => $start, 'end' => $end, 'days' => $days]);
-        return $days;
+        // It may start before today; summarizeAvailability() trims past days.
+        $stale = readCache(calendarCacheKey($id), PHP_INT_MAX);
+        $out[$id] = validCalendarDays($stale['days'] ?? null) ? $stale['days'] : [];
     }
 
-    // API unreachable/invalid: keep serving the last good calendar. It may start
-    // before today; summarizeAvailability() trims past days, so that is safe.
-    $stale = readCache($cacheKey, PHP_INT_MAX);
-    if (validCalendarDays($stale['days'] ?? null)) return $stale['days'];
-
-    return [];
+    return $out;
 }
 
 // Integrity check: a real calendar is a non-empty list of day objects with dates.
@@ -205,16 +239,25 @@ function hospitableAvailabilityMap(): array {
     $units = [];
     if (is_array($store) && !empty($store['properties'])) {
         [$start, $end] = calendarRange('', '');
+
+        // Collect every linked unit first, then fetch all their calendars in one
+        // concurrent batch — one request per unit issued in sequence made this
+        // rebuild take as long as the sum of every call.
+        $hidByUnit = [];
         foreach ($store['properties'] as $prop) {
             foreach ($prop['units'] ?? [] as $unit) {
-                $hid = $unit['hospitableId'] ?? null;
-                if (!$hid) continue;
-                $summary = summarizeAvailability($hid, fetchCalendarDays($hid, $start, $end));
-                $units[$unit['id']] = [
-                    'nextAvailableDate' => $summary['nextAvailableDate'],
-                    'availableToday'    => $summary['availableToday'],
-                ];
+                if (!empty($unit['hospitableId'])) $hidByUnit[$unit['id']] = $unit['hospitableId'];
             }
+        }
+
+        $calendars = fetchCalendars(array_values(array_unique($hidByUnit)), $start, $end);
+
+        foreach ($hidByUnit as $unitId => $hid) {
+            $summary = summarizeAvailability($hid, $calendars[$hid] ?? []);
+            $units[$unitId] = [
+                'nextAvailableDate' => $summary['nextAvailableDate'],
+                'availableToday'    => $summary['availableToday'],
+            ];
         }
     }
 

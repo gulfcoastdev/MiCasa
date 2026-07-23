@@ -14,7 +14,13 @@ define('HOSPITABLE_BLOCKLIST', [
     'b6ef60e3-7a6d-4f66-95ac-e937c24bf1b7', // Pensacola Properties (combined)
 ]);
 
-// Seconds to serve locally cached calendar data before refetching from Hospitable.
-// Cache is only refreshed when older than this; keep it >= a few minutes to avoid
-// hammering the API. 3600 = refresh at most once per hour per unit.
+// How long availability data is considered current, in seconds.
+//
+// This governs exactly one file: cache/hospitable/availability_map.json. While its
+// refreshedAt stamp is within this window, pages read that file and no Hospitable
+// call is made. Once it falls outside, the next page load refetches every unit's
+// calendar and rewrites both the map and the cached calendars.
+//
+// To force an update, backdate refreshedAt in availability_map.json, delete it, or
+// run: php bin/refresh-availability.php --force
 define('HOSPITABLE_CALENDAR_TTL', 3600);

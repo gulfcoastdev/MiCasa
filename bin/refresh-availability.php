@@ -29,15 +29,26 @@ if (!is_array($store) || empty($store['properties'])) {
 [$start, $end] = calendarRange('', '');
 echo "window {$start} .. {$end}\n";
 
+// Every linked unit's calendar in one concurrent batch.
+$hidByUnit = [];
+foreach ($store['properties'] as $property) {
+    foreach ($property['units'] ?? [] as $unit) {
+        if (!empty($unit['hospitableId'])) $hidByUnit[$unit['id']] = $unit['hospitableId'];
+    }
+}
+$began = microtime(true);
+$calendars = fetchCalendars(array_values(array_unique($hidByUnit)), $start, $end);
+printf("fetched %d calendars in %.1fs\n\n", count($calendars), microtime(true) - $began);
+
 $failed = 0;
 foreach ($store['properties'] as $property) {
     foreach ($property['units'] ?? [] as $unit) {
-        $hid = $unit['hospitableId'] ?? null;
+        $hid = $hidByUnit[$unit['id']] ?? null;
         if (!$hid) {
             printf("%-18s  no hospitableId — shows \"Inquire for availability\"\n", $unit['id']);
             continue;
         }
-        $summary = summarizeAvailability($hid, fetchCalendarDays($hid, $start, $end));
+        $summary = summarizeAvailability($hid, $calendars[$hid] ?? []);
         if ($summary['totalDays'] === 0) {
             $failed++;
             printf("%-18s  FAILED (no calendar data)\n", $unit['id']);
