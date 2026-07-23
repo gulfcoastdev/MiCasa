@@ -4,6 +4,10 @@
 define('HOSPITABLE_PAT', 'YOUR_PAT_HERE');
 define('HOSPITABLE_BASE_URL', 'https://public.api.hospitable.com/v2');
 
+// Local timezone of the properties. Drives "today" for the calendar window and
+// for availability labels; without it PHP uses UTC and rolls over at 7pm local.
+define('SITE_TIMEZONE', 'America/Chicago');
+
 // Combined/parent listings that are NOT individual bookable units — excluded from address matching.
 define('HOSPITABLE_BLOCKLIST', [
     'b1bbf936-7216-4802-8956-21facaf390a5', // Mega Rebecca (combined)

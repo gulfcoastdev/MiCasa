@@ -5,6 +5,11 @@
 
 require_once __DIR__ . '/../config/hospitable.php';
 
+// All "today"/date math is in the properties' local time (Pensacola, FL). Without
+// this PHP defaults to UTC, which rolls over to tomorrow at 7pm local — making the
+// calendar window start a day late and "available today" read tomorrow's status.
+date_default_timezone_set(defined('SITE_TIMEZONE') ? SITE_TIMEZONE : 'America/Chicago');
+
 // ─── Cache helpers ────────────────────────────────────────────────────────────
 
 function hospCacheDir(): string {
@@ -75,29 +80,50 @@ function calendarRange(string $start, string $end): array {
     return [$start, $end];
 }
 
-// Fetch a property's calendar days, served from a local cache per (id,start,end).
+// Cache key for a property's calendar. Deliberately keyed on the property alone,
+// NOT on (id,start,end): the requested window is "today .. +365d", so a ranged key
+// changed every midnight. That grew the cache without bound (a fresh set of files
+// per day, forever) and — worse — made the stale fallback below useless, because
+// after a rollover the new key had no prior entry to fall back to.
+function calendarCacheKey(string $id): string {
+    return 'calendar_' . preg_replace('/[^a-z0-9\-]/', '', $id);
+}
+
+// Fetch a property's calendar days, served from a local cache per property.
 // Fresh within TTL -> serve. Else fetch -> verify integrity -> save atomically.
 // On failure, reuse the last good cache instead of overwriting or returning empty.
 function fetchCalendarDays(string $id, string $start, string $end): array {
     $ttl = defined('HOSPITABLE_CALENDAR_TTL') ? HOSPITABLE_CALENDAR_TTL : 3600;
-    $cacheKey = 'calendar_' . preg_replace('/[^a-z0-9\-]/', '', $id) . '_' . $start . '_' . $end;
+    $cacheKey = calendarCacheKey($id);
 
     $fresh = readCache($cacheKey, $ttl);
-    if (validCalendarDays($fresh)) return $fresh;
+    if (validCalendarDays($fresh['days'] ?? null)) return $fresh['days'];
 
     $data = hospRequest("/properties/{$id}/calendar?start_date={$start}&end_date={$end}");
     // Response shape: { data: { listing_id, provider, start_date, end_date, days: [...] } }
     $days = $data['data']['days'] ?? $data['data'] ?? $data['days'] ?? null;
 
     if (validCalendarDays($days)) {
-        writeCache($cacheKey, $days);
+        writeCache($cacheKey, ['fetchedAt' => date('c'), 'start' => $start, 'end' => $end, 'days' => $days]);
         return $days;
     }
 
+    // API unreachable/invalid: keep serving the last good calendar. It may start
+    // before today; summarizeAvailability() trims past days, so that is safe.
     $stale = readCache($cacheKey, PHP_INT_MAX);
-    if (validCalendarDays($stale)) return $stale;
+    if (validCalendarDays($stale['days'] ?? null)) return $stale['days'];
 
     return [];
+}
+
+// Remove cache files written by the old per-(id,start,end) key scheme. Those
+// accumulated one full set per day and are never read again.
+function pruneLegacyCalendarCache(): int {
+    $removed = 0;
+    foreach (glob(hospCacheDir() . '/calendar_*_*_*.json') ?: [] as $file) {
+        if (@unlink($file)) $removed++;
+    }
+    return $removed;
 }
 
 // Integrity check: a real calendar is a non-empty list of day objects with dates.
@@ -108,7 +134,14 @@ function validCalendarDays($days): bool {
 }
 
 // Derive a compact availability summary from raw calendar days.
-function summarizeAvailability(string $hid, array $days): array {
+// nextAvailableDate is simply the first day Hospitable flags as available.
+// $today is injectable so the date logic can be tested without freezing the clock.
+function summarizeAvailability(string $hid, array $days, ?string $today = null): array {
+    // Cached calendars can start before today (stale fallback, or a fetch that
+    // straddled midnight). Anything in the past is not availability.
+    $today = $today ?? date('Y-m-d');
+    $days = array_values(array_filter($days, fn($d) => ($d['date'] ?? '') >= $today));
+
     $nextAvailable = null;
     $availableCount = 0;
     $compact = [];
@@ -127,9 +160,14 @@ function summarizeAvailability(string $hid, array $days): array {
         ];
     }
 
+    // Must be today specifically, not just the first day left after trimming — a
+    // calendar can start tomorrow, and then $days[0] describes tomorrow.
+    $availableToday = ($days[0]['date'] ?? null) === $today
+        && (bool) ($days[0]['status']['available'] ?? false);
+
     return [
         'hospitableId'      => $hid,
-        'availableToday'    => (bool) ($days[0]['status']['available'] ?? false),
+        'availableToday'    => $availableToday,
         'nextAvailableDate' => $nextAvailable,
         'availableDays'     => $availableCount,
         'totalDays'         => count($days),
