@@ -525,7 +525,10 @@ footer a:hover {
 }
 
 .search-bar-date input[type="date"] {
-    max-width: 160px;
+    max-width: 170px;
+    /* 16px min prevents iOS Safari from auto-zooming (and leaving the page
+       shifted with phantom top/left whitespace) when the field is focused. */
+    font-size: 16px;
 }
 
 .search-bar-clear {
@@ -566,7 +569,23 @@ footer a:hover {
     /* Hide the "Find your rental" heading on phones — the pills make it clear
        and this frees horizontal space for the filters. */
     .search-bar-label { display: none; }
-    .search-bar-date input[type="date"] { max-width: 140px; }
+    /* Keep font-size at 16px here too (inherited) so iOS never zooms; only
+       trim the width a little to fit narrow screens. */
+    .search-bar-date input[type="date"] { max-width: 160px; }
+}
+
+/* Shown when no unit is ready by the requested move-in date — introduces the
+   soonest-available fallback list instead of a dead-end "No matches". */
+.fallback-note {
+    background: #FBF3EC;
+    border: 1px solid var(--secondary-color);
+    border-left-width: 4px;
+    border-radius: 12px;
+    padding: 0.9rem 1.1rem;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    line-height: 1.45;
+    margin-bottom: 0.5rem;
 }
 
 /* ── Map ─────────────────────────────────────────────────────────── */

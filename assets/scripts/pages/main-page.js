@@ -243,6 +243,30 @@ function filterProperties(bedroomCount, targetDate) {
     );
 }
 
+// Soonest known availability date among a property's bedroom-matching units.
+// Used to sort the graceful "nothing ready by your date" fallback (below).
+function soonestUnitDate(property, bedroomCount) {
+    const dates = property.units
+        .filter(u => bedroomCount === 'all' || u.bedrooms === parseInt(bedroomCount))
+        .map(u => u.availableDate)
+        .filter(Boolean)
+        .sort();
+    return dates[0] || '9999-12-31';
+}
+
+// Smooth-scroll the results into view, offset by the sticky navbar + search bar
+// so the section heading isn't hidden beneath them. Without this offset the
+// scroll lands under the pinned bars (the "weird offset" seen on mobile).
+function scrollResultsIntoView() {
+    const section = document.getElementById('properties');
+    if (!section) return;
+    const navbar = document.querySelector('.navbar');
+    const searchBar = document.getElementById('search-bar');
+    const offset = (navbar ? navbar.offsetHeight : 0) + (searchBar ? searchBar.offsetHeight : 0) + 8;
+    const top = section.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+}
+
 function renderFilteredProperties(bedroomCount, targetDate) {
     const propertiesContainer = document.getElementById('properties-container');
     const filterResultsInfo = document.getElementById('filter-results');
@@ -251,11 +275,7 @@ function renderFilteredProperties(bedroomCount, targetDate) {
 
     const filteredProperties = filterProperties(bedroomCount, targetDate);
 
-    if (filteredProperties.length === 0) {
-        const dateNote = targetDate ? ` available near ${formatAvailabilityDate(targetDate)}` : '';
-        propertiesContainer.innerHTML = `<div class="col-12"><p class="text-center text-muted py-5">No rentals${dateNote} match your search. Try a different date or contact us — new openings come up often.</p></div>`;
-        if (filterResultsInfo) filterResultsInfo.textContent = 'No matches';
-    } else {
+    if (filteredProperties.length > 0) {
         propertiesContainer.innerHTML = filteredProperties.map(property => renderProperty(property, targetDate, bedroomCount)).join('');
 
         if (filterResultsInfo) {
@@ -275,12 +295,35 @@ function renderFilteredProperties(bedroomCount, targetDate) {
             }
             filterResultsInfo.textContent = msg;
         }
+        scrollResultsIntoView();
+        return;
     }
 
-    const propertyDetailsSection = document.getElementById('properties');
-    if (propertyDetailsSection) {
-        propertyDetailsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Nothing is ready by / close to the requested date. Rather than a dead-end
+    // "No matches", fall back to the bedroom-filtered list (date window relaxed),
+    // soonest-available first, with a banner explaining what we showed.
+    const fallback = filterProperties(bedroomCount, '')
+        .slice()
+        .sort((a, b) => soonestUnitDate(a, bedroomCount).localeCompare(soonestUnitDate(b, bedroomCount)));
+
+    if (fallback.length === 0) {
+        propertiesContainer.innerHTML = `<div class="col-12"><p class="text-center text-muted py-5">No rentals match your search right now. Contact us — new openings come up often.</p></div>`;
+        if (filterResultsInfo) filterResultsInfo.textContent = 'No matches';
+        return;
     }
+
+    const soonest = fallback.reduce((min, p) => {
+        const d = soonestUnitDate(p, bedroomCount);
+        return d < min ? d : min;
+    }, '9999-12-31');
+    const dateLabel = targetDate ? formatAvailabilityDate(targetDate) : 'your date';
+    const soonestNote = (soonest && soonest !== '9999-12-31')
+        ? ` The soonest opening is <strong>${formatAvailabilityDate(soonest)}</strong>.` : '';
+
+    const banner = `<div class="col-12"><div class="fallback-note">Nothing is ready right at <strong>${dateLabel}</strong>.${soonestNote} Here are the soonest-available options — contact us to be notified as new dates open up.</div></div>`;
+    propertiesContainer.innerHTML = banner + fallback.map(property => renderProperty(property, '', bedroomCount)).join('');
+    if (filterResultsInfo) filterResultsInfo.textContent = `Nothing ready by ${dateLabel} — showing soonest available`;
+    scrollResultsIntoView();
 }
 
 // Initialize main page when DOM is loaded
