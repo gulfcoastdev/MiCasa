@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/lib/jsonld.php';
 require_once __DIR__ . '/lib/seo-content.php';
+require_once __DIR__ . '/lib/assets.php';
 
 $pageTitle = 'Furnished Rentals Pensacola FL | Mi Casa Rentals - Short & Long-Term';
 $pageDescription = 'Fully furnished apartments in Pensacola FL for short-term stays and long-term leases. Move-in ready corporate housing with WiFi. Book online or apply today!';
@@ -28,7 +29,7 @@ $ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
     <meta name="twitter:image" content="<?php echo htmlspecialchars($ogImage); ?>">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="assets/styles/custom.css">
+    <link rel="stylesheet" href="<?php echo assetv('assets/styles/custom.css'); ?>">
 
     <!-- Structured data (server-rendered so no-JS AI crawlers see it) -->
     <?php
@@ -160,15 +161,15 @@ $ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
     <?php include 'components/footer.php'; ?>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/scripts/navigation.js"></script>
-    <script src="assets/scripts/hero-slider.js"></script>
-    <script src="assets/scripts/logo-loader.js"></script>
-    <script src="assets/scripts/video-modal.js"></script>
-    <script src="assets/scripts/testimonials.js"></script>
+    <script src="<?php echo assetv('assets/scripts/navigation.js'); ?>"></script>
+    <script src="<?php echo assetv('assets/scripts/hero-slider.js'); ?>"></script>
+    <script src="<?php echo assetv('assets/scripts/logo-loader.js'); ?>"></script>
+    <script src="<?php echo assetv('assets/scripts/video-modal.js'); ?>"></script>
+    <script src="<?php echo assetv('assets/scripts/testimonials.js'); ?>"></script>
     <script>
 <?php include 'assets/scripts/data/property-data.php'; ?>
 </script>
-    <script src="assets/scripts/utils/formatters.js"></script>
-    <script src="assets/scripts/pages/main-page.js"></script>
+    <script src="<?php echo assetv('assets/scripts/utils/formatters.js'); ?>"></script>
+    <script src="<?php echo assetv('assets/scripts/pages/main-page.js'); ?>"></script>
 </body>
 </html>

@@ -17,7 +17,10 @@
 
   // Unified conversion tracking function
   // Usage: trackConversion(conversionTags.bookNow, url)
-  function trackConversion(tag, url) {
+  //        trackConversion(conversionTags.bookNow, url, 'airbnb_click', {unit_name: '...'})
+  // The optional 3rd/4th args fire a named GA4 event (to G-1JPY4MQ7H9) alongside
+  // the Google Ads conversion, so clicks can be reported separately in GA4.
+  function trackConversion(tag, url, eventName, eventParams) {
     // Debug mode - set to false for production
     var DEBUG_CONVERSIONS = true;
 
@@ -25,8 +28,15 @@
       console.log('%c[Conversion Tracking]', 'color: #4CAF50; font-weight: bold;', {
         tag: tag,
         url: url,
-        tagName: Object.keys(conversionTags).find(key => conversionTags[key] === tag) || 'unknown'
+        tagName: Object.keys(conversionTags).find(key => conversionTags[key] === tag) || 'unknown',
+        event: eventName || null,
+        params: eventParams || null
       });
+    }
+
+    // Fire a distinct GA4 event (separate from the Ads conversion) when named.
+    if (eventName) {
+      gtag('event', eventName, Object.assign({ send_to: 'G-1JPY4MQ7H9' }, eventParams || {}));
     }
 
     var navigated = false;

@@ -27,10 +27,10 @@ function renderProperty(property, targetDate, bedroomCount) {
             : '';
 
         const airbnbBtn = unit.airbnb
-            ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${unit.airbnb}')" class="unit-btn unit-btn-airbnb"><span class="unit-btn-main">View on Airbnb</span><span class="unit-btn-sub">Under 6 months</span></a>`
+            ? `<a href="#" onclick="return ${bookingClick(unit.airbnb, 'airbnb_click', 'airbnb', unit, property)}" class="unit-btn unit-btn-airbnb"><span class="unit-btn-main">View on Airbnb</span><span class="unit-btn-sub">Under 6 months</span></a>`
             : '';
         const applyBtn = unit.bookingUrl
-            ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${unit.bookingUrl}')" class="unit-btn unit-btn-apply"><span class="unit-btn-main">Apply now</span><span class="unit-btn-sub">6 months or longer</span></a>`
+            ? `<a href="#" onclick="return ${bookingClick(unit.bookingUrl, 'apply_click', 'direct_apply', unit, property)}" class="unit-btn unit-btn-apply"><span class="unit-btn-main">Apply now</span><span class="unit-btn-sub">6 months or longer</span></a>`
             : '';
 
         // Highlight ("matches your search") when a search is active and this unit

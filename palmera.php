@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/lib/jsonld.php';
+require_once __DIR__ . '/lib/assets.php';
 
 $pmTitle = 'Mi Casa Palmera · Private 3BR Community · Downtown Pensacola, FL';
 $pmDescription = 'Modern private 4-home community in downtown Pensacola. Four furnished 3-bed, 2-bath homes with a resort-style shared backyard. Built 2022–2023. Minutes from Pensacola Beach.';
@@ -31,7 +32,7 @@ $pmImage = absUrl($pmProperty['image'] ?? 'assets/slider/image8.jpeg');
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles/palmera.css">
+<link rel="stylesheet" href="<?php echo assetv('assets/styles/palmera.css'); ?>">
 
 <!-- Structured data: premium property + guest reviews (server-rendered) -->
 <?php
@@ -584,7 +585,7 @@ if ($pmProperty) {
 </script>
 
 <script><?php include 'assets/scripts/data/property-data.php'; ?></script>
-<script src="assets/scripts/pages/palmera.js"></script>
+<script src="<?php echo assetv('assets/scripts/pages/palmera.js'); ?>"></script>
 </div>
 </body>
 </html>

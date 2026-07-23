@@ -225,7 +225,7 @@ function renderUnitCard(unit, index, property) {
                             </div>
                         </div>
                         ${unit.airbnb
-                            ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${unit.airbnb}')" class="btn-airbnb">View on Airbnb <span>↗</span></a>`
+                            ? `<a href="#" onclick="return ${bookingClick(unit.airbnb, 'airbnb_click', 'airbnb', unit, property)}" class="btn-airbnb">View on Airbnb <span>↗</span></a>`
                             : `<span class="btn-airbnb disabled" aria-disabled="true">View on Airbnb <span>↗</span></span>`
                         }
                     </div>
@@ -244,7 +244,7 @@ function renderUnitCard(unit, index, property) {
                                     <span>Contact us for availability, pricing &amp; lease info or Apply Now.</span>
                                 </div>
                             </div>
-                            <a href="#" onclick="return trackConversion(conversionTags.bookNow, '${unit.bookingUrl || property.bookingUrl}')" class="btn-longterm">Apply Now</a>
+                            <a href="#" onclick="return ${bookingClick(unit.bookingUrl || property.bookingUrl, 'apply_click', 'direct_apply', unit, property)}" class="btn-longterm">Apply Now</a>
                         </div>
                     ` : ''}
                 </div>

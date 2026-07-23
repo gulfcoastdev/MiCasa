@@ -1,5 +1,28 @@
 // Utility Functions for Formatting Data
 
+// Build the onclick expression for a booking button. Fires the Google Ads
+// conversion (via trackConversion) AND a named GA4 event so Airbnb vs Apply Now
+// clicks can be reported separately in GA4, tagged with the unit/property/price.
+// `platform` is 'airbnb' or 'direct_apply'; `eventName` is the GA4 event name.
+function bookingClick(url, eventName, platform, unit, property) {
+    const params = {
+        unit_id: unit.id,
+        unit_name: unit.name,
+        property_name: property.name,
+        price: unit.rent,
+        booking_platform: platform
+    };
+    // Serialize as a single-quoted JS object literal so it's safe inside an
+    // onclick="..." attribute (double quotes would collide with JSON's).
+    const literal = '{' + Object.keys(params).map(function (k) {
+        const v = params[k];
+        return k + ':' + (typeof v === 'number'
+            ? v
+            : "'" + String(v == null ? '' : v).replace(/'/g, "\\'") + "'");
+    }).join(', ') + '}';
+    return "trackConversion(conversionTags.bookNow, '" + url + "', '" + eventName + "', " + literal + ")";
+}
+
 function formatCurrency(amount) {
     return new Intl.NumberFormat('en-US', {
         style: 'currency',
