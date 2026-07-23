@@ -115,18 +115,6 @@ check(
     'calendar_36c49551-aefc-4b47-88de-3c70d65dceda'
 );
 
-// The legacy-cache pruner must not match the current per-property filenames.
-check(
-    'pruner glob does not match current cache files',
-    fnmatch('calendar_*_*_*.json', 'calendar_36c49551-aefc-4b47-88de-3c70d65dceda.json'),
-    false
-);
-check(
-    'pruner glob matches old per-day cache files',
-    fnmatch('calendar_*_*_*.json', 'calendar_36c49551-aefc-4b47-88de-3c70d65dceda_2026-07-22_2027-07-22.json'),
-    true
-);
-
 // ─── calendar window ─────────────────────────────────────────────────────────
 
 [$start, $end] = calendarRange('', '');
@@ -137,6 +125,53 @@ check('site runs in the properties\' timezone', date_default_timezone_get(), 'Am
 [$start, $end] = calendarRange('garbage', '2027-01-01');
 check('invalid start falls back to today', $start, date('Y-m-d'));
 check('valid end is preserved', $end, '2027-01-01');
+
+// ─── cache freshness comes from refreshedAt, not filemtime ───────────────────
+
+// Namespaced key so these never touch a real cached calendar.
+$key  = '__test_cache_' . getmypid();
+$path = cacheFilePath($key);
+
+writeCache($key, ['units' => ['x' => 1]]);
+$written = json_decode(file_get_contents($path), true);
+
+check('writeCache stamps refreshedAt', isset($written['refreshedAt']), true);
+check('writeCache preserves the payload', $written['units'], ['x' => 1]);
+check('a just-written entry reads back as fresh', readCache($key, 3600)['units'] ?? null, ['x' => 1]);
+
+// The point of the change: the stamp inside the file decides, so backdating it
+// expires the entry even though the file was modified a moment ago.
+file_put_contents($path, json_encode([
+    'refreshedAt' => date('c', time() - 7200),
+    'units'       => ['x' => 1],
+]));
+check('backdated refreshedAt expires the entry', readCache($key, 3600), null);
+check('...even though filemtime is now', time() - filemtime($path) < 5, true);
+check('a long enough TTL still serves it', readCache($key, PHP_INT_MAX)['units'] ?? null, ['x' => 1]);
+
+// Regression: filemtime-based expiry meant editing a file by hand (or a deploy
+// touching it) silently granted the stale data another full TTL.
+file_put_contents($path, json_encode([
+    'refreshedAt' => date('c', time() - 7200),
+    'units'       => ['edited' => true],
+]));
+touch($path);
+check('touching a file does not refresh its data', readCache($key, 3600), null);
+
+// An entry with no stamp cannot be shown to be current, so it is refetched
+// rather than trusted. File dates are never consulted, at any TTL.
+file_put_contents($path, json_encode(['units' => ['unstamped' => true]]));
+check('unstamped entry is treated as expired', readCache($key, 3600), null);
+check('unstamped entry is expired even at max TTL', readCache($key, PHP_INT_MAX), null);
+check('unparseable stamp is treated as expired', cacheAge(['refreshedAt' => 'not a date']), null);
+
+// Corrupt JSON must not be served as if it were data.
+file_put_contents($path, '{ not json');
+check('corrupt cache file reads as null', readCache($key, 3600), null);
+
+check('missing cache entry reads as null', readCache('__test_absent_' . getmypid(), 3600), null);
+
+@unlink($path);
 
 // ─── report ──────────────────────────────────────────────────────────────────
 

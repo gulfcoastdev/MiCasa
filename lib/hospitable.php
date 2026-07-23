@@ -22,20 +22,41 @@ function cacheFilePath(string $key): string {
     return hospCacheDir() . '/' . $key . '.json';
 }
 
+// Age of a cache entry in seconds, from the refreshedAt stamp written into the
+// file itself. Every cache file carries its own timestamp, so the file is the
+// source of truth about how current its data is: open it and you can see exactly
+// when it was refreshed, and backdating that stamp forces a refetch.
+//
+// File dates are deliberately not consulted. Touching a file for any reason
+// (editing it by hand, a deploy, an rsync) would silently grant its data another
+// full TTL while the timestamp inside still claimed otherwise.
+//
+// Returns null when there is no usable stamp — such an entry cannot be shown to
+// be current, so it is treated as expired and refetched.
+function cacheAge(array $data): ?int {
+    $stamped = isset($data['refreshedAt']) ? strtotime((string) $data['refreshedAt']) : false;
+    return $stamped === false ? null : time() - $stamped;
+}
+
 function readCache(string $key, int $ttl): ?array {
     $file = cacheFilePath($key);
     if (!file_exists($file)) return null;
-    if (time() - filemtime($file) > $ttl) return null;
     $data = json_decode(file_get_contents($file), true);
-    return is_array($data) ? $data : null;
+    if (!is_array($data)) return null;
+    $age = cacheAge($data);
+    if ($age === null || $age > $ttl) return null;
+    return $data;
 }
 
+// Writes $data stamped with refreshedAt. Callers pass only their payload; the
+// stamp is applied here so no cache file can be written without one.
 function writeCache(string $key, array $data): void {
     $file = cacheFilePath($key);
+    $data = ['refreshedAt' => date('c')] + $data;
     // Atomic write: encode to a temp file then rename, so a concurrent reader
     // never sees a partially written (corrupt) cache file.
     $tmp = $file . '.tmp.' . getmypid();
-    if (file_put_contents($tmp, json_encode($data)) !== false) {
+    if (file_put_contents($tmp, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) !== false) {
         rename($tmp, $file);
     } else {
         @unlink($tmp);
@@ -104,7 +125,7 @@ function fetchCalendarDays(string $id, string $start, string $end): array {
     $days = $data['data']['days'] ?? $data['data'] ?? $data['days'] ?? null;
 
     if (validCalendarDays($days)) {
-        writeCache($cacheKey, ['fetchedAt' => date('c'), 'start' => $start, 'end' => $end, 'days' => $days]);
+        writeCache($cacheKey, ['start' => $start, 'end' => $end, 'days' => $days]);
         return $days;
     }
 
@@ -114,16 +135,6 @@ function fetchCalendarDays(string $id, string $start, string $end): array {
     if (validCalendarDays($stale['days'] ?? null)) return $stale['days'];
 
     return [];
-}
-
-// Remove cache files written by the old per-(id,start,end) key scheme. Those
-// accumulated one full set per day and are never read again.
-function pruneLegacyCalendarCache(): int {
-    $removed = 0;
-    foreach (glob(hospCacheDir() . '/calendar_*_*_*.json') ?: [] as $file) {
-        if (@unlink($file)) $removed++;
-    }
-    return $removed;
 }
 
 // Integrity check: a real calendar is a non-empty list of day objects with dates.
@@ -208,7 +219,7 @@ function hospitableAvailabilityMap(): array {
     }
 
     if (!empty($units)) {
-        writeCache($cacheKey, ['refreshedAt' => date('c'), 'units' => $units]);
+        writeCache($cacheKey, ['units' => $units]);
         return $units;
     }
 

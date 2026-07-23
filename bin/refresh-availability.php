@@ -13,9 +13,6 @@ require_once __DIR__ . '/../lib/hospitable.php';
 
 $force = in_array('--force', $argv, true);
 
-$pruned = pruneLegacyCalendarCache();
-if ($pruned) echo "pruned {$pruned} stale per-day cache file(s)\n";
-
 if ($force) {
     // Expire both the per-unit calendars and the derived map so everything refetches.
     foreach (glob(hospCacheDir() . '/*.json') ?: [] as $f) @unlink($f);
