@@ -10,9 +10,19 @@ const SITE_BASE_URL = 'https://www.micasa.rentals';
 // Print one or more JSON-LD objects as a <script type="application/ld+json">.
 function renderJsonLd($data): void {
     if (empty($data)) return;
-    echo '<script type="application/ld+json">'
-        . json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)
-        . "</script>\n";
+
+    // serialize_precision = -1 makes json_encode print each float in its shortest
+    // round-trip form: 4.9 stays "4.9" instead of the full binary expansion
+    // (4.9000000000000003552…) some hosts emit with a high serialize_precision,
+    // and geo coordinates keep their real precision. Each value's own precision is
+    // set where it's built (the rating is rounded to 1 decimal in jsonLdReviewBlock);
+    // this only controls how those values are serialized.
+    $prev = ini_get('serialize_precision');
+    ini_set('serialize_precision', '-1');
+    $json = json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+    ini_set('serialize_precision', $prev);
+
+    echo '<script type="application/ld+json">' . $json . "</script>\n";
 }
 
 // Absolute URL for a site-relative path (or pass through an already-absolute URL).
@@ -165,7 +175,12 @@ function jsonLdProperty(array $property, ?string $urlOverride = null, array $rev
 
     $complex = [
         '@context'    => 'https://schema.org',
-        '@type'       => 'ApartmentComplex',
+        // Multi-typed: ApartmentComplex keeps the accommodation modelling
+        // (containsPlace, numberOfAccommodationUnits), while LocalBusiness is a
+        // type Google DOES support for review snippets. aggregateRating/review on
+        // an ApartmentComplex alone threw "Invalid object type for field" in Search
+        // Console; validated as a LocalBusiness the field is recognized.
+        '@type'       => ['ApartmentComplex', 'LocalBusiness'],
         '@id'         => $propertyUrl . '#complex',
         'url'         => $propertyUrl,
         'name'        => $property['name'],
