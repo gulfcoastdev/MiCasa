@@ -149,7 +149,7 @@
       "description": "Gated Furnished 4-Unit Community",
       "fullDescription": "This exclusive gated four-unit community, built in 2022–2023, features spacious fully furnished three-bedroom, two-bath apartments designed for comfortable short- and mid-term stays. Located just minutes from downtown Pensacola, Oar House Marina, local restaurants, and less than 20 minutes from Pensacola Beach, the community offers a convenient location for both work and leisure. Each apartment includes high ceilings, abundant natural light, modern furnishings, smart TVs, a fully equipped kitchen with stainless steel appliances, and a Keurig coffee maker. Residents enjoy a fully fenced shared backyard with two grills, a gazebo, pergola, fire pit, volleyball net, cornhole, and outdoor dining areas surrounded by mature palm trees. The outdoor space is designed to accommodate multiple groups while maintaining a comfortable, relaxed atmosphere. Secure rear parking accommodates up to three vehicles per unit, with garage parking available for select apartments. The location provides quick access to NAS Pensacola, downtown employers, hospitals, and major roads, making it well suited for military personnel, travel nurses, remote workers, families, and professionals. Advertised rent does not include utilities. A utility bundle is available for $400 per month and includes power, water, trash, sanitation, and internet.",
       "squareFootage": 1600,
-      "image": "assets/slider/image8.jpeg",
+      "image": "assets/images/palmera/ddf9e77d-57ea-45ff-bdac-2c9d552c3456.jpg",
       "heroVideo": null,
       "propertyVideoTour": "https://www.youtube.com/watch?v=CV8CIkuKBWA",
       "listingUrl": null,
@@ -194,14 +194,15 @@
           "status": "available",
           "featured": true,
           "images": [
-            "assets/slider/image2.jpeg",
-            "assets/slider/image17.jpeg",
-            "assets/slider/image18.jpeg"
+            "assets/images/palmera/ddf9e77d-57ea-45ff-bdac-2c9d552c3456.jpg",
+            "assets/images/palmera/6cb4acd1-fbd8-4b8c-bd00-e37ff61c5b10.jpeg",
+            "assets/images/palmera/aa6eb02c-5982-4509-bf52-1ec809ef1763.jpeg"
           ],
           "videoTour": null,
           "airbnb": "https://airbnb.com/h/pcola10",
           "hospitableId": "dadd794d-752d-4c32-b848-86e348089744",
-          "bookingUrl": "https://www.zillow.com/homedetails/1812-W-Gadsden-St-Pensacola-FL-32501/2060531734_zpid/"        },
+          "bookingUrl": "https://www.zillow.com/homedetails/1812-W-Gadsden-St-Pensacola-FL-32501/2060531734_zpid/"
+        },
         {
           "id": "gadsden-1812",
           "name": "1812 W Gadsden",
@@ -213,9 +214,9 @@
           "status": "available",
           "featured": false,
           "images": [
-            "assets/slider/image10.jpeg",
-            "assets/slider/image20.jpeg",
-            "assets/slider/image21.jpeg"
+            "assets/images/palmera/ce5e0e96-97d4-47db-802a-38f127284bf4.jpeg",
+            "assets/images/palmera/ac46ac0a-0d2b-453a-ad15-29e1849c0f92.jpeg",
+            "assets/images/palmera/82415871-3e28-4483-8298-7ec97a249531.jpeg"
           ],
           "videoTour": null,
           "airbnb": "https://airbnb.com/h/pcola12",
@@ -233,9 +234,9 @@
           "status": "available",
           "featured": false,
           "images": [
-            "assets/slider/image6.jpeg",
-            "assets/slider/image19.jpeg",
-            "assets/slider/image22.jpeg"
+            "assets/images/palmera/76d5d81d-30a6-498f-abf0-f6e573eb9f45.jpeg",
+            "assets/images/palmera/d467f0be-494a-48c2-8a0e-90d30b2f4a08.jpeg",
+            "assets/images/palmera/4ec7367d-8a47-48bd-82cb-3f90d466acf9.jpg"
           ],
           "videoTour": null,
           "airbnb": "https://airbnb.com/h/pcola6",
@@ -253,14 +254,184 @@
           "status": "available",
           "featured": false,
           "images": [
-            "assets/slider/image8.jpeg",
-            "assets/slider/image23.jpeg",
-            "assets/slider/image24.jpeg"
+            "assets/images/palmera/59268467-0189-4649-9578-d2548bc21fc8.jpeg",
+            "assets/images/palmera/8be17d43-95cc-4e17-a976-f2461e6d7a33.jpeg",
+            "assets/images/palmera/f31678a2-b9f9-4525-9b53-f17215b65f09.jpeg"
           ],
           "videoTour": null,
           "airbnb": "https://airbnb.com/h/pcola8",
           "hospitableId": "e1042daf-bbc4-49bb-aacb-b50c754b93f1",
           "bookingUrl": "https://www.zillow.com/homedetails/1818-W-Gadsden-St-Pensacola-FL-32501/447132368_zpid/?utm_campaign=zillowwebmessage&utm_medium=referral&utm_source=txtshare"
+        }
+      ],
+      "reviews": [
+        {
+          "name": "Edith",
+          "rating": 5,
+          "date": "July 2025",
+          "stayType": "Group trip",
+          "meta": null,
+          "text": "It was a pleasure staying at the house — every thing was clean. The house had beach chairs and umbrella and a nice bag with beach towels. The beach is really only 20 minutes away, was not bad at all. Outside the house had a lot of activities to do with teenagers. Rhonda was always there to help and answer our texts and phone calls. Great place to rent, I definitely will be back soon."
+        },
+        {
+          "name": "Luis",
+          "rating": 4,
+          "date": "June 2025",
+          "stayType": "Stayed with kids",
+          "meta": "Cypress, Texas",
+          "text": "We went to Pensacola for my daughter's dance competition — the house was perfect for my family of 5. Beds were plenty big, plenty of towels and the house was very clean, no issues. The kitchen had enough for us to cook breakfast and I even grilled outside one evening. The grill and backyard are very nice and relaxing. Overall, satisfied — no complaints from us on this nice new(er) home. Thank you for having us!!"
+        },
+        {
+          "name": "Shelby",
+          "rating": 5,
+          "date": "June 2025",
+          "stayType": "Group trip",
+          "meta": "2 years on Airbnb",
+          "text": "Great place to stay! The host was very helpful and super welcoming to me and my friends. My friends and I had a blast and we are thankful to Rhonda for allowing us to stay in her home."
+        },
+        {
+          "name": "Aimee",
+          "rating": 5,
+          "date": "July 2025",
+          "stayType": "Stayed with kids",
+          "meta": "3 years on Airbnb",
+          "text": "Host was great, very friendly and kind! Place was clean and had everything provided that we needed. Great communication and overall great experience :)"
+        },
+        {
+          "name": "Paul",
+          "rating": 5,
+          "date": "August 2025",
+          "stayType": "Stayed about a week",
+          "meta": "3 years on Airbnb",
+          "text": "Awesome weeklong stay with plenty of supplies for accommodation — excellent host!"
+        },
+        {
+          "name": "Tonya",
+          "rating": 5,
+          "date": "June 2025",
+          "stayType": "Stayed with kids",
+          "meta": "Brookhaven, Mississippi",
+          "text": "My stay was wonderful — very comfortable and everything was in close range."
+        },
+        {
+          "name": "Christopher",
+          "rating": 4,
+          "date": "July 2025",
+          "stayType": "Group trip",
+          "meta": "Petal, Mississippi",
+          "text": "Great place to stay in just the right location!"
+        },
+        {
+          "name": "Lacie",
+          "rating": 5,
+          "date": "July 2025",
+          "stayType": "Stayed with kids",
+          "meta": "3 years on Airbnb",
+          "text": "Really cute place and great location!"
+        },
+        {
+          "name": "Chimetria",
+          "rating": 4,
+          "date": "June 2025",
+          "stayType": "Stayed a few nights",
+          "meta": "Denver, Colorado",
+          "text": "Home is just enough for a quick trip to the area or for a few nights between your destination. Entry was easy, outside was nice and clean. Parking was a bit confusing at first but we got the hang of it."
+        },
+        {
+          "name": "Kristi",
+          "rating": 5,
+          "date": "May 2025",
+          "stayType": "Stayed a few nights",
+          "meta": "Sylacauga, Alabama",
+          "text": "This place was exactly like the pictures. Host was very responsive. The house was clean and easy to get in. Great kitchen and supplies. I loved having a new sponge! Checkout was a breeze."
+        },
+        {
+          "name": "Stephanie",
+          "rating": 5,
+          "date": "May 2025",
+          "stayType": "Stayed with kids",
+          "meta": "Atlanta, Georgia",
+          "text": "Nice clean home. Clear instructions to get in. Several K cups for us to use the Keurig machine to get our coffee in the morning. Was a short drive to Walmart and Publix to get supplies."
+        },
+        {
+          "name": "Brooke",
+          "rating": 5,
+          "date": "July 2024",
+          "stayType": "Group trip",
+          "meta": "Calhoun, Georgia",
+          "text": "A very beautiful place to stay and very clean! Not far from the beach! We also enjoyed the volleyball net in the backyard. Janusz was very friendly and quick to respond to any questions I had. Will definitely be coming back to stay again!"
+        },
+        {
+          "name": "Jilda",
+          "rating": 5,
+          "date": "July 2024",
+          "stayType": "Stayed with kids",
+          "meta": "2 years on Airbnb",
+          "text": "Everything was good, I enjoyed staying. I will come back soon or later — I love this place, everything is nearby. The host answered all my questions and was very helpful. Thanks very much!!!"
+        },
+        {
+          "name": "Kirsty",
+          "rating": 5,
+          "date": "July 2024",
+          "stayType": "Stayed a few nights",
+          "meta": "8 years on Airbnb",
+          "text": "It was a lovely stay. I was apprehensive about the neighbourhood, but all was okay. Short 20-minute drive to Pensacola Beach."
+        },
+        {
+          "name": "Elizabeth",
+          "rating": 5,
+          "date": "June 2024",
+          "stayType": "Stayed a few nights",
+          "meta": "Bethesda, Maryland",
+          "text": "Spotless place that is a close drive to everything you want to do in Pensacola. Very friendly hosts with great communication."
+        },
+        {
+          "name": "Jaime",
+          "rating": 5,
+          "date": "June 2024",
+          "stayType": "Stayed with kids",
+          "meta": "Columbia, South Carolina",
+          "text": "Great place, served us well for visiting our son at Pensacola NAS. Centralized, short distance to the base and to beach."
+        },
+        {
+          "name": "Derik",
+          "rating": 5,
+          "date": "August 2024",
+          "stayType": "Stayed with kids",
+          "meta": "Conroe, Texas",
+          "text": "Excellent host and great home! Family enjoyed the trip very much!"
+        },
+        {
+          "name": "Vladimir",
+          "rating": 5,
+          "date": "August 2024",
+          "stayType": "Group trip",
+          "meta": "4 years on Airbnb",
+          "text": "I will definitely come back to the same place again!"
+        },
+        {
+          "name": "Brandon",
+          "rating": 5,
+          "date": "July 2023",
+          "stayType": "Stayed with a pet",
+          "meta": "Atlanta, Georgia",
+          "text": "This was the best value we have had thus far with Airbnb, considering the 3 rooms and 2 baths. Everything looked and felt new. The location was close to downtown and a straight shot to the beach. Hosts communicated very well."
+        },
+        {
+          "name": "Nathaniel",
+          "rating": 5,
+          "date": "July 2023",
+          "stayType": "Stayed with kids",
+          "meta": "Pineville, Louisiana",
+          "text": "House was exactly as described in advertisement. Very neat and clean, nice kitchen and washroom appliances. We would definitely rent from Janusz for future vacations. Thanks for the great accommodations!!!"
+        },
+        {
+          "name": "Rebecca",
+          "rating": 5,
+          "date": "June 2023",
+          "stayType": "Stayed a few nights",
+          "meta": "3 years on Airbnb",
+          "text": "We were very satisfied with the place. Very nice and clean. Very comfortable and felt like a home away from home. If we ever come to Pensacola, FL again we would definitely choose this place again to stay."
         }
       ]
     },
@@ -284,7 +455,7 @@
         "display": "4969 Yacht Harbor Drive, Pensacola, FL 32514"
       },
       "description": "Two Furnished 2-Bedroom Duplex Units",
-      "fullDescription": "This quiet two-unit duplex offers comfortable fully furnished two-bedroom apartments in Pensacola's Yacht Harbor area. Conveniently located near the University of West Florida, West Florida Hospital, Navy Federal Credit Union, shopping, restaurants, and local beaches, it provides an excellent location for professionals, travel nurses, military personnel, remote workers, and extended stays. Each single-story apartment features two king-size beds, a fully equipped kitchen, fast Wi-Fi, a 58-inch smart TV, two dedicated workspaces, a dining area, and a private in-unit washer and dryer. Residents enjoy access to a fully fenced backyard with mature shade trees, a small patio, and a grill, creating a comfortable outdoor space to relax. Free driveway parking is available for two or more vehicles per unit. Recent updates include granite countertops, refreshed cabinets, updated appliances, and fresh paint. Advertised rent does not include utilities. A utility bundle is available for $250 per month and includes power, water, trash, sanitation, and internet.",
+      "fullDescription": "This quiet two-unit duplex offers comfortable, fully furnished two-bedroom apartments in Pensacola's Yacht Harbor area. Conveniently located near the University of West Florida, West Florida Hospital, Navy Federal Credit Union, shopping, restaurants, and local beaches, it provides an excellent location for professionals, travel nurses, military personnel, remote workers, and extended stays. Each single-story apartment features two king-size beds, a fully equipped kitchen, fast Wi-Fi, a 65-inch smart TV in the living room, a 55-inch smart TV in the primary bedroom, two dedicated workspaces, a dining area, and a private in-unit washer and dryer. Residents enjoy access to a fully fenced backyard with mature shade trees, a small patio, and a grill, creating a comfortable outdoor space to relax. Free driveway parking is available for two or more vehicles per unit. Recent updates include granite countertops, refreshed cabinets, updated appliances, and fresh paint.",
       "squareFootage": 850,
       "image": "assets/images/4971/4971-1.jpg",
       "heroVideo": null,

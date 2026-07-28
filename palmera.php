@@ -1,15 +1,49 @@
+<?php
+require_once __DIR__ . '/lib/jsonld.php';
+require_once __DIR__ . '/lib/assets.php';
+
+$pmTitle = 'Mi Casa Palmera · Private 3BR Community · Downtown Pensacola, FL';
+$pmDescription = 'Modern private 4-home community in downtown Pensacola. Four furnished 3-bed, 2-bath homes with a resort-style shared backyard. Built 2022–2023. Minutes from Pensacola Beach.';
+$pmUrl = 'https://www.micasa.rentals/palmera.php';
+$pmProperty = getPropertyBySlugPHP('gadsden-community');
+$pmImage = absUrl($pmProperty['image'] ?? 'assets/slider/image8.jpeg');
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mi Casa Palmera · Private 3BR Community · Downtown Pensacola, FL</title>
-<meta name="description" content="Modern private 4-home community in downtown Pensacola. Four furnished 3-bed, 2-bath homes with a resort-style shared backyard. Built 2022–2023. Minutes from Pensacola Beach.">
-<link rel="canonical" href="https://www.micasa.rentals/palmera.php">
+<title><?php echo htmlspecialchars($pmTitle); ?></title>
+<meta name="description" content="<?php echo htmlspecialchars($pmDescription); ?>">
+<link rel="canonical" href="<?php echo $pmUrl; ?>">
+
+<!-- Open Graph / Twitter (link previews in AI chats & social) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mi Casa Rentals">
+<meta property="og:title" content="<?php echo htmlspecialchars($pmTitle); ?>">
+<meta property="og:description" content="<?php echo htmlspecialchars($pmDescription); ?>">
+<meta property="og:url" content="<?php echo $pmUrl; ?>">
+<meta property="og:image" content="<?php echo htmlspecialchars($pmImage); ?>">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<?php echo htmlspecialchars($pmTitle); ?>">
+<meta name="twitter:description" content="<?php echo htmlspecialchars($pmDescription); ?>">
+<meta name="twitter:image" content="<?php echo htmlspecialchars($pmImage); ?>">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles/palmera.css">
+<link rel="stylesheet" href="<?php echo assetv('assets/styles/palmera.css'); ?>">
+
+<!-- Structured data: premium property + guest reviews (server-rendered) -->
+<?php
+renderJsonLd(['@context' => 'https://schema.org', '@graph' => [jsonLdOrganization()]]);
+if ($pmProperty) {
+    renderJsonLd(jsonLdProperty($pmProperty, 'palmera.php'));
+    renderJsonLd(jsonLdBreadcrumb($pmProperty, 'palmera.php'));
+    if ($faq = jsonLdPropertyFAQ($pmProperty)) renderJsonLd($faq);
+}
+?>
+
 <?php include 'components/analytics.php'; ?>
 </head>
 <body>
@@ -294,7 +328,7 @@
         <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(242,165,120,.18);border:1px solid rgba(242,165,120,.4);color:#F2A578;padding:5px 12px;border-radius:999px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;margin-bottom:18px;">The difference</div>
         <h3 style="font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:600;color:#F7F4EC;margin:0 0 16px;">Garden resort backyard</h3>
         <div style="display:flex;flex-direction:column;gap:11px;">
-          <span style="display:flex;align-items:center;gap:11px;font-size:15px;color:#DDE9E5;"><span style="width:5px;height:5px;background:#F2A578;transform:rotate(45deg);flex:none;"></span>Two gas grills &amp; fire pit</span>
+          <span style="display:flex;align-items:center;gap:11px;font-size:15px;color:#DDE9E5;"><span style="width:5px;height:5px;background:#F2A578;transform:rotate(45deg);flex:none;"></span>Two grills &amp; fire pit</span>
           <span style="display:flex;align-items:center;gap:11px;font-size:15px;color:#DDE9E5;"><span style="width:5px;height:5px;background:#F2A578;transform:rotate(45deg);flex:none;"></span>Pergola &amp; shaded gazebo</span>
           <span style="display:flex;align-items:center;gap:11px;font-size:15px;color:#DDE9E5;"><span style="width:5px;height:5px;background:#F2A578;transform:rotate(45deg);flex:none;"></span>Volleyball net &amp; cornhole</span>
           <span style="display:flex;align-items:center;gap:11px;font-size:15px;color:#DDE9E5;"><span style="width:5px;height:5px;background:#F2A578;transform:rotate(45deg);flex:none;"></span>Multiple outdoor dining areas</span>
@@ -365,10 +399,11 @@
     <div style="order:1;">
       <span style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#E07A52;font-weight:700;">The Location</span>
       <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4.6vw,54px);line-height:1.05;font-weight:600;color:#1E2A2A;margin:13px 0 0;max-width:15ch;letter-spacing:-.5px;">Downtown living, beach within reach.</h2>
-      <p style="font-size:16px;line-height:1.65;color:#56605E;margin:18px 0 26px;max-width:44ch;">Steps from the Oar House Marina and downtown dining, with Pensacola Beach and NAS both under 20 minutes away.</p>
+      <p style="font-size:16px;line-height:1.65;color:#56605E;margin:18px 0 26px;max-width:44ch;">Steps from the downtown dining, Blue Wahoos, and Bruce Beach with Pensacola Beach and NAS both under 20 minutes away.</p>
       <div style="display:flex;flex-direction:column;gap:0;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #E2DFD2;"><span style="font-size:15.5px;color:#33403F;font-weight:600;">Oar House Marina &amp; waterfront</span><span style="font-size:14px;color:#7E8B89;font-weight:600;white-space:nowrap;">Walkable</span></div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #E2DFD2;"><span style="font-size:15.5px;color:#33403F;font-weight:600;">Downtown Pensacola dining &amp; bars</span><span style="font-size:14px;color:#7E8B89;font-weight:600;white-space:nowrap;">Minutes away</span></div>
+       <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #E2DFD2;"><span style="font-size:15.5px;color:#33403F;font-weight:600;">Blue Wahoos Stadium</span><span style="font-size:14px;color:#7E8B89;font-weight:600;white-space:nowrap;">Minutes away</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #E2DFD2;"><span style="font-size:15.5px;color:#33403F;font-weight:600;">Oar House Marina &amp; waterfront</span><span style="font-size:14px;color:#7E8B89;font-weight:600;white-space:nowrap;">Minutes away</span></div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #E2DFD2;"><span style="font-size:15.5px;color:#33403F;font-weight:600;">Pensacola Beach</span><span style="font-size:14px;color:#7E8B89;font-weight:600;white-space:nowrap;">~20 min</span></div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #E2DFD2;"><span style="font-size:15.5px;color:#33403F;font-weight:600;">NAS Pensacola</span><span style="font-size:14px;color:#7E8B89;font-weight:600;white-space:nowrap;">~18 min</span></div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #E2DFD2;border-bottom:1px solid #E2DFD2;"><span style="font-size:15.5px;color:#33403F;font-weight:600;">University of West Florida</span><span style="font-size:14px;color:#7E8B89;font-weight:600;white-space:nowrap;">~25 min</span></div>
@@ -550,8 +585,7 @@
 </script>
 
 <script><?php include 'assets/scripts/data/property-data.php'; ?></script>
-<script src="assets/scripts/data/palmera-testimonials.js"></script>
-<script src="assets/scripts/pages/palmera.js"></script>
+<script src="<?php echo assetv('assets/scripts/pages/palmera.js'); ?>"></script>
 </div>
 </body>
 </html>

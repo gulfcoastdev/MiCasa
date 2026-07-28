@@ -1,13 +1,42 @@
+<?php
+require_once __DIR__ . '/lib/jsonld.php';
+require_once __DIR__ . '/lib/seo-content.php';
+require_once __DIR__ . '/lib/assets.php';
+
+$pageTitle = 'Furnished Rentals Pensacola FL | Mi Casa Rentals - Short & Long-Term';
+$pageDescription = 'Fully furnished apartments in Pensacola FL for short-term stays and long-term leases. Move-in ready corporate housing with WiFi. Book online or apply today!';
+$ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Furnished Rentals Pensacola FL | Mi Casa Rentals - Short & Long-Term</title>
-    <meta name="description" content="Fully furnished apartments in Pensacola FL for short-term stays and long-term leases. Move-in ready corporate housing with WiFi. Book online or apply today!">
+    <title><?php echo htmlspecialchars($pageTitle); ?></title>
+    <meta name="description" content="<?php echo htmlspecialchars($pageDescription); ?>">
     <link rel="canonical" href="https://www.micasa.rentals/">
+
+    <!-- Open Graph / Twitter (link previews in AI chats & social) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mi Casa Rentals">
+    <meta property="og:title" content="<?php echo htmlspecialchars($pageTitle); ?>">
+    <meta property="og:description" content="<?php echo htmlspecialchars($pageDescription); ?>">
+    <meta property="og:url" content="https://www.micasa.rentals/">
+    <meta property="og:image" content="<?php echo htmlspecialchars($ogImage); ?>">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?php echo htmlspecialchars($pageTitle); ?>">
+    <meta name="twitter:description" content="<?php echo htmlspecialchars($pageDescription); ?>">
+    <meta name="twitter:image" content="<?php echo htmlspecialchars($ogImage); ?>">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="assets/styles/custom.css">
+    <link rel="stylesheet" href="<?php echo assetv('assets/styles/custom.css'); ?>">
+
+    <!-- Structured data (server-rendered so no-JS AI crawlers see it) -->
+    <?php
+    renderJsonLd(['@context' => 'https://schema.org', '@graph' => [jsonLdOrganization()]]);
+    renderJsonLd(jsonLdPropertyList());
+    renderJsonLd(jsonLdSiteFAQ());
+    ?>
 
     <?php include 'components/analytics.php'; ?>
 </head>
@@ -17,6 +46,27 @@
     require_once 'components/email-link.php';
     include 'components/header.php';
     ?>
+
+    <!-- Sticky Search / Filter Bar — stays visible so users can filter as they scroll -->
+    <div class="search-bar-sticky" id="search-bar">
+        <div class="container">
+            <div class="search-bar-inner">
+                <span class="search-bar-label">🔎 Find your rental</span>
+                <div class="search-bar-pills">
+                    <button class="btn filter-btn active" data-bedrooms="all">All</button>
+                    <button class="btn filter-btn" data-bedrooms="1">1 Bed</button>
+                    <button class="btn filter-btn" data-bedrooms="2">2 Bed</button>
+                    <button class="btn filter-btn" data-bedrooms="3">3 Bed</button>
+                </div>
+                <div class="search-bar-date">
+                    <label for="availability-date" class="search-bar-date-label">Move-in</label>
+                    <input type="date" id="availability-date" class="form-control form-control-sm">
+                    <button id="clear-date" class="btn btn-sm search-bar-clear">Clear</button>
+                </div>
+                <span id="filter-results" class="search-bar-results text-muted small"></span>
+            </div>
+        </div>
+    </div>
 
     <main>
         <!-- Hero Section with Carousel -->
@@ -69,26 +119,6 @@
 
         <?php include 'components/cta-section.php'; ?>
 
-        <!-- Bedroom Filter Section -->
-        <section id="filter" class="py-5">
-            <div class="container">
-                <h2 class="text-center mb-2">Find Your Perfect Rental</h2>
-                <p class="text-center text-muted mb-4">Filter by number of bedrooms and your move-in date</p>
-                <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
-                    <button class="btn filter-btn active" data-bedrooms="all">All Properties</button>
-                    <button class="btn filter-btn" data-bedrooms="1">1 Bedroom</button>
-                    <button class="btn filter-btn" data-bedrooms="2">2 Bedrooms</button>
-                    <button class="btn filter-btn" data-bedrooms="3">3 Bedrooms</button>
-                </div>
-                <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mb-4">
-                    <label for="availability-date" class="text-muted small mb-0">Move-in date:</label>
-                    <input type="date" id="availability-date" class="form-control form-control-sm" style="max-width: 190px;">
-                    <button id="clear-date" class="btn btn-sm btn-outline-secondary">Clear date</button>
-                </div>
-                <div id="filter-results" class="text-center text-muted"></div>
-            </div>
-        </section>
-
         <!-- Property Details Section -->
         <section id="properties" class="py-5 bg-light">
 
@@ -101,9 +131,10 @@
 
                 <h2 class="text-center mb-4">Property Details, Amenities & Availability</h2>
 
-                <!-- Dynamic Properties Content -->
+                <!-- Server-rendered directory for AI/search crawlers & no-JS fallback;
+                     main-page.js replaces this with the interactive cards on load. -->
                 <div id="properties-container" class="row g-4">
-                    <!-- Properties loaded dynamically -->
+                    <?php echo renderPropertyDirectorySSR(); ?>
                 </div>
 
                 <!-- Universal Amenities -->
@@ -130,15 +161,15 @@
     <?php include 'components/footer.php'; ?>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/scripts/navigation.js"></script>
-    <script src="assets/scripts/hero-slider.js"></script>
-    <script src="assets/scripts/logo-loader.js"></script>
-    <script src="assets/scripts/video-modal.js"></script>
-    <script src="assets/scripts/testimonials.js"></script>
+    <script src="<?php echo assetv('assets/scripts/navigation.js'); ?>"></script>
+    <script src="<?php echo assetv('assets/scripts/hero-slider.js'); ?>"></script>
+    <script src="<?php echo assetv('assets/scripts/logo-loader.js'); ?>"></script>
+    <script src="<?php echo assetv('assets/scripts/video-modal.js'); ?>"></script>
+    <script src="<?php echo assetv('assets/scripts/testimonials.js'); ?>"></script>
     <script>
 <?php include 'assets/scripts/data/property-data.php'; ?>
 </script>
-    <script src="assets/scripts/utils/formatters.js"></script>
-    <script src="assets/scripts/pages/main-page.js"></script>
+    <script src="<?php echo assetv('assets/scripts/utils/formatters.js'); ?>"></script>
+    <script src="<?php echo assetv('assets/scripts/pages/main-page.js'); ?>"></script>
 </body>
 </html>
