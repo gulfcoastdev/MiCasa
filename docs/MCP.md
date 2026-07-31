@@ -85,7 +85,34 @@ as "contact us" rather than as `$0` or a partial total. See
 its answer is. `availability.live: false` on a unit means there is no booking
 calendar at all — a null date there is *unknown*, not *fully booked*.
 
-## Testing without a browser
+## Testing
+
+### Smoke test (preferred)
+
+Walks the full client handshake and exercises every tool, resource, and error
+path — 16 checks, non-zero exit on the first failure:
+
+```sh
+php -S localhost:8000 &
+sh bin/mcp-smoke.sh                                  # defaults to localhost:8000
+sh bin/mcp-smoke.sh https://www.micasa.rentals/mcp.php
+```
+
+Re-run it after changing fee figures or adding a tool.
+
+### With a real client
+
+```sh
+claude mcp add --transport http micasa-local http://localhost:8000/mcp.php
+claude mcp list          # should report micasa-local ✔ Connected
+claude mcp remove micasa-local
+```
+
+Then ask it something the tools can answer — "what 3-bedroom units are under
+$2200 and what would it cost to move in?" — and confirm it calls `search_units`
+and `get_move_in_costs` rather than guessing.
+
+### Without a web server
 
 `php-cgi` drives the real request path, including `php://input`:
 
