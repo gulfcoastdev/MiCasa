@@ -26,6 +26,7 @@
       "heroVideo": null,
       "propertyVideoTour": "https://youtu.be/oVqamApe-j0",
       "listingUrl": null,
+      "pageUrl": null,
       "bookingUrl": null,
       "mapInfo": {
         "title": "1625 Rebecca St",
@@ -44,6 +45,50 @@
           "Internet"
         ]
       },
+      "fees": {
+        "currency": "USD",
+        "securityDeposit": {
+          "amount": null,
+          "basis": "flat",
+          "refundable": true,
+          "dueAt": "lease_signing",
+          "notes": null
+        },
+        "cleaningFee": {
+          "amount": null,
+          "basis": "flat",
+          "refundable": false,
+          "dueAt": "move_out",
+          "notes": null
+        },
+        "applicationFee": {
+          "amount": null,
+          "basis": "per_adult",
+          "refundable": false,
+          "dueAt": "application",
+          "notes": null
+        },
+        "petFee": {
+          "amount": null,
+          "basis": "flat",
+          "refundable": false,
+          "dueAt": "lease_signing",
+          "notes": null
+        },
+        "lastMonthRentRequired": false
+      },
+      "screening": {
+        "minimumLeaseMonths": 6,
+        "creditCheck": null,
+        "backgroundCheck": null,
+        "evictionCheck": null,
+        "incomeRequirement": null,
+        "minimumCreditScore": null,
+        "governmentIdRequired": null,
+        "processingTime": null,
+        "applicationUrl": null,
+        "notes": null
+      },
       "amenities": [
         "Price for 6 months lease",
         "Pergola",
@@ -61,7 +106,7 @@
           "sleeps": 4,
           "availableDate": "2026-08-15",
           "status": "available",
-          "featured": false,
+          "featured": true,
           "images": [
             "assets/slider/image1.jpeg"
           ],
@@ -115,7 +160,7 @@
           "sleeps": 4,
           "availableDate": "2026-07-15",
           "status": "available",
-          "featured": true,
+          "featured": false,
           "images": [
             "assets/slider/image13.jpeg",
             "assets/slider/image16.jpeg"
@@ -125,7 +170,8 @@
           "hospitableId": "0ed6a72c-6647-4b19-8ee1-895f135422a6",
           "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192561"
         }
-      ]
+      ],
+      "reviews": []
     },
     {
       "id": "gadsden-community",
@@ -155,12 +201,12 @@
       "listingUrl": null,
       "pageUrl": "palmera.php",
       "bookingUrl": null,
-      "petPolicy": "Contact for details",
-      "parking": "Garage parking",
       "mapInfo": {
         "title": "1810 W Gadsden Community",
         "type": "gated"
       },
+      "petPolicy": "Contact for details",
+      "parking": "Garage parking",
       "utilityBundle": {
         "price": 400,
         "utilitiesIncluded": false,
@@ -171,6 +217,50 @@
           "Sanitation",
           "Internet"
         ]
+      },
+      "fees": {
+        "currency": "USD",
+        "securityDeposit": {
+          "amount": null,
+          "basis": "flat",
+          "refundable": true,
+          "dueAt": "lease_signing",
+          "notes": null
+        },
+        "cleaningFee": {
+          "amount": null,
+          "basis": "flat",
+          "refundable": false,
+          "dueAt": "move_out",
+          "notes": null
+        },
+        "applicationFee": {
+          "amount": null,
+          "basis": "per_adult",
+          "refundable": false,
+          "dueAt": "application",
+          "notes": null
+        },
+        "petFee": {
+          "amount": null,
+          "basis": "flat",
+          "refundable": false,
+          "dueAt": "lease_signing",
+          "notes": null
+        },
+        "lastMonthRentRequired": false
+      },
+      "screening": {
+        "minimumLeaseMonths": 6,
+        "creditCheck": null,
+        "backgroundCheck": null,
+        "evictionCheck": null,
+        "incomeRequirement": null,
+        "minimumCreditScore": null,
+        "governmentIdRequired": null,
+        "processingTime": null,
+        "applicationUrl": null,
+        "notes": null
       },
       "amenities": [
         "Utilities not included",
@@ -192,7 +282,7 @@
           "sleeps": 6,
           "availableDate": "2026-08-10",
           "status": "available",
-          "featured": true,
+          "featured": false,
           "images": [
             "assets/images/palmera/ddf9e77d-57ea-45ff-bdac-2c9d552c3456.jpg",
             "assets/images/palmera/6cb4acd1-fbd8-4b8c-bd00-e37ff61c5b10.jpeg",
@@ -252,7 +342,7 @@
           "sleeps": 6,
           "availableDate": "2026-11-22",
           "status": "available",
-          "featured": false,
+          "featured": true,
           "images": [
             "assets/images/palmera/59268467-0189-4649-9578-d2548bc21fc8.jpeg",
             "assets/images/palmera/8be17d43-95cc-4e17-a976-f2461e6d7a33.jpeg",
@@ -461,13 +551,14 @@
       "heroVideo": null,
       "propertyVideoTour": "https://www.youtube.com/watch?v=M9pWy3jKBSw",
       "listingUrl": "https://www.zillow.com/homedetails/4969-Yacht-Harbour-Dr-Pensacola-FL-32514/348869065_zpid/",
+      "pageUrl": null,
       "bookingUrl": "https://www.zillow.com/homedetails/4969-Yacht-Harbour-Dr-Pensacola-FL-32514/348869065_zpid/",
-      "petPolicy": "Contact for details",
-      "parking": "Driveway parking",
       "mapInfo": {
         "title": "4969 Yacht Harbor Dr",
         "type": "single"
       },
+      "petPolicy": "Contact for details",
+      "parking": "Driveway parking",
       "utilityBundle": {
         "price": 300,
         "utilitiesIncluded": false,
@@ -479,6 +570,50 @@
           "Internet",
           "Landscaping"
         ]
+      },
+      "fees": {
+        "currency": "USD",
+        "securityDeposit": {
+          "amount": null,
+          "basis": "flat",
+          "refundable": true,
+          "dueAt": "lease_signing",
+          "notes": null
+        },
+        "cleaningFee": {
+          "amount": null,
+          "basis": "flat",
+          "refundable": false,
+          "dueAt": "move_out",
+          "notes": null
+        },
+        "applicationFee": {
+          "amount": null,
+          "basis": "per_adult",
+          "refundable": false,
+          "dueAt": "application",
+          "notes": null
+        },
+        "petFee": {
+          "amount": null,
+          "basis": "flat",
+          "refundable": false,
+          "dueAt": "lease_signing",
+          "notes": null
+        },
+        "lastMonthRentRequired": false
+      },
+      "screening": {
+        "minimumLeaseMonths": 6,
+        "creditCheck": null,
+        "backgroundCheck": null,
+        "evictionCheck": null,
+        "incomeRequirement": null,
+        "minimumCreditScore": null,
+        "governmentIdRequired": null,
+        "processingTime": null,
+        "applicationUrl": null,
+        "notes": null
       },
       "amenities": [
         "Large fenced backyard",
@@ -519,7 +654,7 @@
           "sleeps": 6,
           "availableDate": "2026-08-01",
           "status": "available",
-          "featured": false,
+          "featured": true,
           "images": [
             "assets/images/4971/4971-1.jpg",
             "assets/images/4971/4971-2.jpg",
@@ -534,7 +669,8 @@
           "hospitableId": "ae93b94e-6902-4f82-83e5-8342cb52155d",
           "bookingUrl": "https://www.avail.co/companies/micasa"
         }
-      ]
+      ],
+      "reviews": []
     },
     {
       "id": "gadsden-duplex",
@@ -562,13 +698,14 @@
       "heroVideo": null,
       "propertyVideoTour": null,
       "listingUrl": null,
+      "pageUrl": null,
       "bookingUrl": null,
-      "petPolicy": "Contact for details",
-      "parking": "Garage parking",
       "mapInfo": {
         "title": "1918 W Gadsden Duplex",
         "type": "duplex"
       },
+      "petPolicy": "Contact for details",
+      "parking": "Garage parking",
       "utilityBundle": {
         "price": 400,
         "utilitiesIncluded": false,
@@ -579,6 +716,50 @@
           "Sanitation",
           "Internet"
         ]
+      },
+      "fees": {
+        "currency": "USD",
+        "securityDeposit": {
+          "amount": null,
+          "basis": "flat",
+          "refundable": true,
+          "dueAt": "lease_signing",
+          "notes": null
+        },
+        "cleaningFee": {
+          "amount": null,
+          "basis": "flat",
+          "refundable": false,
+          "dueAt": "move_out",
+          "notes": null
+        },
+        "applicationFee": {
+          "amount": null,
+          "basis": "per_adult",
+          "refundable": false,
+          "dueAt": "application",
+          "notes": null
+        },
+        "petFee": {
+          "amount": null,
+          "basis": "flat",
+          "refundable": false,
+          "dueAt": "lease_signing",
+          "notes": null
+        },
+        "lastMonthRentRequired": false
+      },
+      "screening": {
+        "minimumLeaseMonths": 6,
+        "creditCheck": null,
+        "backgroundCheck": null,
+        "evictionCheck": null,
+        "incomeRequirement": null,
+        "minimumCreditScore": null,
+        "governmentIdRequired": null,
+        "processingTime": null,
+        "applicationUrl": null,
+        "notes": null
       },
       "amenities": [
         "Garage parking",
@@ -623,7 +804,8 @@
           "hospitableId": null,
           "bookingUrl": "https://www.avail.co/l/60493799"
         }
-      ]
+      ],
+      "reviews": []
     }
   ],
   "universalAmenities": [

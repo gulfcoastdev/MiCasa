@@ -1,0 +1,345 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.micasa.rentals/schema/property-data.schema.json",
+  "title": "Mi Casa property-data.json (authoring source)",
+  "description": "Contract for assets/data/property-data.json — the hand-authored source of truth. Every property MUST carry every key: use null for 'not applicable / unknown' rather than omitting the key, so consumers never branch on key presence. Validate with: php bin/validate-data.php. This schema describes the file ON DISK; for the shape served to consumers (JSON + live Hospitable availability merged, fees resolved) see rental-catalog.schema.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["properties", "universalAmenities", "contact"],
+  "properties": {
+    "properties": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/property" }
+    },
+    "universalAmenities": {
+      "description": "Amenities true of every unit on every property. Merged into each unit's amenity list by lib/rental-model.php.",
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "contact": { "$ref": "#/$defs/contact" }
+  },
+
+  "$defs": {
+    "property": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "slug", "seoTitle", "seoDescription", "name", "address",
+        "description", "fullDescription", "squareFootage",
+        "image", "heroVideo", "propertyVideoTour",
+        "listingUrl", "pageUrl", "bookingUrl", "mapInfo",
+        "petPolicy", "parking", "utilityBundle",
+        "fees", "screening", "amenities", "units", "reviews"
+      ],
+      "properties": {
+        "id": {
+          "description": "Stable internal identifier. Never reuse or change — it is the join key for Hospitable availability and for unit ids.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "slug": {
+          "description": "URL slug used by listing.php?slug=… and in the sitemap. Changing it breaks inbound links.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "seoTitle": { "type": "string", "minLength": 1 },
+        "seoDescription": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "address": { "$ref": "#/$defs/address" },
+        "description": {
+          "description": "One-line summary used in cards and list views.",
+          "type": "string",
+          "minLength": 1
+        },
+        "fullDescription": {
+          "description": "Long-form prose for the property page, llms-full.txt, and JSON-LD.",
+          "type": "string",
+          "minLength": 1
+        },
+        "squareFootage": {
+          "description": "Approximate size of a single unit, not the whole property.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "image": {
+          "description": "Primary image, site-relative (no leading slash).",
+          "type": "string",
+          "minLength": 1
+        },
+        "heroVideo": { "type": ["string", "null"] },
+        "propertyVideoTour": { "type": ["string", "null"] },
+        "listingUrl": {
+          "description": "External listing for the property as a whole (Zillow etc.), or null.",
+          "type": ["string", "null"]
+        },
+        "pageUrl": {
+          "description": "Canonical page override when the property does NOT use listing.php?slug=… (e.g. \"palmera.php\"). null means listing.php is canonical.",
+          "type": ["string", "null"]
+        },
+        "bookingUrl": { "type": ["string", "null"] },
+        "mapInfo": { "$ref": "#/$defs/mapInfo" },
+        "petPolicy": { "type": "string", "minLength": 1 },
+        "parking": { "type": "string", "minLength": 1 },
+        "utilityBundle": { "$ref": "#/$defs/utilityBundle" },
+        "fees": { "$ref": "#/$defs/fees" },
+        "screening": { "$ref": "#/$defs/screening" },
+        "amenities": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "units": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/unit" }
+        },
+        "reviews": {
+          "description": "Guest reviews. Use [] when there are none — the key is still required.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/review" }
+        }
+      }
+    },
+
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "name", "bedrooms", "bathrooms", "rent", "sleeps",
+        "availableDate", "status", "featured",
+        "images", "videoTour", "airbnb", "hospitableId", "bookingUrl"
+      ],
+      "properties": {
+        "id": {
+          "description": "Globally unique across ALL properties, not just within one. Used as the Hospitable availability key and as the unit.php identifier.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "bedrooms": { "type": "integer", "minimum": 0 },
+        "bathrooms": { "type": "number", "minimum": 0 },
+        "rent": {
+          "description": "Monthly rent in USD for a 6+ month lease, excluding the utility bundle and all fees.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "sleeps": { "type": ["integer", "null"], "minimum": 1 },
+        "availableDate": {
+          "description": "SEED VALUE ONLY. For any unit with a hospitableId this is overwritten at runtime by lib/property-store.php from the live Hospitable calendar, so editing it here has no effect on what the site shows.",
+          "type": ["string", "null"],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["available", "pending", "occupied", "unavailable"]
+        },
+        "featured": { "type": "boolean" },
+        "images": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "videoTour": { "type": ["string", "null"] },
+        "airbnb": { "type": ["string", "null"] },
+        "hospitableId": {
+          "description": "Hospitable property UUID. null means no live calendar — availability falls back to \"Inquire for availability\". Must NOT be a combined/parent listing (see HOSPITABLE_BLOCKLIST in config/hospitable.php).",
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "bookingUrl": { "type": ["string", "null"] },
+        "fees": {
+          "description": "OPTIONAL per-unit override. Omit entirely on units that use the property's fees — which is the normal case. Any fee named here replaces that one fee; unnamed fees still come from the property.",
+          "$ref": "#/$defs/feesPartial"
+        }
+      }
+    },
+
+    "address": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number", "street", "city", "state", "country", "postcode", "coordinates", "display"],
+      "properties": {
+        "number": { "type": "string", "minLength": 1 },
+        "street": { "type": "string", "minLength": 1 },
+        "city": { "type": "string", "minLength": 1 },
+        "state": { "type": "string", "minLength": 2 },
+        "country": { "type": "string", "minLength": 2 },
+        "postcode": { "type": "string", "minLength": 1 },
+        "coordinates": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["latitude", "longitude"],
+          "properties": {
+            "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+            "longitude": { "type": "number", "minimum": -180, "maximum": 180 }
+          }
+        },
+        "display": {
+          "description": "Full one-line address as shown to humans.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+
+    "mapInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "type"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "type": {
+          "type": "string",
+          "enum": ["apartments", "gated", "duplex", "single"]
+        }
+      }
+    },
+
+    "utilityBundle": {
+      "description": "Monthly utilities. When utilitiesIncluded is true the price is already inside the advertised rent; when false it is an optional add-on on top of rent.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["price", "utilitiesIncluded", "includes"],
+      "properties": {
+        "price": { "type": "integer", "minimum": 0 },
+        "utilitiesIncluded": { "type": "boolean" },
+        "includes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+
+    "fee": {
+      "description": "One move-in charge. amount null = NOT YET DISCLOSED (renders as \"contact us\"); amount 0 = this fee genuinely does not apply. The two are different and must not be conflated.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amount", "basis", "refundable", "dueAt", "notes"],
+      "properties": {
+        "amount": {
+          "description": "USD. Ignored when basis is one_month_rent (the amount is then derived from the unit's rent). For basis per_adult this is the charge PER applicant, not the total.",
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "basis": {
+          "type": "string",
+          "enum": ["flat", "per_adult", "one_month_rent"]
+        },
+        "refundable": { "type": "boolean" },
+        "dueAt": {
+          "description": "When the money is collected. Only application, lease_signing, and move_in count toward the move-in total; move_out is reported separately.",
+          "type": "string",
+          "enum": ["application", "lease_signing", "move_in", "move_out"]
+        },
+        "notes": { "type": ["string", "null"] }
+      }
+    },
+
+    "fees": {
+      "description": "Property-level fee defaults. Every unit inherits these; a unit may override individual fees via its own optional fees object.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["currency", "securityDeposit", "cleaningFee", "applicationFee", "petFee", "lastMonthRentRequired"],
+      "properties": {
+        "currency": { "type": "string", "enum": ["USD"] },
+        "securityDeposit": { "$ref": "#/$defs/fee" },
+        "cleaningFee": { "$ref": "#/$defs/fee" },
+        "applicationFee": { "$ref": "#/$defs/fee" },
+        "petFee": {
+          "description": "Charged only when a pet is approved — reported as a conditional cost, never inside the base move-in total.",
+          "$ref": "#/$defs/fee"
+        },
+        "lastMonthRentRequired": { "type": "boolean" }
+      }
+    },
+
+    "feesPartial": {
+      "description": "Unit-level override. Same members as fees, but all optional — only the fees you name are replaced.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "currency": { "type": "string", "enum": ["USD"] },
+        "securityDeposit": { "$ref": "#/$defs/fee" },
+        "cleaningFee": { "$ref": "#/$defs/fee" },
+        "applicationFee": { "$ref": "#/$defs/fee" },
+        "petFee": { "$ref": "#/$defs/fee" },
+        "lastMonthRentRequired": { "type": "boolean" }
+      }
+    },
+
+    "screening": {
+      "description": "Tenant screening / application process. null on any field means not yet published — consumers render \"contact us\" rather than asserting a requirement that may not exist.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minimumLeaseMonths", "creditCheck", "backgroundCheck", "evictionCheck",
+        "incomeRequirement", "minimumCreditScore", "governmentIdRequired",
+        "processingTime", "applicationUrl", "notes"
+      ],
+      "properties": {
+        "minimumLeaseMonths": {
+          "description": "Shortest lease the advertised rent applies to. Shorter furnished stays are booked through Airbnb instead.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "creditCheck": { "type": ["boolean", "null"] },
+        "backgroundCheck": { "type": ["boolean", "null"] },
+        "evictionCheck": { "type": ["boolean", "null"] },
+        "incomeRequirement": {
+          "description": "Free text, e.g. \"3x monthly rent\".",
+          "type": ["string", "null"]
+        },
+        "minimumCreditScore": { "type": ["integer", "null"], "minimum": 300, "maximum": 850 },
+        "governmentIdRequired": { "type": ["boolean", "null"] },
+        "processingTime": {
+          "description": "Free text, e.g. \"1-2 business days\".",
+          "type": ["string", "null"]
+        },
+        "applicationUrl": { "type": ["string", "null"] },
+        "notes": { "type": ["string", "null"] }
+      }
+    },
+
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "rating", "date", "stayType", "meta", "text"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "rating": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "date": {
+          "description": "Human-readable month and year, e.g. \"July 2025\".",
+          "type": "string",
+          "minLength": 1
+        },
+        "stayType": { "type": ["string", "null"] },
+        "meta": {
+          "description": "Reviewer location or Airbnb tenure, as shown on the source review.",
+          "type": ["string", "null"]
+        },
+        "text": { "type": "string", "minLength": 1 }
+      }
+    },
+
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phone", "email", "shortTermBookings", "longTermRentals", "socialMedia"],
+      "properties": {
+        "phone": { "type": "string", "minLength": 1 },
+        "email": { "type": "string", "minLength": 1 },
+        "shortTermBookings": { "type": "string", "minLength": 1 },
+        "longTermRentals": { "type": "string", "minLength": 1 },
+        "socialMedia": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["facebook", "instagram"],
+          "properties": {
+            "facebook": { "type": ["string", "null"] },
+            "instagram": { "type": ["string", "null"] }
+          }
+        }
+      }
+    }
+  }
+}

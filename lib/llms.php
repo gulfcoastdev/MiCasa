@@ -86,6 +86,10 @@ function buildLlmsTxt(): string {
 
     $out .= "\n## Optional\n\n";
     $out .= "- [Full site details for LLMs](" . SITE_BASE_URL . "/llms-full.txt): Expanded descriptions, amenities, per-unit pricing, and utilities.\n";
+    // Static text can only ever be a snapshot; the MCP endpoint answers with
+    // live availability and per-unit fees, so point capable clients at it.
+    $out .= "- [MCP server](" . SITE_BASE_URL . "/mcp.php): Model Context Protocol endpoint (Streamable HTTP) for live availability, "
+          . "per-unit pricing, fees, and move-in costs. Connect an MCP client to query it directly rather than parsing this file.\n";
     $out .= "- [Sitemap](" . SITE_BASE_URL . "/sitemap.xml)\n";
 
     return $out;

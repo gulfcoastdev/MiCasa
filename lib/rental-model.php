@@ -1,0 +1,520 @@
+<?php
+// The canonical rental view model — one shape for every property and every unit.
+//
+// This sits on top of lib/property-store.php (which merges the hand-authored
+// property-data.json with live Hospitable availability) and does the work that
+// every consumer would otherwise repeat and eventually disagree about:
+//
+//   - resolves each unit's fees from the property defaults + any unit override,
+//     so a unit ALWAYS carries a complete fee set with no inheritance left to
+//     interpret downstream;
+//   - derives move-in costs from those fees plus the unit's rent;
+//   - normalizes availability into one availability object;
+//   - emits every key on every record, using null for "not applicable/unknown".
+//     Consumers never test for key presence, only for null.
+//
+// The output shape is specified in schema/rental-catalog.schema.json and
+// documented in docs/DATA-SCHEMA.md. Change one, change all three.
+//
+// Consumers: mcp.php (via lib/mcp-tools.php) and, when it is built, unit.php.
+
+require_once __DIR__ . '/property-store.php';
+require_once __DIR__ . '/jsonld.php';   // absUrl(), propertyCanonicalUrl(), SITE_BASE_URL
+
+// Bump the minor when adding fields, the major when removing or retyping one.
+const RENTAL_SCHEMA_VERSION = '1.0.0';
+
+// ─── Fee resolution ───────────────────────────────────────────────────────────
+
+// The fee keys that make up a complete fee set, in reporting order.
+const RENTAL_FEE_KEYS = ['securityDeposit', 'cleaningFee', 'applicationFee', 'petFee'];
+
+const RENTAL_FEE_LABELS = [
+    'securityDeposit' => 'Security deposit',
+    'cleaningFee'     => 'Cleaning fee',
+    'applicationFee'  => 'Application fee',
+    'petFee'          => 'Pet fee',
+];
+
+// Merge a unit's optional fee override over its property's defaults.
+//
+// Overriding is per-fee, not all-or-nothing: a unit that sets only cleaningFee
+// keeps the property's deposit and application fee. This is what lets fees be
+// authored once per property (the normal case) while still allowing a single
+// unit to differ without duplicating the whole block.
+function resolveFeeSet(array $property, array $unit): array {
+    $base     = $property['fees'] ?? [];
+    $override = $unit['fees'] ?? [];
+
+    $fees = [
+        'currency'              => $override['currency'] ?? $base['currency'] ?? 'USD',
+        'lastMonthRentRequired' => (bool) ($override['lastMonthRentRequired'] ?? $base['lastMonthRentRequired'] ?? false),
+    ];
+    foreach (RENTAL_FEE_KEYS as $key) {
+        $fees[$key] = $override[$key] ?? $base[$key] ?? null;
+    }
+    return $fees;
+}
+
+// What one fee actually costs for this unit and this number of applicants.
+//
+// Returns amount = null when the fee is not yet disclosed. A basis of
+// one_month_rent is always resolvable from the rent, so such a fee is disclosed
+// even though its stored amount is null.
+function feeCharge(?array $fee, int $rent, int $adults): array {
+    if (!is_array($fee)) {
+        return ['amount' => null, 'disclosed' => false, 'basis' => null,
+                'refundable' => null, 'dueAt' => null, 'notes' => null, 'perAdult' => null];
+    }
+
+    $basis  = $fee['basis'] ?? 'flat';
+    $stored = $fee['amount'] ?? null;
+
+    if ($basis === 'one_month_rent') {
+        $amount = $rent;
+    } elseif ($basis === 'per_adult') {
+        $amount = $stored === null ? null : (int) $stored * $adults;
+    } else {
+        $amount = $stored === null ? null : (int) $stored;
+    }
+
+    return [
+        'amount'     => $amount,
+        'disclosed'  => $amount !== null,
+        'basis'      => $basis,
+        'refundable' => (bool) ($fee['refundable'] ?? false),
+        'dueAt'      => $fee['dueAt'] ?? null,
+        'notes'      => $fee['notes'] ?? null,
+        // The per-applicant rate, so a caller can show "$50 per adult" as well as the total.
+        'perAdult'   => $basis === 'per_adult' ? ($stored === null ? null : (int) $stored) : null,
+    ];
+}
+
+// Every fee for a unit, resolved and priced. Always contains all of
+// RENTAL_FEE_KEYS, so callers can render a complete table with no key checks.
+function unitFees(array $property, array $unit, int $adults = 1): array {
+    $set  = resolveFeeSet($property, $unit);
+    $rent = (int) ($unit['rent'] ?? 0);
+
+    $out = [
+        'currency'              => $set['currency'],
+        'lastMonthRentRequired' => $set['lastMonthRentRequired'],
+        'allDisclosed'          => true,
+    ];
+    foreach (RENTAL_FEE_KEYS as $key) {
+        $charge = feeCharge($set[$key], $rent, $adults);
+        $out[$key] = ['key' => $key, 'label' => RENTAL_FEE_LABELS[$key]] + $charge;
+        // petFee is conditional on actually having a pet, so an undisclosed pet
+        // fee does not make the standard move-in cost incomplete.
+        if ($key !== 'petFee' && !$charge['disclosed']) $out['allDisclosed'] = false;
+    }
+    return $out;
+}
+
+// ─── Move-in cost ─────────────────────────────────────────────────────────────
+
+// Full move-in cost breakdown for a unit.
+//
+// Split three ways because lumping them together misleads: dueAtMoveIn is what
+// a tenant pays to get the keys, dueLater is money owed under the lease but not
+// now (a cleaning fee billed at move-out), and conditional is money owed only
+// if something applies (a pet). total covers dueAtMoveIn alone, and is null
+// unless every one of its components is disclosed — a partial sum reads as a
+// complete quote and would understate the real cost.
+function unitMoveInCost(array $property, array $unit, int $adults = 1): array {
+    $fees = unitFees($property, $unit, $adults);
+    $rent = (int) ($unit['rent'] ?? 0);
+
+    $line = function (string $key, string $label, ?int $amount, bool $disclosed, ?string $note = null): array {
+        return ['key' => $key, 'label' => $label, 'amount' => $amount,
+                'disclosed' => $disclosed, 'notes' => $note];
+    };
+
+    $atMoveIn    = [$line('firstMonthRent', 'First month rent', $rent, true, null)];
+    $dueLater    = [];
+    $conditional = [];
+
+    if ($fees['lastMonthRentRequired']) {
+        $atMoveIn[] = $line('lastMonthRent', 'Last month rent', $rent, true, null);
+    }
+
+    foreach (RENTAL_FEE_KEYS as $key) {
+        $fee  = $fees[$key];
+        $row  = $line($key, $fee['label'], $fee['amount'], $fee['disclosed'], $fee['notes']);
+
+        if ($key === 'petFee') {
+            $row['notes'] = $row['notes'] ?? 'Charged only if a pet is approved.';
+            $conditional[] = $row;
+        } elseif ($fee['dueAt'] === 'move_out') {
+            $dueLater[] = $row;
+        } else {
+            $atMoveIn[] = $row;
+        }
+    }
+
+    $undisclosed = array_values(array_map(
+        fn($r) => $r['key'],
+        array_filter($atMoveIn, fn($r) => !$r['disclosed'])
+    ));
+    $complete = $undisclosed === [];
+
+    return [
+        'currency'    => $fees['currency'],
+        'adults'      => $adults,
+        'dueAtMoveIn' => $atMoveIn,
+        'dueLater'    => $dueLater,
+        'conditional' => $conditional,
+        'total'       => $complete ? array_sum(array_column($atMoveIn, 'amount')) : null,
+        'complete'    => $complete,
+        'undisclosed' => $undisclosed,
+        // Utilities are a recurring charge, not a move-in charge, so they are
+        // reported alongside rather than summed into the total.
+        'monthlyOnTop' => [
+            'utilityBundle' => empty($property['utilityBundle']['utilitiesIncluded'])
+                ? (int) ($property['utilityBundle']['price'] ?? 0)
+                : 0,
+        ],
+    ];
+}
+
+// ─── Identity + URLs ──────────────────────────────────────────────────────────
+
+function slugify(string $value): string {
+    $value = strtolower(trim($value));
+    $value = preg_replace('/[^a-z0-9]+/', '-', $value);
+    return trim((string) $value, '-');
+}
+
+// SEO-friendly unit slug, derived rather than stored so it cannot drift out of
+// sync with the names it is built from. `id` stays the stable identifier.
+function unitSlug(array $unit, array $property): string {
+    return slugify(($property['slug'] ?? $property['id'] ?? '') . '-' . ($unit['name'] ?? $unit['id'] ?? ''));
+}
+
+// Canonical URL for a single unit. unit.php does not exist yet; this is the URL
+// it will answer on, and is already what the MCP server and JSON-LD advertise.
+function unitCanonicalUrl(array $unit): string {
+    return absUrl('unit.php?unit=' . rawurlencode($unit['id']));
+}
+
+// ─── Canonical records ────────────────────────────────────────────────────────
+
+// One unit, in the canonical shape. Identical key set for every unit of every
+// property — that uniformity is the whole point of this function.
+function canonicalUnit(array $unit, array $property, array $universalAmenities = []): array {
+    $utilities = $property['utilityBundle'] ?? [];
+
+    return [
+        'id'           => $unit['id'],
+        'slug'         => unitSlug($unit, $property),
+        'name'         => $unit['name'] ?? null,
+        'url'          => unitCanonicalUrl($unit),
+        'propertyId'   => $property['id'],
+        'propertySlug' => $property['slug'] ?? null,
+        'propertyName' => $property['name'] ?? null,
+
+        'bedrooms'      => $unit['bedrooms'] ?? null,
+        'bathrooms'     => $unit['bathrooms'] ?? null,
+        'sleeps'        => $unit['sleeps'] ?? null,
+        'squareFootage' => $property['squareFootage'] ?? null,
+        'status'        => $unit['status'] ?? null,
+        'featured'      => (bool) ($unit['featured'] ?? false),
+
+        'rent' => [
+            'amount'   => $unit['rent'] ?? null,
+            'currency' => $property['fees']['currency'] ?? 'USD',
+            'period'   => 'month',
+            'includesUtilities' => (bool) ($utilities['utilitiesIncluded'] ?? false),
+        ],
+
+        'fees'       => unitFees($property, $unit),
+        'moveInCost' => unitMoveInCost($property, $unit),
+        'screening'  => $property['screening'] ?? null,
+
+        'availability' => canonicalAvailability($unit),
+
+        'media' => [
+            'images'    => array_map('absUrl', $unit['images'] ?? []),
+            'videoTour' => $unit['videoTour'] ?? null,
+        ],
+
+        'links' => [
+            'unit'     => unitCanonicalUrl($unit),
+            'property' => propertyCanonicalUrl($property),
+            'booking'  => $unit['bookingUrl'] ?? $property['bookingUrl'] ?? null,
+            'airbnb'   => $unit['airbnb'] ?? null,
+        ],
+
+        'utilityBundle' => [
+            'price'             => $utilities['price'] ?? null,
+            'includedInRent'    => (bool) ($utilities['utilitiesIncluded'] ?? false),
+            'includes'          => $utilities['includes'] ?? [],
+        ],
+
+        'amenities' => array_values(array_unique(array_merge(
+            $property['amenities'] ?? [],
+            $universalAmenities
+        ))),
+    ];
+}
+
+// Availability as merged by property-store.php from the live Hospitable calendar.
+//
+// `live` distinguishes "Hospitable says no dates are open" from "this unit has
+// no Hospitable calendar at all" — both surface as availableDate null, but only
+// the second one means the site simply does not know.
+function canonicalAvailability(array $unit): array {
+    return [
+        'availableNow'  => (bool) ($unit['availableNow'] ?? false),
+        'availableDate' => $unit['availableDate'] ?? null,
+        'label'         => unitAvailabilityLabel($unit),
+        'live'          => !empty($unit['hospitableId']),
+        'source'        => !empty($unit['hospitableId']) ? 'hospitable' : 'none',
+    ];
+}
+
+// One property, in the canonical shape, with its units already canonicalized.
+function canonicalProperty(array $property, array $universalAmenities = []): array {
+    $reviews = $property['reviews'] ?? [];
+    $ratings = array_values(array_filter(array_column($reviews, 'rating'), 'is_numeric'));
+
+    return [
+        'id'   => $property['id'],
+        'slug' => $property['slug'] ?? null,
+        'name' => $property['name'] ?? null,
+        'url'  => propertyCanonicalUrl($property),
+
+        'seo' => [
+            'title'       => $property['seoTitle'] ?? null,
+            'description' => $property['seoDescription'] ?? null,
+        ],
+        'description' => [
+            'short' => $property['description'] ?? null,
+            'full'  => $property['fullDescription'] ?? null,
+        ],
+
+        'address'       => $property['address'] ?? null,
+        'squareFootage' => $property['squareFootage'] ?? null,
+
+        'media' => [
+            'image'     => !empty($property['image']) ? absUrl($property['image']) : null,
+            'heroVideo' => $property['heroVideo'] ?? null,
+            'videoTour' => $property['propertyVideoTour'] ?? null,
+        ],
+
+        'policies' => [
+            'pets'               => $property['petPolicy'] ?? null,
+            'parking'            => $property['parking'] ?? null,
+            'minimumLeaseMonths' => $property['screening']['minimumLeaseMonths'] ?? null,
+        ],
+
+        'utilityBundle' => [
+            'price'          => $property['utilityBundle']['price'] ?? null,
+            'includedInRent' => (bool) ($property['utilityBundle']['utilitiesIncluded'] ?? false),
+            'includes'       => $property['utilityBundle']['includes'] ?? [],
+        ],
+
+        // The property-level defaults, before any unit override. Each unit
+        // carries its own already-resolved copy under unit.fees.
+        'feeDefaults' => $property['fees'] ?? null,
+        'screening'   => $property['screening'] ?? null,
+
+        'amenities' => array_values(array_unique(array_merge(
+            $property['amenities'] ?? [],
+            $universalAmenities
+        ))),
+
+        'reviews' => [
+            'count'         => count($ratings),
+            'averageRating' => $ratings ? round(array_sum($ratings) / count($ratings), 1) : null,
+            'items'         => $reviews,
+        ],
+
+        'unitCount' => count($property['units'] ?? []),
+        'units'     => array_map(
+            fn($u) => canonicalUnit($u, $property, $universalAmenities),
+            $property['units'] ?? []
+        ),
+    ];
+}
+
+// ─── Entry points ─────────────────────────────────────────────────────────────
+
+// When the Hospitable availability map was last refreshed, and whether it is
+// past its TTL. Read straight off the cache file so the answer reflects the
+// data actually being served rather than a separate clock.
+function availabilityMeta(): array {
+    $file = __DIR__ . '/../cache/hospitable/availability_map.json';
+    $ttl  = defined('HOSPITABLE_CALENDAR_TTL') ? HOSPITABLE_CALENDAR_TTL : 3600;
+
+    $refreshedAt = null;
+    if (is_readable($file)) {
+        $cached = json_decode((string) file_get_contents($file), true);
+        $refreshedAt = is_array($cached) ? ($cached['refreshedAt'] ?? null) : null;
+    }
+    $age = $refreshedAt ? time() - strtotime($refreshedAt) : null;
+
+    return [
+        'source'      => 'hospitable',
+        'refreshedAt' => $refreshedAt,
+        'ageSeconds'  => $age,
+        'ttlSeconds'  => $ttl,
+        'stale'       => $age === null || $age > $ttl,
+    ];
+}
+
+// The whole catalog in canonical form. Memoized — getPropertyStore() already
+// memoizes the Hospitable merge, and this adds the fee/URL derivation on top.
+function rentalCatalog(): array {
+    static $catalog = null;
+    if ($catalog !== null) return $catalog;
+
+    $store     = getPropertyStore();
+    $universal = $store['universalAmenities'] ?? [];
+
+    return $catalog = [
+        'schemaVersion'      => RENTAL_SCHEMA_VERSION,
+        'availability'       => availabilityMeta(),
+        'site'               => SITE_BASE_URL,
+        'contact'            => $store['contact'] ?? null,
+        'universalAmenities' => $universal,
+        'properties'         => array_map(
+            fn($p) => canonicalProperty($p, $universal),
+            $store['properties'] ?? []
+        ),
+    ];
+}
+
+// One canonical property by id or slug.
+function rentalProperty(string $idOrSlug): ?array {
+    foreach (rentalCatalog()['properties'] as $property) {
+        if ($property['id'] === $idOrSlug || $property['slug'] === $idOrSlug) return $property;
+    }
+    return null;
+}
+
+// Every canonical unit across every property, flattened.
+function rentalUnits(): array {
+    $units = [];
+    foreach (rentalCatalog()['properties'] as $property) {
+        foreach ($property['units'] as $unit) $units[] = $unit;
+    }
+    return $units;
+}
+
+// One unit by id or slug, expanded with the property context a standalone unit
+// page (or a standalone MCP answer) needs — address, contact, reviews.
+function rentalUnitDetail(string $idOrSlug): ?array {
+    foreach (rentalCatalog()['properties'] as $property) {
+        foreach ($property['units'] as $unit) {
+            if ($unit['id'] !== $idOrSlug && $unit['slug'] !== $idOrSlug) continue;
+
+            $context = $property;
+            unset($context['units']);           // the caller already holds this unit
+            $context['reviews'] = $property['reviews'];
+
+            return $unit + ['property' => $context, 'contact' => rentalCatalog()['contact']];
+        }
+    }
+    return null;
+}
+
+// Day-by-day availability for one unit over a date window.
+//
+// Reads the per-unit calendar that lib/hospitable.php caches. Building the
+// catalog first is what guarantees freshness: rentalCatalog() goes through
+// hospitableAvailabilityMap(), which refetches and rewrites those calendar files
+// whenever the availability map has passed its TTL.
+//
+// Returns null when the unit is unknown or has no Hospitable calendar — which is
+// a different answer from "no days are open" and must not be flattened into one.
+function unitCalendar(string $unitId, ?string $start = null, ?string $end = null): ?array {
+    rentalCatalog();
+
+    $hospitableId = null;
+    $unitName = null;
+    foreach (getPropertyStore()['properties'] as $property) {
+        foreach ($property['units'] as $unit) {
+            if ($unit['id'] !== $unitId) continue;
+            $hospitableId = $unit['hospitableId'] ?? null;
+            $unitName     = $unit['name'] ?? null;
+        }
+    }
+    if ($hospitableId === null) return null;
+
+    $cached = readCache(calendarCacheKey($hospitableId), PHP_INT_MAX);
+    $days   = is_array($cached) ? ($cached['days'] ?? []) : [];
+    $summary = summarizeAvailability($hospitableId, is_array($days) ? $days : []);
+
+    [$from, $to] = calendarRange((string) $start, (string) $end);
+    $window = array_values(array_filter(
+        $summary['days'],
+        fn($d) => ($d['date'] ?? '') >= $from && ($d['date'] ?? '') <= $to
+    ));
+
+    $open = array_values(array_filter($window, fn($d) => $d['available']));
+
+    return [
+        'unitId'            => $unitId,
+        'unitName'          => $unitName,
+        'start'             => $from,
+        'end'               => $to,
+        'availableToday'    => $summary['availableToday'],
+        'nextAvailableDate' => $summary['nextAvailableDate'],
+        'daysInWindow'      => count($window),
+        'availableDays'     => count($open),
+        'fullyAvailable'    => $window !== [] && count($open) === count($window),
+        'days'              => $window,
+    ];
+}
+
+// Filtered unit search. Every filter is optional; omitted filters do not
+// constrain. Returns canonical units, cheapest first.
+//
+// Recognized keys: propertyId, bedrooms, minBedrooms, bathrooms, minRent,
+// maxRent, sleeps, availableNow, availableBy (YYYY-MM-DD), petsConsidered,
+// utilitiesIncluded, featured.
+function searchRentalUnits(array $filters = []): array {
+    $get = fn(string $k) => array_key_exists($k, $filters) && $filters[$k] !== null && $filters[$k] !== ''
+        ? $filters[$k] : null;
+
+    $results = [];
+    foreach (rentalCatalog()['properties'] as $property) {
+        if (($id = $get('propertyId')) !== null
+            && $property['id'] !== $id && $property['slug'] !== $id) continue;
+
+        if (($pets = $get('petsConsidered')) !== null) {
+            $considered = stripos((string) $property['policies']['pets'], 'no pets') === false;
+            if ((bool) $pets !== $considered) continue;
+        }
+
+        foreach ($property['units'] as $unit) {
+            if (($v = $get('bedrooms'))    !== null && (int) $unit['bedrooms'] !== (int) $v) continue;
+            if (($v = $get('minBedrooms')) !== null && (int) $unit['bedrooms'] <   (int) $v) continue;
+            if (($v = $get('bathrooms'))   !== null && (float) $unit['bathrooms'] < (float) $v) continue;
+            if (($v = $get('minRent'))     !== null && (int) $unit['rent']['amount'] < (int) $v) continue;
+            if (($v = $get('maxRent'))     !== null && (int) $unit['rent']['amount'] > (int) $v) continue;
+            if (($v = $get('sleeps'))      !== null && (int) ($unit['sleeps'] ?? 0) < (int) $v) continue;
+            if (($v = $get('featured'))    !== null && (bool) $unit['featured'] !== (bool) $v) continue;
+
+            if (($v = $get('utilitiesIncluded')) !== null
+                && (bool) $unit['rent']['includesUtilities'] !== (bool) $v) continue;
+
+            if (($v = $get('availableNow')) !== null
+                && (bool) $unit['availability']['availableNow'] !== (bool) $v) continue;
+
+            // availableBy: the unit must be open on or before that date. A unit
+            // with no known date cannot be shown to satisfy the filter, so it
+            // is excluded rather than assumed available.
+            if (($v = $get('availableBy')) !== null) {
+                $date = $unit['availability']['availableDate'];
+                if ($date === null || $date > $v) continue;
+            }
+
+            $results[] = $unit;
+        }
+    }
+
+    usort($results, fn($a, $b) => ($a['rent']['amount'] ?? 0) <=> ($b['rent']['amount'] ?? 0));
+    return $results;
+}

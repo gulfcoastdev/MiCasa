@@ -1,0 +1,92 @@
+<?php
+// Check that the rental data still matches its declared schema.
+//
+//   php bin/validate-data.php          # source file + canonical catalog output
+//   php bin/validate-data.php --source # source file only (no Hospitable calls)
+//
+// Run this after editing assets/data/property-data.json. The source check is
+// offline; the catalog check builds the merged view model, which may refresh the
+// Hospitable availability cache if it has passed its TTL.
+//
+// Exits non-zero when anything fails, so it can gate a deploy.
+
+require_once __DIR__ . '/../lib/schema-validate.php';
+
+$root       = dirname(__DIR__);
+$sourceOnly = in_array('--source', $argv, true);
+$failed     = false;
+
+function loadJson(string $path): array {
+    $decoded = json_decode((string) @file_get_contents($path), true);
+    if (!is_array($decoded)) {
+        fwrite(STDERR, "cannot read or parse $path\n");
+        exit(1);
+    }
+    return $decoded;
+}
+
+function report(string $label, array $errors): bool {
+    if (!$errors) {
+        echo "OK   $label\n";
+        return true;
+    }
+    echo "FAIL $label (" . count($errors) . " error" . (count($errors) === 1 ? '' : 's') . ")\n";
+    foreach (array_slice($errors, 0, 40) as $error) echo "       $error\n";
+    if (count($errors) > 40) echo '       … ' . (count($errors) - 40) . " more\n";
+    return false;
+}
+
+// ── Source file ──────────────────────────────────────────────────────────────
+$data   = loadJson("$root/assets/data/property-data.json");
+$schema = loadJson("$root/schema/property-data.schema.json");
+$failed = !report('assets/data/property-data.json', schemaValidate($data, $schema)) || $failed;
+
+// Cross-record rules a JSON Schema cannot express on its own.
+$structural = [];
+$seenUnits = $seenProps = $seenSlugs = [];
+foreach ($data['properties'] as $i => $property) {
+    $pid = $property['id'] ?? "#$i";
+    if (isset($seenProps[$pid]))                 $structural[] = "duplicate property id \"$pid\"";
+    if (isset($seenSlugs[$property['slug'] ?? ''])) $structural[] = "duplicate property slug \"{$property['slug']}\"";
+    $seenProps[$pid] = $seenSlugs[$property['slug'] ?? ''] = true;
+
+    foreach ($property['units'] ?? [] as $unit) {
+        $uid = $unit['id'] ?? '?';
+        // Unit ids key the Hospitable availability map, which is flat across
+        // every property — a collision would silently swap two units' calendars.
+        if (isset($seenUnits[$uid])) $structural[] = "duplicate unit id \"$uid\" (unit ids must be unique across ALL properties)";
+        $seenUnits[$uid] = true;
+
+        $hid = $unit['hospitableId'] ?? null;
+        if ($hid !== null && defined('HOSPITABLE_BLOCKLIST') && in_array($hid, HOSPITABLE_BLOCKLIST, true)) {
+            $structural[] = "unit \"$uid\" points at blocklisted combined listing $hid";
+        }
+    }
+}
+$failed = !report('cross-record rules', $structural) || $failed;
+
+// ── Canonical catalog ────────────────────────────────────────────────────────
+if (!$sourceOnly) {
+    require_once "$root/lib/rental-model.php";
+    $catalogSchema = loadJson("$root/schema/rental-catalog.schema.json");
+    $failed = !report('canonical catalog (rentalCatalog())', schemaValidate(rentalCatalog(), $catalogSchema)) || $failed;
+
+    // The uniformity guarantee the schema exists to protect: every unit must
+    // expose exactly the same keys, whatever property it belongs to.
+    $shape = [];
+    $drift = [];
+    foreach (rentalUnits() as $unit) {
+        $keys = array_keys($unit);
+        sort($keys);
+        $shape[implode(',', $keys)][] = $unit['id'];
+    }
+    if (count($shape) > 1) {
+        $drift[] = 'units do not share one key set — ' . count($shape) . ' distinct shapes:';
+        foreach ($shape as $keys => $ids) {
+            $drift[] = '  [' . implode(', ', $ids) . '] => ' . $keys;
+        }
+    }
+    $failed = !report('unit shape uniformity', $drift) || $failed;
+}
+
+exit($failed ? 1 : 0);

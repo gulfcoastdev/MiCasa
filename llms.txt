@@ -25,4 +25,5 @@ Mi Casa Rentals manages 4 furnished rental properties across Pensacola, FL, from
 ## Optional
 
 - [Full site details for LLMs](https://www.micasa.rentals/llms-full.txt): Expanded descriptions, amenities, per-unit pricing, and utilities.
+- [MCP server](https://www.micasa.rentals/mcp.php): Model Context Protocol endpoint (Streamable HTTP) for live availability, per-unit pricing, fees, and move-in costs. Connect an MCP client to query it directly rather than parsing this file.
 - [Sitemap](https://www.micasa.rentals/sitemap.xml)
