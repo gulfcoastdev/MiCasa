@@ -38,19 +38,33 @@ if ($unit === null) {
     $minMonths = $property['policies']['minimumLeaseMonths'] ?? 6;
     $baths     = rtrim(rtrim(number_format((float) $unit['bathrooms'], 1), '0'), '.');
 
+    // shortName, not name: the marketing name runs past 50 characters on its
+    // own, which pushed every title past the ~60 characters a search result
+    // shows before truncating.
+    //
+    // No "| Mi Casa Rentals" suffix here, unlike the property pages. Spending
+    // 17 of ~60 characters on the brand pushed these back over the limit, and
+    // the room buys "Furnished" instead — the term people actually search for
+    // alongside "Pensacola". Search engines commonly append the site name to
+    // the result anyway.
     $pageTitle = sprintf(
-        '%s · %d Bed %s in Pensacola, FL | Mi Casa Rentals',
-        $unit['name'], $unit['bedrooms'], $unit['bedrooms'] === 1 ? 'Apartment' : 'Home'
+        '%s · %d Bed Furnished %s in Pensacola, FL',
+        $unit['shortName'], $unit['bedrooms'], $unit['bedrooms'] === 1 ? 'Apartment' : 'Home'
     );
+
+    // Kept under ~155 characters so it is not cut off mid-sentence in results.
     $pageDescription = sprintf(
-        '%s at %s — %d bed / %s bath, %s sq ft, furnished, $%s/month. %s.',
-        $unit['name'],
+        '%s at %s. %d bed / %s bath, %s sq ft, fully furnished, $%s per month. %s.',
+        $unit['shortName'],
         $property['address']['display'] ?? 'Pensacola, FL',
         $unit['bedrooms'], $baths,
         number_format((int) $unit['squareFootage']),
         number_format((int) $unit['rent']['amount']),
         $unit['availability']['label']
     );
+    if (mb_strlen($pageDescription) > 155) {
+        $pageDescription = rtrim(mb_substr($pageDescription, 0, 152), " ,.—-") . '…';
+    }
 }
 
 $e = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -168,9 +182,14 @@ include __DIR__ . '/components/analytics.php';
       // Relative paths: an absolute URL here would point at production, so a
       // photo not yet deployed renders broken in local and staging.
       $small = preg_replace('/\.webp$/', '-600.webp', $photo['path']);
+      // The hero is the Largest Contentful Paint element — lazy-loading it
+      // delays the very metric it defines. Everything below the fold stays lazy.
+      $loading = $index === 0
+          ? 'loading="eager" fetchpriority="high"'
+          : 'loading="lazy" decoding="async"';
       printf(
-          '<button type="button" class="unitpage-shot %s" data-full="%s" data-index="%d" aria-label="Open photo %d in gallery"><img src="%s" alt="%s" loading="lazy" decoding="async"></button>',
-          $e($class), $e($photo['path']), $index, $index + 1, $e($small), $e($photo['alt'])
+          '<button type="button" class="unitpage-shot %s" data-full="%s" data-index="%d" aria-label="Open photo %d in gallery"><img src="%s" alt="%s" %s></button>',
+          $e($class), $e($photo['path']), $index, $index + 1, $e($small), $e($photo['alt']), $loading
       );
   };
   ?>

@@ -184,6 +184,40 @@ foreach ($detail['media']['images'] as $photo) {
 $altTexts = array_column($detail['media']['images'], 'alt');
 check('alt text is not a repeated placeholder', count(array_unique($altTexts)), count($altTexts));
 
+// ─── search-result metadata fits ─────────────────────────────────────────────
+
+// Regression: the title was built from unit.name, and the Hospitable rename made
+// that 50+ characters on its own — every unit title ran to ~106 and was cut off
+// in results. shortName is what that field exists for.
+foreach ($units as $u) {
+    $page = renderUnitPage($u['id']);
+    preg_match('/<title>(.*?)<\/title>/s', $page, $m);
+    $title = html_entity_decode(trim($m[1] ?? ''));
+    checkTrue("title for \"{$u['id']}\" fits a search result (" . mb_strlen($title) . ' chars)', mb_strlen($title) <= 60);
+    checkContains("...and carries the terse label", $title, $u['shortName']);
+
+    preg_match('/name="description" content="([^"]*)"/', $page, $m);
+    $desc = html_entity_decode(trim($m[1] ?? ''));
+    checkTrue("description for \"{$u['id']}\" fits (" . mb_strlen($desc) . ' chars)', mb_strlen($desc) <= 160);
+}
+
+// "Furnished" is the term people search alongside "Pensacola"; it earns its
+// place in the title more than the brand suffix does.
+checkContains('the title carries the primary search term', renderUnitPage('rebecca-unit-a'), 'Furnished Apartment in Pensacola');
+
+// ─── the hero image is not lazy-loaded ───────────────────────────────────────
+
+// The first gallery photo IS the Largest Contentful Paint element. Lazy-loading
+// it delays the metric it defines.
+$gallery = renderUnitPage('yacht-harbor-b');
+check('exactly one image is eager', substr_count($gallery, 'loading="eager"'), 1);
+check('...and flagged high priority', substr_count($gallery, 'fetchpriority="high"'), 1);
+checkTrue('every other photo stays lazy', substr_count($gallery, 'loading="lazy"') >= 19);
+
+// The eager one must be the hero, not an arbitrary tile.
+preg_match('/<img[^>]*loading="eager"[^>]*>/', $gallery, $m);
+checkContains('the eager image is the first photo', $m[0] ?? '', '/01-600.webp');
+
 // ─── image URLs are relative on the page, absolute off it ────────────────────
 
 // Regression: media.images carried only an absolute URL, so every <img src>
