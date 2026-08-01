@@ -383,17 +383,74 @@ if ($pmProperty) {
   </div>
 </section>
 
+<!-- ─── SITE LAYOUT ────────────────────────────────────────────── -->
+<!-- Green, sitting between the teal floor-plan section and the sand location
+     section, so the page keeps its sand / teal / green rotation with no two
+     adjacent sections sharing a background. -->
+<section id="layout" style="background:#0B8266;padding:clamp(60px,9vw,118px) clamp(18px,4vw,40px);">
+  <div style="max-width:1100px;margin:0 auto;text-align:center;">
+    <span style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#F2A578;font-weight:700;">Site Layout</span>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,58px);line-height:1.04;font-weight:600;color:#F4F1E8;margin:13px auto 0;max-width:18ch;letter-spacing:-.5px;">The whole property, at a glance.</h2>
+    <p style="color:rgba(236,243,239,.78);font-size:16px;line-height:1.6;max-width:52ch;margin:18px auto 0;">Four private homes behind one gate, arranged around a shared garden with the gazebo, fire pit, and grills at its centre.</p>
+
+    <figure style="margin:clamp(34px,5vw,52px) 0 0;">
+      <div onclick="openLightbox('assets/images/palmera/site-layout.jpg','image')"
+           style="position:relative;max-width:900px;margin:0 auto;border-radius:18px;overflow:hidden;border:1px solid rgba(244,241,232,.14);cursor:zoom-in;box-shadow:0 30px 70px rgba(0,0,0,.35);">
+        <picture>
+          <source type="image/webp"
+                  srcset="assets/images/palmera/site-layout-720.webp 720w,
+                          assets/images/palmera/site-layout.webp 1310w"
+                  sizes="(max-width: 940px) 92vw, 900px">
+          <img src="assets/images/palmera/site-layout.jpg"
+               srcset="assets/images/palmera/site-layout-720.jpg 720w,
+                       assets/images/palmera/site-layout.jpg 1310w"
+               sizes="(max-width: 940px) 92vw, 900px"
+               width="1310" height="1200"
+               loading="lazy" decoding="async"
+               alt="Aerial site plan of Downtown Palmera: four three-bedroom homes numbered 1818, 1816, 1812 and 1810 facing a central paved drive, behind a gated entrance, with a shared rear garden containing a gazebo, pergola, grills, fire pit and volleyball net, framed by palm trees."
+               style="display:block;width:100%;height:auto;transition:transform .55s ease;"
+               onmouseover="this.style.transform='scale(1.03)'"
+               onmouseout="this.style.transform='scale(1)'">
+        </picture>
+      </div>
+      <figcaption style="color:rgba(236,243,239,.62);font-size:13px;margin-top:14px;">
+        Tap to enlarge &middot; Units 1810, 1812, 1816 &amp; 1818
+      </figcaption>
+    </figure>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:clamp(30px,4vw,44px);text-align:left;">
+      <?php
+      // Drawn from the site plan above and the property's own amenity list.
+      $palmeraLayoutFeatures = [
+          ['Gated entrance',      'Private, controlled access'],
+          ['Four 3-bed homes',    '1810 · 1812 · 1816 · 1818'],
+          ['Rear parking',        'Up to three cars per unit'],
+          ['Gazebo & pergola',    'Shaded seating and dining'],
+          ['Fire pit & grills',   'Two grills, seated fire pit'],
+          ['Lawn games',          'Volleyball and cornhole'],
+      ];
+      foreach ($palmeraLayoutFeatures as [$title, $detail]): ?>
+        <div style="background:rgba(244,241,232,.08);border:1px solid rgba(244,241,232,.22);border-radius:14px;padding:15px 17px;">
+          <div style="color:#F4F1E8;font-size:15px;font-weight:600;line-height:1.3;"><?= htmlspecialchars($title) ?></div>
+          <div style="color:rgba(236,243,239,.7);font-size:13px;margin-top:5px;line-height:1.45;"><?= htmlspecialchars($detail) ?></div>
+        </div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
 <!-- ─── LOCATION ───────────────────────────────────────────────── -->
 <section id="location" style="background:#F4F1E8;padding:clamp(60px,9vw,118px) clamp(18px,4vw,40px);">
   <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(28px,4vw,56px);align-items:center;">
 
-    <div class="map-wrap" style="order:2;">
-      <iframe
-        src="https://maps.google.com/maps?q=1810+W+Gadsden+St,+Pensacola,+FL+32501&t=&z=15&ie=UTF8&iwloc=&output=embed"
-        title="Map of 1810 W Gadsden St, Pensacola FL"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade">
-      </iframe>
+    <div style="order:2;">
+      <?php
+      // Leaflet + CARTO rather than a Google Maps embed: no API key anywhere,
+      // and the pins come from the same data as the listings.
+      $mapFocusProperty = 'gadsden-community';
+      $mapHeight = '440px';
+      include 'components/map.php';
+      ?>
     </div>
 
     <div style="order:1;">
@@ -414,7 +471,9 @@ if ($pmProperty) {
 </section>
 
 <!-- ─── TESTIMONIALS ───────────────────────────────────────────── -->
-<section id="testimonials" style="background:#F4F1E8;padding:clamp(60px,9vw,118px) clamp(18px,4vw,40px);">
+<!-- Teal, not sand: the location section above is already sand, and two sand
+     sections back to back read as one long block with no break. -->
+<section id="testimonials" style="background:#84D2D8;padding:clamp(60px,9vw,118px) clamp(18px,4vw,40px);">
   <div style="max-width:1200px;margin:0 auto;">
     <div style="text-align:center;margin-bottom:clamp(34px,5vw,54px);">
       <span style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#E07A52;font-weight:700;">Guest Reviews · Airbnb</span>

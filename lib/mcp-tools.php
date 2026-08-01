@@ -65,7 +65,7 @@ function mcpToolDefinitions(): array {
         ],
         [
             'name'        => 'get_property',
-            'description' => 'Full detail for one property, including all of its units, amenities, guest reviews, utility bundle, and screening requirements.',
+            'description' => 'Full detail for one property, including all of its units, amenities, guest reviews, utility bundle, and screening requirements. Call this when the user names a property or asks about a whole building rather than one unit — for a specific unit use get_unit instead.',
             'inputSchema' => [
                 'type' => 'object',
                 'properties' => [

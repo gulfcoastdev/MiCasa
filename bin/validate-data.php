@@ -65,6 +65,36 @@ foreach ($data['properties'] as $i => $property) {
 }
 $failed = !report('cross-record rules', $structural) || $failed;
 
+// ── Landmarks ────────────────────────────────────────────────────────────────
+$landmarks       = loadJson("$root/assets/data/landmarks.json");
+$landmarkSchema  = loadJson("$root/schema/landmarks.schema.json");
+$failed = !report('assets/data/landmarks.json', schemaValidate($landmarks, $landmarkSchema)) || $failed;
+
+$landmarkIssues = [];
+$categoryIds    = array_column($landmarks['categories'], 'id');
+$seenLandmarks  = [];
+$unplaced       = [];
+
+foreach ($landmarks['landmarks'] as $landmark) {
+    $id = $landmark['id'] ?? '?';
+    if (isset($seenLandmarks[$id])) $landmarkIssues[] = "duplicate landmark id \"$id\"";
+    $seenLandmarks[$id] = true;
+
+    // A category typo would silently drop the marker's icon and colour.
+    if (!in_array($landmark['category'] ?? '', $categoryIds, true)) {
+        $landmarkIssues[] = "landmark \"$id\" has unknown category \"{$landmark['category']}\"";
+    }
+    if (!isset($landmark['coordinates']['latitude'])) $unplaced[] = $id;
+}
+$failed = !report('landmark cross-record rules', $landmarkIssues) || $failed;
+
+// Unplaced landmarks are a warning, not a failure — they are skipped everywhere
+// by design, and waiting on OpenStreetMap should not block a deploy.
+if ($unplaced) {
+    echo 'WARN not placed, skipped by the map: ' . implode(', ', $unplaced) . "\n";
+    echo "       run: php bin/geocode-landmarks.php\n";
+}
+
 // ── Canonical catalog ────────────────────────────────────────────────────────
 if (!$sourceOnly) {
     require_once "$root/lib/rental-model.php";

@@ -147,10 +147,12 @@ $ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
         <!-- Map Section -->
         <section class="py-5">
             <div class="container">
-                <h2 class="text-center mb-4">Property Locations</h2>
-                <div class="map-container">
-                    <img src="assets/images/map.png" alt="Map of property locations in Pensacola, FL" class="map-image">
-                </div>
+                <h2 class="text-center mb-2">Property Locations</h2>
+                <p class="text-center text-muted mb-4">
+                    Every property, plus the hospitals, campuses, and bases nearby.
+                    Use the legend to show or hide each group.
+                </p>
+                <?php include 'components/map.php'; ?>
             </div>
         </section>
 

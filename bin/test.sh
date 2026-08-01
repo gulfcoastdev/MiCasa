@@ -1,0 +1,98 @@
+#!/bin/sh
+# Run every test in the project.
+#
+#   sh bin/test.sh              # everything available
+#   sh bin/test.sh --fast       # skip anything needing a server or the network
+#
+# Each stage prints one line and the script exits non-zero if any stage fails,
+# so this is the single command to run before deploying.
+#
+# Stages that need something absent (a web server, Node for Playwright) are
+# reported as SKIP with the reason. A skip is never counted as a pass — a
+# silently-skipped suite is how a broken test stays green for months.
+
+set -u
+cd "$(dirname "$0")/.."
+
+FAST=0
+[ "${1:-}" = "--fast" ] && FAST=1
+
+PASS=0; FAIL=0; SKIP=0
+FAILED_STAGES=""
+
+green() { printf '\033[32m%s\033[0m' "$1"; }
+red()   { printf '\033[31m%s\033[0m' "$1"; }
+grey()  { printf '\033[90m%s\033[0m' "$1"; }
+
+# run LABEL COMMAND... — prints the command's own summary line on success,
+# its full output on failure.
+run() {
+  label="$1"; shift
+  output=$("$@" 2>&1)
+  if [ $? -eq 0 ]; then
+    printf '  %s %s\n' "$(green ' ok ')" "$(printf '%s' "$output" | tail -1)"
+    PASS=$((PASS + 1))
+  else
+    printf '  %s %s\n' "$(red 'FAIL')" "$label"
+    printf '%s\n' "$output" | sed 's/^/       /'
+    FAIL=$((FAIL + 1))
+    FAILED_STAGES="$FAILED_STAGES\n    - $label"
+  fi
+}
+
+skip() {
+  printf '  %s %-28s %s\n' "$(grey 'skip')" "$1" "$(grey "$2")"
+  SKIP=$((SKIP + 1))
+}
+
+echo
+echo "Data contracts"
+run "validate-data"      php bin/validate-data.php
+
+echo
+echo "Unit tests (pure, no network)"
+run "availability"       php tests/availability-test.php
+run "fees"               php tests/fees-test.php
+run "landmarks"          php tests/landmarks-test.php
+run "schema"             php tests/schema-test.php
+
+echo
+echo "Integration"
+if [ "$FAST" -eq 1 ]; then
+  skip "mcp tools" "--fast"
+else
+  # Reads the catalog, so it may refresh the Hospitable cache on a cold run.
+  run "mcp tools"        php tests/mcp-test.php
+fi
+
+# The MCP smoke test drives the real HTTP endpoint, so it needs the site served.
+if [ "$FAST" -eq 1 ]; then
+  skip "mcp endpoint" "--fast"
+elif curl -sfo /dev/null --max-time 3 http://localhost:8000/index.php 2>/dev/null; then
+  run "mcp endpoint"     sh bin/mcp-smoke.sh
+else
+  skip "mcp endpoint" "no server on :8000 — run: php -S localhost:8000"
+fi
+
+echo
+echo "Browser tests"
+if [ "$FAST" -eq 1 ]; then
+  skip "playwright" "--fast"
+elif ! command -v npx >/dev/null 2>&1; then
+  skip "playwright" "Node not installed — see PROJECT_STRUCTURE.md"
+elif [ ! -d node_modules ]; then
+  skip "playwright" "run: npm install && npx playwright install"
+else
+  run "playwright"       npx playwright test --reporter=line
+fi
+
+echo
+if [ "$FAIL" -gt 0 ]; then
+  printf '%s  %d passed, %d failed, %d skipped\n' "$(red 'FAILED')" "$PASS" "$FAIL" "$SKIP"
+  printf 'failing stages:%b\n' "$FAILED_STAGES"
+  exit 1
+fi
+
+printf '%s  %d stages passed' "$(green 'PASSED')" "$PASS"
+[ "$SKIP" -gt 0 ] && printf ', %d skipped' "$SKIP"
+printf '\n'

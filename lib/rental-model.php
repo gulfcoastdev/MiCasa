@@ -19,7 +19,8 @@
 // Consumers: mcp.php (via lib/mcp-tools.php) and, when it is built, unit.php.
 
 require_once __DIR__ . '/property-store.php';
-require_once __DIR__ . '/jsonld.php';   // absUrl(), propertyCanonicalUrl(), SITE_BASE_URL
+require_once __DIR__ . '/jsonld.php';    // absUrl(), propertyCanonicalUrl(), SITE_BASE_URL
+require_once __DIR__ . '/landmarks.php'; // landmarksNear()
 
 // Bump the minor when adding fields, the major when removing or retyping one.
 const RENTAL_SCHEMA_VERSION = '1.0.0';
@@ -295,6 +296,11 @@ function canonicalProperty(array $property, array $universalAmenities = []): arr
 
         'address'       => $property['address'] ?? null,
         'squareFootage' => $property['squareFootage'] ?? null,
+        'mapInfo'       => $property['mapInfo'] ?? null,
+
+        // Nearest landmarks, straight-line. distanceLabel already carries the
+        // "direct" qualifier so no consumer can present it as drive time.
+        'nearby' => landmarksNear($property['address']['coordinates'] ?? null),
 
         'media' => [
             'image'     => !empty($property['image']) ? absUrl($property['image']) : null,

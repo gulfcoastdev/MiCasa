@@ -1,0 +1,279 @@
+{
+  "categories": [
+    {
+      "id": "hospital",
+      "label": "Hospitals",
+      "icon": "🏥",
+      "color": "#D9534F",
+      "defaultOn": true
+    },
+    {
+      "id": "university",
+      "label": "Universities",
+      "icon": "🎓",
+      "color": "#0B8266",
+      "defaultOn": true
+    },
+    {
+      "id": "military",
+      "label": "Military",
+      "icon": "⚓",
+      "color": "#2C5F8A",
+      "defaultOn": true
+    },
+    {
+      "id": "employer",
+      "label": "Major employers",
+      "icon": "🏢",
+      "color": "#6C757D",
+      "defaultOn": true
+    },
+    {
+      "id": "shopping",
+      "label": "Shopping",
+      "icon": "🛍️",
+      "color": "#E07A52",
+      "defaultOn": false
+    },
+    {
+      "id": "entertainment",
+      "label": "Entertainment",
+      "icon": "⚾",
+      "color": "#8A6FB0",
+      "defaultOn": false
+    },
+    {
+      "id": "beach",
+      "label": "Beaches",
+      "icon": "🏖️",
+      "color": "#84D2D8",
+      "defaultOn": true
+    },
+    {
+      "id": "downtown",
+      "label": "Downtown",
+      "icon": "🍽️",
+      "color": "#C9A227",
+      "defaultOn": false
+    },
+    {
+      "id": "transport",
+      "label": "Transport",
+      "icon": "✈️",
+      "color": "#5A6268",
+      "defaultOn": false
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "west-florida-hospital",
+      "name": "West Florida Hospital",
+      "category": "hospital",
+      "icon": null,
+      "query": "West Florida Hospital, 8383 North Davis Highway, Pensacola, Florida, USA",
+      "coordinates": {
+        "latitude": 30.514752,
+        "longitude": -87.219055
+      },
+      "approximate": false,
+      "url": null,
+      "blurb": "Full-service hospital and major travel-nurse assignment site."
+    },
+    {
+      "id": "baptist-hospital",
+      "name": "Baptist Hospital",
+      "category": "hospital",
+      "icon": null,
+      "query": "Brent Lane, Pensacola, Florida 32503",
+      "coordinates": {
+        "latitude": 30.47471,
+        "longitude": -87.22194
+      },
+      "approximate": true,
+      "url": null,
+      "blurb": "Baptist Health Care, 123 Baptist Way (Brent Lane at I-110). Pin is approximate — OpenStreetMap has no entry for the campus yet."
+    },
+    {
+      "id": "ascension-sacred-heart",
+      "name": "Ascension Sacred Heart",
+      "category": "hospital",
+      "icon": null,
+      "query": "Sacred Heart Hospital, North 9th Avenue, Pensacola, Florida, USA",
+      "coordinates": {
+        "latitude": 30.477677,
+        "longitude": -87.211478
+      },
+      "approximate": false,
+      "url": null,
+      "blurb": "Regional medical center with a children's hospital."
+    },
+    {
+      "id": "naval-hospital-pensacola",
+      "name": "Naval Hospital Pensacola",
+      "category": "hospital",
+      "icon": null,
+      "query": "Naval Hospital Pensacola, 6000 US-98, Pensacola, Florida",
+      "coordinates": {
+        "latitude": 30.39871,
+        "longitude": -87.29854
+      },
+      "approximate": false,
+      "url": null,
+      "blurb": "Navy medical center serving active duty, dependants, and retirees."
+    },
+    {
+      "id": "uwf",
+      "name": "University of West Florida",
+      "category": "university",
+      "icon": null,
+      "query": "University of West Florida, 11000 University Parkway, Pensacola, Florida, USA",
+      "coordinates": {
+        "latitude": 30.547965,
+        "longitude": -87.216202
+      },
+      "approximate": false,
+      "url": null,
+      "blurb": "UWF main campus."
+    },
+    {
+      "id": "pensacola-state-college",
+      "name": "Pensacola State College",
+      "category": "university",
+      "icon": null,
+      "query": "Pensacola State College, 1000 College Boulevard, Pensacola, Florida, USA",
+      "coordinates": {
+        "latitude": 30.480062,
+        "longitude": -87.201782
+      },
+      "approximate": false,
+      "url": null,
+      "blurb": "Main campus."
+    },
+    {
+      "id": "pensacola-christian-college",
+      "name": "Pensacola Christian College",
+      "category": "university",
+      "icon": null,
+      "query": "Pensacola Christian College, 250 Brent Lane, Pensacola, Florida",
+      "coordinates": {
+        "latitude": 30.47509,
+        "longitude": -87.23273
+      },
+      "approximate": false,
+      "url": null,
+      "blurb": "Private college on Brent Lane."
+    },
+    {
+      "id": "nas-pensacola",
+      "name": "NAS Pensacola",
+      "category": "military",
+      "icon": null,
+      "query": "Naval Air Station Pensacola, Pensacola, Florida, USA",
+      "coordinates": {
+        "latitude": 30.351861,
+        "longitude": -87.300815
+      },
+      "approximate": false,
+      "url": null,
+      "blurb": "Naval Air Station Pensacola, home of the Blue Angels."
+    },
+    {
+      "id": "corry-station",
+      "name": "Corry Station",
+      "category": "military",
+      "icon": null,
+      "query": "Corry Field Pensacola Florida",
+      "coordinates": {
+        "latitude": 30.398085,
+        "longitude": -87.295516
+      },
+      "approximate": true,
+      "url": null,
+      "blurb": "Information warfare training command. Pin is approximate — OpenStreetMap has no entry for the station itself, so this geocodes to Corry Field on the base."
+    },
+    {
+      "id": "navy-federal",
+      "name": "Navy Federal Credit Union",
+      "category": "employer",
+      "icon": null,
+      "query": "Navy Federal Credit Union, Heritage Oaks Drive, Pensacola, Florida, USA",
+      "coordinates": {
+        "latitude": 30.537816,
+        "longitude": -87.358014
+      },
+      "approximate": false,
+      "url": null,
+      "blurb": "One of Pensacola's largest employers."
+    },
+    {
+      "id": "cordova-mall",
+      "name": "Cordova Mall",
+      "category": "shopping",
+      "icon": null,
+      "query": "Cordova Mall, 5100 North 9th Avenue, Pensacola, Florida, USA",
+      "coordinates": {
+        "latitude": 30.475724,
+        "longitude": -87.208003
+      },
+      "approximate": false,
+      "url": null,
+      "blurb": "Main regional shopping centre."
+    },
+    {
+      "id": "blue-wahoos-stadium",
+      "name": "Blue Wahoos Stadium",
+      "category": "entertainment",
+      "icon": "⚾",
+      "query": "Blue Wahoos Stadium, 351 West Cedar Street, Pensacola, Florida, USA",
+      "coordinates": {
+        "latitude": 30.404377,
+        "longitude": -87.218944
+      },
+      "approximate": false,
+      "url": null,
+      "blurb": "Waterfront ballpark, home of the Pensacola Blue Wahoos."
+    },
+    {
+      "id": "downtown-palafox",
+      "name": "Downtown Pensacola",
+      "category": "downtown",
+      "icon": null,
+      "query": "Plaza Ferdinand VII Pensacola",
+      "coordinates": {
+        "latitude": 30.408864,
+        "longitude": -87.213967
+      },
+      "approximate": false,
+      "url": null,
+      "blurb": "Historic Palafox Street — restaurants, bars, and shops."
+    },
+    {
+      "id": "pensacola-beach",
+      "name": "Pensacola Beach",
+      "category": "beach",
+      "icon": null,
+      "query": "Pensacola Beach, Florida, USA",
+      "coordinates": {
+        "latitude": 30.334235,
+        "longitude": -87.135098
+      },
+      "approximate": false,
+      "url": null,
+      "blurb": "White-sand Gulf beach on Santa Rosa Island."
+    },
+    {
+      "id": "pensacola-airport",
+      "name": "Pensacola Int'l Airport",
+      "category": "transport",
+      "icon": null,
+      "query": "Pensacola International Airport, 2430 Airport Boulevard, Pensacola, Florida, USA",
+      "coordinates": {
+        "latitude": 30.472598,
+        "longitude": -87.188086
+      },
+      "approximate": false,
+      "url": null,
+      "blurb": "PNS — regional airport."
+    }
+  ]
+}

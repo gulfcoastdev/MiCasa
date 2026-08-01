@@ -2,6 +2,7 @@
 require_once __DIR__ . '/lib/jsonld.php';
 require_once __DIR__ . '/lib/seo-content.php';
 require_once __DIR__ . '/lib/assets.php';
+require_once __DIR__ . '/lib/rental-model.php';   // rentalProperty() for the map + nearby list
 
 // Get slug from URL parameter
 $slug = isset($_GET['slug']) ? htmlspecialchars($_GET['slug']) : '';
@@ -73,6 +74,33 @@ if ($property) {
             }
             ?>
         </div>
+
+        <?php if ($property): ?>
+            <!-- Deliberately OUTSIDE #property-detail-container: property-detail.js
+                 replaces that element wholesale, which would wipe this out. -->
+            <section class="py-5 bg-light">
+                <div class="container">
+                    <h2 class="mb-2">Where you'll be</h2>
+                    <p class="text-muted mb-4"><?= htmlspecialchars($property['address']['display'] ?? '') ?></p>
+                    <div class="row g-4">
+                        <div class="col-lg-8">
+                            <?php
+                            $mapFocusProperty = $property['id'];
+                            $mapHeight = '420px';
+                            include 'components/map.php';
+                            ?>
+                        </div>
+                        <div class="col-lg-4">
+                            <h3 class="h5 mb-3">Nearby</h3>
+                            <?php
+                            $nearbyProperty = rentalProperty($property['id']);
+                            include 'components/nearby.php';
+                            ?>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        <?php endif; ?>
 
         <?php include 'components/cta-section.php'; ?>
 

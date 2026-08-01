@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "Mi Casa Rentals website testing",
   "scripts": {
-    "test": "playwright test",
+    "test": "sh bin/test.sh",
+    "test:fast": "sh bin/test.sh --fast",
+    "test:browser": "playwright test",
     "test:headed": "playwright test --headed",
     "test:debug": "playwright test --debug"
   },
