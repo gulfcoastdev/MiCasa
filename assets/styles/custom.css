@@ -83,6 +83,73 @@ h1, h2, h3, h4, h5, h6 {
     border-color: var(--border-warm);
 }
 
+/* ── Breadcrumbs ─────────────────────────────────────────────────── */
+/* Property names are written for search ("Furnished Duplex Near UWF & West
+ * Florida Hospital | Pet Friendly" is 64 characters), so a breadcrumb carrying
+ * one wraps to three lines on a phone. The trail stays on one line and the long
+ * crumb truncates instead. */
+
+.breadcrumb {
+    --bs-breadcrumb-divider: '›';
+    flex-wrap: nowrap;
+    align-items: center;
+    margin-bottom: 0;
+    font-size: 0.85rem;
+    min-width: 0;
+}
+
+.breadcrumb-item {
+    min-width: 0;               /* lets a flex item shrink below its content */
+    white-space: nowrap;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+    color: var(--text-light);
+    padding-right: 0.5rem;
+}
+
+.breadcrumb-item a {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.breadcrumb-item a:hover { color: var(--primary-color); text-decoration: underline; }
+
+.breadcrumb-item.active {
+    color: var(--text-dark);
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* The crumb holding a long property name. Capped so it cannot push the current
+ * page out of view, with the full text kept in a title attribute. */
+.breadcrumb-item--long a { max-width: 34ch; }
+
+/* Opt-in: below sm, collapse a three-level trail to a single back link to the
+ * parent. Showing "Properties › <64 characters> › 4971" on a 360px screen is
+ * three lines of chrome above the content someone came for. */
+@media (max-width: 575.98px) {
+    .breadcrumb--collapse .breadcrumb-item:first-child,
+    .breadcrumb--collapse .breadcrumb-item.active { display: none; }
+
+    .breadcrumb--collapse .breadcrumb-item + .breadcrumb-item::before {
+        content: '‹';
+        padding-right: 0.35rem;
+        color: var(--text-muted);
+        font-size: 1.05rem;
+        line-height: 1;
+    }
+
+    .breadcrumb--collapse .breadcrumb-item--long a { max-width: 100%; }
+}
+
 /* ── Header contact ──────────────────────────────────────────────── */
 .header-contact a {
     color: var(--text-mid);

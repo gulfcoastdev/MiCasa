@@ -1,0 +1,256 @@
+<?php
+// Tests for unit.php — the unit detail page implementing the Claude Design
+// "Unit Page" design.
+//
+//   php tests/unit-page-test.php
+//
+// Renders the page in-process (no server) by capturing its output, so this runs
+// in the same offline suite as everything else.
+//
+// The central rule under test: the design shipped with mock fee figures
+// ($1,595 deposit, $50 application, $100 cleaning, a $3,340 total) and two
+// lines that contradict the property record ("internet billed separately",
+// "pets not permitted"). None of that may reach a rendered page — the real fee
+// data is undisclosed, and inventing charges misinforms prospective tenants.
+
+require_once __DIR__ . '/harness.php';
+require_once __DIR__ . '/../lib/rental-model.php';
+
+// Render unit.php for a given identifier and return the HTML.
+function renderUnitPage(string $identifier): string {
+    $_GET = ['unit' => $identifier];
+    $_SERVER['REQUEST_METHOD'] = 'GET';
+
+    ob_start();
+    include __DIR__ . '/../unit.php';
+    return (string) ob_get_clean();
+}
+
+$units = rentalUnits();
+if (!$units) {
+    echo "     note: no units loaded, cannot render\n";
+    testReport('unit page');
+}
+
+$unitId = 'rebecca-unit-a';
+$unit   = rentalUnitDetail($unitId);
+$html   = renderUnitPage($unitId);
+
+// ─── structure ───────────────────────────────────────────────────────────────
+
+checkContains('renders a document', $html, '<!DOCTYPE html>');
+checkContains('the unit name is the heading', $html, $unit['name']);
+checkContains('the address is shown', $html, $unit['property']['address']['display']);
+checkContains('the rent is shown', $html, number_format((int) $unit['rent']['amount']));
+
+foreach (['About this unit', "What's included", 'Pricing &amp; fees', 'The neighborhood'] as $heading) {
+    checkContains("section \"$heading\" is present", $html, $heading);
+}
+checkContains('the booking sidebar is present', $html, 'id="book"');
+checkContains('the map component is embedded', $html, 'micasa-map');
+checkContains('the closing band is present', $html, 'Interested in another unit');
+
+// ─── uses the site's design system, not a parallel one ───────────────────────
+
+// The page must be built on the existing system: Bootstrap for layout, custom.css
+// for tokens and components. The first version of this page reimplemented both,
+// duplicating the colour tokens and the buttons under new names.
+checkContains('Bootstrap is loaded, as on listing.php', $html, 'bootstrap@5.3.3');
+checkContains('custom.css is loaded', $html, 'assets/styles/custom.css');
+checkContains('the page-specific layout sheet is loaded', $html, 'assets/styles/unit.css');
+checkContains('the shared site header is used', $html, 'navbar');
+
+// Existing components, reused rather than rebuilt.
+foreach ([
+    'unit-btn'        => 'the shared button base',
+    'unit-btn-apply'  => 'the apply button',
+    'unit-btn-airbnb' => 'the Airbnb button',
+    'amenity-badge'   => 'the amenity chip',
+    'property-card'   => 'the card chrome',
+    'unit-avail'      => 'the availability treatment',
+] as $class => $what) {
+    checkContains("reuses $what (.$class)", $html, $class);
+}
+
+// The stylesheet must not fork the palette — every colour comes from custom.css.
+$unitCss = (string) file_get_contents(__DIR__ . '/../assets/styles/unit.css');
+checkFalse('unit.css declares no colour tokens of its own', (bool) preg_match('/--u-[a-z-]+\s*:/', $unitCss));
+checkFalse('unit.css does not redefine :root variables', str_contains($unitCss, ':root'));
+checkTrue('unit.css consumes the shared tokens', str_contains($unitCss, 'var(--primary-color)'));
+
+// ─── breadcrumb ──────────────────────────────────────────────────────────────
+
+// Property names are written for search — the longest is 64 characters — so the
+// trail must truncate rather than wrap to three lines on a phone.
+$longest = renderUnitPage('yacht-harbor-b');
+checkContains('the trail collapses on small screens', $longest, 'breadcrumb--collapse');
+checkContains('the long crumb is marked for truncation', $longest, 'breadcrumb-item--long');
+checkContains('...and keeps the full name in a title attribute', $longest, 'title="Furnished Duplex Near UWF');
+
+// Breadcrumb styling belongs with the other Bootstrap overrides, not in a
+// page-local sheet.
+$customCss = (string) file_get_contents(__DIR__ . '/../assets/styles/custom.css');
+checkContains('breadcrumbs are styled in custom.css', $customCss, '.breadcrumb-item--long');
+checkFalse('...and not duplicated in unit.css', str_contains(
+    (string) file_get_contents(__DIR__ . '/../assets/styles/unit.css'), '.breadcrumb'
+));
+
+// Structured data keeps the real names — a crawler wants the full title even
+// though the visible crumb is clipped.
+checkContains('JSON-LD carries the untruncated property name', $longest, 'BreadcrumbList');
+
+// ─── no invented money ───────────────────────────────────────────────────────
+
+// Every fee on this unit is undisclosed, so each must say so rather than
+// showing a figure — most importantly, never $0.
+foreach (['securityDeposit', 'applicationFee', 'cleaningFee'] as $key) {
+    checkFalse("\"$key\" is genuinely undisclosed in the data", $unit['fees'][$key]['disclosed']);
+}
+checkContains('undisclosed fees read as "Contact us"', $html, 'Contact us');
+checkFalse('no fee is rendered as $0', str_contains($html, '>$0<'));
+
+// The specific figures from the design mock must not appear.
+foreach (['$3,340', '$65/mo', '20% month-to-month', 'veteran discount'] as $mock) {
+    checkFalse("the mock value \"$mock\" did not leak through", str_contains($html, $mock));
+}
+
+// An unquotable total must say so rather than sum what it happens to know.
+check('the move-in total is genuinely unquotable', $unit['moveInCost']['total'], null);
+checkContains('...and the page says so', $html, 'Contact us for a full quote');
+
+// ─── no contradicting the property record ────────────────────────────────────
+
+// Rebecca Street includes utilities in the rent. The design's "internet billed
+// separately" line would tell a tenant the opposite.
+checkTrue('utilities are included at this property', $unit['utilityBundle']['includedInRent']);
+checkContains('...and the page says Included', $html, 'Included');
+checkFalse('...and does not bill internet separately', str_contains($html, 'billed separately'));
+
+// The design said "Not permitted at this unit"; the record says otherwise.
+checkContains('the real pet policy is shown', $html, $unit['property']['policies']['pets']);
+checkFalse('the mock pet policy did not leak', str_contains($html, 'Not permitted at this unit'));
+
+// ─── availability comes from the live calendar ───────────────────────────────
+
+checkContains('the availability label is rendered', $html, $unit['availability']['label']);
+// The design hardcoded "Aug 16, 2026"; the real date is whatever Hospitable says.
+checkFalse('the mock availability date did not leak', str_contains($html, 'Aug 16, 2026'));
+
+// ─── distances stay honest ───────────────────────────────────────────────────
+
+if ($unit['property']['nearby']) {
+    checkContains('nearby distances are qualified as straight-line', $html, 'straight-line');
+    $approximate = array_filter(
+        array_slice($unit['property']['nearby'], 0, 4),
+        fn($n) => $n['approximate']
+    );
+    foreach ($approximate as $n) {
+        checkContains("approximate landmark \"{$n['name']}\" is flagged", $html, 'approx.');
+    }
+}
+
+// ─── every photo is reachable ────────────────────────────────────────────────
+
+// Regression: the first version hid photos 2 and 3 below 992px with
+// `display: none`. They were unreachable on exactly the devices most people
+// browse on — the gallery silently lost photos on mobile. Every photo in the
+// data must now render a tile, on every unit.
+foreach ($units as $u) {
+    $page  = renderUnitPage($u['id']);
+    $tiles = substr_count($page, 'class="unitpage-shot ');
+    check("\"{$u['id']}\" renders one tile per photo", $tiles, count($u['media']['images']));
+}
+
+// And nothing may hide a gallery tile at any breakpoint.
+$unitCssRules = (string) file_get_contents(__DIR__ . '/../assets/styles/unit.css');
+checkFalse(
+    'no breakpoint hides gallery tiles',
+    (bool) preg_match('/\.unitpage-(shot|gallery|thumbs)[^{}]*\{[^}]*display:\s*none/i', $unitCssRules)
+);
+
+$solo = renderUnitPage('rebecca-unit-a');
+checkContains('a single photo becomes one wide banner', $solo, 'unitpage-gallery--solo');
+checkFalse('...with no empty thumbnail row', str_contains($solo, 'unitpage-thumbs'));
+checkFalse('...and no "view all" button for one photo', str_contains($solo, 'unitpage-viewall'));
+
+$many = renderUnitPage('yacht-harbor-b');
+checkFalse('a full gallery is not in solo mode', str_contains($many, 'unitpage-gallery--solo'));
+checkContains('...and does render thumbnails', $many, 'unitpage-thumbs');
+checkContains('...and offers "View all 7 photos"', $many, 'View all 7 photos');
+
+// ─── modal gallery ───────────────────────────────────────────────────────────
+
+checkContains('the viewer dialog is present', $many, 'id="unitpage-viewer"');
+checkContains('the viewer is a modal dialog', $many, 'aria-modal="true"');
+checkContains('the viewer has previous/next controls', $many, 'unitpage-viewer__nav--prev');
+checkContains('the viewer has a thumbnail strip', $many, 'unitpage-viewer__strip');
+checkContains('the gallery script is loaded', $many, 'unit-gallery.js');
+
+// Each tile carries its index so the viewer opens on the photo that was clicked.
+// The "view all" button reuses index 0, so the distinct set is one per photo.
+preg_match_all('/data-index="(\d+)"/', $many, $indices);
+$tileIndices = array_map('intval', array_values(array_unique($indices[1])));
+sort($tileIndices);
+check('tiles are indexed 0..n, one per photo', $tileIndices, range(0, 6));
+
+// ─── video tour ──────────────────────────────────────────────────────────────
+
+// 10 of 12 units have a walkthrough, either their own or the property's.
+$withVideo = renderUnitPage('rebecca-unit-a');
+checkContains('a prominent video section is rendered', $withVideo, 'unitpage-video');
+checkContains('...with a call to action', $withVideo, 'Take the video tour');
+checkContains('...opening the shared site modal', $withVideo, 'openVideoTour(');
+checkContains('...which is included on the page', $withVideo, 'videoTourModal');
+checkContains('...and its script is loaded', $withVideo, 'video-modal.js');
+
+// The unit's own tour wins over the property's. The URL is json_encoded into an
+// onclick attribute, so compare on the video id rather than the whole string.
+$ownVideo = rentalUnitDetail('rebecca-unit-a')['media']['videoTour'];
+checkContains('the unit\'s own video is used when it has one', $withVideo, basename($ownVideo));
+checkFalse(
+    '...rather than the property tour',
+    str_contains($withVideo, basename(rentalProperty('rebecca-street')['media']['videoTour']))
+);
+
+// Falls back to the property tour when the unit has none.
+$fallback = rentalUnitDetail('gadsden-1810');
+check('this unit genuinely has no video of its own', $fallback['media']['videoTour'], null);
+$page = renderUnitPage('gadsden-1810');
+checkContains('...so the property tour is offered instead', $page, 'unitpage-video');
+checkContains('...labelled as the property tour', $page, 'Property Tour');
+
+// With neither, the section is dropped rather than showing a dead player.
+$noVideo = rentalUnitDetail('gadsden-duplex-a');
+check('this unit has no video', $noVideo['media']['videoTour'], null);
+check('...and its property has none either', $noVideo['property']['media']['videoTour'], null);
+checkFalse('...so no video section is rendered', str_contains(renderUnitPage('gadsden-duplex-a'), 'unitpage-video'));
+
+// ─── identifiers and 404 ─────────────────────────────────────────────────────
+
+// unitCanonicalUrl() has advertised unit.php?unit=<id> since before the page
+// existed; every one of those links must resolve.
+foreach ($units as $u) {
+    $page = renderUnitPage($u['id']);
+    checkContains("unit \"{$u['id']}\" renders", $page, $u['name']);
+    checkFalse("unit \"{$u['id']}\" is not a 404", str_contains($page, 'Unit not found'));
+}
+
+checkContains('a unit is reachable by slug', renderUnitPage($units[0]['slug']), $units[0]['name']);
+checkContains('an unknown unit renders a not-found page', renderUnitPage('no-such-unit'), 'Unit not found');
+checkContains('...which is marked noindex', renderUnitPage('no-such-unit'), 'noindex');
+
+// ─── escaping ────────────────────────────────────────────────────────────────
+
+// The identifier is echoed back on the not-found page.
+$injected = renderUnitPage('"><script>alert(1)</script>');
+checkFalse('the requested id is escaped, not executed', str_contains($injected, '<script>alert(1)</script>'));
+
+// ─── sitemap ─────────────────────────────────────────────────────────────────
+
+require_once __DIR__ . '/../lib/sitemap.php';
+$sitemap = buildSitemapXml();
+foreach ($units as $u) {
+    checkContains("the sitemap lists \"{$u['id']}\"", $sitemap, 'unit.php?unit=' . rawurlencode($u['id']));
+}
+
+testReport('unit page');

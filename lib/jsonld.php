@@ -264,6 +264,110 @@ function jsonLdReviewBlock(array $rows): array {
     return $block;
 }
 
+// One unit page as an Apartment with a lease Offer, built from the CANONICAL
+// unit shape (lib/rental-model.php) rather than the raw JSON — so the price,
+// availability and address it advertises are the same ones the page renders.
+//
+// Deliberately omits the fee figures: most are undisclosed, and structured data
+// asserting a price a crawler can quote must not be less certain than the page.
+function jsonLdCanonicalUnit(array $unit): array {
+    $property = $unit['property'];
+    $address  = $property['address'] ?? [];
+
+    $apartment = [
+        '@context'               => 'https://schema.org',
+        '@type'                  => 'Apartment',
+        '@id'                    => $unit['url'] . '#unit',
+        'url'                    => $unit['url'],
+        'name'                   => $property['name'] . ' — ' . $unit['name'],
+        'description'            => $property['description']['full'] ?? null,
+        'numberOfRooms'          => $unit['bedrooms'],
+        'numberOfBedrooms'       => $unit['bedrooms'],
+        'numberOfBathroomsTotal' => $unit['bathrooms'],
+        'provider'               => ['@id' => SITE_BASE_URL . '/#organization'],
+    ];
+
+    if ($unit['media']['images']) $apartment['image'] = $unit['media']['images'];
+
+    if ($address) {
+        $apartment['address'] = array_filter([
+            '@type'           => 'PostalAddress',
+            'streetAddress'   => trim(($address['number'] ?? '') . ' ' . ($address['street'] ?? '')),
+            'addressLocality' => $address['city'] ?? null,
+            'addressRegion'   => $address['state'] ?? null,
+            'postalCode'      => $address['postcode'] ?? null,
+            'addressCountry'  => $address['country'] ?? 'US',
+        ]);
+        if (!empty($address['coordinates']['latitude'])) {
+            $apartment['geo'] = [
+                '@type'     => 'GeoCoordinates',
+                'latitude'  => $address['coordinates']['latitude'],
+                'longitude' => $address['coordinates']['longitude'],
+            ];
+        }
+    }
+
+    if (!empty($unit['sleeps'])) {
+        $apartment['occupancy'] = ['@type' => 'QuantitativeValue', 'maxValue' => $unit['sleeps'], 'unitText' => 'person'];
+    }
+    if (!empty($unit['squareFootage'])) {
+        $apartment['floorSize'] = ['@type' => 'QuantitativeValue', 'value' => $unit['squareFootage'], 'unitCode' => 'FTK'];
+    }
+    if (!empty($property['policies']['pets'])) {
+        $apartment['petsAllowed'] = $property['policies']['pets'];
+    }
+    if ($unit['amenities']) {
+        $apartment['amenityFeature'] = array_map(
+            fn($a) => ['@type' => 'LocationFeatureSpecification', 'name' => $a, 'value' => true],
+            $unit['amenities']
+        );
+    }
+
+    if (!empty($unit['rent']['amount'])) {
+        $offer = [
+            '@type'            => 'Offer',
+            'price'            => $unit['rent']['amount'],
+            'priceCurrency'    => $unit['rent']['currency'],
+            'businessFunction' => 'http://purl.org/goodrelations/v1#LeaseOut',
+            'url'              => $unit['url'],
+            'priceSpecification' => [
+                '@type'         => 'UnitPriceSpecification',
+                'price'         => $unit['rent']['amount'],
+                'priceCurrency' => $unit['rent']['currency'],
+                'unitCode'      => 'MON',
+                'unitText'      => 'MONTH',
+            ],
+        ];
+
+        // Availability mirrors the page: a unit with no live calendar is
+        // LimitedAvailability, not "in stock on an unknown date".
+        if (empty($unit['availability']['availableDate'])) {
+            $offer['availability'] = 'https://schema.org/LimitedAvailability';
+        } else {
+            $offer['availability'] = 'https://schema.org/InStock';
+            if (empty($unit['availability']['availableNow'])) {
+                $offer['availabilityStarts'] = $unit['availability']['availableDate'];
+            }
+        }
+        $apartment['offers'] = $offer;
+    }
+
+    return array_filter($apartment, fn($v) => $v !== null && $v !== []);
+}
+
+// Breadcrumb for a unit page: Home › <property> › <unit>.
+function jsonLdUnitBreadcrumb(array $unit): array {
+    return [
+        '@context'        => 'https://schema.org',
+        '@type'           => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => SITE_BASE_URL . '/'],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => $unit['propertyName'], 'item' => $unit['property']['url']],
+            ['@type' => 'ListItem', 'position' => 3, 'name' => $unit['name'], 'item' => $unit['url']],
+        ],
+    ];
+}
+
 // Breadcrumb: Home › Rentals › <property name>.
 function jsonLdBreadcrumb(array $property, ?string $urlOverride = null): array {
     $propertyUrl = $urlOverride

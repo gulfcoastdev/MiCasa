@@ -1,0 +1,459 @@
+<?php
+// Unit detail page — implements the "Unit Page" design from the Claude Design
+// project "Downtown Pensacola Rental Community".
+//
+//   /unit.php?unit=rebecca-unit-a      (also accepts the unit slug)
+//
+// This is the URL lib/rental-model.php has been advertising via
+// unitCanonicalUrl() all along, so every existing link resolves here.
+//
+// Built on the site's existing design system, not a parallel one: Bootstrap for
+// layout plus custom.css for the tokens and components (.unit-btn-apply,
+// .unit-btn-airbnb, .unit-btn-video, .amenity-badge, .property-card,
+// .unit-avail, .unit-check). assets/styles/unit.css adds only what did not
+// already exist — the photo grid, fee table, sticky booking column and
+// lightbox — and redeclares no colours.
+//
+// Every VALUE comes from rentalUnitDetail(), not from the design's mock content.
+// The mock carried specific fee amounts ($1,595 deposit, $50 application, $100
+// cleaning, a $3,340 total) that are not in the real data, plus an "internet
+// billed separately" line and a "pets not permitted" line that contradict it.
+// Publishing invented charges, or terms that contradict the property record,
+// would misinform prospective tenants. Undisclosed figures render as
+// "Contact us". See docs/DATA-SCHEMA.md#fees.
+
+require_once __DIR__ . '/lib/rental-model.php';
+require_once __DIR__ . '/lib/jsonld.php';
+require_once __DIR__ . '/lib/assets.php';
+
+$requested = isset($_GET['unit']) ? trim((string) $_GET['unit']) : '';
+$unit      = $requested !== '' ? rentalUnitDetail($requested) : null;
+
+if ($unit === null) {
+    http_response_code(404);
+    $pageTitle = 'Unit not found | Mi Casa Rentals';
+} else {
+    $property  = $unit['property'];
+    $contact   = $unit['contact'];
+    $minMonths = $property['policies']['minimumLeaseMonths'] ?? 6;
+    $baths     = rtrim(rtrim(number_format((float) $unit['bathrooms'], 1), '0'), '.');
+
+    $pageTitle = sprintf(
+        '%s · %d Bed %s in Pensacola, FL | Mi Casa Rentals',
+        $unit['name'], $unit['bedrooms'], $unit['bedrooms'] === 1 ? 'Apartment' : 'Home'
+    );
+    $pageDescription = sprintf(
+        '%s at %s — %d bed / %s bath, %s sq ft, furnished, $%s/month. %s.',
+        $unit['name'],
+        $property['address']['display'] ?? 'Pensacola, FL',
+        $unit['bedrooms'], $baths,
+        number_format((int) $unit['squareFootage']),
+        number_format((int) $unit['rent']['amount']),
+        $unit['availability']['label']
+    );
+}
+
+$e = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+
+// Money, or the honest absence of it. Never renders a missing figure as $0.
+$money = fn(?int $amount) => $amount === null ? null : '$' . number_format($amount);
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= $e($pageTitle) ?></title>
+<?php if ($unit): ?>
+    <meta name="description" content="<?= $e($pageDescription) ?>">
+    <link rel="canonical" href="<?= $e($unit['url']) ?>">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mi Casa Rentals">
+    <meta property="og:title" content="<?= $e($pageTitle) ?>">
+    <meta property="og:description" content="<?= $e($pageDescription) ?>">
+    <meta property="og:url" content="<?= $e($unit['url']) ?>">
+    <?php if (!empty($unit['media']['images'][0])): ?>
+    <meta property="og:image" content="<?= $e($unit['media']['images'][0]) ?>">
+    <?php endif; ?>
+    <meta name="twitter:card" content="summary_large_image">
+<?php else: ?>
+    <meta name="robots" content="noindex">
+<?php endif; ?>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="<?= assetv('assets/styles/custom.css') ?>">
+    <link rel="stylesheet" href="<?= assetv('assets/styles/unit.css') ?>">
+
+<?php
+if ($unit) {
+    renderJsonLd(['@context' => 'https://schema.org', '@graph' => [jsonLdOrganization()]]);
+    renderJsonLd(jsonLdCanonicalUnit($unit));
+    renderJsonLd(jsonLdUnitBreadcrumb($unit));
+}
+include __DIR__ . '/components/analytics.php';
+?>
+</head>
+<body>
+<?php include __DIR__ . '/components/header.php'; ?>
+
+<?php if (!$unit): ?>
+    <main class="container py-5 text-center">
+        <h1 class="mb-3">Unit not found</h1>
+        <p class="text-muted mb-4">We couldn't find a unit called &ldquo;<?= $e($requested) ?>&rdquo;.</p>
+        <a class="btn btn-primary px-4 py-2" href="index.php">Browse all rentals</a>
+    </main>
+<?php else: ?>
+<main>
+
+  <div class="container pt-4">
+    <nav aria-label="Breadcrumb">
+      <?php
+      // breadcrumb--collapse folds this to a single back link below 576px —
+      // the property name is written for search and is far too long to sit in
+      // a three-level trail on a phone.
+      ?>
+      <ol class="breadcrumb breadcrumb--collapse">
+        <li class="breadcrumb-item"><a href="index.php">Properties</a></li>
+        <li class="breadcrumb-item breadcrumb-item--long">
+          <a href="<?= $e($property['url']) ?>" title="<?= $e($property['name']) ?>"><?= $e($property['name']) ?></a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page"><?= $e($unit['name']) ?></li>
+      </ol>
+    </nav>
+  </div>
+
+  <section class="container pt-3 unitpage-title">
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+      <div>
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+          <span class="unit-avail">
+            <span class="unit-check" aria-hidden="true"></span><?= $e($unit['availability']['label']) ?>
+          </span>
+          <span class="amenity-badge">Fully furnished</span>
+          <?php if ($unit['rent']['includesUtilities']): ?>
+            <span class="amenity-badge">All utilities included</span>
+          <?php endif; ?>
+        </div>
+        <h1><?= $e($unit['name']) ?> &middot; <?= $e($unit['bedrooms']) ?> Bedroom <?= $unit['bedrooms'] === 1 ? 'Apartment' : 'Home' ?></h1>
+        <p class="text-muted mb-0 mt-2">
+          <?= $e($property['address']['display']) ?>
+          &middot; <?= $e(number_format((int) $unit['squareFootage'])) ?> sq ft
+          &middot; <?= $e($unit['bedrooms']) ?> bed / <?= $e($baths) ?> bath
+          <?php if ($unit['sleeps']): ?>&middot; sleeps <?= $e($unit['sleeps']) ?><?php endif; ?>
+        </p>
+      </div>
+      <div class="text-lg-end">
+        <div class="unitpage-price">$<?= $e(number_format((int) $unit['rent']['amount'])) ?><small>/mo</small></div>
+        <div class="text-muted small mt-1"><?= $e($minMonths) ?>+ month lease</div>
+      </div>
+    </div>
+  </section>
+
+  <?php
+  // The design lays out 1 tall + 2 stacked, then a row of 4. Units carry between
+  // 1 and 7 photos, so the grid adapts. Nothing is ever hidden by a breakpoint —
+  // on mobile the tiles reflow into two columns, because a photo you cannot
+  // reach may as well not exist.
+  $images   = $unit['media']['images'];
+  $count    = count($images);
+  $modifier = $count === 1 ? ' unitpage-gallery--solo' : ($count === 2 ? ' unitpage-gallery--pair' : '');
+  $alt      = $unit['name'] . ' at ' . $property['name'];
+
+  // Each tile records its index so the modal gallery can open on it. The tiles
+  // are the single source for the photo list — the modal reads them from the
+  // DOM rather than duplicating the array.
+  $shot = function (string $src, int $index, string $label, string $class = '') use ($e) {
+      printf(
+          '<button type="button" class="unitpage-shot %s" data-full="%s" data-index="%d" aria-label="Open photo %d in gallery"><img src="%s" alt="%s" loading="lazy" decoding="async"></button>',
+          $e($class), $e($src), $index, $index + 1, $e($src), $e($label)
+      );
+  };
+  ?>
+  <?php if ($count > 0): ?>
+  <section class="container pt-4">
+    <div class="unitpage-gallery<?= $modifier ?>">
+      <?php $shot($images[0], 0, $alt, 'unitpage-shot--hero'); ?>
+      <?php foreach (array_slice($images, 1, 2) as $i => $src) $shot($src, $i + 1, $alt . ' photo ' . ($i + 2)); ?>
+
+      <?php if ($count > 1): ?>
+        <button type="button" class="unitpage-viewall" data-index="0">
+          <span aria-hidden="true">&#9635;</span> View all <?= $e($count) ?> photos
+        </button>
+      <?php endif; ?>
+    </div>
+
+    <?php $rest = array_slice($images, 3); ?>
+    <?php if ($rest): ?>
+      <div class="unitpage-thumbs">
+        <?php foreach ($rest as $i => $src) $shot($src, $i + 3, $alt . ' photo ' . ($i + 4)); ?>
+      </div>
+    <?php endif; ?>
+  </section>
+  <?php endif; ?>
+
+  <?php
+  // Video tour. Prefer the unit's own walkthrough, fall back to the property
+  // tour, and drop the section entirely when neither exists (the Gadsden duplex
+  // units have no video at all) rather than showing a dead player.
+  $videoUrl   = $unit['media']['videoTour'] ?: ($property['media']['videoTour'] ?? null);
+  $videoIsUnit = !empty($unit['media']['videoTour']);
+  $videoTitle = $videoIsUnit
+      ? $unit['name'] . ' — Video Tour'
+      : $property['name'] . ' — Property Tour';
+  $poster = $images[0] ?? ($property['media']['image'] ?? null);
+  ?>
+  <?php if ($videoUrl): ?>
+  <section class="container pt-4">
+    <button type="button"
+            class="unitpage-video"
+            <?php if ($poster): ?>style="background-image:url('<?= $e($poster) ?>');"<?php endif; ?>
+            onclick="openVideoTour(<?= $e(json_encode($videoUrl)) ?>, <?= $e(json_encode($videoTitle)) ?>)">
+      <span class="unitpage-video__scrim"></span>
+      <span class="unitpage-video__play" aria-hidden="true"></span>
+      <span class="unitpage-video__text">
+        <span class="unitpage-video__title">Take the video tour</span>
+        <span class="unitpage-video__sub">
+          <?= $videoIsUnit
+              ? 'Walk through ' . $e($unit['name']) . ' before you visit'
+              : 'Walk the grounds and shared spaces at ' . $e($property['name']) ?>
+        </span>
+      </span>
+    </button>
+  </section>
+  <?php endif; ?>
+
+  <section class="container py-5">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-7 col-xl-8">
+
+        <div class="mb-5">
+          <h2 class="mb-3">About this unit</h2>
+          <p class="text-body-secondary" style="line-height:1.72;"><?= $e($property['description']['full']) ?></p>
+        </div>
+
+        <div class="mb-5">
+          <h2 class="mb-3">What's included</h2>
+          <div class="d-flex flex-wrap gap-2">
+            <?php foreach ($unit['amenities'] as $amenity): ?>
+              <span class="amenity-badge"><?= $e($amenity) ?></span>
+            <?php endforeach; ?>
+          </div>
+        </div>
+
+        <div class="mb-5">
+          <h2 class="mb-3">Pricing &amp; fees</h2>
+          <div class="unitpage-fees">
+            <?php
+            // Rows come from the resolved fee set. A fee with disclosed=false has
+            // no published amount and must read as "Contact us" — never $0, and
+            // never a number carried over from the design mock.
+            $rows = [[
+                'label'  => 'Monthly rent',
+                'note'   => $minMonths . '+ month lease',
+                'amount' => $money((int) $unit['rent']['amount']),
+                'good'   => true,
+            ]];
+
+            foreach (['securityDeposit', 'applicationFee', 'cleaningFee'] as $key) {
+                $fee   = $unit['fees'][$key];
+                $notes = [
+                    'securityDeposit' => $fee['refundable'] ? 'Refundable, due at signing' : 'Due at signing',
+                    'applicationFee'  => 'Per adult, non-refundable',
+                    'cleaningFee'     => $fee['dueAt'] === 'move_out' ? 'One-time, at move-out' : 'One-time',
+                ];
+                $rows[] = [
+                    'label'  => $fee['label'],
+                    'note'   => $notes[$key],
+                    'amount' => $fee['disclosed'] ? $money($fee['amount']) : null,
+                    'good'   => false,
+                ];
+            }
+
+            $utilities = $unit['utilityBundle'];
+            $rows[] = [
+                'label'  => 'Utilities',
+                'note'   => implode(', ', $utilities['includes']) ?: 'Contact for details',
+                'amount' => $utilities['includedInRent'] ? 'Included' : $money((int) $utilities['price']) . '/mo',
+                'good'   => $utilities['includedInRent'],
+            ];
+            $rows[] = [
+                'label'  => 'Pets',
+                'note'   => $property['policies']['pets'] ?? 'Contact for details',
+                'amount' => $unit['fees']['petFee']['disclosed'] ? $money($unit['fees']['petFee']['amount']) : null,
+                'good'   => false,
+            ];
+
+            foreach ($rows as $row): ?>
+              <div class="unitpage-fee">
+                <div class="min-w-0">
+                  <div class="unitpage-fee__label"><?= $e($row['label']) ?></div>
+                  <div class="unitpage-fee__note"><?= $e($row['note']) ?></div>
+                </div>
+                <?php if ($row['amount'] === null): ?>
+                  <div class="unitpage-fee__amount unitpage-fee__amount--unknown">Contact us</div>
+                <?php else: ?>
+                  <div class="unitpage-fee__amount<?= $row['good'] ? ' unitpage-fee__amount--good' : '' ?>"><?= $e($row['amount']) ?></div>
+                <?php endif; ?>
+              </div>
+            <?php endforeach; ?>
+
+            <?php $moveIn = $unit['moveInCost']; ?>
+            <?php if ($moveIn['complete']): ?>
+              <div class="unitpage-total">
+                <div class="unitpage-total__label">Estimated move-in total</div>
+                <div class="unitpage-total__figure"><?= $e($money($moveIn['total'])) ?></div>
+              </div>
+            <?php else: ?>
+              <?php // A partial sum would read as a real quote and understate the cost. ?>
+              <div class="unitpage-total unitpage-total--unquotable">
+                <div class="unitpage-total__label">Estimated move-in total</div>
+                <div class="unitpage-total__figure">Contact us for a full quote</div>
+              </div>
+            <?php endif; ?>
+          </div>
+          <p class="text-muted small mt-2 mb-0">
+            Listed rent reflects a lease of <?= $e($minMonths) ?> months or longer.
+            <?php if (!$moveIn['complete']): ?>
+              Some charges are not published yet — call or email and we'll give you the full figure.
+            <?php endif; ?>
+          </p>
+        </div>
+
+        <div>
+          <h2 class="mb-2">The neighborhood</h2>
+          <p class="text-muted mb-3"><?= $e($property['address']['display']) ?></p>
+          <div class="unitpage-mapcard">
+            <?php
+            // The design embedded a standalone Leaflet page in an iframe. The
+            // site already has that map as a component — same library, same
+            // pinned version — with a legend and focus mode, reading the same
+            // data as the listings, so it is used here rather than a second
+            // implementation.
+            $mapFocusProperty = $unit['propertyId'];
+            $mapHeight = '330px';
+            include __DIR__ . '/components/map.php';
+            ?>
+            <?php if (!empty($property['nearby'])): ?>
+              <div class="unitpage-nearby">
+                <?php foreach (array_slice($property['nearby'], 0, 4) as $place): ?>
+                  <div class="unitpage-nearby__cell">
+                    <div class="unitpage-nearby__dist"><?= $e(number_format($place['distanceMiles'], 1)) ?> mi</div>
+                    <div class="unitpage-nearby__place"><?= $e($place['icon']) ?> <?= $e($place['name']) ?></div>
+                    <div class="unitpage-nearby__qualifier">straight-line<?= $place['approximate'] ? ' · approx.' : '' ?></div>
+                  </div>
+                <?php endforeach; ?>
+              </div>
+            <?php endif; ?>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="col-lg-5 col-xl-4">
+        <div class="property-card unitpage-aside p-4" id="book">
+          <div class="d-flex align-items-baseline justify-content-between gap-2">
+            <div>
+              <div class="unit-rent" style="font-size:2rem;">$<?= $e(number_format((int) $unit['rent']['amount'])) ?><small class="text-muted fw-semibold" style="font-size:1rem;">/mo</small></div>
+              <div class="text-muted small mt-1"><?= $e($minMonths) ?>+ month lease pricing</div>
+            </div>
+            <span class="amenity-badge"><?= $unit['availability']['availableNow'] ? 'Available now' : 'Enquire' ?></span>
+          </div>
+
+          <div class="unitpage-specs my-3">
+            <div class="unitpage-spec"><span class="unitpage-spec__key">Bed / bath</span><span class="unitpage-spec__val"><?= $e($unit['bedrooms']) ?> / <?= $e($baths) ?></span></div>
+            <div class="unitpage-spec"><span class="unitpage-spec__key">Size</span><span class="unitpage-spec__val"><?= $e(number_format((int) $unit['squareFootage'])) ?> sq ft</span></div>
+            <?php if ($unit['sleeps']): ?>
+            <div class="unitpage-spec"><span class="unitpage-spec__key">Sleeps</span><span class="unitpage-spec__val"><?= $e($unit['sleeps']) ?></span></div>
+            <?php endif; ?>
+            <div class="unitpage-spec">
+              <span class="unitpage-spec__key">Available</span>
+              <span class="unitpage-spec__val text-success"><?= $e($unit['availability']['label']) ?></span>
+            </div>
+          </div>
+
+          <div class="d-grid gap-2">
+            <?php if ($videoUrl): ?>
+              <?php // Opens in the site's shared video modal, same as listing.php. ?>
+              <button type="button" class="unit-btn unit-btn-video w-100"
+                      onclick="openVideoTour(<?= $e(json_encode($videoUrl)) ?>, <?= $e(json_encode($videoTitle)) ?>)">
+                <span class="unit-btn-icon" aria-hidden="true">&#9654;</span> Video tour
+              </button>
+            <?php endif; ?>
+            <?php if (!empty($unit['links']['airbnb'])): ?>
+              <a class="unit-btn unit-btn-airbnb" href="<?= $e($unit['links']['airbnb']) ?>" target="_blank" rel="noopener">
+                <span class="unit-btn-main">View on Airbnb</span>
+                <span class="unit-btn-sub">Stays under <?= $e($minMonths) ?> months</span>
+              </a>
+            <?php endif; ?>
+            <?php $apply = $unit['links']['booking'] ?? $contact['longTermRentals'] ?? null; ?>
+            <?php if ($apply): ?>
+              <a class="unit-btn unit-btn-apply" href="<?= $e($apply) ?>" target="_blank" rel="noopener">
+                <span class="unit-btn-main">Apply now</span>
+                <span class="unit-btn-sub">Leases of <?= $e($minMonths) ?> months or longer</span>
+              </a>
+            <?php endif; ?>
+          </div>
+
+          <div class="mt-4 pt-3 border-top d-flex flex-column gap-2">
+            <a class="d-flex align-items-center gap-2 text-decoration-none fw-semibold" style="color:var(--text-mid);" href="tel:<?= $e(preg_replace('/\D/', '', $contact['phone'])) ?>">
+              <span aria-hidden="true">&#9742;</span><?= $e($contact['phone']) ?>
+            </a>
+            <a class="d-flex align-items-center gap-2 text-decoration-none fw-semibold" style="color:var(--text-mid);" href="mailto:<?= $e($contact['email']) ?>">
+              <span aria-hidden="true">&#9993;</span><?= $e($contact['email']) ?>
+            </a>
+          </div>
+          <p class="text-center text-muted small mt-3 mb-0">Equal Housing Opportunity.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section py-5">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <div>
+        <h2 class="mb-2">Interested in another unit?</h2>
+        <p class="text-muted mb-0">
+          <?php $others = max(0, ($property['unitCount'] ?? 1) - 1); ?>
+          <?= $others > 0
+              ? $e(sprintf('%d other %s at %s %s their own availability and pricing.',
+                  $others, $others === 1 ? 'unit' : 'units', $property['name'],
+                  $others === 1 ? 'has' : 'have'))
+              : 'Browse every furnished rental we manage in Pensacola.' ?>
+        </p>
+      </div>
+      <a class="btn btn-primary px-4 py-2" href="<?= $e($property['url']) ?>">See all units</a>
+    </div>
+  </section>
+
+</main>
+
+<div class="unitpage-viewer" id="unitpage-viewer" role="dialog" aria-modal="true" aria-label="Photo gallery" hidden>
+  <button type="button" class="unitpage-viewer__close" aria-label="Close gallery">&times;</button>
+
+  <button type="button" class="unitpage-viewer__nav unitpage-viewer__nav--prev" aria-label="Previous photo">&lsaquo;</button>
+  <figure class="unitpage-viewer__stage">
+    <img src="" alt="">
+  </figure>
+  <button type="button" class="unitpage-viewer__nav unitpage-viewer__nav--next" aria-label="Next photo">&rsaquo;</button>
+
+  <div class="unitpage-viewer__bar">
+    <p class="unitpage-viewer__counter" aria-live="polite"></p>
+    <div class="unitpage-viewer__strip"></div>
+  </div>
+</div>
+
+<?php include __DIR__ . '/components/video-modal.php'; ?>
+<?php endif; ?>
+
+<?php include __DIR__ . '/components/footer.php'; ?>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="<?= assetv('assets/scripts/navigation.js') ?>"></script>
+<script src="<?= assetv('assets/scripts/logo-loader.js') ?>"></script>
+<?php if ($unit): ?>
+<script src="<?= assetv('assets/scripts/video-modal.js') ?>"></script>
+<script src="<?= assetv('assets/scripts/unit-gallery.js') ?>"></script>
+<?php endif; ?>
+</body>
+</html>

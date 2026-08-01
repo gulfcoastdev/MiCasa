@@ -40,6 +40,18 @@ function buildSitemapXml(): string {
             // Palmera (its own page) is the premium property — rank it just below home.
             'priority'   => $isCustomPage ? '0.9' : '0.8',
         ];
+
+        // One entry per unit, now that unit.php answers on these URLs. They are
+        // the pages carrying per-unit rent and availability, so they are what a
+        // search for "1 bedroom furnished Pensacola" should actually land on.
+        foreach ($p['units'] ?? [] as $unit) {
+            $urls[] = [
+                'loc'        => absUrl('unit.php?unit=' . rawurlencode($unit['id'])),
+                'lastmod'    => lastmodOf('unit.php', $data),
+                'changefreq' => 'weekly',
+                'priority'   => '0.7',
+            ];
+        }
     }
 
     $xml  = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
