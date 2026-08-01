@@ -74,7 +74,7 @@ $money = fn(?int $amount) => $amount === null ? null : '$' . number_format($amou
     <meta property="og:description" content="<?= $e($pageDescription) ?>">
     <meta property="og:url" content="<?= $e($unit['url']) ?>">
     <?php if (!empty($unit['media']['images'][0])): ?>
-    <meta property="og:image" content="<?= $e($unit['media']['images'][0]) ?>">
+    <meta property="og:image" content="<?= $e($unit['media']['images'][0]['src']) ?>">
     <?php endif; ?>
     <meta name="twitter:card" content="summary_large_image">
 <?php else: ?>
@@ -118,7 +118,7 @@ include __DIR__ . '/components/analytics.php';
         <li class="breadcrumb-item breadcrumb-item--long">
           <a href="<?= $e($property['url']) ?>" title="<?= $e($property['name']) ?>"><?= $e($property['name']) ?></a>
         </li>
-        <li class="breadcrumb-item active" aria-current="page"><?= $e($unit['name']) ?></li>
+        <li class="breadcrumb-item active" aria-current="page"><?= $e($unit['shortName']) ?></li>
       </ol>
     </nav>
   </div>
@@ -155,26 +155,30 @@ include __DIR__ . '/components/analytics.php';
   // 1 and 7 photos, so the grid adapts. Nothing is ever hidden by a breakpoint —
   // on mobile the tiles reflow into two columns, because a photo you cannot
   // reach may as well not exist.
-  $images   = $unit['media']['images'];
+  $images   = $unit['media']['images'];   // each entry is { src, alt }
   $count    = count($images);
   $modifier = $count === 1 ? ' unitpage-gallery--solo' : ($count === 2 ? ' unitpage-gallery--pair' : '');
-  $alt      = $unit['name'] . ' at ' . $property['name'];
 
   // Each tile records its index so the modal gallery can open on it. The tiles
   // are the single source for the photo list — the modal reads them from the
   // DOM rather than duplicating the array.
-  $shot = function (string $src, int $index, string $label, string $class = '') use ($e) {
+  // Each photo carries its own alt text from the manifest. The grid tile loads
+  // the 600px variant; the viewer swaps in the full-size one on open.
+  $shot = function (array $photo, int $index, string $class = '') use ($e) {
+      // Relative paths: an absolute URL here would point at production, so a
+      // photo not yet deployed renders broken in local and staging.
+      $small = preg_replace('/\.webp$/', '-600.webp', $photo['path']);
       printf(
           '<button type="button" class="unitpage-shot %s" data-full="%s" data-index="%d" aria-label="Open photo %d in gallery"><img src="%s" alt="%s" loading="lazy" decoding="async"></button>',
-          $e($class), $e($src), $index, $index + 1, $e($src), $e($label)
+          $e($class), $e($photo['path']), $index, $index + 1, $e($small), $e($photo['alt'])
       );
   };
   ?>
   <?php if ($count > 0): ?>
   <section class="container pt-4">
     <div class="unitpage-gallery<?= $modifier ?>">
-      <?php $shot($images[0], 0, $alt, 'unitpage-shot--hero'); ?>
-      <?php foreach (array_slice($images, 1, 2) as $i => $src) $shot($src, $i + 1, $alt . ' photo ' . ($i + 2)); ?>
+      <?php $shot($images[0], 0, 'unitpage-shot--hero'); ?>
+      <?php foreach (array_slice($images, 1, 2) as $i => $photo) $shot($photo, $i + 1); ?>
 
       <?php if ($count > 1): ?>
         <button type="button" class="unitpage-viewall" data-index="0">
@@ -186,7 +190,7 @@ include __DIR__ . '/components/analytics.php';
     <?php $rest = array_slice($images, 3); ?>
     <?php if ($rest): ?>
       <div class="unitpage-thumbs">
-        <?php foreach ($rest as $i => $src) $shot($src, $i + 3, $alt . ' photo ' . ($i + 4)); ?>
+        <?php foreach ($rest as $i => $photo) $shot($photo, $i + 3); ?>
       </div>
     <?php endif; ?>
   </section>
@@ -201,7 +205,7 @@ include __DIR__ . '/components/analytics.php';
   $videoTitle = $videoIsUnit
       ? $unit['name'] . ' — Video Tour'
       : $property['name'] . ' — Property Tour';
-  $poster = $images[0] ?? ($property['media']['image'] ?? null);
+  $poster = $images[0]['path'] ?? ($property['media']['image'] ?? null);
   ?>
   <?php if ($videoUrl): ?>
   <section class="container pt-4">
@@ -229,7 +233,7 @@ include __DIR__ . '/components/analytics.php';
 
         <div class="mb-5">
           <h2 class="mb-3">About this unit</h2>
-          <p class="text-body-secondary" style="line-height:1.72;"><?= $e($property['description']['full']) ?></p>
+          <p class="text-body-secondary" style="line-height:1.72;"><?= $e($unit['description'] ?: $property['description']['full']) ?></p>
         </div>
 
         <div class="mb-5">

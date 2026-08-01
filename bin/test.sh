@@ -56,6 +56,7 @@ run "fees"               php tests/fees-test.php
 run "landmarks"          php tests/landmarks-test.php
 run "schema"             php tests/schema-test.php
 run "unit page"          php tests/unit-page-test.php
+run "unit card CTA"      php tests/unit-card-test.php
 
 echo
 echo "Integration"

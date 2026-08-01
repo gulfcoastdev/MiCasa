@@ -150,6 +150,73 @@ h1, h2, h3, h4, h5, h6 {
     .breadcrumb--collapse .breadcrumb-item--long a { max-width: 100%; }
 }
 
+/* ── Unit "view details" call to action ──────────────────────────── */
+/* One element, two presentations. On a phone it is a full-width tappable bar
+ * inside the card — the whole row reads as the tap target. From md up it
+ * collapses to a pill sitting in the unit's header row, and the row tints on
+ * hover so the affordance is as obvious as the static bar is on mobile.
+ *
+ * It is an <a>, not a JS click handler, so it is keyboard-reachable, supports
+ * open-in-new-tab, and still works with JavaScript off. */
+
+.unit-details-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.7rem 1.25rem;
+    border-top: 1px solid #F0EBDE;
+    background: #EAF4EF;
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.16s ease, color 0.16s ease;
+}
+
+.unit-details-cta:hover,
+.unit-details-cta:focus-visible {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.unit-details-cta__chevron { font-size: 1.15rem; line-height: 1; }
+
+/* Inside a compact card's header row the bar bleeds to the card edges, which
+ * means cancelling that row's padding rather than nesting a narrower strip. */
+@media (max-width: 767.98px) {
+    .unit-card-head .unit-details-cta {
+        grid-area: cta;
+        margin: 0.35rem -1.25rem -1rem;
+    }
+}
+
+@media (min-width: 768px) {
+    /* Sits in the header row rather than spanning the card. */
+    .unit-card-head .unit-details-cta {
+        justify-self: end;
+        padding: 0.5rem 0.95rem;
+        border-top: 0;
+        border: 1px solid #CFE6DC;
+        border-radius: 999px;
+        font-size: 0.83rem;
+        white-space: nowrap;
+    }
+
+    /* The long half of the label is mobile-only — the pill has no room for it. */
+    .unit-card-head .unit-details-cta__more { display: none; }
+
+    /* Hovering anywhere on the row tints it and fills the pill, so the whole
+     * row reads as one target the way the mobile bar does. */
+    .unit-card-head:hover { background: #F2F7F4; }
+
+    .unit-card-head:hover .unit-details-cta {
+        background: var(--primary-color);
+        border-color: var(--primary-color);
+        color: #fff;
+    }
+}
+
 /* ── Header contact ──────────────────────────────────────────────── */
 .header-contact a {
     color: var(--text-mid);
@@ -856,7 +923,7 @@ footer a:hover {
 
 .unit-card-head {
     display: grid;
-    grid-template-columns: 0.7fr 1fr 0.9fr 1.3fr;
+    grid-template-columns: 0.7fr 1fr 0.9fr 1.3fr auto;
     align-items: center;
     gap: 0.75rem;
     padding: 1rem 1.25rem;
@@ -1061,7 +1128,8 @@ footer a:hover {
         grid-template-columns: auto 1fr;
         grid-template-areas:
             "name  rent"
-            "specs avail";
+            "specs avail"
+            "cta   cta";
         row-gap: 0.5rem;
     }
 

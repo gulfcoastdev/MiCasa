@@ -51,6 +51,13 @@ function renderProperty(property, targetDate, bedroomCount) {
 
         const availClass = unit.availableDate ? 'unit-avail has-dot' : 'unit-avail';
 
+        // One shared template (assets/scripts/components/unit-card.js), rendered
+        // once inside the header row. CSS places it: a full-width bar spanning
+        // the row on phones, an inline pill from md up.
+        const detailsCta = window.MiCasaUnitCard
+            ? window.MiCasaUnitCard.unitDetailsCta(unit)
+            : '';
+
         return `
         <div class="unit-card${matched ? ' matched' : ''}">
             <div class="unit-card-head">
@@ -58,6 +65,7 @@ function renderProperty(property, targetDate, bedroomCount) {
                 <span class="unit-specs">${unit.bedrooms} bed / ${unit.bathrooms} bath</span>
                 <span class="unit-rent">${formatCurrency(unit.rent)}/mo</span>
                 <span class="${availClass}">${unitAvailabilityHTML(unit)}${matched ? '' : availabilityMatchBadge(unit, targetDate)}</span>
+                ${detailsCta}
             </div>
             ${utilitiesLine}
             ${actions}
@@ -153,7 +161,11 @@ function getFeaturedUnits() {
 
 function renderFeaturedUnit(unit, property) {
     const images = unit.images && unit.images.length > 0 ? unit.images : [property.image];
-    const listingUrl = property.pageUrl || (property.slug ? `listing.php?slug=${property.slug}` : '#');
+    // A featured card IS a unit — its photo, price and availability are the
+    // unit's — so every link on it goes to that unit's page, not the building.
+    const unitUrl = window.MiCasaUnitCard
+        ? window.MiCasaUnitCard.unitUrl(unit)
+        : `unit.php?unit=${encodeURIComponent(unit.id)}`;
     const videoTour = unit.videoTour || property.propertyVideoTour;
     const bookingUrl = unit.bookingUrl || property.bookingUrl;
     const uniqueId = `featured-${unit.id}`;
@@ -167,12 +179,12 @@ function renderFeaturedUnit(unit, property) {
     return `
         <div class="col-lg-6">
             <div class="card featured-card h-100">
-                <a href="${listingUrl}">
-                    <img src="${images[0]}" class="card-img-top" alt="${property.name} - ${unit.name}" style="height: 220px; object-fit: cover; display: block;" loading="lazy">
+                <a href="${unitUrl}">
+                    <img src="${images[0]}" class="card-img-top" alt="${unit.name}" style="height: 220px; object-fit: cover; display: block;" loading="lazy">
                 </a>
                 <div class="card-body d-flex flex-column">
                     <h5 class="card-title">${property.name}</h5>
-                    <p class="text-muted small mb-2">${unit.name} - ${property.address.display}</p>
+                    <p class="text-muted small mb-2">${unit.shortName || unit.name} · ${property.address.display}</p>
                     <div class="d-flex gap-2 mb-2">
                         <span class="badge bg-light text-dark">${unit.bedrooms} Bed</span>
                         <span class="badge bg-light text-dark">${unit.bathrooms} Bath</span>
@@ -191,7 +203,7 @@ function renderFeaturedUnit(unit, property) {
                                 🎥 Watch Video Tour
                             </button>
                         ` : ''}
-                        <a href="${listingUrl}" class="btn btn-primary w-100">View Details</a>
+                        <a href="${unitUrl}" class="btn btn-primary w-100">View unit details</a>
                         ${bookingUrl ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${bookingUrl}')" class="btn btn-success w-100">Book Now</a>` : ''}
                     </div>
                 </div>

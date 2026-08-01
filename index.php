@@ -172,6 +172,7 @@ $ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
 <?php include 'assets/scripts/data/property-data.php'; ?>
 </script>
     <script src="<?php echo assetv('assets/scripts/utils/formatters.js'); ?>"></script>
+    <script src="<?php echo assetv('assets/scripts/components/unit-card.js'); ?>"></script>
     <script src="<?php echo assetv('assets/scripts/pages/main-page.js'); ?>"></script>
 </body>
 </html>

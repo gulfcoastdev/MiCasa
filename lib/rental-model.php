@@ -178,6 +178,32 @@ function unitMoveInCost(array $property, array $unit, int $adults = 1): array {
     ];
 }
 
+// ─── Photo alt text ───────────────────────────────────────────────────────────
+
+// Alt text for every curated photo, keyed by its site-relative path.
+//
+// Kept in assets/data/unit-photos.json rather than in property-data.json: that
+// file already records where each photo came from and why it was chosen, so the
+// description belongs beside it, and the authoring file stays a plain list of
+// paths. Memoized — it is read once per request.
+function photoAltIndex(): array {
+    static $index = null;
+    if ($index !== null) return $index;
+
+    $file = __DIR__ . '/../assets/data/unit-photos.json';
+    $data = json_decode((string) @file_get_contents($file), true);
+
+    $index = [];
+    foreach ($data['units'] ?? [] as $unit) {
+        foreach ($unit['photos'] ?? [] as $photo) {
+            if (($photo['status'] ?? '') === 'kept' && !empty($photo['file'])) {
+                $index[$photo['file']] = $photo['alt'] ?? null;
+            }
+        }
+    }
+    return $index;
+}
+
 // ─── Identity + URLs ──────────────────────────────────────────────────────────
 
 function slugify(string $value): string {
@@ -205,10 +231,33 @@ function unitCanonicalUrl(array $unit): string {
 function canonicalUnit(array $unit, array $property, array $universalAmenities = []): array {
     $utilities = $property['utilityBundle'] ?? [];
 
+    // Photos carry their own alt text. A fallback is generated rather than left
+    // empty, because an unlabelled photo is invisible to a screen reader.
+    //
+    // Both URL forms are provided deliberately:
+    //   path — site-relative, for <img src> on a page. An absolute URL there
+    //          points every environment at production, so a photo that has not
+    //          been deployed yet renders broken locally.
+    //   src  — absolute, required by JSON-LD, Open Graph and the MCP server,
+    //          which are consumed off-site and cannot resolve a relative path.
+    $altIndex = photoAltIndex();
+    $images = [];
+    foreach ($unit['images'] ?? [] as $path) {
+        $images[] = [
+            'path' => $path,
+            'src'  => absUrl($path),
+            'alt'  => $altIndex[$path]
+                ?? trim(($unit['shortName'] ?? $unit['name'] ?? 'Unit') . ' at ' . ($property['name'] ?? '')),
+        ];
+    }
+
     return [
         'id'           => $unit['id'],
         'slug'         => unitSlug($unit, $property),
         'name'         => $unit['name'] ?? null,
+        'shortName'    => $unit['shortName'] ?? $unit['name'] ?? null,
+        'summary'      => $unit['summary'] ?? null,
+        'description'  => $unit['description'] ?? null,
         'url'          => unitCanonicalUrl($unit),
         'propertyId'   => $property['id'],
         'propertySlug' => $property['slug'] ?? null,
@@ -235,7 +284,8 @@ function canonicalUnit(array $unit, array $property, array $universalAmenities =
         'availability' => canonicalAvailability($unit),
 
         'media' => [
-            'images'    => array_map('absUrl', $unit['images'] ?? []),
+            // Each entry is { src, alt } — see photoAltIndex().
+            'images'    => $images,
             'videoTour' => $unit['videoTour'] ?? null,
         ],
 

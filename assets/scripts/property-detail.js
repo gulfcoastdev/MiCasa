@@ -205,6 +205,8 @@ function renderUnitCard(unit, index, property) {
                         <strong>Availability:</strong> ${unitAvailabilityHTML(unit)}
                     </p>
 
+                    ${window.MiCasaUnitCard ? window.MiCasaUnitCard.unitDetailsCta(unit) : ''}
+
                     ${property.utilityBundle ? `
                         <p class="small mb-3">
                             ${property.utilityBundle.utilitiesIncluded

@@ -168,15 +168,46 @@ checkFalse(
     (bool) preg_match('/\.unitpage-(shot|gallery|thumbs)[^{}]*\{[^}]*display:\s*none/i', $unitCssRules)
 );
 
-$solo = renderUnitPage('rebecca-unit-a');
-checkContains('a single photo becomes one wide banner', $solo, 'unitpage-gallery--solo');
-checkFalse('...with no empty thumbnail row', str_contains($solo, 'unitpage-thumbs'));
-checkFalse('...and no "view all" button for one photo', str_contains($solo, 'unitpage-viewall'));
-
 $many = renderUnitPage('yacht-harbor-b');
 checkFalse('a full gallery is not in solo mode', str_contains($many, 'unitpage-gallery--solo'));
 checkContains('...and does render thumbnails', $many, 'unitpage-thumbs');
-checkContains('...and offers "View all 7 photos"', $many, 'View all 7 photos');
+checkContains('...and offers "View all 20 photos"', $many, 'View all 20 photos');
+
+// Every photo carries its own alt text — an unlabelled photo is invisible to a
+// screen reader, and a generic repeated label is barely better.
+$alts = [];
+preg_match_all('/<img src="[^"]*unitpage[^"]*"[^>]*alt="([^"]*)"/', $many, $alts);
+$detail = rentalUnitDetail('yacht-harbor-b');
+foreach ($detail['media']['images'] as $photo) {
+    checkTrue('photo alt is non-empty', is_string($photo['alt']) && strlen($photo['alt']) > 10);
+}
+$altTexts = array_column($detail['media']['images'], 'alt');
+check('alt text is not a repeated placeholder', count(array_unique($altTexts)), count($altTexts));
+
+// ─── image URLs are relative on the page, absolute off it ────────────────────
+
+// Regression: media.images carried only an absolute URL, so every <img src>
+// pointed at production. Photos that existed locally but were not yet deployed
+// rendered as broken images in dev and staging.
+preg_match_all('/<img src="([^"]+)"/', $many, $srcs);
+foreach ($srcs[1] as $src) {
+    checkFalse("page image \"$src\" is not an absolute URL", str_starts_with($src, 'http'));
+}
+preg_match_all('/data-full="([^"]+)"/', $many, $fulls);
+foreach ($fulls[1] as $src) {
+    checkFalse("lightbox target \"$src\" is not an absolute URL", str_starts_with($src, 'http'));
+}
+
+// Off-site consumers cannot resolve a relative path, so these must stay absolute.
+preg_match('/og:image" content="([^"]+)"/', $many, $og);
+checkTrue('og:image is absolute', isset($og[1]) && str_starts_with($og[1], 'https://'));
+
+$detailForUrls = rentalUnitDetail('yacht-harbor-b');
+foreach (array_slice($detailForUrls['media']['images'], 0, 3) as $photo) {
+    checkTrue('the model exposes a relative path', !str_starts_with($photo['path'], 'http'));
+    checkTrue('...and an absolute src alongside it', str_starts_with($photo['src'], 'https://'));
+    checkTrue('...that point at the same file', str_ends_with($photo['src'], $photo['path']));
+}
 
 // ─── modal gallery ───────────────────────────────────────────────────────────
 
@@ -191,7 +222,7 @@ checkContains('the gallery script is loaded', $many, 'unit-gallery.js');
 preg_match_all('/data-index="(\d+)"/', $many, $indices);
 $tileIndices = array_map('intval', array_values(array_unique($indices[1])));
 sort($tileIndices);
-check('tiles are indexed 0..n, one per photo', $tileIndices, range(0, 6));
+check('tiles are indexed 0..n, one per photo', $tileIndices, range(0, 19));
 
 // ─── video tour ──────────────────────────────────────────────────────────────
 

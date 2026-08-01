@@ -62,8 +62,11 @@ function renderPropertyContentSSR(array $property): string {
                                 <td>$<?= number_format((int) ($u['rent'] ?? 0)) ?>/month</td>
                                 <td><?= seo_e(unitAvailabilityLabel($u)) ?></td>
                                 <td>
-                                    <?php if (!empty($u['airbnb'])): ?><a href="<?= seo_e($u['airbnb']) ?>" rel="nofollow">View on Airbnb</a><?php endif; ?>
-                                    <?php if (!empty($u['bookingUrl'])): ?> <a href="<?= seo_e($u['bookingUrl']) ?>" rel="nofollow">Apply now</a><?php endif; ?>
+                                    <?php // Same destination as the card CTA, so the unit pages are
+                                          // crawlable and reachable without JavaScript. ?>
+                                    <a href="unit.php?unit=<?= seo_e(rawurlencode($u['id'])) ?>">View unit details</a>
+                                    <?php if (!empty($u['airbnb'])): ?> · <a href="<?= seo_e($u['airbnb']) ?>" rel="nofollow">View on Airbnb</a><?php endif; ?>
+                                    <?php if (!empty($u['bookingUrl'])): ?> · <a href="<?= seo_e($u['bookingUrl']) ?>" rel="nofollow">Apply now</a><?php endif; ?>
                                 </td>
                             </tr>
                         <?php endforeach; ?>

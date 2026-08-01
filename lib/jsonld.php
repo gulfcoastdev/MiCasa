@@ -287,7 +287,10 @@ function jsonLdCanonicalUnit(array $unit): array {
         'provider'               => ['@id' => SITE_BASE_URL . '/#organization'],
     ];
 
-    if ($unit['media']['images']) $apartment['image'] = $unit['media']['images'];
+    // media.images entries are { src, alt }; schema.org wants plain URLs.
+    if ($unit['media']['images']) {
+        $apartment['image'] = array_column($unit['media']['images'], 'src');
+    }
 
     if ($address) {
         $apartment['address'] = array_filter([
