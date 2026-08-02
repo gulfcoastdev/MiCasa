@@ -57,6 +57,7 @@ run "landmarks"          php tests/landmarks-test.php
 run "schema"             php tests/schema-test.php
 run "unit page"          php tests/unit-page-test.php
 run "unit card CTA"      php tests/unit-card-test.php
+run "ad routes"          php tests/ad-routes-test.php
 
 echo
 echo "Integration"

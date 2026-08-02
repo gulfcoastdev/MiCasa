@@ -7,9 +7,13 @@ Edit a file, reload the page. The only npm dependency is Playwright for tests;
 the site itself needs none.
 
 ```sh
-php -S localhost:8000          # run it
-php bin/validate-data.php      # check the data before you deploy
+php -S localhost:8000 bin/router.php   # run it
+php bin/validate-data.php              # check the data before you deploy
 ```
+
+Pass the router. `php -S` ignores `.htaccess` and serves `index.php` for any
+path it cannot resolve, so without it the short ad routes (`/one-bedroom` and
+friends) answer 200 with the home page instead of the property they name.
 
 ---
 

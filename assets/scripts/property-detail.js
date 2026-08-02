@@ -1,9 +1,14 @@
 // Property Detail Page JavaScript - Bootstrap Version
 
 document.addEventListener('DOMContentLoaded', function() {
-    // Get property slug from URL
+    // The server stamps the slug onto the container. It is the authority: the
+    // Google Ads sitelink routes serve this page from a path with no query
+    // string, so reading window.location alone would find nothing and error out
+    // on exactly the pages paid traffic lands on. The query string stays as a
+    // fallback for the canonical listing.php?slug= URL.
     const urlParams = new URLSearchParams(window.location.search);
-    const slug = urlParams.get('slug') || urlParams.get('id');
+    const container = document.getElementById('property-detail-container');
+    const slug = (container && container.dataset.slug) || urlParams.get('slug') || urlParams.get('id');
 
     if (!slug) {
         showError('No property specified');

@@ -67,7 +67,10 @@ if ($property) {
         <!-- Server-rendered content: real, factual HTML for AI/search crawlers and
              the no-JS fallback. property-detail.js replaces this in-place with the
              interactive version for visitors who have JavaScript. -->
-        <div id="property-detail-container">
+        <?php // The slug comes from the server, not from window.location: the Ads
+              // sitelink routes (one-bedroom.php and friends) serve this page
+              // with no query string at all. ?>
+        <div id="property-detail-container" data-slug="<?= htmlspecialchars($slug, ENT_QUOTES, 'UTF-8') ?>">
             <?php
             if ($property) {
                 echo renderPropertyContentSSR($property);

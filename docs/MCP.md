@@ -29,8 +29,8 @@ Anything that reads an `mcpServers` config block:
 }
 ```
 
-Locally, point it at wherever you are serving the site (`php -S localhost:8000`
-→ `http://localhost:8000/mcp.php`).
+Locally, point it at wherever you are serving the site
+(`php -S localhost:8000 bin/router.php` → `http://localhost:8000/mcp.php`).
 
 ## Tools
 
@@ -93,7 +93,7 @@ Walks the full client handshake and exercises every tool, resource, and error
 path — 16 checks, non-zero exit on the first failure:
 
 ```sh
-php -S localhost:8000 &
+php -S localhost:8000 bin/router.php &
 sh bin/mcp-smoke.sh                                  # defaults to localhost:8000
 sh bin/mcp-smoke.sh https://www.micasa.rentals/mcp.php
 ```

@@ -1,0 +1,37 @@
+# Short landing-page URLs for Google Ads sitelinks.
+#
+#   /one-bedroom        → one-bedroom.php        (Rebecca Street, 1 bed)
+#   /two-bedroom        → two-bedroom.php        (Yacht Harbor Drive, 2 bed)
+#   /downtown-3-bedroom → downtown-3-bedroom.php (1918 W Gadsden St, 3 bed)
+#   /palmera            → palmera.php            (Mi Casa Palmera landing page)
+#
+# This table is restated from adRoutes() in lib/ad-route.php, which Apache
+# cannot read. tests/ad-routes-test.php fails if the two drift apart.
+#
+# PROJECT_STRUCTURE.md records that this host has no URL rewriting. If that is
+# still true these rules do nothing and the .php URLs above work unchanged —
+# which is why the routes are real files rather than rewrite targets that only
+# exist in this config. Confirm which form resolves on production before
+# pointing paid traffic at it.
+#
+# Locally, `php -S` ignores this file completely; bin/router.php applies the
+# same table so the short URLs behave the same way in both places.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Never rewrite a request that already maps to a real file or directory,
+    # or the rules below would swallow assets and the existing .php pages.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Every asset path on these pages is relative, so a trailing slash would
+    # resolve them one directory too deep. Normalise it away.
+    RewriteRule ^(one-bedroom|two-bedroom|downtown-3-bedroom|palmera)/$ /$1 [R=301,L]
+
+    RewriteRule ^one-bedroom$        one-bedroom.php        [L]
+    RewriteRule ^two-bedroom$        two-bedroom.php        [L]
+    RewriteRule ^downtown-3-bedroom$ downtown-3-bedroom.php [L]
+    RewriteRule ^palmera$            palmera.php            [L]
+</IfModule>
