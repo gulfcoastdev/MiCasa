@@ -451,21 +451,7 @@ include __DIR__ . '/components/analytics.php';
 
 </main>
 
-<div class="unitpage-viewer" id="unitpage-viewer" role="dialog" aria-modal="true" aria-label="Photo gallery" hidden>
-  <button type="button" class="unitpage-viewer__close" aria-label="Close gallery">&times;</button>
-
-  <button type="button" class="unitpage-viewer__nav unitpage-viewer__nav--prev" aria-label="Previous photo">&lsaquo;</button>
-  <figure class="unitpage-viewer__stage">
-    <img src="" alt="">
-  </figure>
-  <button type="button" class="unitpage-viewer__nav unitpage-viewer__nav--next" aria-label="Next photo">&rsaquo;</button>
-
-  <div class="unitpage-viewer__bar">
-    <p class="unitpage-viewer__counter" aria-live="polite"></p>
-    <div class="unitpage-viewer__strip"></div>
-  </div>
-</div>
-
+<?php include __DIR__ . '/components/photo-viewer.php'; ?>
 <?php include __DIR__ . '/components/video-modal.php'; ?>
 <?php endif; ?>
 

@@ -155,6 +155,48 @@ $keys = array_column($partial['dueAtMoveIn'], 'key');
 checkFalse('a move-out cleaning fee is not part of the move-in cost', in_array('cleaningFee', $keys, true));
 checkFalse('...nor is the conditional pet fee', in_array('petFee', $keys, true));
 
+// ─── the gallery is shared with listing.php ──────────────────────────────────
+
+// listing.php dropped its hero banner for this same gallery, so the viewer
+// markup, its stylesheet and its script are defined once and used twice.
+$listing     = (string) file_get_contents(__DIR__ . '/../listing.php');
+$unitSource  = (string) file_get_contents(__DIR__ . '/../unit.php');
+$galleryJs   = (string) file_get_contents(__DIR__ . '/../assets/scripts/unit-gallery.js');
+$detailJs    = (string) file_get_contents(__DIR__ . '/../assets/scripts/property-detail.js');
+$galleryCss  = (string) file_get_contents(__DIR__ . '/../assets/styles/unit.css');
+
+checkTrue('the viewer lives in a component', is_file(__DIR__ . '/../components/photo-viewer.php'));
+foreach (['unit.php' => $unitSource, 'listing.php' => $listing] as $name => $src) {
+    checkContains("$name includes the viewer component", $src, "components/photo-viewer.php");
+    // The id is what unit-gallery.js looks for; hand-rolling it in a page is how
+    // the two would drift.
+    checkFalse("$name does not inline the viewer markup", str_contains($src, 'id="unitpage-viewer"'));
+}
+checkContains('listing.php loads the gallery stylesheet', $listing, 'assets/styles/unit.css');
+
+// The script must be parsed before property-detail.js, which calls into it.
+$galleryAt = strpos($listing, 'assets/scripts/unit-gallery.js');
+$detailAt  = strpos($listing, 'assets/scripts/property-detail.js');
+checkTrue('listing.php loads the gallery script before the renderer',
+    $galleryAt !== false && $detailAt !== false && $galleryAt < $detailAt);
+
+// unit.php's tiles are server-rendered, so the script self-starts; listing.php's
+// are not, so the renderer starts it once the markup exists.
+checkContains('the gallery script exposes an entry point', $galleryJs, 'window.MiCasaUnitGallery');
+checkContains('...and still self-starts for server-rendered tiles', $galleryJs, "\n  init();");
+checkContains('the renderer starts it after writing the tiles', $detailJs, 'MiCasaUnitGallery.init');
+
+// The banner is gone — including the video variant, which no property used.
+foreach (['renderHeroCarousel', 'renderHeroVideo', 'hero-section', 'hero-overlay'] as $banner) {
+    checkFalse("listing.php no longer renders \"$banner\"", str_contains($detailJs, $banner));
+}
+checkContains('the property page renders the shared gallery instead', $detailJs, 'unitpage-gallery');
+
+// A gallery of one or two photos is a single row, so the hero tile must not
+// span two — the implicit second row doubled the height it declares.
+checkContains('the collapsed gallery does not span two rows', $galleryCss,
+    '.unitpage-gallery--pair .unitpage-shot--hero { grid-row: auto; }');
+
 // ─── no contradicting the property record ────────────────────────────────────
 
 // Rebecca Street includes utilities in the rent. The design's "internet billed

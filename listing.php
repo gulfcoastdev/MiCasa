@@ -45,6 +45,8 @@ if ($property) {
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="<?php echo assetv('assets/styles/custom.css'); ?>">
+    <?php // The photo gallery and viewer are the unit page's, reused here. ?>
+    <link rel="stylesheet" href="<?php echo assetv('assets/styles/unit.css'); ?>">
 
     <!-- Structured data (server-rendered so no-JS AI crawlers see it) -->
     <?php
@@ -108,6 +110,7 @@ if ($property) {
         <?php include 'components/marketing.php'; ?>
     </main>
 
+    <?php include 'components/photo-viewer.php'; ?>
     <?php include 'components/video-modal.php'; ?>
     <?php include 'components/footer.php'; ?>
 
@@ -121,6 +124,9 @@ if ($property) {
 </script>
     <script src="<?php echo assetv('assets/scripts/utils/formatters.js'); ?>"></script>
     <script src="<?php echo assetv('assets/scripts/components/unit-card.js'); ?>"></script>
+    <?php // Loaded before the renderer, which calls MiCasaUnitGallery.init()
+          // once its tiles are in the document. ?>
+    <script src="<?php echo assetv('assets/scripts/unit-gallery.js'); ?>"></script>
     <script src="<?php echo assetv('assets/scripts/property-detail.js'); ?>"></script>
 </body>
 </html>

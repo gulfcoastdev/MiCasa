@@ -55,6 +55,12 @@
 .unitpage-gallery--solo { grid-template-columns: 1fr; grid-template-rows: 392px; }
 .unitpage-gallery--pair { grid-template-rows: 392px; }
 
+/* Both collapsed variants are a single row, so the hero must not span two: the
+   second row would be created implicitly and the gallery would come out at
+   double the height it declares. */
+.unitpage-gallery--solo .unitpage-shot--hero,
+.unitpage-gallery--pair .unitpage-shot--hero { grid-row: auto; }
+
 .unitpage-thumbs {
     display: grid;
     grid-template-columns: repeat(4, 1fr);

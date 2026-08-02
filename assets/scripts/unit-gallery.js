@@ -1,7 +1,10 @@
-// Modal photo gallery for the unit page.
+// Modal photo gallery, used by the unit page and the property listing page.
 //
 // The photo list is read from the tiles already in the page, so there is one
-// source of truth — the markup — and nothing to keep in sync.
+// source of truth — the markup — and nothing to keep in sync. A caller that
+// shows only some of its photos inline (listing.php, which has dozens across
+// several units) can pass the complete list to init() instead; tile data-index
+// values then index into that list.
 //
 // Progressive enhancement: the tiles are real <button> elements and every photo
 // is visible inline before this runs. If the script never loads, the page is
@@ -10,13 +13,19 @@
 (function () {
   'use strict';
 
+  // Binds once per page. unit.php's tiles are server-rendered, so the call at
+  // the bottom of this file finds them and wires up immediately. listing.php
+  // renders its tiles from JS, so that call finds nothing and returns; the
+  // renderer calls init() itself once the markup is in the document.
+  function init(options) {
   var viewer = document.getElementById('unitpage-viewer');
   if (!viewer) return;
 
   var tiles = Array.prototype.slice.call(document.querySelectorAll('.unitpage-shot'));
   if (tiles.length === 0) return;
 
-  var photos = tiles.map(function (tile) {
+  var supplied = options && options.photos;
+  var photos = (supplied && supplied.length) ? supplied : tiles.map(function (tile) {
     var img = tile.querySelector('img');
     return { src: tile.getAttribute('data-full'), alt: img ? img.alt : '' };
   });
@@ -172,4 +181,8 @@
     touchX = null;
     touchY = null;
   }, { passive: true });
+  }
+
+  window.MiCasaUnitGallery = { init: init };
+  init();
 })();

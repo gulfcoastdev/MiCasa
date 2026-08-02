@@ -25,78 +25,124 @@ document.addEventListener('DOMContentLoaded', function() {
 function renderPropertyDetail(property) {
     const container = document.getElementById('property-detail-container');
 
-    // Hero Section
-    const heroHTML = property.heroVideo ? renderHeroVideo(property) : renderHeroCarousel(property);
-
-    // Property Overview
-    const overviewHTML = renderPropertyOverview(property);
-
-    // Units Section
-    const unitsHTML = renderUnitsSection(property);
+    const photos = propertyPhotos(property);
 
     container.innerHTML = `
-        ${heroHTML}
-        ${overviewHTML}
-        ${unitsHTML}
+        ${renderPropertyHeader(property)}
+        ${renderPropertyGallery(property, photos)}
+        ${renderPropertyOverview(property)}
+        ${renderUnitsSection(property)}
     `;
+
+    // The tiles only exist now, so the viewer is wired up after the write. It
+    // gets every photo, not just the ones shown inline.
+    if (window.MiCasaUnitGallery && photos.length) {
+        window.MiCasaUnitGallery.init({
+            photos: photos.map(p => ({ src: p.src, alt: p.alt })),
+        });
+    }
 }
 
-function renderHeroVideo(property) {
+// Photos for the property gallery, taken one per unit in turn rather than all
+// of unit A followed by all of unit B — the first handful a visitor sees should
+// span the building, not one apartment. Deduplicated, because units that share
+// a photo set (1812 and 1818 point at 1810's) would otherwise repeat.
+function propertyPhotos(property) {
+    const sets = property.units.map(u => ({ unit: u, images: u.images || [] }));
+    const depth = Math.max(0, ...sets.map(s => s.images.length));
+    const seen = new Set();
+    const photos = [];
+
+    for (let i = 0; i < depth; i++) {
+        for (const set of sets) {
+            const src = set.images[i];
+            if (!src || seen.has(src)) continue;
+            seen.add(src);
+            photos.push({ src, alt: `${set.unit.name} — ${property.name}` });
+        }
+    }
+
+    // A property whose units carry no photos still has its own.
+    if (photos.length === 0 && property.image) {
+        photos.push({ src: property.image, alt: property.name });
+    }
+    return photos;
+}
+
+// The page title, address and calls to action, previously overlaid on the hero
+// banner. Plain text on the page instead of white-on-photo: it reads at any
+// contrast, and the photos speak for themselves in the gallery below.
+function renderPropertyHeader(property) {
+    const maxBeds = Math.max(...property.units.map(u => u.bedrooms));
+    const units = property.units.length;
+
     return `
-        <section class="hero-section with-image position-relative">
-            <video class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" autoplay muted loop playsinline poster="${property.image}">
-                <source src="${property.heroVideo}" type="video/mp4">
-            </video>
-            <div class="hero-overlay"></div>
-            <div class="container hero-content text-center py-5">
-                <h1 class="display-4 fw-bold mb-2">${property.name}</h1>
-                <p class="lead mb-4">${property.address.city}, ${property.address.state}</p>
-                <div class="d-flex flex-wrap justify-content-center gap-3">
-                    ${property.bookingUrl ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${property.bookingUrl}')" class="btn btn-primary btn-lg">Book Now</a>` : ''}
-                    <button class="btn btn-outline-light btn-lg" onclick="document.getElementById('units-section').scrollIntoView({behavior: 'smooth'})">View Units</button>
+        <section class="container pt-4 unitpage-title">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+                <div>
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                        <span class="amenity-badge">${units} ${units === 1 ? 'unit' : 'units'}</span>
+                        <span class="amenity-badge">Up to ${maxBeds} ${maxBeds === 1 ? 'bedroom' : 'bedrooms'}</span>
+                        ${property.utilityBundle && property.utilityBundle.utilitiesIncluded
+                            ? '<span class="amenity-badge">All utilities included</span>' : ''}
+                    </div>
+                    <h1>${property.name}</h1>
+                    <p class="text-muted mb-0 mt-2">${property.address.display || `${property.address.city}, ${property.address.state}`}</p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    ${property.bookingUrl ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${property.bookingUrl}')" class="btn btn-primary px-4">Book Now</a>` : ''}
+                    <button class="btn btn-outline-primary px-4" onclick="document.getElementById('units-section').scrollIntoView({behavior: 'smooth'})">View Units</button>
                 </div>
             </div>
         </section>
     `;
 }
 
-function renderHeroCarousel(property) {
-    const allImages = [property.image, ...property.units.flatMap(u => u.images || [])].filter((v, i, a) => a.indexOf(v) === i);
+// The same gallery the unit page uses: one tall tile, two stacked beside it,
+// then a row of thumbnails. Only the first few photos are laid out inline — a
+// property can carry eighty across its units — and "View all" opens the rest in
+// the viewer.
+const GALLERY_INLINE_LIMIT = 11;
 
-    const slidesHTML = allImages.map((img, index) => `
-        <div class="carousel-item${index === 0 ? ' active' : ''}">
-            <img src="${img}" class="d-block w-100" alt="${property.name}" loading="${index === 0 ? 'eager' : 'lazy'}">
-        </div>
-    `).join('');
+function renderPropertyGallery(property, photos) {
+    if (photos.length === 0) return '';
+
+    const inline = photos.slice(0, GALLERY_INLINE_LIMIT);
+    const modifier = inline.length === 1 ? ' unitpage-gallery--solo'
+        : (inline.length === 2 ? ' unitpage-gallery--pair' : '');
+
+    // data-index is the position in the FULL list, so the viewer opens on the
+    // photo that was clicked even though the page shows a subset.
+    const shot = (photo, index, cls = '') => `
+        <button type="button" class="unitpage-shot ${cls}" data-full="${photo.src}" data-index="${index}"
+                aria-label="Open photo ${index + 1} in gallery">
+            <img src="${galleryThumb(photo.src)}" alt="${photo.alt}"
+                 ${index === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" decoding="async"'}>
+        </button>
+    `;
+
+    const rest = inline.slice(3);
 
     return `
-        <section class="hero-section with-image position-relative">
-            <div id="propertyHeroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel" data-bs-interval="5000">
-                <div class="carousel-inner">
-                    ${slidesHTML}
-                </div>
-                ${allImages.length > 1 ? `
-                    <button class="carousel-control-prev" type="button" data-bs-target="#propertyHeroCarousel" data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Previous</span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#propertyHeroCarousel" data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Next</span>
+        <section class="container pt-4">
+            <div class="unitpage-gallery${modifier}">
+                ${shot(inline[0], 0, 'unitpage-shot--hero')}
+                ${inline.slice(1, 3).map((p, i) => shot(p, i + 1)).join('')}
+                ${photos.length > 1 ? `
+                    <button type="button" class="unitpage-viewall" data-index="0">
+                        <span aria-hidden="true">&#9635;</span> View all ${photos.length} photos
                     </button>
                 ` : ''}
             </div>
-            <div class="hero-overlay"></div>
-            <div class="container hero-content text-center py-5">
-                <h1 class="display-4 fw-bold mb-2">${property.name}</h1>
-                <p class="lead mb-4">${property.address.city}, ${property.address.state}</p>
-                <div class="d-flex flex-wrap justify-content-center gap-3">
-                    ${property.bookingUrl ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${property.bookingUrl}')" class="btn btn-primary btn-lg">Book Now</a>` : ''}
-                    <button class="btn btn-outline-light btn-lg" onclick="document.getElementById('units-section').scrollIntoView({behavior: 'smooth'})">View Units</button>
-                </div>
-            </div>
+            ${rest.length ? `<div class="unitpage-thumbs">${rest.map((p, i) => shot(p, i + 3)).join('')}</div>` : ''}
         </section>
     `;
+}
+
+// Tiles load the 600px variant where one exists; the viewer swaps in the
+// full-size file on open. Mirrors the same substitution in unit.php.
+function galleryThumb(src) {
+    return src.replace(/\.webp$/, '-600.webp');
 }
 
 function renderPropertyOverview(property) {
