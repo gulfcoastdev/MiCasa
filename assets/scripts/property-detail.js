@@ -164,12 +164,18 @@ function renderUnitCard(unit, index, property) {
     const images = unit.images || [property.image];
     const carouselId = `unitCarousel${index}`;
 
+    // The photo links to the unit's own page. Only the slides are wrapped, not
+    // the whole carousel — the prev/next buttons have to stay outside the link
+    // or paging through the photos would navigate away instead.
+    const photoLink = (html) =>
+        window.MiCasaUnitCard ? window.MiCasaUnitCard.unitPhotoLink(unit, html) : html;
+
     const imagesHTML = images.length > 1 ? `
         <div id="${carouselId}" class="carousel slide" data-bs-ride="false">
             <div class="carousel-inner">
                 ${images.map((img, i) => `
                     <div class="carousel-item${i === 0 ? ' active' : ''}">
-                        <img src="${img}" class="d-block w-100" alt="${unit.name}" loading="lazy" style="height: 200px; object-fit: cover;">
+                        ${photoLink(`<img src="${img}" class="d-block w-100" alt="${unit.name}" loading="lazy" style="height: 200px; object-fit: cover;">`)}
                     </div>
                 `).join('')}
             </div>
@@ -182,9 +188,9 @@ function renderUnitCard(unit, index, property) {
                 <span class="visually-hidden">Next</span>
             </button>
         </div>
-    ` : `
-        <img src="${images[0]}" class="card-img-top" alt="${unit.name}" loading="lazy" style="height: 200px; object-fit: cover;">
-    `;
+    ` : photoLink(
+        `<img src="${images[0]}" class="card-img-top" alt="${unit.name}" loading="lazy" style="height: 200px; object-fit: cover;">`
+    );
 
     return `
         <div class="col-md-6 col-lg-4">

@@ -201,6 +201,13 @@ function photoAltIndex(): array {
             }
         }
     }
+    // The pre-import lead photos sit outside the Hospitable provenance map but
+    // still lead a gallery, so a generic fallback alt would land on a hero image.
+    foreach ($data['legacyPhotos']['photos'] ?? [] as $photo) {
+        if (!empty($photo['file'])) {
+            $index[$photo['file']] = $photo['alt'] ?? null;
+        }
+    }
     return $index;
 }
 

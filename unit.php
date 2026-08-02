@@ -283,7 +283,7 @@ include __DIR__ . '/components/analytics.php';
                 $notes = [
                     'securityDeposit' => $fee['refundable'] ? 'Refundable, due at signing' : 'Due at signing',
                     'applicationFee'  => 'Per adult, non-refundable',
-                    'cleaningFee'     => $fee['dueAt'] === 'move_out' ? 'One-time, at move-out' : 'One-time',
+                    'cleaningFee'     => $fee['dueAt'] === 'move_out' ? 'One-time, at move-out' : 'One-time, due at signing',
                 ];
                 $rows[] = [
                     'label'  => $fee['label'],

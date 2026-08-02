@@ -63,6 +63,36 @@ checkContains('the row tints on hover', $css, '.unit-card-head:hover');
 checkContains('the label has a mobile-only half', $component, 'unit-details-cta__more');
 checkContains('...hidden on desktop', $css, '.unit-details-cta__more { display: none; }');
 
+// ─── the card photo is a link too ────────────────────────────────────────────
+
+// Clicking the picture is what people try first, so it goes where the card goes.
+checkContains('the shared component exposes a photo link', $component, 'unitPhotoLink');
+checkContains('...and it is exported', $component, 'unitPhotoLink: unitPhotoLink');
+checkContains('...styled in custom.css', $css, '.unit-card__photo');
+
+// The renderers must use the shared wrapper rather than hand-rolling an anchor,
+// for the same reason the CTA is shared: two pages drifting apart.
+checkContains('property-detail.js uses the shared photo link', $detail, 'MiCasaUnitCard.unitPhotoLink');
+
+// listing.php shows both a single image and a Bootstrap carousel depending on
+// how many photos a unit has. Both presentations must be clickable.
+$cardFn = substr($detail, strpos($detail, 'function renderUnitCard'));
+$cardFn = substr($cardFn, 0, strpos($cardFn, "\nfunction "));
+check('both the carousel slide and the lone image are wrapped', substr_count($cardFn, 'photoLink('), 2);
+
+// Wrapping the whole carousel would make the prev/next arrows navigate away
+// instead of paging, so the controls must sit outside the link — only the slide
+// is wrapped before the controls appear.
+$slidesEnd = strpos($cardFn, 'carousel-control-prev');
+checkTrue(
+    'the carousel controls stay outside the photo link',
+    $slidesEnd !== false && substr_count(substr($cardFn, 0, $slidesEnd), 'photoLink(') === 1
+);
+
+// Every card already carries the CTA to the same URL; a second tab stop to the
+// same destination is noise for keyboard users.
+checkContains('the photo link is out of the tab order', $component, 'tabindex="-1"');
+
 // ─── Palmera is left alone ───────────────────────────────────────────────────
 
 // palmera.php has its own design system and its own cards.

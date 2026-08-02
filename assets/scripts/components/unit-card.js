@@ -44,8 +44,25 @@
     );
   }
 
+  // Wraps a card's photo in a link to that unit's page — clicking the picture
+  // is the thing people try first, so it should go where the card goes.
+  //
+  // Kept out of the tab order: the card already carries a "View unit details"
+  // link to the same URL, and a second tab stop to the same place is noise.
+  // The image keeps its alt text, so it still reads normally to a screen reader.
+  // Returns the markup untouched if there is no unit to link to.
+  function unitPhotoLink(unit, innerHtml) {
+    if (!unit || !unit.id) return innerHtml;
+    return (
+      '<a class="unit-card__photo" href="' + escapeAttr(unitUrl(unit)) + '" tabindex="-1">' +
+        innerHtml +
+      '</a>'
+    );
+  }
+
   window.MiCasaUnitCard = {
     unitUrl: unitUrl,
     unitDetailsCta: unitDetailsCta,
+    unitPhotoLink: unitPhotoLink,
   };
 })();

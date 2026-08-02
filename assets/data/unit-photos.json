@@ -5002,5 +5002,65 @@
     },
     "curatedAt": "2026-08-01T11:42:28+00:00",
     "totalKept": 140,
-    "selection": "Chosen by visual review of every photo: widest, best-lit, non-duplicate shots covering kitchen, living, bedrooms, bathrooms, laundry, exterior and grounds. Alt text was written from the images, not from Hospitable captions."
+    "selection": "Chosen by visual review of every photo: widest, best-lit, non-duplicate shots covering kitchen, living, bedrooms, bathrooms, laundry, exterior and grounds. Alt text was written from the images, not from Hospitable captions.",
+    "legacyPhotos": {
+        "note": "Photos that led each unit before the Hospitable import. They are not in the Hospitable set (bar the duplicates noted in units[].photos), so they are re-encoded from the original files into the same .webp / -600.webp / -600.jpg variants and restored to the front of the gallery.",
+        "photos": [
+            {
+                "file": "assets/images/units/rebecca-unit-a/orig-01.webp",
+                "source": "assets/slider/image1.jpeg",
+                "alt": "Kitchen with a mint retro refrigerator, granite peninsula and island cooktop"
+            },
+            {
+                "file": "assets/images/units/rebecca-unit-b/orig-01.webp",
+                "source": "assets/slider/image3.jpeg",
+                "alt": "Kitchen with a red retro refrigerator, granite peninsula and island cooktop"
+            },
+            {
+                "file": "assets/images/units/rebecca-unit-d/orig-01.webp",
+                "source": "assets/slider/image13.jpeg",
+                "alt": "The two-story building lit at dusk, seen from the arbor walkway"
+            },
+            {
+                "file": "assets/images/units/gadsden-duplex-a/orig-01.webp",
+                "source": "assets/slider/image7.jpeg",
+                "alt": "Bedroom with a queen bed, work desk and ceiling fan"
+            },
+            {
+                "file": "assets/images/units/yacht-harbor-b/orig-01.webp",
+                "source": "assets/images/4971/4971-1.jpg",
+                "alt": "Bedroom with a queen bed, matching nightstands and a desk workstation"
+            },
+            {
+                "file": "assets/images/units/yacht-harbor-b/orig-02.webp",
+                "source": "assets/images/4971/4971-2.jpg",
+                "alt": "Brick ranch home behind a white picket fence and a flower-topped arbor"
+            },
+            {
+                "file": "assets/images/units/yacht-harbor-b/orig-03.webp",
+                "source": "assets/images/4971/4971-3.jpg",
+                "alt": "Fenced backyard with a patio dining set under a large oak"
+            },
+            {
+                "file": "assets/images/units/yacht-harbor-b/orig-04.webp",
+                "source": "assets/images/4971/4971-4.jpg",
+                "alt": "Open living and dining area with a sofa, TV and electric fireplace"
+            },
+            {
+                "file": "assets/images/units/yacht-harbor-b/orig-05.webp",
+                "source": "assets/images/4971/4971-5.jpg",
+                "alt": "Bathroom with a tub-shower, vanity and framed mirror"
+            },
+            {
+                "file": "assets/images/units/yacht-harbor-b/orig-06.webp",
+                "source": "assets/images/4971/4971-6.jpg",
+                "alt": "Second bedroom with a full bed, desk and map wall art"
+            },
+            {
+                "file": "assets/images/units/yacht-harbor-b/orig-07.webp",
+                "source": "assets/images/4971/4971-7.jpg",
+                "alt": "Desk workstation with a monitor beside a window over the front lawn"
+            }
+        ]
+    }
 }

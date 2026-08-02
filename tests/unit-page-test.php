@@ -101,12 +101,17 @@ checkContains('JSON-LD carries the untruncated property name', $longest, 'Breadc
 
 // ─── no invented money ───────────────────────────────────────────────────────
 
-// Every fee on this unit is undisclosed, so each must say so rather than
-// showing a figure — most importantly, never $0.
+// The rule is that a figure on the page traces back to the data — not that any
+// particular fee is undisclosed. Both directions are asserted, so filling in a
+// fee (or clearing one) exercises the test rather than breaking it.
 foreach (['securityDeposit', 'applicationFee', 'cleaningFee'] as $key) {
-    checkFalse("\"$key\" is genuinely undisclosed in the data", $unit['fees'][$key]['disclosed']);
+    $fee = $unit['fees'][$key];
+    if ($fee['disclosed']) {
+        checkContains("\"$key\" renders its published amount", $html, '$' . number_format($fee['amount']));
+    } else {
+        checkContains("\"$key\" is undisclosed and reads as \"Contact us\"", $html, 'Contact us');
+    }
 }
-checkContains('undisclosed fees read as "Contact us"', $html, 'Contact us');
 checkFalse('no fee is rendered as $0', str_contains($html, '>$0<'));
 
 // The specific figures from the design mock must not appear.
@@ -114,9 +119,41 @@ foreach (['$3,340', '$65/mo', '20% month-to-month', 'veteran discount'] as $mock
     checkFalse("the mock value \"$mock\" did not leak through", str_contains($html, $mock));
 }
 
-// An unquotable total must say so rather than sum what it happens to know.
-check('the move-in total is genuinely unquotable', $unit['moveInCost']['total'], null);
-checkContains('...and the page says so', $html, 'Contact us for a full quote');
+// The total is first month + everything else due at signing, and appears only
+// when every one of those parts is disclosed.
+$moveIn = $unit['moveInCost'];
+if ($moveIn['complete']) {
+    check(
+        'the move-in total sums exactly what is due at signing',
+        $moveIn['total'],
+        array_sum(array_column($moveIn['dueAtMoveIn'], 'amount'))
+    );
+    checkContains('...and the page shows it', $html, '$' . number_format($moveIn['total']));
+} else {
+    check('an incomplete total is not summed', $moveIn['total'], null);
+    checkContains('...and the page says so', $html, 'Contact us for a full quote');
+}
+
+// A partial sum would read as a real quote and understate the cost, so the
+// undisclosed path must hold whether or not any real unit is in that state.
+$bare = ['id' => 'synthetic', 'rent' => 1000, 'images' => []];
+$partial = unitMoveInCost([
+    'id'   => 'synthetic-property',
+    'fees' => [
+        'currency'        => 'USD',
+        'securityDeposit' => ['amount' => 750, 'basis' => 'flat', 'dueAt' => 'lease_signing'],
+        'applicationFee'  => ['amount' => null, 'basis' => 'per_adult', 'dueAt' => 'application'],
+        'cleaningFee'     => ['amount' => 150, 'basis' => 'flat', 'dueAt' => 'move_out'],
+        'petFee'          => ['amount' => null, 'basis' => 'flat', 'dueAt' => 'lease_signing'],
+    ],
+], $bare);
+check('one undisclosed fee makes the total unquotable', $partial['total'], null);
+check('...and it names what is missing', $partial['undisclosed'], ['applicationFee']);
+
+// A cleaning fee billed at move-out is owed, but not to get the keys.
+$keys = array_column($partial['dueAtMoveIn'], 'key');
+checkFalse('a move-out cleaning fee is not part of the move-in cost', in_array('cleaningFee', $keys, true));
+checkFalse('...nor is the conditional pet fee', in_array('petFee', $keys, true));
 
 // ─── no contradicting the property record ────────────────────────────────────
 
@@ -168,10 +205,13 @@ checkFalse(
     (bool) preg_match('/\.unitpage-(shot|gallery|thumbs)[^{}]*\{[^}]*display:\s*none/i', $unitCssRules)
 );
 
-$many = renderUnitPage('yacht-harbor-b');
+$many      = renderUnitPage('yacht-harbor-b');
+// Derived, not hardcoded: curating the photo set is routine, and a test that
+// pins the count fails on the edit rather than on the behaviour it guards.
+$manyCount = count(rentalUnitDetail('yacht-harbor-b')['media']['images']);
 checkFalse('a full gallery is not in solo mode', str_contains($many, 'unitpage-gallery--solo'));
 checkContains('...and does render thumbnails', $many, 'unitpage-thumbs');
-checkContains('...and offers "View all 20 photos"', $many, 'View all 20 photos');
+checkContains("...and offers \"View all $manyCount photos\"", $many, "View all $manyCount photos");
 
 // Every photo carries its own alt text — an unlabelled photo is invisible to a
 // screen reader, and a generic repeated label is barely better.
@@ -212,11 +252,12 @@ checkContains('the title carries the primary search term', renderUnitPage('rebec
 $gallery = renderUnitPage('yacht-harbor-b');
 check('exactly one image is eager', substr_count($gallery, 'loading="eager"'), 1);
 check('...and flagged high priority', substr_count($gallery, 'fetchpriority="high"'), 1);
-checkTrue('every other photo stays lazy', substr_count($gallery, 'loading="lazy"') >= 19);
+checkTrue('every other photo stays lazy', substr_count($gallery, 'loading="lazy"') === $manyCount - 1);
 
 // The eager one must be the hero, not an arbitrary tile.
+$firstShot = rentalUnitDetail('yacht-harbor-b')['media']['images'][0]['path'];
 preg_match('/<img[^>]*loading="eager"[^>]*>/', $gallery, $m);
-checkContains('the eager image is the first photo', $m[0] ?? '', '/01-600.webp');
+checkContains('the eager image is the first photo', $m[0] ?? '', str_replace('.webp', '-600.webp', $firstShot));
 
 // ─── image URLs are relative on the page, absolute off it ────────────────────
 
@@ -256,7 +297,7 @@ checkContains('the gallery script is loaded', $many, 'unit-gallery.js');
 preg_match_all('/data-index="(\d+)"/', $many, $indices);
 $tileIndices = array_map('intval', array_values(array_unique($indices[1])));
 sort($tileIndices);
-check('tiles are indexed 0..n, one per photo', $tileIndices, range(0, 19));
+check('tiles are indexed 0..n, one per photo', $tileIndices, range(0, $manyCount - 1));
 
 // ─── video tour ──────────────────────────────────────────────────────────────
 

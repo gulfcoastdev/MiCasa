@@ -392,6 +392,27 @@ h1, h2, h3, h4, h5, h6 {
     object-fit: cover;
 }
 
+/* The card photo links to the unit page. Block + overflow hidden so the image
+   fills the link exactly and the zoom on hover stays inside the card corners. */
+.unit-card__photo {
+    display: block;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.unit-card__photo img {
+    transition: transform .45s ease;
+}
+
+.unit-card__photo:hover img {
+    transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .unit-card__photo img,
+    .unit-card__photo:hover img { transition: none; transform: none; }
+}
+
 /* ── Badges ──────────────────────────────────────────────────────── */
 .badge.bg-success {
     background: var(--primary-color) !important;
