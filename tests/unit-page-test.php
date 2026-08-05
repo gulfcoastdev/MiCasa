@@ -80,12 +80,12 @@ checkTrue('unit.css consumes the shared tokens', str_contains($unitCss, 'var(--p
 
 // ─── breadcrumb ──────────────────────────────────────────────────────────────
 
-// Property names are written for search — the longest is 64 characters — so the
-// trail must truncate rather than wrap to three lines on a phone.
+// Property names are written for search — the longest runs past 50 characters —
+// so the trail must truncate rather than wrap to three lines on a phone.
 $longest = renderUnitPage('yacht-harbor-b');
 checkContains('the trail collapses on small screens', $longest, 'breadcrumb--collapse');
 checkContains('the long crumb is marked for truncation', $longest, 'breadcrumb-item--long');
-checkContains('...and keeps the full name in a title attribute', $longest, 'title="Furnished Duplex Near UWF');
+checkContains('...and keeps the full name in a title attribute', $longest, 'title="Harbor Villas 2BR/1BA');
 
 // Breadcrumb styling belongs with the other Bootstrap overrides, not in a
 // page-local sheet.
