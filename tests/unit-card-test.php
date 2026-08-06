@@ -93,13 +93,20 @@ checkTrue(
 // same destination is noise for keyboard users.
 checkContains('the photo link is out of the tab order', $component, 'tabindex="-1"');
 
-// ─── Palmera is left alone ───────────────────────────────────────────────────
+// ─── Palmera keeps its own cards ─────────────────────────────────────────────
 
-// palmera.php has its own design system and its own cards.
+// palmera.php has its own design system and its own cards, so none of the
+// shared card markup may leak into it.
 checkFalse('palmera.js does not use the shared CTA', str_contains($palmera, 'unitDetailsCta'));
-checkFalse('palmera.php does not load the component', str_contains(
-    (string) file_get_contents("$root/palmera.php"), 'components/unit-card.js'
-));
+checkFalse('palmera.js does not use the shared photo link', str_contains($palmera, 'unitPhotoLink'));
+checkFalse('palmera.js does not use the shared card utility strip', str_contains($palmera, 'utilityNote'));
+
+// It does load the component, but only for utilityInfo(): what rent covers is a
+// fact about the property, not a styling choice, and it must read identically on
+// every page. Phrasing it again here is how the two drift apart.
+$palmeraPhp = (string) file_get_contents("$root/palmera.php");
+checkContains('palmera.php loads the component for the shared facts', $palmeraPhp, 'components/unit-card.js');
+checkContains('palmera.js takes its utility sentence from the shared helper', $palmera, 'utilityInfo');
 
 // ─── featured cards point at the unit, not the building ──────────────────────
 
@@ -139,6 +146,52 @@ foreach ($property['units'] as $unit) {
     checkContains("the no-JS table links to \"{$unit['id']}\"", $ssr, 'unit.php?unit=' . rawurlencode($unit['id']));
 }
 checkContains('...with the same wording as the card', $ssr, 'View unit details');
+
+// ─── what the rent does and does not cover ───────────────────────────────────
+
+// A rent that quietly excludes $300/mo of power and water is the surprise that
+// loses a tenant at signing. Every property that bills utilities separately must
+// say so, name the price, and say it the same way everywhere.
+foreach (rentalCatalog()['properties'] as $p) {
+    $billing = utilityBilling($p['utilityBundle']);
+    checkTrue("\"{$p['id']}\" states how utilities are billed", $billing !== null);
+    if (!$billing || $billing['included']) continue;
+
+    checkContains("...\"{$p['id']}\" says they are not included", $billing['short'], 'not included');
+    checkContains("...and names the extra cost", $billing['short'], '$' . number_format($billing['price']));
+    // The short form is what badges and price caveats show. If it can drop the
+    // price, "utilities not included" degrades back into a shrug.
+    checkTrue("...in the short form too", str_contains($billing['short'], '$'));
+    checkContains("...and the full form agrees with it", $billing['full'], $billing['short']);
+}
+
+// One phrasing, one place. The old copy advertised "Utility bundle available",
+// which reads as a perk rather than a cost the advertised rent excludes.
+foreach (['main-page.js' => $mainPage, 'property-detail.js' => $detail,
+          'palmera.js' => $palmera] as $name => $src) {
+    checkContains("$name takes its utility wording from the helper", $src, 'utilityInfo');
+    checkFalse("$name does not phrase it again", str_contains($src, 'utilitiesIncluded'));
+    checkFalse("$name drops the old ambiguous copy", str_contains($src, 'bundle available'));
+}
+
+// The PHP surfaces read the same helper rather than mirroring the sentence.
+$unitPhp = (string) file_get_contents("$root/unit.php");
+$seoPhp  = (string) file_get_contents("$root/lib/seo-content.php");
+checkContains('unit.php uses the shared billing helper', $unitPhp, 'utilityBilling(');
+checkContains('the no-JS path uses it too', $seoPhp, 'utilityBilling(');
+
+// The caveat has to ride with the headline figure — that is the number people
+// remember, and a disclosure further down the page arrives too late.
+$detailHtml = renderUnitPage('yacht-harbor-a');
+checkContains('the unit page states it beside the rent', $detailHtml,
+    'Utilities are not included but available for an additional $300/mo');
+checkContains('...and in the fee table', $detailHtml, 'Utilities (not included)');
+
+// A property whose rent DOES cover utilities must not inherit the caveat.
+$includedHtml = renderUnitPage('rebecca-unit-a');
+checkContains('an all-inclusive unit says so', $includedHtml, 'All utilities included in rent');
+checkFalse('...and carries no not-included caveat',
+    str_contains($includedHtml, 'Utilities are not included'));
 
 // ─── the link resolves ───────────────────────────────────────────────────────
 

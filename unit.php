@@ -145,8 +145,13 @@ include __DIR__ . '/components/analytics.php';
             <span class="unit-check" aria-hidden="true"></span><?= $e($unit['availability']['label']) ?>
           </span>
           <span class="amenity-badge">Fully furnished</span>
-          <?php if ($unit['rent']['includesUtilities']): ?>
-            <span class="amenity-badge">All utilities included</span>
+          <?php
+          // Utilities are stated beside the price rather than as a badge here —
+          // this row sits in the same flex line as the rent, and the sentence
+          // would land twice in one glance.
+          $utilityBilling = utilityBilling($unit['utilityBundle']);
+          if ($utilityBilling && $utilityBilling['included']): ?>
+            <span class="amenity-badge"><?= $e($utilityBilling['short']) ?></span>
           <?php endif; ?>
         </div>
         <h1><?= $e($unit['name']) ?> &middot; <?= $e($unit['bedrooms']) ?> Bedroom <?= $unit['bedrooms'] === 1 ? 'Apartment' : 'Home' ?></h1>
@@ -160,6 +165,10 @@ include __DIR__ . '/components/analytics.php';
       <div class="text-lg-end">
         <div class="unitpage-price">$<?= $e(number_format((int) $unit['rent']['amount'])) ?><small>/mo</small></div>
         <div class="text-muted small mt-1"><?= $e($minMonths) ?>+ month lease</div>
+        <?php // The headline figure is the one people remember, so the caveat rides with it. ?>
+        <?php if ($utilityBilling && !$utilityBilling['included']): ?>
+          <div class="text-muted small"><?= $e($utilityBilling['short']) ?></div>
+        <?php endif; ?>
       </div>
     </div>
   </section>
@@ -293,10 +302,14 @@ include __DIR__ . '/components/analytics.php';
                 ];
             }
 
+            // The label carries the billing state, because a bare "Utilities"
+            // next to a list of what the bundle covers reads as an inclusion
+            // list rather than a bill.
             $utilities = $unit['utilityBundle'];
+            $covers    = implode(', ', $utilities['includes']) ?: 'Contact for details';
             $rows[] = [
-                'label'  => 'Utilities',
-                'note'   => implode(', ', $utilities['includes']) ?: 'Contact for details',
+                'label'  => $utilities['includedInRent'] ? 'Utilities' : 'Utilities (not included)',
+                'note'   => $utilities['includedInRent'] ? $covers : "Available for an additional charge · covers $covers",
                 'amount' => $utilities['includedInRent'] ? 'Included' : $money((int) $utilities['price']) . '/mo',
                 'good'   => $utilities['includedInRent'],
             ];

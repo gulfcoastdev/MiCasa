@@ -12,12 +12,9 @@ function renderProperty(property, targetDate, bedroomCount) {
         : property.units;
 
     // Utility line shown on each unit card (property-level, from property-data.json).
-    const ub = property.utilityBundle || {};
-    const utilitiesLine = ub.utilitiesIncluded
-        ? `<div class="unit-utilities included">✅ All utilities included in rent${ub.includes && ub.includes.length ? ` — ${ub.includes.join(', ')}` : ''}</div>`
-        : (ub.price
-            ? `<div class="unit-utilities">💡 Utility bundle available — ${formatCurrency(ub.price)}/mo${ub.includes && ub.includes.length ? ` <span class="unit-utilities-list">(${ub.includes.join(', ')})</span>` : ''}</div>`
-            : '');
+    const utilitiesLine = window.MiCasaUnitCard
+        ? window.MiCasaUnitCard.utilityNote(property)
+        : '';
 
     const unitsHTML = units.map(unit => {
         const videoUrl = unit.videoTour || property.propertyVideoTour;
@@ -172,9 +169,12 @@ function renderFeaturedUnit(unit, property) {
 
     const amenitiesHTML = property.amenities.slice(0, 4).map(a => `<span class="amenity-badge me-1 mb-1">${a}</span>`).join('');
 
-    const utilityInfo = property.utilityBundle.utilitiesIncluded
-        ? `<span class="badge bg-success">All utilities included!</span>`
-        : `<span class="badge bg-info">Utility Bundle: ${formatCurrency(property.utilityBundle.price)}/mo</span>`;
+    // "Utility Bundle: $300/mo" alone read like an included perk. Both states now
+    // say plainly whether the advertised rent covers utilities.
+    const util = window.MiCasaUnitCard && window.MiCasaUnitCard.utilityInfo(property);
+    const utilityInfo = !util
+        ? ''
+        : `<span class="badge ${util.included ? 'bg-success' : 'bg-secondary'} text-wrap text-start">${util.short}</span>`;
 
     return `
         <div class="col-lg-6">

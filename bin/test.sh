@@ -14,6 +14,13 @@
 set -u
 cd "$(dirname "$0")/.."
 
+# node comes from fnm, which is activated in ~/.zshrc — and that is read only by
+# interactive shells. Without this, running the suite from a script, an editor or
+# CI finds no node and skips the JS stages, which looks identical to passing.
+if ! command -v node >/dev/null 2>&1 && command -v fnm >/dev/null 2>&1; then
+  eval "$(fnm env)" 2>/dev/null || true
+fi
+
 FAST=0
 [ "${1:-}" = "--fast" ] && FAST=1
 
@@ -59,6 +66,16 @@ run "unit page"          php tests/unit-page-test.php
 run "unit card CTA"      php tests/unit-card-test.php
 run "ad routes"          php tests/ad-routes-test.php
 
+# The client-side helpers, actually executed. The PHP suites above check that the
+# renderers call them; only a JS runtime catches a helper and its callers
+# disagreeing about the shape of a result — which is how "$NaN/mo" once reached
+# the home page. Plain node, no npm install needed.
+if command -v node >/dev/null 2>&1; then
+  run "unit card JS"     node tests/unit-card-js-test.mjs
+else
+  skip "unit card JS" "Node not installed — see PROJECT_STRUCTURE.md"
+fi
+
 echo
 echo "Integration"
 if [ "$FAST" -eq 1 ]; then
@@ -82,7 +99,7 @@ echo "Browser tests"
 if [ "$FAST" -eq 1 ]; then
   skip "playwright" "--fast"
 elif ! command -v npx >/dev/null 2>&1; then
-  skip "playwright" "Node not installed — see PROJECT_STRUCTURE.md"
+  skip "playwright" "node not on PATH — see PROJECT_STRUCTURE.md"
 elif [ ! -d node_modules ]; then
   skip "playwright" "run: npm install && npx playwright install"
 else

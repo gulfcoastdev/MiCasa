@@ -266,7 +266,8 @@ if ($pmProperty) {
       <div style="background:#FFFFFF;border:1px solid #E8E3D6;border-radius:18px;padding:28px 32px;margin-bottom:28px;text-align:left;">
         <div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#9A9F95;font-weight:700;margin-bottom:6px;">Furnished 3BR · 2BA</div>
         <div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:#0B8266;line-height:1;">From <span id="palmera-min-rent" style="font-family:ui-monospace,monospace;font-size:22px;color:#E07A52;">&hellip;</span> / mo</div>
-        <p style="font-size:13.5px;color:#66706E;line-height:1.55;margin:14px 0 0;">Utilities not included. Optional bundle — power, water, trash, sanitation &amp; internet — available for <strong style="color:#33403F;"><span id="palmera-util-price">&hellip;</span>/mo</strong>.</p>
+        <?php // Same sentence as every other page; the price is filled in by palmera.js. ?>
+        <p style="font-size:13.5px;color:#66706E;line-height:1.55;margin:14px 0 0;">Utilities are not included but available for an additional <strong style="color:#33403F;"><span id="palmera-util-price">&hellip;</span>/mo</strong> — covering power, water, trash, sanitation &amp; internet.</p>
       </div>
 
       <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px;">
@@ -644,6 +645,8 @@ if ($pmProperty) {
 </script>
 
 <script><?php include 'assets/scripts/data/property-data.php'; ?></script>
+<?php // Not for its cards — Palmera has its own — but for the shared utilityInfo(). ?>
+<script src="<?php echo assetv('assets/scripts/components/unit-card.js'); ?>"></script>
 <script src="<?php echo assetv('assets/scripts/pages/palmera.js'); ?>"></script>
 </div>
 </body>

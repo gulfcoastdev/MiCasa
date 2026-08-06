@@ -93,8 +93,7 @@
         "Price for 6 months lease",
         "Pergola",
         "Large peaceful yard",
-        "Fully furnished",
-        "All utilities included in rent"
+        "Fully furnished"
       ],
       "units": [
         {
@@ -347,7 +346,6 @@
         "notes": null
       },
       "amenities": [
-        "Utilities not included",
         "Price for 6 months lease",
         "Garage parking (1810, 1816, 1818)",
         "Private parking for residents only",
@@ -764,7 +762,6 @@
       },
       "amenities": [
         "Large fenced backyard",
-        "Utilities not included",
         "Price for 6 months lease"
       ],
       "units": [
@@ -949,7 +946,6 @@
       "amenities": [
         "Garage parking",
         "Fenced backyard",
-        "Utilities not included",
         "Price for 6 months lease"
       ],
       "units": [
@@ -1000,7 +996,7 @@
     }
   ],
   "universalAmenities": [
-    "High-Speed Internet (included with utility package)",
+    "High-Speed Internet (part of the utility package)",
     "55+ Inch Smart TV",
     "Landscaping",
     "Pest Control"

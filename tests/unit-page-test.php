@@ -16,15 +16,7 @@
 require_once __DIR__ . '/harness.php';
 require_once __DIR__ . '/../lib/rental-model.php';
 
-// Render unit.php for a given identifier and return the HTML.
-function renderUnitPage(string $identifier): string {
-    $_GET = ['unit' => $identifier];
-    $_SERVER['REQUEST_METHOD'] = 'GET';
-
-    ob_start();
-    include __DIR__ . '/../unit.php';
-    return (string) ob_get_clean();
-}
+// renderUnitPage() lives in harness.php — more than one suite renders the page.
 
 $units = rentalUnits();
 if (!$units) {

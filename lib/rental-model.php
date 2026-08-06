@@ -231,6 +231,51 @@ function unitCanonicalUrl(array $unit): string {
     return absUrl('unit.php?unit=' . rawurlencode($unit['id']));
 }
 
+// How a property's utilities are billed, in one canonical phrasing.
+//
+// The "not included" case is the one that must never be ambiguous. An advertised
+// rent that quietly excludes $300/mo of power and water is exactly the surprise
+// that loses a tenant at signing, so this always leads with "Utilities not
+// included" and names what the optional bundle costs — rather than only
+// advertising that a bundle exists, which reads like a perk.
+// Mirrored by utilityInfo() in assets/scripts/components/unit-card.js.
+//
+// Accepts either the authored shape (utilitiesIncluded, from property-data.json)
+// or the canonical one (includedInRent). Returns null when nothing is disclosed
+// either way, so callers omit the line rather than print a half-fact.
+//
+// `short` is the whole fact in one sentence and is what every surface shows —
+// badge, price caveat, card line. `full` appends what the bundle covers, for the
+// places with room for it. They never disagree, because a short form that drops
+// the price is how "utilities not included" turns back into a shrug.
+function utilityBilling(?array $bundle): ?array {
+    if (!$bundle) return null;
+
+    $included = (bool) ($bundle['includedInRent'] ?? $bundle['utilitiesIncluded'] ?? false);
+    $list     = implode(', ', $bundle['includes'] ?? []);
+    $price    = (int) ($bundle['price'] ?? 0);
+
+    if ($included) {
+        return [
+            'included' => true,
+            'price'    => null,
+            'short'    => 'All utilities included in rent',
+            'full'     => 'All utilities included in rent' . ($list ? " — $list" : ''),
+        ];
+    }
+    if ($price <= 0) return null;
+
+    $short = 'Utilities are not included but available for an additional $'
+           . number_format($price) . '/mo';
+
+    return [
+        'included' => false,
+        'price'    => $price,
+        'short'    => $short,
+        'full'     => $short . ($list ? " (covers $list)" : ''),
+    ];
+}
+
 // ─── Canonical records ────────────────────────────────────────────────────────
 
 // One unit, in the canonical shape. Identical key set for every unit of every

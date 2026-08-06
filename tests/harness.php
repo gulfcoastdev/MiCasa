@@ -63,6 +63,17 @@ function checkContains(string $name, $haystack, string $needle): void {
     fail($name, "string containing \"$needle\"", var_export($haystack, true));
 }
 
+// Renders unit.php for a given unit id and returns the HTML. Lives here because
+// more than one suite asserts against the real page rather than a fixture.
+function renderUnitPage(string $identifier): string {
+    $_GET = ['unit' => $identifier];
+    $_SERVER['REQUEST_METHOD'] = 'GET';
+
+    ob_start();
+    include __DIR__ . '/../unit.php';
+    return (string) ob_get_clean();
+}
+
 // Prints the result and exits with the process status. Non-zero on any failure
 // so bin/test.sh and CI can gate on it.
 function testReport(string $suite): void {

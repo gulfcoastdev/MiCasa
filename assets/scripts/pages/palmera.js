@@ -15,11 +15,13 @@ const palmeraUnitPhotos = {
 const garageUnits = new Set(['gadsden-1810', 'gadsden-1816', 'gadsden-1818']);
 
 // Utility line from the property's utilityBundle (referenced in property-data.json).
+//
+// Palmera keeps its own markup — it does not share the Bootstrap unit card — but
+// the sentence must match the rest of the site, so it comes from the same helper
+// (utilityInfo() in components/unit-card.js) rather than being phrased again here.
 function palmeraUtilityLine(property) {
-  const b = property.utilityBundle;
-  if (!b) return '';
-  if (b.utilitiesIncluded) return 'All utilities included in rent';
-  return `Utilities not included &middot; Optional bundle $${b.price.toLocaleString()}/mo`;
+  const info = window.MiCasaUnitCard && window.MiCasaUnitCard.utilityInfo(property);
+  return info ? info.short : '';
 }
 
 // Unit card, mirroring the property-detail (Rebecca) cards: availability line,

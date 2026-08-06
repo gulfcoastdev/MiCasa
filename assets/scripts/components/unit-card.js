@@ -5,8 +5,9 @@
 // a unit cannot drift between them. lib/seo-content.php renders the same call to
 // action server-side for crawlers and the no-JS path.
 //
-// Palmera is deliberately excluded: palmera.php has its own design system and
-// its own cards.
+// Palmera builds its own cards — palmera.php has its own design system — but it
+// loads this file for utilityInfo(), so the one sentence about what rent does
+// and does not cover is identical on every page.
 //
 // Loaded as a plain script (no modules anywhere in this project), so it hangs
 // its exports off window.
@@ -60,9 +61,70 @@
     );
   }
 
+  // How a property's utilities are billed, in one canonical phrasing.
+  //
+  // The "not included" case is the one that must never be ambiguous. An
+  // advertised rent that quietly excludes $300/mo of power and water is exactly
+  // the surprise that loses a tenant at signing, so this always leads with
+  // "Utilities not included" and names what the optional bundle costs — rather
+  // than only advertising that a bundle exists, which reads like a perk.
+  // Mirrors utilityBilling() in lib/rental-model.php.
+  //
+  // Returns null when the property discloses nothing either way, so callers can
+  // omit the line entirely rather than print a half-fact.
+  //
+  // `short` is the whole fact in one sentence and is what every surface shows —
+  // badge, price caveat, card line. `full` appends what the bundle covers, for
+  // the places with room for it. They never disagree, because a short form that
+  // drops the price is how "utilities not included" turns back into a shrug.
+  function utilityInfo(property) {
+    var bundle = (property && property.utilityBundle) || {};
+    var list = (bundle.includes || []).join(', ');
+    // palmera.php loads this file without formatters.js, so the fallback still
+    // has to group thousands — "$1200/mo" reads as a typo.
+    var money = window.formatCurrency
+      || function (n) { return '$' + Number(n).toLocaleString('en-US'); };
+
+    if (bundle.utilitiesIncluded) {
+      return {
+        included: true,
+        price: null,
+        short: 'All utilities included in rent',
+        full: 'All utilities included in rent' + (list ? ' — ' + list : ''),
+      };
+    }
+    if (!bundle.price) return null;
+    var short = 'Utilities are not included but available for an additional '
+              + money(bundle.price) + '/mo';
+    return {
+      included: false,
+      price: bundle.price,
+      short: short,
+      full: short + (list ? ' (covers ' + list + ')' : ''),
+    };
+  }
+
+  // The utility line as it appears on a unit card. Empty string when nothing is
+  // disclosed.
+  //
+  // Two variants because the two pages seat it differently: index.php appends it
+  // as a strip across the bottom of the card (its own padding and top rule),
+  // while listing.php drops it inside a Bootstrap .card-body that already pads
+  // its children — so the inline variant carries neither.
+  function utilityNote(property, variant) {
+    var info = utilityInfo(property);
+    if (!info) return '';
+    var cls = 'unit-utilities'
+      + (variant === 'inline' ? ' unit-utilities--inline' : '')
+      + (info.included ? ' included' : '');
+    return '<div class="' + cls + '">' + (info.included ? '✅ ' : '💡 ') + info.full + '</div>';
+  }
+
   window.MiCasaUnitCard = {
     unitUrl: unitUrl,
     unitDetailsCta: unitDetailsCta,
     unitPhotoLink: unitPhotoLink,
+    utilityInfo: utilityInfo,
+    utilityNote: utilityNote,
   };
 })();

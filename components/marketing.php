@@ -37,7 +37,10 @@ require_once __DIR__ . '/email-link.php';
         <h2 class="text-center mb-3">Why Choose Mi Casa Rentals in Pensacola?</h2>
         <div class="row justify-content-center mb-5">
             <div class="col-lg-10">
-                <p class="text-muted text-center">Each fully furnished apartment includes modern furnishings, utilities, and everything needed for a seamless stay—perfect for temporary assignments or longer-term living. With years of successful hosting and consistently excellent guest reviews, we specialize in both short-term furnished rentals and long-term leases throughout Pensacola.</p>
+                <?php // Utilities are included in the rent at some properties and a paid
+                      // bundle at others, so this shared block cannot claim either. The
+                      // per-property line states which one applies. ?>
+                <p class="text-muted text-center">Each fully furnished apartment includes modern furnishings and everything needed for a seamless stay—perfect for temporary assignments or longer-term living. Utilities are included in the rent at some properties and available as an optional monthly bundle at others; each listing says which. With years of successful hosting and consistently excellent guest reviews, we specialize in both short-term furnished rentals and long-term leases throughout Pensacola.</p>
                 <p class="text-muted text-center">Whether you're relocating, on assignment, or simply looking for a high-quality furnished apartment in Pensacola, our professionally managed rentals provide a reliable, stress-free housing solution in great locations.</p>
             </div>
         </div>
@@ -47,7 +50,7 @@ require_once __DIR__ . '/email-link.php';
                 <div class="card h-100 text-center p-3">
                     <div class="benefit-icon">✨</div>
                     <h5>Move-In Ready</h5>
-                    <p class="text-muted small mb-0">Every unit includes furniture, kitchenware, linens, and utilities - perfect for corporate housing</p>
+                    <p class="text-muted small mb-0">Every unit includes furniture, kitchenware and linens - perfect for corporate housing</p>
                 </div>
             </div>
             <div class="col-md-6 col-lg-3">

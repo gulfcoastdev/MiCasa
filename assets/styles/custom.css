@@ -436,6 +436,15 @@ h1, h2, h3, h4, h5, h6 {
     margin: 2px;
 }
 
+/* A badge that states a cost the advertised rent does NOT cover. Deliberately
+   plainer than its neighbours — this is a caveat, not a selling point, and it
+   should not be mistaken for one at a glance. */
+.amenity-badge--caveat {
+    background: transparent;
+    color: var(--text-muted);
+    border-style: dashed;
+}
+
 /* ── Military Banner ─────────────────────────────────────────────── */
 .military-banner {
     background: var(--text-dark);
@@ -1012,6 +1021,13 @@ footer a:hover {
 
 .unit-utilities.included {
     color: var(--primary-color);
+}
+
+/* Inside a Bootstrap .card-body, which already pads its children — so this
+   variant drops the strip's own padding and top rule. */
+.unit-utilities--inline {
+    padding: 0 0 0.75rem;
+    border-top: 0;
 }
 
 .unit-utilities-list {

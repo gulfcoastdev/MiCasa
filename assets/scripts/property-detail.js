@@ -74,6 +74,14 @@ function propertyPhotos(property) {
     return photos;
 }
 
+// Badge for the header row. Both billing states get a badge — saying nothing
+// when utilities are extra leaves the reader to assume the rent covers them.
+function utilityBadgeHTML(property) {
+    const info = window.MiCasaUnitCard && window.MiCasaUnitCard.utilityInfo(property);
+    if (!info) return '';
+    return `<span class="amenity-badge${info.included ? '' : ' amenity-badge--caveat'}">${info.short}</span>`;
+}
+
 // The page title, address and calls to action, previously overlaid on the hero
 // banner. Plain text on the page instead of white-on-photo: it reads at any
 // contrast, and the photos speak for themselves in the gallery below.
@@ -88,8 +96,7 @@ function renderPropertyHeader(property) {
                     <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
                         <span class="amenity-badge">${units} ${units === 1 ? 'unit' : 'units'}</span>
                         <span class="amenity-badge">Up to ${maxBeds} ${maxBeds === 1 ? 'bedroom' : 'bedrooms'}</span>
-                        ${property.utilityBundle && property.utilityBundle.utilitiesIncluded
-                            ? '<span class="amenity-badge">All utilities included</span>' : ''}
+                        ${utilityBadgeHTML(property)}
                     </div>
                     <h1>${property.name}</h1>
                     <p class="text-muted mb-0 mt-2">${property.address.display || `${property.address.city}, ${property.address.state}`}</p>
@@ -254,26 +261,16 @@ function renderUnitCard(unit, index, property) {
                         <span><strong>${unit.bathrooms}</strong> bath</span>
                         ${unit.sleeps ? `<span>Sleeps <strong>${unit.sleeps}</strong></span>` : ''}
                     </div>
-                    <div class="price mb-3">
+                    <div class="price mb-1">
                         <span class="fs-4 fw-bold">${formatCurrency(unit.rent)}</span>
                         <span class="text-muted">/month</span>
                     </div>
+                    ${window.MiCasaUnitCard ? window.MiCasaUnitCard.utilityNote(property, 'inline') : ''}
                     <p class="small text-muted mb-3">
                         <strong>Availability:</strong> ${unitAvailabilityHTML(unit)}
                     </p>
 
                     ${window.MiCasaUnitCard ? window.MiCasaUnitCard.unitDetailsCta(unit) : ''}
-
-                    ${property.utilityBundle ? `
-                        <p class="small mb-3">
-                            ${property.utilityBundle.utilitiesIncluded
-                                ? `<span class="text-success">✅ <strong>All utilities included in rent</strong>${property.utilityBundle.includes && property.utilityBundle.includes.length ? ` — ${property.utilityBundle.includes.join(', ')}` : ''}</span>`
-                                : (property.utilityBundle.price
-                                    ? `💡 <strong>Utility bundle available</strong> — ${formatCurrency(property.utilityBundle.price)}/mo <span class="text-muted">(${(property.utilityBundle.includes || []).join(', ')})</span>`
-                                    : '')
-                            }
-                        </p>
-                    ` : ''}
 
                     <div class="airbnb-box mb-2">
                         <div class="airbnb-box-top">

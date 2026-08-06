@@ -194,12 +194,24 @@ deploy.
 | `tests/schema-test.php` | The validator itself — mostly negative cases | — |
 | `tests/mcp-test.php` | MCP tool contract, argument validation, error behaviour | reads the catalog |
 | `bin/mcp-smoke.sh` | The MCP endpoint over real HTTP | server on :8000 |
-| `tests/*.spec.js` | Rendered pages, the map, the nearby list | **Node** |
+| `tests/unit-card-js-test.mjs` | The shared client-side helpers, actually executed | Node |
+| `tests/*.spec.js` | Rendered pages, the map, the nearby list | Node + Playwright browsers |
 
 The PHP suites use a small shared harness (`tests/harness.php`) rather than
 PHPUnit, because there is no composer in this project.
 
-**The Playwright specs need Node**, which is not currently installed:
+Node is installed via fnm, which is activated in `~/.zshrc` — read only by
+interactive shells. `bin/test.sh` therefore runs `fnm env` itself when `node` is
+absent from `PATH`, so the JS stages do not silently skip under an editor or CI.
+
+`tests/unit-card-js-test.mjs` needs no `npm install` — plain node, no packages.
+It exists because the PHP suites can only check that the renderers *call* the
+shared helpers; they cannot catch a helper and its callers disagreeing about the
+shape of a result, which is how a featured card once rendered `$NaN/mo`. It runs
+the helpers over the real property data and rejects `NaN`/`undefined` in any
+rendered string, then checks every key each renderer reads actually exists.
+
+**The Playwright specs additionally need the browser binaries:**
 
 ```sh
 npm install && npx playwright install
