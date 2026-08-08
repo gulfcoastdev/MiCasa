@@ -30,6 +30,15 @@ function buildSitemapXml(): string {
         'priority'   => '1.0',
     ]];
 
+    // About / Gulf Coast Dev network. Static content, so it changes only when the
+    // page itself does.
+    $urls[] = [
+        'loc'        => SITE_BASE_URL . '/about.php',
+        'lastmod'    => lastmodOf('about.php'),
+        'changefreq' => 'monthly',
+        'priority'   => '0.5',
+    ];
+
     foreach ($props as $p) {
         $isCustomPage = !empty($p['pageUrl']);
         $pageFile = $isCustomPage ? basename($p['pageUrl']) : 'listing.php';

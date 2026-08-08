@@ -596,6 +596,69 @@ footer a:hover {
     color: white;
 }
 
+/* Footer nav row. Slightly brighter than the copyright line so the links read
+   as links against the dark footer. */
+.footer-links a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-size: 0.925rem;
+}
+
+.footer-links a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* ── Gulf Coast Dev network cards (about.php) ────────────────────── */
+.network-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.network-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+/* The card for this site itself — outlined instead of clickable. */
+.network-card--current {
+    border: 2px solid var(--primary-color);
+}
+
+/* Thumbnails come from the network feed at varying sizes; a fixed box with
+   object-fit keeps the grid even whatever arrives. */
+.network-card__img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #F2F7F4;
+}
+
+.network-tag {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    margin: 0 0.25rem 0.25rem 0;
+    border-radius: 999px;
+    background: rgba(11, 130, 102, 0.1);
+    color: var(--primary-color);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.network-current-label {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .network-card,
+    .network-card:hover {
+        transition: none;
+        transform: none;
+    }
+}
+
 /* ── Social Media ────────────────────────────────────────────────── */
 .social-link {
     display: inline-flex;

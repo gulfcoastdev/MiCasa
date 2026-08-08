@@ -50,6 +50,9 @@ require_once __DIR__ . '/email-link.php';
                     </ul>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link<?php echo $current_page === 'about.php' ? ' active' : ''; ?>" href="about.php">About</a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link" href="<?php echo $nav_base; ?>#contact">Contact</a>
                 </li>
             </ul>

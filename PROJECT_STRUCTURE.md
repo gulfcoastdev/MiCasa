@@ -24,6 +24,7 @@ friends) answer 200 with the home page instead of the property they name.
 ├── index.php                  Home — hero slider, property grid, map
 ├── listing.php                Property detail (?slug=…), one per property
 ├── palmera.php                Downtown Palmera landing page (bespoke design)
+├── about.php                  About + Gulf Coast Dev network (live feed, lib/network.php)
 ├── property.php               Legacy URL 301 redirector
 ├── mcp.php                    MCP server (JSON-RPC) — an API, not a page
 │
