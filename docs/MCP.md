@@ -42,6 +42,7 @@ Locally, point it at wherever you are serving the site
 | `get_property` | One property in full, with all its units and guest reviews. |
 | `check_availability` | Day-by-day calendar for a unit over a date range. |
 | `get_move_in_costs` | Itemized move-in cost, split by when each amount is actually due. |
+| `get_included_items` | The full move-in-ready inventory — cookware, dishware, cutlery, linens, towels and starter supplies. Answers "what comes with it" and "what do I need to buy". |
 | `get_contact_info` | Phone, email, and booking links. |
 
 Every tool answers from `lib/rental-model.php`, so an MCP client and the website
@@ -54,6 +55,7 @@ see identical numbers.
 | `micasa://catalog` | The whole catalog in canonical form. |
 | `micasa://schema/catalog` | JSON Schema for that shape — the contract every tool result honors. |
 | `micasa://schema/source` | JSON Schema for the authoring file. |
+| `micasa://move-in-ready` | The included inventory, grouped by room. |
 | `micasa://contact` | Contact details. |
 
 ## Design notes

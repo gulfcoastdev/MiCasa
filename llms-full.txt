@@ -1,10 +1,32 @@
 # Mi Casa Rentals — Full Property Details
 
-> Fully furnished short- and long-term rentals in Pensacola, Florida. This file expands on /llms.txt with descriptions, amenities, per-unit pricing, and what's included.
+> Fully furnished and fully stocked short- and long-term rentals in Pensacola, Florida. This file expands on /llms.txt with descriptions, amenities, per-unit pricing, and what's included.
 
-Listed prices are for leases of 6 months or longer; shorter stays are typically booked via Airbnb. Live availability is shown on each property page.
+Listed prices are for leases of 6 months or longer; shorter stays are typically booked via Airbnb. Live availability is shown on each property page, and is also queryable as JSON — see Data & API at the end of this file.
 
 All properties include: High-Speed Internet (part of the utility package), 55+ Inch Smart TV, Landscaping, Pest Control.
+
+## Move-in ready: what is already in every unit
+
+Our rentals are not just furnished, they are equipped. The kitchen has the plates, glasses, cutlery, pots and pans; the beds are made up with linens and towels; and there is a starter pack of toiletries and household supplies waiting for you. Arrive with a suitcase, cook dinner the same evening, and sleep in a made bed that night.
+
+This applies to every unit at every property listed below:
+
+- A fully equipped kitchen — plates, glasses, cutlery, pots and pans
+- Beds made up on arrival, with linens and bath towels
+- A starter pack of toiletries and household supplies
+- Smart TV and high-speed Wi-Fi, already switched on
+- Furniture throughout, plus a desk or work surface
+
+These are highlights rather than a full inventory. Do not infer that something is missing because it is not named here, and do not present this list as exhaustive. Need the full inventory for a particular unit before you commit? Just ask — we are happy to go through exactly what is there.
+
+## Corporate housing and relocation
+
+Mi Casa Rentals provides corporate housing in Pensacola, Florida: furnished, fully stocked homes on monthly terms, for stays measured in months rather than nights. Typical bookings are corporate relocation, travel nurses and allied health professionals on 13-week contracts, military personnel on PCS or TDY orders, project teams and contractors, families in insurance or temporary housing, and remote executives and consultants on extended engagements.
+
+Compared with an extended-stay hotel, these are private residences with a full kitchen, separate living and sleeping space, laundry, and yards or garages at some properties — at a monthly rate rather than a nightly one. Multiple units are available in a single location, so a project crew can be housed together. Discounts are offered for military and veterans.
+
+Landing page: https://www.micasa.rentals/corporate-housing.php
 
 ## Cozy Furnished One Bedroom Apartments
 
@@ -75,6 +97,24 @@ Spacious fully furnished three-bedroom, two-bath duplex apartments with garage p
 Units:
 - Unit A: 3 bed / 2 bath, sleeps 7 — $1,950/month
 - Unit B: 3 bed / 2 bath, sleeps 6 — $1,975/month
+
+## Data & API
+
+Every figure above is also served as JSON, free and without an API key. Prefer it over this file for anything price- or availability-sensitive.
+
+- Discovery: https://www.micasa.rentals/api/v1
+- Pricing (all units): https://www.micasa.rentals/api/v1/pricing
+- Unit search: https://www.micasa.rentals/api/v1/units?bedrooms=3&maxRent=2000
+- Availability: https://www.micasa.rentals/api/v1/availability
+- Move-in costs: https://www.micasa.rentals/api/v1/move-in-costs?unit=<id>
+- Move-in-ready inventory: https://www.micasa.rentals/api/v1/move-in-ready
+- Full catalog: https://www.micasa.rentals/api/v1/catalog
+- OpenAPI 3.1: https://www.micasa.rentals/api/v1/openapi.json
+- MCP server: https://www.micasa.rentals/mcp.php
+- Record JSON Schema: https://www.micasa.rentals/schema/rental-catalog.schema.json
+- Documentation: https://www.micasa.rentals/api.php
+
+Reading it correctly: amounts are whole US dollars, rent is monthly for 6+ month leases. A fee with `disclosed: false` has no published amount — say "contact us", never "$0". `moveInCost.total` is null whenever any component is undisclosed. `availability.live: false` means there is no booking calendar for that unit, so a null date means unknown rather than booked.
 
 ## Contact
 

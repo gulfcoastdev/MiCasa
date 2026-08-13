@@ -78,6 +78,15 @@ fi
 
 echo
 echo "Integration"
+# Drives the real endpoint files through php-cgi, so it needs no web server but
+# does need php-cgi on PATH. It fails rather than skips without it — the whole
+# public API surface would otherwise go untested and still print green.
+if command -v php-cgi >/dev/null 2>&1; then
+  run "public API"       php tests/api-test.php
+else
+  skip "public API" "php-cgi not on PATH — the REST endpoints went untested"
+fi
+
 if [ "$FAST" -eq 1 ]; then
   skip "mcp tools" "--fast"
 else

@@ -7,6 +7,8 @@
 
         <nav class="footer-links d-flex flex-wrap justify-content-center gap-3 mb-3">
             <a href="index.php#properties">All Properties</a>
+            <a href="corporate-housing.php">Corporate Housing</a>
+            <a href="api.php">API / Developer Access</a>
             <a href="about.php">About</a>
             <a href="about.php#network">Gulf Coast Dev Network</a>
             <a href="index.php#contact">Contact</a>

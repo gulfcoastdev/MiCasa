@@ -81,6 +81,8 @@ $money = fn(?int $amount) => $amount === null ? null : '$' . number_format($amou
 <?php if ($unit): ?>
     <meta name="description" content="<?= $e($pageDescription) ?>">
     <link rel="canonical" href="<?= $e($unit['url']) ?>">
+    <?php include __DIR__ . '/components/favicon.php'; ?>
+    <?php include __DIR__ . '/components/api-discovery.php'; ?>
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Mi Casa Rentals">
@@ -444,6 +446,16 @@ include __DIR__ . '/components/analytics.php';
       </div>
     </div>
   </section>
+
+  <?php
+  // The itemized inventory. The "What's included" block above covers amenities
+  // and what the rent buys; this answers the different question a tenant has on
+  // the night they arrive — is there a pan, a plate, a towel, any soap.
+  $moveInReadyBg = 'bg-light';
+  include __DIR__ . '/components/move-in-ready.php';
+  ?>
+
+  <?php include __DIR__ . '/components/api-note.php'; ?>
 
   <section class="cta-section py-5">
     <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">

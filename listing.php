@@ -30,6 +30,8 @@ if ($property) {
     <title><?php echo htmlspecialchars($pageTitle); ?></title>
     <meta name="description" content="<?php echo htmlspecialchars($pageDescription); ?>">
     <link rel="canonical" href="<?php echo $canonical_url; ?>">
+    <?php include __DIR__ . '/components/favicon.php'; ?>
+    <?php include __DIR__ . '/components/api-discovery.php'; ?>
 
     <!-- Open Graph / Twitter (link previews in AI chats & social) -->
     <meta property="og:type" content="website">
@@ -106,6 +108,11 @@ if ($property) {
                 </div>
             </section>
         <?php endif; ?>
+
+        <?php include 'components/move-in-ready.php'; ?>
+
+        <?php // Outside #property-detail-container, which the renderer replaces. ?>
+        <?php include 'components/api-note.php'; ?>
 
         <?php include 'components/cta-section.php'; ?>
 

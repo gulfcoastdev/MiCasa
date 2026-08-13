@@ -11,6 +11,7 @@
     "site",
     "contact",
     "universalAmenities",
+    "moveInReady",
     "properties"
   ],
   "properties": {
@@ -38,6 +39,9 @@
         "type": "string"
       }
     },
+    "moveInReady": {
+      "$ref": "#/$defs/moveInReady"
+    },
     "properties": {
       "type": "array",
       "items": {
@@ -46,6 +50,43 @@
     }
   },
   "$defs": {
+    "moveInReady": {
+      "description": "The move-in-ready summary: an equipped kitchen, made-up beds, and a starter pack of toiletries and household supplies. A short set of highlights, not a full inventory — detailsNote points anyone needing the complete list at a conversation. Site-wide, so the identical object appears on the catalog and on every property.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "headline",
+        "summary",
+        "highlights",
+        "detailsNote"
+      ],
+      "properties": {
+        "headline": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "summary": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "highlights": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "detailsNote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
     "availabilityMeta": {
       "description": "Provenance of the availability data in this response, read from the Hospitable cache file itself so it describes the data actually being served.",
       "type": "object",
@@ -106,6 +147,7 @@
         "feeDefaults",
         "screening",
         "amenities",
+        "moveInReady",
         "reviews",
         "unitCount",
         "units"
@@ -280,6 +322,9 @@
           "items": {
             "type": "string"
           }
+        },
+        "moveInReady": {
+          "$ref": "#/$defs/moveInReady"
         },
         "reviews": {
           "type": "object",

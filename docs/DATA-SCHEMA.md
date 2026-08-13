@@ -29,7 +29,10 @@ assets/data/property-data.json      hand-authored, versioned, the source of trut
         │  lib/rental-model.php     resolves fees, derives move-in costs and
         │                           URLs, normalizes availability, fills nulls
         ▼
-  canonical catalog  ──► mcp.php (MCP server)   ──► unit.php (planned)
+  canonical catalog  ──► mcp.php (MCP server)
+                     ──► api/*.php (public REST API, see docs/API.md)
+                     ──► unit.php, listing.php, corporate-housing.php, api.php
+                     ──► llms.txt / llms-full.txt, sitemap.xml, JSON-LD
 ```
 
 Everything downstream reads the canonical catalog. Nothing should re-read
@@ -117,6 +120,45 @@ reads as a complete quote and would understate the real cost. The utility bundle
 is a recurring monthly charge, so it is reported under `monthlyOnTop` rather than
 added to the move-in total.
 
+## Move-in-ready
+
+`moveInReady` is authored **once, site-wide** (next to `universalAmenities`),
+because it is true of every unit at every property. `moveInReadySpec()` in
+`lib/rental-model.php` reads it and memoizes the result. It is surfaced on the
+catalog *and* on every property, so a consumer holding one property record can
+answer "what comes with it" without fetching the whole catalog.
+
+```
+moveInReady
+├── headline, summary
+├── highlights[]     a handful of concrete claims (max 8)
+└── detailsNote      how to get the full per-unit picture
+```
+
+**It is deliberately a summary, not an inventory.** This began as a 40-item list
+grouped by room, and the list was the problem:
+
+- Itemizing to the teaspoon is not how rentals are advertised. It reads as
+  defensive rather than generous.
+- Every line is a specific claim a tenant can arrive and disprove. Four of the
+  original forty were wrong.
+- It dates the moment a unit changes, in four places at once.
+- An exhaustive-looking list makes an AI assistant answer "is there a X?" with
+  "no" for anything simply unlisted.
+
+So the surfaces that render it — the page component, the API, the JSON-LD, and
+`llms.txt` — all state explicitly that these are highlights and point at
+`detailsNote`. Keep that qualification if you edit them. Anyone who genuinely
+needs the full picture (a relocation coordinator, usually) is invited to ask,
+which is also how the trade normally handles it.
+
+Keep the highlights factually accurate: they are published in the API, the
+structured data and `llms.txt`, and they are a promise to a prospective tenant.
+
+Consumers: `components/move-in-ready.php` (home, listing and unit pages),
+`corporate-housing.php`, `api/move-in-ready.php`, `lib/mcp-tools.php`,
+`lib/llms.php`, `jsonLdSiteFAQ()`.
+
 ## Screening
 
 `screening` holds the tenant-screening and application terms. `minimumLeaseMonths`
@@ -154,3 +196,14 @@ point of running it before deploying.
 `mcp.php` exposes the canonical catalog over the Model Context Protocol
 (Streamable HTTP transport, JSON-RPC 2.0) at
 `https://www.micasa.rentals/mcp.php`. See `docs/MCP.md`.
+
+## Public REST API
+
+`api/*.php` serves the same catalog over plain HTTP at
+`https://www.micasa.rentals/api/v1`, with an OpenAPI 3.1 spec and a public
+documentation page at `/api.php`. See `docs/API.md`.
+
+A change to the canonical shape therefore reaches four consumers at once — the
+website, the MCP server, the REST API and `llms.txt`. That is the point of the
+single model, but it does mean `php bin/validate-data.php` and `sh bin/test.sh`
+are both worth running before deploying a data change, not just one of them.

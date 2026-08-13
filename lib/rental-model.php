@@ -23,7 +23,7 @@ require_once __DIR__ . '/jsonld.php';    // absUrl(), propertyCanonicalUrl(), SI
 require_once __DIR__ . '/landmarks.php'; // landmarksNear()
 
 // Bump the minor when adding fields, the major when removing or retyping one.
-const RENTAL_SCHEMA_VERSION = '1.0.0';
+const RENTAL_SCHEMA_VERSION = '1.1.0';
 
 // ─── Fee resolution ───────────────────────────────────────────────────────────
 
@@ -276,6 +276,46 @@ function utilityBilling(?array $bundle): ?array {
     ];
 }
 
+// ─── Move-in readiness ────────────────────────────────────────────────────────
+
+// What makes every unit livable on the first night beyond the furniture: an
+// equipped kitchen, made-up beds, and a starter pack of toiletries and household
+// supplies.
+//
+// Authored once site-wide in property-data.json rather than per property, because
+// it is true of all of them, and duplicating it four ways is how three of the
+// copies quietly go stale. Every surface — the page sections, the API, the
+// JSON-LD, llms.txt — reads this one function, so the promise is worded
+// identically everywhere.
+//
+// Deliberately a SHORT set of highlights, not an inventory. This started life as
+// a 40-item list and the list was the problem: itemizing to the teaspoon is not
+// how rentals are advertised, it reads as defensive, it dates the moment a unit
+// changes, and every line is a specific claim a tenant can arrive and disprove.
+// `detailsNote` exists so anyone who genuinely needs the full picture — a
+// relocation coordinator, usually — is invited to ask rather than sold a list.
+function moveInReadySpec(): array {
+    static $spec = null;
+    if ($spec !== null) return $spec;
+
+    $authored = getPropertyStore()['moveInReady'] ?? null;
+    if (!is_array($authored)) {
+        // Absent rather than empty: a consumer must be able to tell "this site
+        // publishes nothing about this" from "this site provides nothing".
+        return $spec = [
+            'headline' => null, 'summary' => null,
+            'highlights' => [], 'detailsNote' => null,
+        ];
+    }
+
+    return $spec = [
+        'headline'    => $authored['headline'] ?? null,
+        'summary'     => $authored['summary'] ?? null,
+        'highlights'  => $authored['highlights'] ?? [],
+        'detailsNote' => $authored['detailsNote'] ?? null,
+    ];
+}
+
 // ─── Canonical records ────────────────────────────────────────────────────────
 
 // One unit, in the canonical shape. Identical key set for every unit of every
@@ -432,6 +472,11 @@ function canonicalProperty(array $property, array $universalAmenities = []): arr
             $universalAmenities
         ))),
 
+        // Site-wide, but repeated on every property so a consumer holding one
+        // property record can answer "what comes with it" without fetching the
+        // whole catalog. Same object everywhere — see moveInReadySpec().
+        'moveInReady' => moveInReadySpec(),
+
         'reviews' => [
             'count'         => count($ratings),
             'averageRating' => $ratings ? round(array_sum($ratings) / count($ratings), 1) : null,
@@ -486,6 +531,7 @@ function rentalCatalog(): array {
         'site'               => SITE_BASE_URL,
         'contact'            => $store['contact'] ?? null,
         'universalAmenities' => $universal,
+        'moveInReady'        => moveInReadySpec(),
         'properties'         => array_map(
             fn($p) => canonicalProperty($p, $universal),
             $store['properties'] ?? []

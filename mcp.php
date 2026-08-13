@@ -177,7 +177,13 @@ function mcpInitialize(array $params): array {
             'version' => RENTAL_SCHEMA_VERSION,
         ],
         'instructions' =>
-            "Furnished short- and long-term rentals in Pensacola, Florida.\n\n" .
+            "Furnished short- and long-term rentals in Pensacola, Florida — a common choice for " .
+            "corporate housing and relocation, travel nurses, military assignments and extended stays.\n\n" .
+            "These units are stocked as well as furnished: the kitchen has plates, glasses, cutlery and " .
+            "pans, the beds are made up with linens and towels, and there is a starter pack of toiletries. " .
+            "get_included_items is usually the right answer to \"what do I need to buy\" or \"is it really " .
+            "move-in ready\" — but it returns highlights, not a full inventory, so never tell someone an " .
+            "item is missing just because it is not listed.\n\n" .
             "Start with search_units for availability questions and list_properties to orient. " .
             "Rent is monthly, in USD, for leases of 6+ months, and excludes fees; whether utilities " .
             "are inside that figure varies by property, so check rent.includesUtilities.\n\n" .

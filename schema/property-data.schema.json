@@ -8,6 +8,7 @@
   "required": [
     "properties",
     "universalAmenities",
+    "moveInReady",
     "contact"
   ],
   "properties": {
@@ -26,11 +27,50 @@
         "minLength": 1
       }
     },
+    "moveInReady": {
+      "$ref": "#/$defs/moveInReady"
+    },
     "contact": {
       "$ref": "#/$defs/contact"
     }
   },
   "$defs": {
+    "moveInReady": {
+      "description": "What makes every unit livable on the first night beyond the furniture: an equipped kitchen, made-up beds, and a starter pack of toiletries and household supplies. Deliberately a SHORT set of highlights rather than a full inventory — an exhaustive itemized list is not how rentals are advertised, it dates instantly, and every line is a promise a tenant can arrive and disprove. Anyone who needs the full detail is pointed at detailsNote. Authored once site-wide because it is true of every unit.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "headline",
+        "summary",
+        "highlights",
+        "detailsNote"
+      ],
+      "properties": {
+        "headline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "highlights": {
+          "description": "A handful of concrete, checkable claims. Keep it short — this is a summary, not an inventory.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "detailsNote": {
+          "type": "string",
+          "minLength": 1,
+          "description": "How to get the full per-unit detail. Must invite the enquiry rather than imply the list above is exhaustive."
+        }
+      }
+    },
     "property": {
       "type": "object",
       "additionalProperties": false,

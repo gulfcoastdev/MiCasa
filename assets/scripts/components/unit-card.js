@@ -52,13 +52,49 @@
   // link to the same URL, and a second tab stop to the same place is noise.
   // The image keeps its alt text, so it still reads normally to a screen reader.
   // Returns the markup untouched if there is no unit to link to.
-  function unitPhotoLink(unit, innerHtml) {
-    if (!unit || !unit.id) return innerHtml;
+  //
+  // `modifier` adds a second class for callers that need different sizing from
+  // the same link — the home page's small square thumb versus the full-width
+  // photo on a property page.
+  function unitPhotoLink(unit, innerHtml, modifier) {
+    // Nothing to link to. The photo still renders, but a caller that asked for
+    // a sized variant must still get the sizing — an unwrapped <img> in a fixed
+    // grid column renders at its natural size and blows the row apart.
+    if (!unit || !unit.id) {
+      return modifier ? '<span class="' + modifier + '">' + innerHtml + '</span>' : innerHtml;
+    }
+    var cls = 'unit-card__photo' + (modifier ? ' ' + modifier : '');
     return (
-      '<a class="unit-card__photo" href="' + escapeAttr(unitUrl(unit)) + '" tabindex="-1">' +
+      '<a class="' + cls + '" href="' + escapeAttr(unitUrl(unit)) + '" tabindex="-1">' +
         innerHtml +
       '</a>'
     );
+  }
+
+  // A small square photo of the unit, for the compact rows on the home page.
+  //
+  // Falls back to the property's own image when a unit has no photos of its
+  // own, because a row with a gap where every sibling has a picture reads as a
+  // broken image rather than a design choice. Returns '' when there is no
+  // picture at all, so the caller renders the row without a hole in it.
+  //
+  // Dimensions are on the element as well as in CSS: without them the row
+  // reflows as each thumbnail arrives, which on a list of twelve units is a
+  // visible jolt on every page load.
+  function unitThumb(unit, property) {
+    var images = (unit && unit.images && unit.images.length) ? unit.images : [];
+    var src = images[0] || (property && property.image) || '';
+    if (!src) return '';
+
+    // shortName first: "Unit A" is what the row is labelled, and the marketing
+    // name runs past 50 characters as alt text.
+    var alt = (unit && (unit.shortName || unit.name)) || 'Unit';
+
+    var img =
+      '<img src="' + escapeAttr(src) + '" alt="' + escapeAttr(alt) + '"' +
+      ' width="128" height="96" loading="lazy" decoding="async">';
+
+    return unitPhotoLink(unit, img, 'unit-card__thumb');
   }
 
   // How a property's utilities are billed, in one canonical phrasing.
@@ -104,6 +140,50 @@
     };
   }
 
+  // What a unit ACTUALLY costs per month: rent plus the utility bundle, for the
+  // properties whose advertised rent excludes it.
+  //
+  // Returns null — meaning "there is no second number worth showing" — when
+  // utilities are already inside the rent (the advertised figure is the whole
+  // cost), when nothing is disclosed either way, or when either number is
+  // missing. A caller can render the result unconditionally.
+  //
+  // Mirrors apiPriceRange() in lib/api.php, which draws the same distinction for
+  // the API and the corporate page. Both exist because $1,595 with utilities and
+  // $1,975 without are not comparable numbers, and showing only the advertised
+  // rent invites someone to compare them anyway.
+  function allInMonthly(unit, property) {
+    var info = utilityInfo(property);
+    if (!info || info.included) return null;
+
+    var rent = Number(unit && unit.rent);
+    var extra = Number(info.price);
+    if (!isFinite(rent) || !rent || !isFinite(extra) || !extra) return null;
+
+    return { rent: rent, utilities: extra, total: rent + extra };
+  }
+
+  // The all-in figure as one short line, or '' when there is nothing to add.
+  //
+  // Leads with the total rather than the surcharge: "$2,375/mo all-in" is the
+  // number someone budgets against, and burying it behind "+$400" makes the
+  // reader do the arithmetic that this line exists to save them.
+  function allInNote(unit, property) {
+    var allIn = allInMonthly(unit, property);
+    if (!allIn) return '';
+
+    var money = window.formatCurrency
+      || function (n) { return '$' + Number(n).toLocaleString('en-US'); };
+
+    return (
+      '<span class="unit-allin">' +
+        '<strong>' + money(allIn.total) + '/mo</strong> with utilities' +
+        '<span class="unit-allin__math"> (' + money(allIn.rent) + ' + ' +
+          money(allIn.utilities) + ')</span>' +
+      '</span>'
+    );
+  }
+
   // The utility line as it appears on a unit card. Empty string when nothing is
   // disclosed.
   //
@@ -124,6 +204,9 @@
     unitUrl: unitUrl,
     unitDetailsCta: unitDetailsCta,
     unitPhotoLink: unitPhotoLink,
+    unitThumb: unitThumb,
+    allInMonthly: allInMonthly,
+    allInNote: allInNote,
     utilityInfo: utilityInfo,
     utilityNote: utilityNote,
   };

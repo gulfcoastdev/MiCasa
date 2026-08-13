@@ -34,4 +34,25 @@
     RewriteRule ^two-bedroom$        two-bedroom.php        [L]
     RewriteRule ^downtown-3-bedroom$ downtown-3-bedroom.php [L]
     RewriteRule ^palmera$            palmera.php            [L]
+
+    # ── Public REST API ──────────────────────────────────────────────────────
+    #
+    # Versioned aliases for the endpoint files, which are real files and answer
+    # on /api/<name>.php with or without mod_rewrite. These are the URLs the
+    # documentation, the OpenAPI spec and llms.txt publish, so if rewriting is
+    # unavailable on this host those published URLs 404 while the .php form
+    # keeps working — confirm which resolves in production before advertising.
+    #
+    # This table is restated from apiRoutes() in lib/api.php, which Apache
+    # cannot read. tests/api-test.php fails if the two drift apart.
+    RewriteRule ^api/v1/?$                  api/index.php         [L]
+    RewriteRule ^api/v1/openapi\.json$      api/openapi.php       [L]
+    RewriteRule ^api/v1/properties$         api/properties.php    [L]
+    RewriteRule ^api/v1/units$              api/units.php         [L]
+    RewriteRule ^api/v1/pricing$            api/pricing.php       [L]
+    RewriteRule ^api/v1/move-in-costs$      api/move-in-costs.php [L]
+    RewriteRule ^api/v1/move-in-ready$      api/move-in-ready.php [L]
+    RewriteRule ^api/v1/availability$       api/availability.php  [L]
+    RewriteRule ^api/v1/catalog$            api/catalog.php       [L]
+    RewriteRule ^api/v1/contact$            api/contact.php       [L]
 </IfModule>

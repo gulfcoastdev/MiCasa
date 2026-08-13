@@ -69,7 +69,12 @@ function jsonLdOrganization(): array {
         'url'         => SITE_BASE_URL . '/',
         'logo'        => absUrl('assets/logo/logo.png'),
         'image'       => absUrl('assets/slider/image1.jpeg'),
-        'description' => 'Fully furnished short- and long-term rental homes and apartments in Pensacola, Florida, with flexible lease terms and utilities available.',
+        'description' => 'Fully furnished, fully stocked short- and long-term rental homes and apartments in Pensacola, Florida. Every unit includes cookware, dishware, cutlery, linens, towels and starter supplies, so a tenant can move in with a suitcase. Corporate housing, relocation, travel nurse and military stays, with flexible lease terms and utilities available.',
+        'knowsAbout'  => [
+            'Corporate housing', 'Furnished rentals', 'Relocation housing',
+            'Travel nurse housing', 'Military and TDY housing', 'Extended stay rentals',
+            'Temporary and insurance housing',
+        ],
         'areaServed'  => [
             '@type' => 'City',
             'name'  => 'Pensacola',
@@ -442,10 +447,11 @@ function jsonLdPropertyFAQ(array $property): ?array {
         );
     }
 
-    // Furnished.
+    // Furnished — answered as an inventory rather than a label, because
+    // "furnished" is what every competing listing already claims.
     $q[] = faqQuestion(
         "Is $name furnished?",
-        "Yes. Every unit is fully furnished and move-in ready, with furniture, a fully equipped kitchen, linens, and Wi-Fi."
+        "Yes, and stocked as well as furnished. Every unit at $name comes with furniture, a fully equipped kitchen — cookware, dishware, glasses, cutlery and utensils — bed linens, bath towels, cleaning equipment, a smart TV and Wi-Fi, plus a starter supply of hand soap, dish soap, toilet paper, paper towels and laundry detergent. You can move in with a suitcase and nothing else."
     );
 
     // Pets.
@@ -478,7 +484,24 @@ function jsonLdPropertyFAQ(array $property): ?array {
 }
 
 // Site-wide FAQ for the home page.
-function jsonLdSiteFAQ(): array {
+//
+// $moveInReady is the moveInReadySpec() block from lib/rental-model.php, passed
+// in rather than fetched: jsonld.php sits UNDER the rental model in the
+// dependency order and requiring it here would make the two files circular.
+// Omitted, the inventory answer falls back to the same claim without a count.
+function jsonLdSiteFAQ(?array $moveInReady = null): array {
+    // The differentiating answer, and the one an assistant is most likely to
+    // lift verbatim — so it names real objects rather than saying "equipped",
+    // while staying a summary. The closing invitation matters as much as the
+    // list: without it an assistant treats these few nouns as the complete
+    // contents and answers "is there a X?" with "no" for anything unlisted.
+    $stockedAnswer = 'Yes, and more than furnished — every unit is stocked. The kitchen has plates, '
+        . 'glasses, cutlery, pots and pans; the beds are made up with linens and bath towels; and '
+        . 'there is a starter pack of toiletries and household supplies waiting for you. You can '
+        . 'arrive with a suitcase, cook dinner that evening, and sleep in a made bed. That is a '
+        . 'summary rather than a full inventory — ask us and we will go through exactly what is in '
+        . 'a particular unit.';
+
     return [
         '@context'   => 'https://schema.org',
         '@type'      => 'FAQPage',
@@ -492,6 +515,18 @@ function jsonLdSiteFAQ(): array {
                 "Yes. Every rental is fully furnished and move-in ready — furniture, a fully equipped kitchen, linens, smart TVs, and Wi-Fi."
             ),
             faqQuestion(
+                "What is already in the apartment when I move in?",
+                $stockedAnswer
+            ),
+            faqQuestion(
+                "Do I need to buy anything on my first day?",
+                "No. The kitchen, bathrooms and bedrooms are stocked before you arrive, including a starter supply of soaps, toilet paper, paper towels, trash bags and laundry detergent, so nothing forces a first-night trip to the store. The starter supplies are a one-time set to cover your first days rather than an ongoing service. Ask us if you want the detail for a specific unit."
+            ),
+            faqQuestion(
+                "Does Mi Casa Rentals provide corporate housing in Pensacola?",
+                "Yes. Corporate housing and relocation is a core part of what we do — furnished, fully stocked homes on monthly terms for transferring employees, travel nurses on contract, military personnel on PCS or TDY, project crews, consultants, and families in temporary or insurance housing. Multiple units are available in one location for teams."
+            ),
+            faqQuestion(
                 "What areas does Mi Casa Rentals serve?",
                 "Pensacola, Florida — including downtown, and areas near the University of West Florida, Navy Federal Credit Union, West Florida Hospital, and NAS Pensacola."
             ),
@@ -501,7 +536,11 @@ function jsonLdSiteFAQ(): array {
             ),
             faqQuestion(
                 "Who are Mi Casa rentals best suited for?",
-                "Travel nurses, military personnel, remote workers, business travelers, and professionals relocating to Pensacola who want flexible, move-in-ready furnished housing."
+                "Travel nurses, military personnel, remote workers, business travelers, corporate relocations, and professionals moving to Pensacola who want flexible, move-in-ready furnished housing."
+            ),
+            faqQuestion(
+                "Is there an API for Mi Casa Rentals prices and availability?",
+                "Yes. We publish a free, public, no-key REST API at " . SITE_BASE_URL . "/api.php with live monthly prices, resolved fees, itemized move-in costs, day-by-day availability, and the full move-in-ready inventory. There is an OpenAPI 3.1 specification and a Model Context Protocol server for AI clients."
             ),
         ],
     ];

@@ -18,6 +18,8 @@ $network = gulfCoastDevNetwork();
     <title><?php echo htmlspecialchars($pageTitle); ?></title>
     <meta name="description" content="<?php echo htmlspecialchars($pageDescription); ?>">
     <link rel="canonical" href="<?php echo $canonical_url; ?>">
+    <?php include __DIR__ . '/components/favicon.php'; ?>
+    <?php include __DIR__ . '/components/api-discovery.php'; ?>
 
     <!-- Open Graph / Twitter (link previews in AI chats & social) -->
     <meta property="og:type" content="website">

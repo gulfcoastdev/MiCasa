@@ -30,6 +30,27 @@ function buildSitemapXml(): string {
         'priority'   => '1.0',
     ]];
 
+    // Corporate housing. The highest-intent non-property page we have — it is the
+    // landing page for the relocation, travel-healthcare and temporary-housing
+    // searches — so it ranks just under the home page. Its content is built from
+    // the property data (live prices and availability), hence the data dependency.
+    $urls[] = [
+        'loc'        => SITE_BASE_URL . '/corporate-housing.php',
+        'lastmod'    => lastmodOf('corporate-housing.php', $data),
+        'changefreq' => 'weekly',
+        'priority'   => '0.9',
+    ];
+
+    // The public API documentation. Worth submitting in its own right: it is how
+    // a search engine or an AI assistant discovers that this catalog is
+    // queryable rather than only browsable.
+    $urls[] = [
+        'loc'        => SITE_BASE_URL . '/api.php',
+        'lastmod'    => lastmodOf('api.php', 'lib/api.php', $data),
+        'changefreq' => 'monthly',
+        'priority'   => '0.7',
+    ];
+
     // About / Gulf Coast Dev network. Static content, so it changes only when the
     // page itself does.
     $urls[] = [

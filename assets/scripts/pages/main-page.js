@@ -55,12 +55,29 @@ function renderProperty(property, targetDate, bedroomCount) {
             ? window.MiCasaUnitCard.unitDetailsCta(unit)
             : '';
 
+        // The unit's own photo, leading the row. These rows carried every fact
+        // about a unit except what it looks like, which is the first thing
+        // anyone actually wants — and the featured cards above already prove
+        // the photos are worth showing.
+        const thumb = window.MiCasaUnitCard
+            ? window.MiCasaUnitCard.unitThumb(unit, property)
+            : '';
+
+        // The real monthly cost, where the advertised rent excludes utilities.
+        // Empty string at properties that bundle them in — there the rent
+        // already IS the all-in figure and a second line would just repeat it.
+        const allInLine = window.MiCasaUnitCard
+            ? window.MiCasaUnitCard.allInNote(unit, property)
+            : '';
+
         return `
         <div class="unit-card${matched ? ' matched' : ''}">
-            <div class="unit-card-head">
+            <div class="unit-card-head${thumb ? ' has-thumb' : ''}">
+                ${thumb}
                 <span class="unit-name">${unit.name}</span>
                 <span class="unit-specs">${unit.bedrooms} bed / ${unit.bathrooms} bath</span>
                 <span class="unit-rent">${formatCurrency(unit.rent)}/mo</span>
+                ${allInLine}
                 <span class="${availClass}">${unitAvailabilityHTML(unit)}${matched ? '' : availabilityMatchBadge(unit, targetDate)}</span>
                 ${detailsCta}
             </div>
@@ -193,6 +210,7 @@ function renderFeaturedUnit(unit, property) {
                     <div class="mb-2">
                         <span class="fs-4 fw-bold text-primary">${formatCurrency(unit.rent)}</span>
                         <span class="text-muted">/month</span>
+                        ${window.MiCasaUnitCard ? window.MiCasaUnitCard.allInNote(unit, property) : ''}
                     </div>
                     <p class="small text-muted mb-2">${unitAvailabilityHTML(unit)}</p>
                     <div class="mb-3">${utilityInfo}</div>

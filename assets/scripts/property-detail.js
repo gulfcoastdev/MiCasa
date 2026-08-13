@@ -264,6 +264,7 @@ function renderUnitCard(unit, index, property) {
                     <div class="price mb-1">
                         <span class="fs-4 fw-bold">${formatCurrency(unit.rent)}</span>
                         <span class="text-muted">/month</span>
+                        ${window.MiCasaUnitCard ? window.MiCasaUnitCard.allInNote(unit, property) : ''}
                     </div>
                     ${window.MiCasaUnitCard ? window.MiCasaUnitCard.utilityNote(property, 'inline') : ''}
                     <p class="small text-muted mb-3">

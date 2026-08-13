@@ -413,6 +413,73 @@ h1, h2, h3, h4, h5, h6 {
     .unit-card__photo:hover img { transition: none; transform: none; }
 }
 
+/* The small square variant that leads each unit row on the home page. Fixed
+   dimensions rather than aspect-ratio: the rows sit in a grid whose other
+   columns are fractional, so a thumbnail that sized itself from its own image
+   would make every row a slightly different height. */
+.unit-card__thumb {
+    /* display/overflow repeated rather than relied on from .unit-card__photo:
+       an unlinkable unit renders this class on a bare <span>, which would
+       otherwise be inline and let the image spill out of its corners. */
+    display: block;
+    overflow: hidden;
+    /* Big enough to read the room at a glance. At 64px these were decoration
+       rather than information — you could tell there was a photo but not what
+       of, which is worse than none. 4:3 against three stacked lines of text,
+       which is roughly the height it sits beside. */
+    width: 128px;
+    height: 96px;
+    border-radius: 10px;
+    border: 1px solid var(--border-warm);
+    /* Shows through while the lazy image is still loading, so the row does not
+       flash white against the warm header background. */
+    background: var(--bg-sand-light);
+}
+
+.unit-card__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* The all-in monthly figure, shown only where the advertised rent excludes
+   utilities. Smaller than the headline rent so it does not compete with it, but
+   in body colour rather than muted grey: this is the number a tenant actually
+   pays, and greying it out would repeat the very omission it exists to correct. */
+.unit-allin {
+    display: block;
+    font-size: 0.84rem;
+    color: var(--text-mid);
+    line-height: 1.35;
+}
+
+.unit-allin strong { font-weight: 700; color: var(--text-dark); }
+
+/* The arithmetic, for anyone checking the sum. Subordinate to the total. */
+.unit-allin__math { color: var(--text-muted); }
+
+/* A quiet one-line pointer to the public API on pages that show its data.
+   Deliberately understated — it is a signpost for the few readers who want the
+   endpoint, and must not compete with the booking calls to action nearby. */
+.api-note-strip {
+    border-top: 1px solid var(--border-warm);
+    border-bottom: 1px solid var(--border-warm);
+    background: var(--bg-warm);
+    padding: 0.9rem 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.api-note-strip a {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.api-note-strip a:hover,
+.api-note-strip a:focus { text-decoration: underline; }
+
 /* ── Badges ──────────────────────────────────────────────────────── */
 .badge.bg-success {
     background: var(--primary-color) !important;
@@ -1023,6 +1090,74 @@ footer a:hover {
     background: var(--bg-warm);
 }
 
+/* With a photo, the row becomes two rows: the name across the top, and the
+   facts beneath it. Applied via a class rather than to every row, because a
+   unit with no photo renders no thumb and an empty fixed column would knock
+   that row's text out of line with its siblings.
+ *
+ * Restructured rather than just adding a sixth column. Five columns sharing one
+ * line left the name about 140px wide — "Charming Coastal Getaway Retro Kitchen
+ * & King Bed" wrapped to five lines — and squeezed the photo down to a size too
+ * small to read at a glance. Lifting the name onto its own full-width row frees
+ * the horizontal space for a photo big enough to actually see. */
+.unit-card-head.has-thumb {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+        "name  name  name"
+        "thumb specs cta"
+        "thumb rent  cta"
+        "thumb allin cta"
+        "thumb avail cta";
+    column-gap: 1rem;
+    row-gap: 0.2rem;
+}
+
+/* Scoped to .has-thumb so the original single-line rows are untouched. The area
+   names match the mobile template below, so only the shape changes per
+   breakpoint, not these assignments. */
+.unit-card-head.has-thumb .unit-specs  { grid-area: specs; }
+.unit-card-head.has-thumb .unit-rent   { grid-area: rent; }
+.unit-card-head.has-thumb .unit-avail  { grid-area: avail; }
+
+/* The title reads as the card's header: full width across the top, with a rule
+   under it. Nothing shares its row, so no neighbour can squeeze it — which is
+   what wrapped a 49-character unit name over six lines when the name sat beside
+   an auto-sized availability column. */
+.unit-card-head.has-thumb .unit-name {
+    grid-area: name;
+    min-width: 0;
+    font-size: 1rem;
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-warm);
+}
+
+/* Stacked beneath each other in one left-aligned column, so the eye runs
+   straight down: what it is, what it costs, when you can have it. */
+.unit-card-head.has-thumb .unit-specs,
+.unit-card-head.has-thumb .unit-rent,
+.unit-card-head.has-thumb .unit-allin,
+.unit-card-head.has-thumb .unit-avail {
+    justify-self: start;
+    min-width: 0;
+}
+
+.unit-card-head.has-thumb .unit-allin {
+    grid-area: allin;
+    justify-self: start;
+    min-width: 0;
+}
+
+.unit-card-head.has-thumb .unit-card__thumb {
+    grid-area: thumb;
+    align-self: center;
+}
+
+@media (min-width: 768px) {
+    /* Spans the three fact rows, centred against them. */
+    .unit-card-head.has-thumb .unit-details-cta { grid-area: cta; align-self: center; }
+}
+
 .unit-card.matched .unit-card-head {
     background: #DDF0E5;
 }
@@ -1233,10 +1368,42 @@ footer a:hover {
         row-gap: 0.5rem;
     }
 
+    /* With a thumbnail, it takes a leading column and the text stacks beside it.
+     *
+     * The name and the availability each get a FULL-WIDTH row rather than
+     * sharing one with a neighbour. Pairing them off looks tidier in a mockup
+     * and falls apart with real content: an `auto` column holding "Available
+     * January 10, 2027" takes its whole max-content width, and the name's `1fr`
+     * track — which may shrink to its longest word — collapses to a column one
+     * word wide. That wrapped a unit name over six lines next to a mostly empty
+     * row. Only the short, predictable pair (specs and rent) shares a line. */
+    /* Same shape as desktop — header, then photo beside a stacked column — but
+       the call to action drops to its own full-width bar across the bottom
+       rather than sitting in a third column. */
+    .unit-card-head.has-thumb {
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+            "name  name"
+            "thumb specs"
+            "thumb rent"
+            "thumb allin"
+            "thumb avail"
+            "cta   cta";
+        column-gap: 0.85rem;
+        row-gap: 0.2rem;
+    }
+
     .unit-name  { grid-area: name; }
     .unit-rent  { grid-area: rent; justify-self: end; }
     .unit-specs { grid-area: specs; }
     .unit-avail { grid-area: avail; justify-self: start; }
+
+    .unit-card__thumb {
+        grid-area: thumb;
+        align-self: center;
+        width: 100px;
+        height: 75px;
+    }
 
     .unit-rent {
         font-size: 1.375rem;

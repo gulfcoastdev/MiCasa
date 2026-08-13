@@ -1,0 +1,157 @@
+/* Styles for api.php — the public API documentation page.
+ *
+ * Adds only what custom.css does not already provide: the endpoint reference
+ * blocks, the parameter tables and the JSON samples. Every colour comes from the
+ * site's existing tokens, so this file declares no palette of its own. */
+
+.api-hero {
+    background: var(--bg-sand);
+    border-bottom: 1px solid var(--border-warm);
+}
+
+.api-hero code {
+    background: #fff;
+    border: 1px solid var(--border-light);
+    color: var(--primary-dark);
+    padding: 0.15rem 0.45rem;
+    border-radius: 5px;
+}
+
+/* ── Endpoint index ─────────────────────────────────────────────── */
+
+.api-toc {
+    position: sticky;
+    top: 5rem;
+}
+
+.api-toc a {
+    display: block;
+    padding: 0.3rem 0 0.3rem 0.75rem;
+    border-left: 2px solid var(--border-warm);
+    color: var(--text-mid);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.api-toc a:hover,
+.api-toc a:focus {
+    border-left-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+/* ── One endpoint ───────────────────────────────────────────────── */
+
+.api-endpoint {
+    border: 1px solid var(--border-warm);
+    border-radius: 12px;
+    background: #fff;
+    padding: 1.5rem;
+    /* Anchored links from the table of contents must not land under the sticky
+       navbar, which would hide the endpoint heading the reader just clicked. */
+    scroll-margin-top: 5.5rem;
+}
+
+.api-route {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.95rem;
+    word-break: break-word;
+}
+
+.api-method {
+    background: var(--primary-color);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    padding: 0.2rem 0.55rem;
+    border-radius: 5px;
+    flex: none;
+}
+
+.api-path {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+/* ── Parameters ─────────────────────────────────────────────────── */
+
+.api-params {
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+.api-params th {
+    font-weight: 600;
+    color: var(--text-mid);
+    border-bottom-width: 1px;
+    white-space: nowrap;
+}
+
+.api-params code {
+    color: var(--primary-dark);
+    background: var(--bg-warm);
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+}
+
+.api-param-type {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    white-space: nowrap;
+}
+
+.api-required {
+    color: var(--secondary-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+/* ── JSON samples ───────────────────────────────────────────────── */
+
+/* The samples are wide by nature. They scroll inside their own box so the page
+   body never gains a horizontal scrollbar on a phone. */
+.api-sample {
+    background: var(--text-dark);
+    color: #E8EDEC;
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    overflow-x: auto;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    margin-bottom: 0;
+    max-height: 26rem;
+    overflow-y: auto;
+}
+
+.api-sample code {
+    color: inherit;
+    background: none;
+    padding: 0;
+    white-space: pre;
+}
+
+details.api-details > summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--primary-dark);
+    font-size: 0.9rem;
+    padding: 0.35rem 0;
+}
+
+details.api-details > summary:hover { color: var(--primary-color); }
+
+/* ── Field reference ────────────────────────────────────────────── */
+
+.api-note {
+    border-left: 3px solid var(--secondary-color);
+    background: var(--bg-warm);
+    padding: 0.9rem 1.1rem;
+    border-radius: 0 8px 8px 0;
+}
+
+.api-note--good { border-left-color: var(--primary-color); }

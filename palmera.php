@@ -16,6 +16,8 @@ $pmImage = absUrl($pmProperty['image'] ?? 'assets/slider/image8.jpeg');
 <title><?php echo htmlspecialchars($pmTitle); ?></title>
 <meta name="description" content="<?php echo htmlspecialchars($pmDescription); ?>">
 <link rel="canonical" href="<?php echo $pmUrl; ?>">
+<?php include __DIR__ . '/components/favicon.php'; ?>
+<?php include __DIR__ . '/components/api-discovery.php'; ?>
 
 <!-- Open Graph / Twitter (link previews in AI chats & social) -->
 <meta property="og:type" content="website">
@@ -75,6 +77,8 @@ if ($pmProperty) {
           <li><a href="listing.php?slug=pensacola-downtown-three-bedroom" role="menuitem">3 Bedroom &ndash; Downtown &amp; NAS</a></li>
         </ul>
       </div>
+      <a href="corporate-housing.php" class="pm-nav-link">Corporate</a>
+      <a href="api.php" class="pm-nav-link">API</a>
       <a href="index.php#contact" class="pm-nav-link">Contact</a>
     </nav>
 

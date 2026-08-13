@@ -1,0 +1,23 @@
+{
+  "name": "Mi Casa Rentals",
+  "short_name": "Mi Casa",
+  "description": "Furnished, fully stocked rentals in Pensacola, Florida.",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#0B8266",
+  "background_color": "#F4F1E8",
+  "icons": [
+    {
+      "src": "/assets/logo/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/logo/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

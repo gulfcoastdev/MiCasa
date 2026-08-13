@@ -184,7 +184,7 @@
           "sleeps": 4,
           "availableDate": "2026-08-31",
           "status": "available",
-          "featured": true,
+          "featured": false,
           "images": [
             "assets/images/units/rebecca-unit-c/11.webp",
             "assets/images/units/rebecca-unit-c/01.webp",
@@ -224,7 +224,7 @@
           "sleeps": 4,
           "availableDate": "2026-07-15",
           "status": "available",
-          "featured": false,
+          "featured": true,
           "images": [
             "assets/images/units/rebecca-unit-d/orig-01.webp",
             "assets/images/units/rebecca-unit-d/05.webp",
@@ -1001,6 +1001,18 @@
     "Landscaping",
     "Pest Control"
   ],
+  "moveInReady": {
+    "headline": "Everything you need to start living here",
+    "summary": "Our rentals are not just furnished, they are equipped. The kitchen has the plates, glasses, cutlery, pots and pans; the beds are made up with linens and towels; and there is a starter pack of toiletries and household supplies waiting for you. Arrive with a suitcase, cook dinner the same evening, and sleep in a made bed that night.",
+    "highlights": [
+      "A fully equipped kitchen — plates, glasses, cutlery, pots and pans",
+      "Beds made up on arrival, with linens and bath towels",
+      "A starter pack of toiletries and household supplies",
+      "Smart TV and high-speed Wi-Fi, already switched on",
+      "Furniture throughout, plus a desk or work surface"
+    ],
+    "detailsNote": "Need the full inventory for a particular unit before you commit? Just ask — we are happy to go through exactly what is there."
+  },
   "contact": {
     "phone": "(850) 912-9225",
     "email": "rentalspcola@gmail.com",

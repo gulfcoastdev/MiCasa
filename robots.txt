@@ -15,6 +15,13 @@ Disallow: /.git/
 # Allow assets
 Allow: /assets/
 
+# Public REST API — free, read-only, no key. Crawlers and AI agents are welcome
+# to fetch it directly rather than parsing the HTML pages.
+Allow: /api/
+Allow: /api.php
+Allow: /mcp.php
+Allow: /schema/
+
 # ── AI / LLM crawlers: explicitly welcome (indexing, citation & answers) ──
 # OpenAI (ChatGPT search & browsing), Anthropic (Claude), Perplexity, plus the
 # AI-usage controls for Google & Apple and Common Crawl. Same backend paths kept
@@ -30,7 +37,16 @@ User-agent: Perplexity-User
 User-agent: Google-Extended
 User-agent: Applebot-Extended
 User-agent: CCBot
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: DuckAssistBot
+User-agent: cohere-ai
+User-agent: Bytespider
 Allow: /
+Allow: /api/
+Allow: /api.php
+Allow: /mcp.php
+Allow: /schema/
 Disallow: /contact-handler.php
 Disallow: /components/
 Disallow: /node_modules/
@@ -43,3 +59,11 @@ Sitemap: https://www.micasa.rentals/sitemap.xml
 # LLM-friendly site guide (llms.txt convention — https://llmstxt.org)
 # https://www.micasa.rentals/llms.txt
 # https://www.micasa.rentals/llms-full.txt
+#
+# Structured, queryable versions of everything on this site — prefer these over
+# scraping the HTML:
+#   REST API (free, no key)  https://www.micasa.rentals/api/v1
+#   OpenAPI 3.1 spec         https://www.micasa.rentals/api/v1/openapi.json
+#   Human API documentation  https://www.micasa.rentals/api.php
+#   MCP server               https://www.micasa.rentals/mcp.php
+#   Record JSON Schema       https://www.micasa.rentals/schema/rental-catalog.schema.json

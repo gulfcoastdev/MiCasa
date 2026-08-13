@@ -3,8 +3,12 @@ require_once __DIR__ . '/lib/jsonld.php';
 require_once __DIR__ . '/lib/seo-content.php';
 require_once __DIR__ . '/lib/assets.php';
 
-$pageTitle = 'Furnished Rentals Pensacola FL | Mi Casa Rentals - Short & Long-Term';
-$pageDescription = 'Fully furnished apartments in Pensacola FL for short-term stays and long-term leases. Move-in ready corporate housing with WiFi. Book online or apply today!';
+// "Furnished" is what every competitor says, so the description leads with the
+// thing that is actually different — the units are STOCKED, down to the cutlery
+// and the soap — and names the corporate/relocation audience that searches for
+// it. Kept under ~155 characters so it is not truncated in results.
+$pageTitle = 'Furnished Corporate Rentals in Pensacola FL | Mi Casa Rentals';
+$pageDescription = 'Furnished Pensacola FL rentals stocked with cookware, dishware, linens and soaps — move in with just a suitcase. Corporate housing, travel nurses, military.';
 $ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
 ?>
 <!DOCTYPE html>
@@ -15,6 +19,8 @@ $ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
     <title><?php echo htmlspecialchars($pageTitle); ?></title>
     <meta name="description" content="<?php echo htmlspecialchars($pageDescription); ?>">
     <link rel="canonical" href="https://www.micasa.rentals/">
+    <?php include __DIR__ . '/components/favicon.php'; ?>
+    <?php include __DIR__ . '/components/api-discovery.php'; ?>
 
     <!-- Open Graph / Twitter (link previews in AI chats & social) -->
     <meta property="og:type" content="website">
@@ -35,7 +41,8 @@ $ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
     <?php
     renderJsonLd(['@context' => 'https://schema.org', '@graph' => [jsonLdOrganization()]]);
     renderJsonLd(jsonLdPropertyList());
-    renderJsonLd(jsonLdSiteFAQ());
+    // The inventory is passed in, not fetched inside — see jsonLdSiteFAQ().
+    renderJsonLd(jsonLdSiteFAQ(moveInReadySpec()));
     ?>
 
     <?php include 'components/analytics.php'; ?>
@@ -99,8 +106,8 @@ $ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-lg-10 text-center">
-                        <h2 class="mb-4">Premium Furnished Apartments in Pensacola</h2>
-                        <p class="lead text-muted">Discover our collection of beautifully furnished apartments in Pensacola, Florida, designed for comfort, convenience, and flexibility. Our move-in ready monthly rentals are ideal for military personnel, travel nurses, medical professionals, corporate housing, and extended stays. We proudly offer military discounts as a thank-you to those who serve.</p>
+                        <h2 class="mb-4">Furnished, Stocked, and Ready From Day One</h2>
+                        <p class="lead text-muted">Our Pensacola apartments are not just furnished — they are equipped. The kitchen already holds the plates, glasses, cutlery and cookware, the beds are made, the towels are folded, and there is soap by the sink. Arrive with a suitcase, cook dinner the same evening, and sleep in a made bed that night. Ideal for corporate housing and relocation, travel nurses and medical professionals, military personnel, contractors, and extended stays. We proudly offer military discounts as a thank-you to those who serve.</p>
                     </div>
                 </div>
             </div>
@@ -113,6 +120,38 @@ $ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
                 <p class="text-center text-muted mb-5">Our top picks for you</p>
                 <div id="featured-container" class="row g-4">
                     <!-- Featured units loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- What's actually in the unit. "Furnished" is a claim every competitor
+             makes; the itemized inventory is the one that separates us, so it sits
+             high on the page rather than buried in an amenities list. -->
+        <?php include 'components/move-in-ready.php'; ?>
+
+        <!-- Corporate housing — the highest-value enquiry we take, and the search
+             term with the most intent behind it. Linked prominently rather than
+             left to the nav. -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-8">
+                        <h2 class="mb-3">Corporate housing &amp; relocation</h2>
+                        <p class="lead text-muted mb-3">
+                            Placing a transferring employee, a travel nurse on a 13-week contract, a
+                            project crew, or a family displaced by a claim? We house all of them —
+                            with monthly rates, flexible terms, and units stocked well enough that an
+                            assignee arrives with a suitcase and needs nothing else.
+                        </p>
+                        <p class="text-muted mb-0">
+                            Booking at volume? Our live pricing and availability are published as a
+                            free public API, so you can pull them straight into your own systems.
+                        </p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end">
+                        <a href="corporate-housing.php" class="btn btn-primary btn-lg">Corporate housing</a>
+                        <a href="api.php" class="btn btn-outline-primary mt-2 mt-lg-0 ms-lg-2">Our public API</a>
+                    </div>
                 </div>
             </div>
         </section>
