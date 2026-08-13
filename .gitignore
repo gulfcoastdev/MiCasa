@@ -160,3 +160,6 @@ config/hospitable.php
 
 # Hospitable API local cache (regenerated at runtime)
 cache/hospitable/
+
+# Gulf Coast Dev network feed cache (regenerated at runtime)
+cache/network/

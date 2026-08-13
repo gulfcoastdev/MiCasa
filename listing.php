@@ -30,6 +30,8 @@ if ($property) {
     <title><?php echo htmlspecialchars($pageTitle); ?></title>
     <meta name="description" content="<?php echo htmlspecialchars($pageDescription); ?>">
     <link rel="canonical" href="<?php echo $canonical_url; ?>">
+    <?php include __DIR__ . '/components/favicon.php'; ?>
+    <?php include __DIR__ . '/components/api-discovery.php'; ?>
 
     <!-- Open Graph / Twitter (link previews in AI chats & social) -->
     <meta property="og:type" content="website">
@@ -45,6 +47,8 @@ if ($property) {
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="<?php echo assetv('assets/styles/custom.css'); ?>">
+    <?php // The photo gallery and viewer are the unit page's, reused here. ?>
+    <link rel="stylesheet" href="<?php echo assetv('assets/styles/unit.css'); ?>">
 
     <!-- Structured data (server-rendered so no-JS AI crawlers see it) -->
     <?php
@@ -65,7 +69,10 @@ if ($property) {
         <!-- Server-rendered content: real, factual HTML for AI/search crawlers and
              the no-JS fallback. property-detail.js replaces this in-place with the
              interactive version for visitors who have JavaScript. -->
-        <div id="property-detail-container">
+        <?php // The slug comes from the server, not from window.location: the Ads
+              // sitelink routes (one-bedroom.php and friends) serve this page
+              // with no query string at all. ?>
+        <div id="property-detail-container" data-slug="<?= htmlspecialchars($slug, ENT_QUOTES, 'UTF-8') ?>">
             <?php
             if ($property) {
                 echo renderPropertyContentSSR($property);
@@ -102,12 +109,18 @@ if ($property) {
             </section>
         <?php endif; ?>
 
+        <?php include 'components/move-in-ready.php'; ?>
+
+        <?php // Outside #property-detail-container, which the renderer replaces. ?>
+        <?php include 'components/api-note.php'; ?>
+
         <?php include 'components/cta-section.php'; ?>
 
         <!-- Marketing Component -->
         <?php include 'components/marketing.php'; ?>
     </main>
 
+    <?php include 'components/photo-viewer.php'; ?>
     <?php include 'components/video-modal.php'; ?>
     <?php include 'components/footer.php'; ?>
 
@@ -120,6 +133,10 @@ if ($property) {
 <?php include 'assets/scripts/data/property-data.php'; ?>
 </script>
     <script src="<?php echo assetv('assets/scripts/utils/formatters.js'); ?>"></script>
+    <script src="<?php echo assetv('assets/scripts/components/unit-card.js'); ?>"></script>
+    <?php // Loaded before the renderer, which calls MiCasaUnitGallery.init()
+          // once its tiles are in the document. ?>
+    <script src="<?php echo assetv('assets/scripts/unit-gallery.js'); ?>"></script>
     <script src="<?php echo assetv('assets/scripts/property-detail.js'); ?>"></script>
 </body>
 </html>

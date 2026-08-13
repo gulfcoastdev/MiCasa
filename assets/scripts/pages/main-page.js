@@ -12,12 +12,9 @@ function renderProperty(property, targetDate, bedroomCount) {
         : property.units;
 
     // Utility line shown on each unit card (property-level, from property-data.json).
-    const ub = property.utilityBundle || {};
-    const utilitiesLine = ub.utilitiesIncluded
-        ? `<div class="unit-utilities included">✅ All utilities included in rent${ub.includes && ub.includes.length ? ` — ${ub.includes.join(', ')}` : ''}</div>`
-        : (ub.price
-            ? `<div class="unit-utilities">💡 Utility bundle available — ${formatCurrency(ub.price)}/mo${ub.includes && ub.includes.length ? ` <span class="unit-utilities-list">(${ub.includes.join(', ')})</span>` : ''}</div>`
-            : '');
+    const utilitiesLine = window.MiCasaUnitCard
+        ? window.MiCasaUnitCard.utilityNote(property)
+        : '';
 
     const unitsHTML = units.map(unit => {
         const videoUrl = unit.videoTour || property.propertyVideoTour;
@@ -51,13 +48,38 @@ function renderProperty(property, targetDate, bedroomCount) {
 
         const availClass = unit.availableDate ? 'unit-avail has-dot' : 'unit-avail';
 
+        // One shared template (assets/scripts/components/unit-card.js), rendered
+        // once inside the header row. CSS places it: a full-width bar spanning
+        // the row on phones, an inline pill from md up.
+        const detailsCta = window.MiCasaUnitCard
+            ? window.MiCasaUnitCard.unitDetailsCta(unit)
+            : '';
+
+        // The unit's own photo, leading the row. These rows carried every fact
+        // about a unit except what it looks like, which is the first thing
+        // anyone actually wants — and the featured cards above already prove
+        // the photos are worth showing.
+        const thumb = window.MiCasaUnitCard
+            ? window.MiCasaUnitCard.unitThumb(unit, property)
+            : '';
+
+        // The real monthly cost, where the advertised rent excludes utilities.
+        // Empty string at properties that bundle them in — there the rent
+        // already IS the all-in figure and a second line would just repeat it.
+        const allInLine = window.MiCasaUnitCard
+            ? window.MiCasaUnitCard.allInNote(unit, property)
+            : '';
+
         return `
         <div class="unit-card${matched ? ' matched' : ''}">
-            <div class="unit-card-head">
+            <div class="unit-card-head${thumb ? ' has-thumb' : ''}">
+                ${thumb}
                 <span class="unit-name">${unit.name}</span>
                 <span class="unit-specs">${unit.bedrooms} bed / ${unit.bathrooms} bath</span>
                 <span class="unit-rent">${formatCurrency(unit.rent)}/mo</span>
+                ${allInLine}
                 <span class="${availClass}">${unitAvailabilityHTML(unit)}${matched ? '' : availabilityMatchBadge(unit, targetDate)}</span>
+                ${detailsCta}
             </div>
             ${utilitiesLine}
             ${actions}
@@ -153,26 +175,33 @@ function getFeaturedUnits() {
 
 function renderFeaturedUnit(unit, property) {
     const images = unit.images && unit.images.length > 0 ? unit.images : [property.image];
-    const listingUrl = property.pageUrl || (property.slug ? `listing.php?slug=${property.slug}` : '#');
+    // A featured card IS a unit — its photo, price and availability are the
+    // unit's — so every link on it goes to that unit's page, not the building.
+    const unitUrl = window.MiCasaUnitCard
+        ? window.MiCasaUnitCard.unitUrl(unit)
+        : `unit.php?unit=${encodeURIComponent(unit.id)}`;
     const videoTour = unit.videoTour || property.propertyVideoTour;
     const bookingUrl = unit.bookingUrl || property.bookingUrl;
     const uniqueId = `featured-${unit.id}`;
 
     const amenitiesHTML = property.amenities.slice(0, 4).map(a => `<span class="amenity-badge me-1 mb-1">${a}</span>`).join('');
 
-    const utilityInfo = property.utilityBundle.utilitiesIncluded
-        ? `<span class="badge bg-success">All utilities included!</span>`
-        : `<span class="badge bg-info">Utility Bundle: ${formatCurrency(property.utilityBundle.price)}/mo</span>`;
+    // "Utility Bundle: $300/mo" alone read like an included perk. Both states now
+    // say plainly whether the advertised rent covers utilities.
+    const util = window.MiCasaUnitCard && window.MiCasaUnitCard.utilityInfo(property);
+    const utilityInfo = !util
+        ? ''
+        : `<span class="badge ${util.included ? 'bg-success' : 'bg-secondary'} text-wrap text-start">${util.short}</span>`;
 
     return `
         <div class="col-lg-6">
             <div class="card featured-card h-100">
-                <a href="${listingUrl}">
-                    <img src="${images[0]}" class="card-img-top" alt="${property.name} - ${unit.name}" style="height: 220px; object-fit: cover; display: block;" loading="lazy">
+                <a href="${unitUrl}">
+                    <img src="${images[0]}" class="card-img-top" alt="${unit.name}" style="height: 220px; object-fit: cover; display: block;" loading="lazy">
                 </a>
                 <div class="card-body d-flex flex-column">
                     <h5 class="card-title">${property.name}</h5>
-                    <p class="text-muted small mb-2">${unit.name} - ${property.address.display}</p>
+                    <p class="text-muted small mb-2">${unit.shortName || unit.name} · ${property.address.display}</p>
                     <div class="d-flex gap-2 mb-2">
                         <span class="badge bg-light text-dark">${unit.bedrooms} Bed</span>
                         <span class="badge bg-light text-dark">${unit.bathrooms} Bath</span>
@@ -181,6 +210,7 @@ function renderFeaturedUnit(unit, property) {
                     <div class="mb-2">
                         <span class="fs-4 fw-bold text-primary">${formatCurrency(unit.rent)}</span>
                         <span class="text-muted">/month</span>
+                        ${window.MiCasaUnitCard ? window.MiCasaUnitCard.allInNote(unit, property) : ''}
                     </div>
                     <p class="small text-muted mb-2">${unitAvailabilityHTML(unit)}</p>
                     <div class="mb-3">${utilityInfo}</div>
@@ -191,7 +221,7 @@ function renderFeaturedUnit(unit, property) {
                                 🎥 Watch Video Tour
                             </button>
                         ` : ''}
-                        <a href="${listingUrl}" class="btn btn-primary w-100">View Details</a>
+                        <a href="${unitUrl}" class="btn btn-primary w-100">View unit details</a>
                         ${bookingUrl ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${bookingUrl}')" class="btn btn-success w-100">Book Now</a>` : ''}
                     </div>
                 </div>

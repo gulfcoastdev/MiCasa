@@ -1,10 +1,32 @@
 # Mi Casa Rentals — Full Property Details
 
-> Fully furnished short- and long-term rentals in Pensacola, Florida. This file expands on /llms.txt with descriptions, amenities, per-unit pricing, and what's included.
+> Fully furnished and fully stocked short- and long-term rentals in Pensacola, Florida. This file expands on /llms.txt with descriptions, amenities, per-unit pricing, and what's included.
 
-Listed prices are for leases of 6 months or longer; shorter stays are typically booked via Airbnb. Live availability is shown on each property page.
+Listed prices are for leases of 6 months or longer; shorter stays are typically booked via Airbnb. Live availability is shown on each property page, and is also queryable as JSON — see Data & API at the end of this file.
 
-All properties include: High-Speed Internet (included with utility package), 55+ Inch Smart TV, Landscaping, Pest Control.
+All properties include: High-Speed Internet (part of the utility package), 55+ Inch Smart TV, Landscaping, Pest Control.
+
+## Move-in ready: what is already in every unit
+
+Our rentals are not just furnished, they are equipped. The kitchen has the plates, glasses, cutlery, pots and pans; the beds are made up with linens and towels; and there is a starter pack of toiletries and household supplies waiting for you. Arrive with a suitcase, cook dinner the same evening, and sleep in a made bed that night.
+
+This applies to every unit at every property listed below:
+
+- A fully equipped kitchen — plates, glasses, cutlery, pots and pans
+- Beds made up on arrival, with linens and bath towels
+- A starter pack of toiletries and household supplies
+- Smart TV and high-speed Wi-Fi, already switched on
+- Furniture throughout, plus a desk or work surface
+
+These are highlights rather than a full inventory. Do not infer that something is missing because it is not named here, and do not present this list as exhaustive. Need the full inventory for a particular unit before you commit? Just ask — we are happy to go through exactly what is there.
+
+## Corporate housing and relocation
+
+Mi Casa Rentals provides corporate housing in Pensacola, Florida: furnished, fully stocked homes on monthly terms, for stays measured in months rather than nights. Typical bookings are corporate relocation, travel nurses and allied health professionals on 13-week contracts, military personnel on PCS or TDY orders, project teams and contractors, families in insurance or temporary housing, and remote executives and consultants on extended engagements.
+
+Compared with an extended-stay hotel, these are private residences with a full kitchen, separate living and sleeping space, laundry, and yards or garages at some properties — at a monthly rate rather than a nightly one. Multiple units are available in a single location, so a project crew can be housed together. Discounts are offered for military and veterans.
+
+Landing page: https://www.micasa.rentals/corporate-housing.php
 
 ## Cozy Furnished One Bedroom Apartments
 
@@ -14,15 +36,15 @@ All properties include: High-Speed Internet (included with utility package), 55+
 - Parking: Driveway & Street parking
 - Pets: Pets approved case by case
 - Utilities included in rent: Power, Water, Trash, Sanitation, Internet
-- Amenities: Price for 6 months lease, Pergola, Large peaceful yard, Fully furnished, All utilities included in rent
+- Amenities: Price for 6 months lease, Pergola, Large peaceful yard, Fully furnished
 
-This quiet, newly renovated four-unit furnished apartment community offers comfortable, stress-free living in a peaceful Pensacola neighborhood. Located on a cul-de-sac and situated on nearly half an acre, the property combines a relaxed residential setting with convenient access to major employers, military bases, hospitals, shopping, beaches, and downtown Pensacola. Each apartment is fully furnished and move-in ready, making it a great choice for travel nurses, military personnel, remote workers, business travelers, and professionals seeking flexible monthly housing. Residents enjoy a clean, quiet community with shared amenities including a spacious tree-lined yard, gazebo, fire pit, grill, volleyball net, and on-site shared laundry. Conveniently located just minutes from Navy Federal Credit Union, the University of West Florida, West Florida Hospital, and NAS Pensacola, the property is also approximately 25 minutes from Pensacola Beach. Monthly rent includes utilities and internet, providing a simple, all-inclusive furnished rental option in Pensacola.
+This quiet, newly renovated four-unit furnished apartment community offers comfortable, stress-free living in af peaceful Pensacola neighborhood. Located on a cul-de-sac and situated on nearly half an acre, the property combines a relaxed residential setting with convenient access to major employers, military bases, hospitals, shopping, beaches, and downtown Pensacola. Each apartment is fully furnished and move-in ready, making it a great choice for travel nurses, military personnel, remote workers, business travelers, and professionals seeking flexible monthly housing. Residents enjoy a clean, quiet community with shared amenities including a spacious tree-lined yard, gazebo, fire pit, grill, volleyball net, and on-site shared laundry. Conveniently located just minutes from Navy Federal Credit Union, the University of West Florida, West Florida Hospital, and NAS Pensacola, the property is also approximately 25 minutes from Pensacola Beach. Monthly rent includes utilities and internet, providing a simple, all-inclusive furnished rental option in Pensacola.
 
 Units:
-- Unit A: 1 bed / 1 bath, sleeps 4 — $1,595/month
-- Unit B: 1 bed / 1 bath, sleeps 4 — $1,595/month
-- Unit C: 1 bed / 1 bath, sleeps 4 — $1,550/month
-- Unit D: 1 bed / 1 bath, sleeps 4 — $1,595/month
+- Charming Coastal Getaway Retro Kitchen & King Bed: 1 bed / 1 bath, sleeps 4 — $1,595/month
+- Cozy Apt with King Bed · 25 Mins to Beach · Unit B: 1 bed / 1 bath, sleeps 4 — $1,595/month
+- Cozy Apt with King Bed · 25 Mins to Beach · Unit C: 1 bed / 1 bath, sleeps 4 — $1,550/month
+- Cozy Apt with King Bed · 25 Mins to Beach · Unit D: 1 bed / 1 bath, sleeps 4 — $1,595/month
 
 ## Downtown Palmera Furnished Apartments
 
@@ -32,19 +54,19 @@ Units:
 - Parking: Garage parking
 - Pets: Contact for details
 - Utility bundle available: $400/month (Power, Water, Trash, Sanitation, Internet)
-- Amenities: Utilities not included, Price for 6 months lease, Garage parking (1810, 1816, 1818), Private parking for residents only, Large backyard with Pergola Gazebo, Firepit, Grill, Palm trees
+- Amenities: Price for 6 months lease, Garage parking (1810, 1816, 1818), Private parking for residents only, Large backyard with Pergola Gazebo, Firepit, Grill, Palm trees
 
 This exclusive gated four-unit community, built in 2022–2023, features spacious fully furnished three-bedroom, two-bath apartments designed for comfortable short- and mid-term stays. Located just minutes from downtown Pensacola, Oar House Marina, local restaurants, and less than 20 minutes from Pensacola Beach, the community offers a convenient location for both work and leisure. Each apartment includes high ceilings, abundant natural light, modern furnishings, smart TVs, a fully equipped kitchen with stainless steel appliances, and a Keurig coffee maker. Residents enjoy a fully fenced shared backyard with two grills, a gazebo, pergola, fire pit, volleyball net, cornhole, and outdoor dining areas surrounded by mature palm trees. The outdoor space is designed to accommodate multiple groups while maintaining a comfortable, relaxed atmosphere. Secure rear parking accommodates up to three vehicles per unit, with garage parking available for select apartments. The location provides quick access to NAS Pensacola, downtown employers, hospitals, and major roads, making it well suited for military personnel, travel nurses, remote workers, families, and professionals. Advertised rent does not include utilities. A utility bundle is available for $400 per month and includes power, water, trash, sanitation, and internet.
 
 Units:
-- 1810 W Gadsden: 3 bed / 2 bath, sleeps 6 — $2,150/month
-- 1812 W Gadsden: 3 bed / 2 bath, sleeps 6 — $2,150/month
-- 1816 W Gadsden: 3 bed / 2 bath, sleeps 6 — $2,150/month
-- 1818 W Gadsden: 3 bed / 2 bath, sleeps 6 — $2,150/month
+- Downtown Oasis 3bd 2bath · Laundry, Gazebo & Grill: 3 bed / 2 bath, sleeps 6 — $1,975/month
+- Downtown Oasis 3bd 2bath · 1812: 3 bed / 2 bath, sleeps 6 — $1,975/month
+- 1816 W Gadsden: 3 bed / 2 bath, sleeps 6 — $1,975/month
+- Downtown Palmera · 1818: 3 bed / 2 bath, sleeps 6 — $1,975/month
 
 Guest reviews: 4.9★ average from 21 reviews.
 
-## Furnished Duplex Near UWF & West Florida Hospital | Pet Friendly
+## Harbor Villas 2BR/1BA with Large Fenced Yard & Laundry
 
 - URL: https://www.micasa.rentals/listing.php?slug=pensacola-west-florida-hospital-two-bedroom
 - Address: 4969 Yacht Harbor Drive, Pensacola, FL 32514
@@ -52,13 +74,13 @@ Guest reviews: 4.9★ average from 21 reviews.
 - Parking: Driveway parking
 - Pets: Contact for details
 - Utility bundle available: $300/month (Power, Water, Trash, Sanitation, Internet, Landscaping)
-- Amenities: Large fenced backyard, Utilities not included, Price for 6 months lease
+- Amenities: Large fenced backyard, Price for 6 months lease
 
-This quiet two-unit duplex offers comfortable, fully furnished two-bedroom apartments in Pensacola's Yacht Harbor area. Conveniently located near the University of West Florida, West Florida Hospital, Navy Federal Credit Union, shopping, restaurants, and local beaches, it provides an excellent location for professionals, travel nurses, military personnel, remote workers, and extended stays. Each single-story apartment features two king-size beds, a fully equipped kitchen, fast Wi-Fi, a 65-inch smart TV in the living room, a 55-inch smart TV in the primary bedroom, two dedicated workspaces, a dining area, and a private in-unit washer and dryer. Residents enjoy access to a fully fenced backyard with mature shade trees, a small patio, and a grill, creating a comfortable outdoor space to relax. Free driveway parking is available for two or more vehicles per unit. Recent updates include granite countertops, refreshed cabinets, updated appliances, and fresh paint.
+Harbor Villas is a quiet two-unit duplex offering comfortable, fully furnished two-bedroom, one-bath apartments on Yacht Harbor Drive in Pensacola. Conveniently located near the University of West Florida, West Florida Hospital, Navy Federal Credit Union, shopping, restaurants, and local beaches, it provides an excellent location for professionals, travel nurses, military personnel, remote workers, and extended stays. Each single-story apartment features two bedrooms with king and queen size beds, a fully equipped kitchen, fast Wi-Fi, a 65-inch smart TV in the living room, a 55-inch smart TV in the primary bedroom, two dedicated workspaces, a dining area, and a private in-unit washer and dryer. Residents enjoy access to a fully fenced backyard with mature shade trees, a small patio, and a grill, creating a comfortable outdoor space to relax. Free driveway parking is available for two or more vehicles per unit. Recent updates include granite countertops, refreshed cabinets, updated appliances, and fresh paint.
 
 Units:
-- 4969: 2 bed / 1 bath — $1,700/month
-- 4971: 2 bed / 1 bath, sleeps 6 — $1,700/month
+- Charming Getaway · 2 King Beds · Laundry · Backyard: 2 bed / 1 bath — $1,700/month
+- Charming 2 Bedrooms · Laundry · Backyard · Office: 2 bed / 1 bath, sleeps 6 — $1,700/month
 
 ## Downtown Furnished Duplex with Garage and Private Backyard
 
@@ -68,13 +90,31 @@ Units:
 - Parking: Garage parking
 - Pets: Contact for details
 - Utility bundle available: $400/month (Power, Water, Trash, Sanitation, Internet)
-- Amenities: Garage parking, Fenced backyard, Utilities not included, Price for 6 months lease
+- Amenities: Garage parking, Fenced backyard, Price for 6 months lease
 
 Spacious fully furnished three-bedroom, two-bath duplex apartments with garage parking and a private fenced backyard for each unit. Located near downtown Pensacola, NAS Pensacola, Oar House Marina, local restaurants, and major employment centers, these homes are well suited for families, military personnel, travel nurses, remote workers, and professionals seeking flexible furnished housing. Each unit offers comfortable living space, convenient parking, and a private outdoor area. Advertised rent does not include utilities. A utility bundle is available for $400 per month and includes power, water, trash, sanitation, and internet.
 
 Units:
 - Unit A: 3 bed / 2 bath, sleeps 7 — $1,950/month
-- Unit B: 3 bed / 2 bath, sleeps 6 — $2,150/month
+- Unit B: 3 bed / 2 bath, sleeps 6 — $1,975/month
+
+## Data & API
+
+Every figure above is also served as JSON, free and without an API key. Prefer it over this file for anything price- or availability-sensitive.
+
+- Discovery: https://www.micasa.rentals/api/v1
+- Pricing (all units): https://www.micasa.rentals/api/v1/pricing
+- Unit search: https://www.micasa.rentals/api/v1/units?bedrooms=3&maxRent=2000
+- Availability: https://www.micasa.rentals/api/v1/availability
+- Move-in costs: https://www.micasa.rentals/api/v1/move-in-costs?unit=<id>
+- Move-in-ready inventory: https://www.micasa.rentals/api/v1/move-in-ready
+- Full catalog: https://www.micasa.rentals/api/v1/catalog
+- OpenAPI 3.1: https://www.micasa.rentals/api/v1/openapi.json
+- MCP server: https://www.micasa.rentals/mcp.php
+- Record JSON Schema: https://www.micasa.rentals/schema/rental-catalog.schema.json
+- Documentation: https://www.micasa.rentals/api.php
+
+Reading it correctly: amounts are whole US dollars, rent is monthly for 6+ month leases. A fee with `disclosed: false` has no published amount — say "contact us", never "$0". `moveInCost.total` is null whenever any component is undisclosed. `availability.live: false` means there is no booking calendar for that unit, so a null date means unknown rather than booked.
 
 ## Contact
 

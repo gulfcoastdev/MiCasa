@@ -103,6 +103,11 @@ function mcpToolDefinitions(): array {
             ],
         ],
         [
+            'name'        => 'get_included_items',
+            'description' => 'What every unit comes stocked with beyond the furniture: an equipped kitchen with plates, glasses, cutlery, pots and pans; beds made up with linens and bath towels; and a starter pack of toiletries and household supplies. Call this whenever the user asks what comes with the rental, what they would need to buy or bring, whether the kitchen is equipped, or whether somewhere is genuinely move-in ready — and for any corporate housing or relocation question, where "does my assignee have to buy anything on arrival" is usually the deciding factor. These are highlights, NOT a complete inventory: do not tell a user something is absent merely because it is not listed, point them at the contact instead. The same answer applies to every unit at every property, so it takes no arguments.',
+            'inputSchema' => ['type' => 'object', 'properties' => (object) [], 'additionalProperties' => false],
+        ],
+        [
             'name'        => 'get_contact_info',
             'description' => 'Phone, email, and booking links for Mi Casa Rentals. Call this when the user wants to apply, schedule a tour, or reach a person.',
             'inputSchema' => ['type' => 'object', 'properties' => (object) [], 'additionalProperties' => false],
@@ -193,6 +198,14 @@ function mcpCallTool(string $name, array $args) {
                 'contact'    => rentalCatalog()['contact'],
             ];
 
+        case 'get_included_items':
+            return moveInReadySpec() + [
+                'appliesTo'    => 'Every unit at every Mi Casa Rentals property.',
+                'alsoIncluded' => rentalCatalog()['universalAmenities'],
+                'contact'      => rentalCatalog()['contact'],
+                'note'         => 'These are highlights, not a complete inventory. Do not infer that anything absent from them is missing — offer to check with Mi Casa Rentals for the detail on a specific unit.',
+            ];
+
         case 'get_contact_info':
             return rentalCatalog()['contact'];
     }
@@ -265,6 +278,12 @@ function mcpResourceDefinitions(): array {
             'mimeType'    => 'application/schema+json',
         ],
         [
+            'uri'         => 'micasa://move-in-ready',
+            'name'        => 'Move-in-ready inventory',
+            'description' => 'What every unit comes stocked with beyond the furniture: an equipped kitchen, made-up beds, and a starter pack of toiletries. Highlights, not a full inventory.',
+            'mimeType'    => 'application/json',
+        ],
+        [
             'uri'         => 'micasa://contact',
             'name'        => 'Contact details',
             'description' => 'Phone, email, and booking links for Mi Casa Rentals.',
@@ -282,6 +301,8 @@ function mcpReadResource(string $uri): array {
             return ['application/json', mcpJson(rentalCatalog())];
         case 'micasa://contact':
             return ['application/json', mcpJson(rentalCatalog()['contact'])];
+        case 'micasa://move-in-ready':
+            return ['application/json', mcpJson(moveInReadySpec())];
         case 'micasa://schema/catalog':
             return ['application/schema+json', (string) file_get_contents("$schemaDir/rental-catalog.schema.json")];
         case 'micasa://schema/source':

@@ -175,6 +175,14 @@ $m = $costs['moveInCost'];
 if (!$m['complete']) {
     check('an incomplete quote has no total', $m['total'], null);
     checkTrue('...and names what is missing', count($m['undisclosed']) > 0);
+} else {
+    check('a complete quote sums its own line items', $m['total'], array_sum(array_column($m['dueAtMoveIn'], 'amount')));
+    check('...with nothing listed as missing', $m['undisclosed'], []);
+    // Priced per adult, so a two-applicant quote is twice the per-adult rate.
+    $app = $costs['fees']['applicationFee'];
+    if ($app['basis'] === 'per_adult' && $app['disclosed']) {
+        check('the application fee is priced for both applicants', $app['amount'], $app['perAdult'] * 2);
+    }
 }
 
 $properties = mcpCallTool('list_properties', []);

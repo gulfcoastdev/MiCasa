@@ -23,7 +23,7 @@ require_once __DIR__ . '/jsonld.php';    // absUrl(), propertyCanonicalUrl(), SI
 require_once __DIR__ . '/landmarks.php'; // landmarksNear()
 
 // Bump the minor when adding fields, the major when removing or retyping one.
-const RENTAL_SCHEMA_VERSION = '1.0.0';
+const RENTAL_SCHEMA_VERSION = '1.1.0';
 
 // ─── Fee resolution ───────────────────────────────────────────────────────────
 
@@ -178,6 +178,39 @@ function unitMoveInCost(array $property, array $unit, int $adults = 1): array {
     ];
 }
 
+// ─── Photo alt text ───────────────────────────────────────────────────────────
+
+// Alt text for every curated photo, keyed by its site-relative path.
+//
+// Kept in assets/data/unit-photos.json rather than in property-data.json: that
+// file already records where each photo came from and why it was chosen, so the
+// description belongs beside it, and the authoring file stays a plain list of
+// paths. Memoized — it is read once per request.
+function photoAltIndex(): array {
+    static $index = null;
+    if ($index !== null) return $index;
+
+    $file = __DIR__ . '/../assets/data/unit-photos.json';
+    $data = json_decode((string) @file_get_contents($file), true);
+
+    $index = [];
+    foreach ($data['units'] ?? [] as $unit) {
+        foreach ($unit['photos'] ?? [] as $photo) {
+            if (($photo['status'] ?? '') === 'kept' && !empty($photo['file'])) {
+                $index[$photo['file']] = $photo['alt'] ?? null;
+            }
+        }
+    }
+    // The pre-import lead photos sit outside the Hospitable provenance map but
+    // still lead a gallery, so a generic fallback alt would land on a hero image.
+    foreach ($data['legacyPhotos']['photos'] ?? [] as $photo) {
+        if (!empty($photo['file'])) {
+            $index[$photo['file']] = $photo['alt'] ?? null;
+        }
+    }
+    return $index;
+}
+
 // ─── Identity + URLs ──────────────────────────────────────────────────────────
 
 function slugify(string $value): string {
@@ -198,6 +231,91 @@ function unitCanonicalUrl(array $unit): string {
     return absUrl('unit.php?unit=' . rawurlencode($unit['id']));
 }
 
+// How a property's utilities are billed, in one canonical phrasing.
+//
+// The "not included" case is the one that must never be ambiguous. An advertised
+// rent that quietly excludes $300/mo of power and water is exactly the surprise
+// that loses a tenant at signing, so this always leads with "Utilities not
+// included" and names what the optional bundle costs — rather than only
+// advertising that a bundle exists, which reads like a perk.
+// Mirrored by utilityInfo() in assets/scripts/components/unit-card.js.
+//
+// Accepts either the authored shape (utilitiesIncluded, from property-data.json)
+// or the canonical one (includedInRent). Returns null when nothing is disclosed
+// either way, so callers omit the line rather than print a half-fact.
+//
+// `short` is the whole fact in one sentence and is what every surface shows —
+// badge, price caveat, card line. `full` appends what the bundle covers, for the
+// places with room for it. They never disagree, because a short form that drops
+// the price is how "utilities not included" turns back into a shrug.
+function utilityBilling(?array $bundle): ?array {
+    if (!$bundle) return null;
+
+    $included = (bool) ($bundle['includedInRent'] ?? $bundle['utilitiesIncluded'] ?? false);
+    $list     = implode(', ', $bundle['includes'] ?? []);
+    $price    = (int) ($bundle['price'] ?? 0);
+
+    if ($included) {
+        return [
+            'included' => true,
+            'price'    => null,
+            'short'    => 'All utilities included in rent',
+            'full'     => 'All utilities included in rent' . ($list ? " — $list" : ''),
+        ];
+    }
+    if ($price <= 0) return null;
+
+    $short = 'Utilities are not included but available for an additional $'
+           . number_format($price) . '/mo';
+
+    return [
+        'included' => false,
+        'price'    => $price,
+        'short'    => $short,
+        'full'     => $short . ($list ? " (covers $list)" : ''),
+    ];
+}
+
+// ─── Move-in readiness ────────────────────────────────────────────────────────
+
+// What makes every unit livable on the first night beyond the furniture: an
+// equipped kitchen, made-up beds, and a starter pack of toiletries and household
+// supplies.
+//
+// Authored once site-wide in property-data.json rather than per property, because
+// it is true of all of them, and duplicating it four ways is how three of the
+// copies quietly go stale. Every surface — the page sections, the API, the
+// JSON-LD, llms.txt — reads this one function, so the promise is worded
+// identically everywhere.
+//
+// Deliberately a SHORT set of highlights, not an inventory. This started life as
+// a 40-item list and the list was the problem: itemizing to the teaspoon is not
+// how rentals are advertised, it reads as defensive, it dates the moment a unit
+// changes, and every line is a specific claim a tenant can arrive and disprove.
+// `detailsNote` exists so anyone who genuinely needs the full picture — a
+// relocation coordinator, usually — is invited to ask rather than sold a list.
+function moveInReadySpec(): array {
+    static $spec = null;
+    if ($spec !== null) return $spec;
+
+    $authored = getPropertyStore()['moveInReady'] ?? null;
+    if (!is_array($authored)) {
+        // Absent rather than empty: a consumer must be able to tell "this site
+        // publishes nothing about this" from "this site provides nothing".
+        return $spec = [
+            'headline' => null, 'summary' => null,
+            'highlights' => [], 'detailsNote' => null,
+        ];
+    }
+
+    return $spec = [
+        'headline'    => $authored['headline'] ?? null,
+        'summary'     => $authored['summary'] ?? null,
+        'highlights'  => $authored['highlights'] ?? [],
+        'detailsNote' => $authored['detailsNote'] ?? null,
+    ];
+}
+
 // ─── Canonical records ────────────────────────────────────────────────────────
 
 // One unit, in the canonical shape. Identical key set for every unit of every
@@ -205,10 +323,33 @@ function unitCanonicalUrl(array $unit): string {
 function canonicalUnit(array $unit, array $property, array $universalAmenities = []): array {
     $utilities = $property['utilityBundle'] ?? [];
 
+    // Photos carry their own alt text. A fallback is generated rather than left
+    // empty, because an unlabelled photo is invisible to a screen reader.
+    //
+    // Both URL forms are provided deliberately:
+    //   path — site-relative, for <img src> on a page. An absolute URL there
+    //          points every environment at production, so a photo that has not
+    //          been deployed yet renders broken locally.
+    //   src  — absolute, required by JSON-LD, Open Graph and the MCP server,
+    //          which are consumed off-site and cannot resolve a relative path.
+    $altIndex = photoAltIndex();
+    $images = [];
+    foreach ($unit['images'] ?? [] as $path) {
+        $images[] = [
+            'path' => $path,
+            'src'  => absUrl($path),
+            'alt'  => $altIndex[$path]
+                ?? trim(($unit['shortName'] ?? $unit['name'] ?? 'Unit') . ' at ' . ($property['name'] ?? '')),
+        ];
+    }
+
     return [
         'id'           => $unit['id'],
         'slug'         => unitSlug($unit, $property),
         'name'         => $unit['name'] ?? null,
+        'shortName'    => $unit['shortName'] ?? $unit['name'] ?? null,
+        'summary'      => $unit['summary'] ?? null,
+        'description'  => $unit['description'] ?? null,
         'url'          => unitCanonicalUrl($unit),
         'propertyId'   => $property['id'],
         'propertySlug' => $property['slug'] ?? null,
@@ -235,7 +376,8 @@ function canonicalUnit(array $unit, array $property, array $universalAmenities =
         'availability' => canonicalAvailability($unit),
 
         'media' => [
-            'images'    => array_map('absUrl', $unit['images'] ?? []),
+            // Each entry is { src, alt } — see photoAltIndex().
+            'images'    => $images,
             'videoTour' => $unit['videoTour'] ?? null,
         ],
 
@@ -330,6 +472,11 @@ function canonicalProperty(array $property, array $universalAmenities = []): arr
             $universalAmenities
         ))),
 
+        // Site-wide, but repeated on every property so a consumer holding one
+        // property record can answer "what comes with it" without fetching the
+        // whole catalog. Same object everywhere — see moveInReadySpec().
+        'moveInReady' => moveInReadySpec(),
+
         'reviews' => [
             'count'         => count($ratings),
             'averageRating' => $ratings ? round(array_sum($ratings) / count($ratings), 1) : null,
@@ -384,6 +531,7 @@ function rentalCatalog(): array {
         'site'               => SITE_BASE_URL,
         'contact'            => $store['contact'] ?? null,
         'universalAmenities' => $universal,
+        'moveInReady'        => moveInReadySpec(),
         'properties'         => array_map(
             fn($p) => canonicalProperty($p, $universal),
             $store['properties'] ?? []

@@ -83,6 +83,140 @@ h1, h2, h3, h4, h5, h6 {
     border-color: var(--border-warm);
 }
 
+/* ── Breadcrumbs ─────────────────────────────────────────────────── */
+/* Property names are written for search ("Furnished Duplex Near UWF & West
+ * Florida Hospital | Pet Friendly" is 64 characters), so a breadcrumb carrying
+ * one wraps to three lines on a phone. The trail stays on one line and the long
+ * crumb truncates instead. */
+
+.breadcrumb {
+    --bs-breadcrumb-divider: '›';
+    flex-wrap: nowrap;
+    align-items: center;
+    margin-bottom: 0;
+    font-size: 0.85rem;
+    min-width: 0;
+}
+
+.breadcrumb-item {
+    min-width: 0;               /* lets a flex item shrink below its content */
+    white-space: nowrap;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+    color: var(--text-light);
+    padding-right: 0.5rem;
+}
+
+.breadcrumb-item a {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.breadcrumb-item a:hover { color: var(--primary-color); text-decoration: underline; }
+
+.breadcrumb-item.active {
+    color: var(--text-dark);
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* The crumb holding a long property name. Capped so it cannot push the current
+ * page out of view, with the full text kept in a title attribute. */
+.breadcrumb-item--long a { max-width: 34ch; }
+
+/* Opt-in: below sm, collapse a three-level trail to a single back link to the
+ * parent. Showing "Properties › <64 characters> › 4971" on a 360px screen is
+ * three lines of chrome above the content someone came for. */
+@media (max-width: 575.98px) {
+    .breadcrumb--collapse .breadcrumb-item:first-child,
+    .breadcrumb--collapse .breadcrumb-item.active { display: none; }
+
+    .breadcrumb--collapse .breadcrumb-item + .breadcrumb-item::before {
+        content: '‹';
+        padding-right: 0.35rem;
+        color: var(--text-muted);
+        font-size: 1.05rem;
+        line-height: 1;
+    }
+
+    .breadcrumb--collapse .breadcrumb-item--long a { max-width: 100%; }
+}
+
+/* ── Unit "view details" call to action ──────────────────────────── */
+/* One element, two presentations. On a phone it is a full-width tappable bar
+ * inside the card — the whole row reads as the tap target. From md up it
+ * collapses to a pill sitting in the unit's header row, and the row tints on
+ * hover so the affordance is as obvious as the static bar is on mobile.
+ *
+ * It is an <a>, not a JS click handler, so it is keyboard-reachable, supports
+ * open-in-new-tab, and still works with JavaScript off. */
+
+.unit-details-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.7rem 1.25rem;
+    border-top: 1px solid #F0EBDE;
+    background: #EAF4EF;
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.16s ease, color 0.16s ease;
+}
+
+.unit-details-cta:hover,
+.unit-details-cta:focus-visible {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.unit-details-cta__chevron { font-size: 1.15rem; line-height: 1; }
+
+/* Inside a compact card's header row the bar bleeds to the card edges, which
+ * means cancelling that row's padding rather than nesting a narrower strip. */
+@media (max-width: 767.98px) {
+    .unit-card-head .unit-details-cta {
+        grid-area: cta;
+        margin: 0.35rem -1.25rem -1rem;
+    }
+}
+
+@media (min-width: 768px) {
+    /* Sits in the header row rather than spanning the card. */
+    .unit-card-head .unit-details-cta {
+        justify-self: end;
+        padding: 0.5rem 0.95rem;
+        border-top: 0;
+        border: 1px solid #CFE6DC;
+        border-radius: 999px;
+        font-size: 0.83rem;
+        white-space: nowrap;
+    }
+
+    /* The long half of the label is mobile-only — the pill has no room for it. */
+    .unit-card-head .unit-details-cta__more { display: none; }
+
+    /* Hovering anywhere on the row tints it and fills the pill, so the whole
+     * row reads as one target the way the mobile bar does. */
+    .unit-card-head:hover { background: #F2F7F4; }
+
+    .unit-card-head:hover .unit-details-cta {
+        background: var(--primary-color);
+        border-color: var(--primary-color);
+        color: #fff;
+    }
+}
+
 /* ── Header contact ──────────────────────────────────────────────── */
 .header-contact a {
     color: var(--text-mid);
@@ -258,6 +392,94 @@ h1, h2, h3, h4, h5, h6 {
     object-fit: cover;
 }
 
+/* The card photo links to the unit page. Block + overflow hidden so the image
+   fills the link exactly and the zoom on hover stays inside the card corners. */
+.unit-card__photo {
+    display: block;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.unit-card__photo img {
+    transition: transform .45s ease;
+}
+
+.unit-card__photo:hover img {
+    transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .unit-card__photo img,
+    .unit-card__photo:hover img { transition: none; transform: none; }
+}
+
+/* The small square variant that leads each unit row on the home page. Fixed
+   dimensions rather than aspect-ratio: the rows sit in a grid whose other
+   columns are fractional, so a thumbnail that sized itself from its own image
+   would make every row a slightly different height. */
+.unit-card__thumb {
+    /* display/overflow repeated rather than relied on from .unit-card__photo:
+       an unlinkable unit renders this class on a bare <span>, which would
+       otherwise be inline and let the image spill out of its corners. */
+    display: block;
+    overflow: hidden;
+    /* Big enough to read the room at a glance. At 64px these were decoration
+       rather than information — you could tell there was a photo but not what
+       of, which is worse than none. 4:3 against three stacked lines of text,
+       which is roughly the height it sits beside. */
+    width: 128px;
+    height: 96px;
+    border-radius: 10px;
+    border: 1px solid var(--border-warm);
+    /* Shows through while the lazy image is still loading, so the row does not
+       flash white against the warm header background. */
+    background: var(--bg-sand-light);
+}
+
+.unit-card__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* The all-in monthly figure, shown only where the advertised rent excludes
+   utilities. Smaller than the headline rent so it does not compete with it, but
+   in body colour rather than muted grey: this is the number a tenant actually
+   pays, and greying it out would repeat the very omission it exists to correct. */
+.unit-allin {
+    display: block;
+    font-size: 0.84rem;
+    color: var(--text-mid);
+    line-height: 1.35;
+}
+
+.unit-allin strong { font-weight: 700; color: var(--text-dark); }
+
+/* The arithmetic, for anyone checking the sum. Subordinate to the total. */
+.unit-allin__math { color: var(--text-muted); }
+
+/* A quiet one-line pointer to the public API on pages that show its data.
+   Deliberately understated — it is a signpost for the few readers who want the
+   endpoint, and must not compete with the booking calls to action nearby. */
+.api-note-strip {
+    border-top: 1px solid var(--border-warm);
+    border-bottom: 1px solid var(--border-warm);
+    background: var(--bg-warm);
+    padding: 0.9rem 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.api-note-strip a {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.api-note-strip a:hover,
+.api-note-strip a:focus { text-decoration: underline; }
+
 /* ── Badges ──────────────────────────────────────────────────────── */
 .badge.bg-success {
     background: var(--primary-color) !important;
@@ -279,6 +501,15 @@ h1, h2, h3, h4, h5, h6 {
     border: 1px solid var(--border-warm);
     display: inline-block;
     margin: 2px;
+}
+
+/* A badge that states a cost the advertised rent does NOT cover. Deliberately
+   plainer than its neighbours — this is a caveat, not a selling point, and it
+   should not be mistaken for one at a glance. */
+.amenity-badge--caveat {
+    background: transparent;
+    color: var(--text-muted);
+    border-style: dashed;
 }
 
 /* ── Military Banner ─────────────────────────────────────────────── */
@@ -430,6 +661,69 @@ footer a {
 
 footer a:hover {
     color: white;
+}
+
+/* Footer nav row. Slightly brighter than the copyright line so the links read
+   as links against the dark footer. */
+.footer-links a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-size: 0.925rem;
+}
+
+.footer-links a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* ── Gulf Coast Dev network cards (about.php) ────────────────────── */
+.network-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.network-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+/* The card for this site itself — outlined instead of clickable. */
+.network-card--current {
+    border: 2px solid var(--primary-color);
+}
+
+/* Thumbnails come from the network feed at varying sizes; a fixed box with
+   object-fit keeps the grid even whatever arrives. */
+.network-card__img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #F2F7F4;
+}
+
+.network-tag {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    margin: 0 0.25rem 0.25rem 0;
+    border-radius: 999px;
+    background: rgba(11, 130, 102, 0.1);
+    color: var(--primary-color);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.network-current-label {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .network-card,
+    .network-card:hover {
+        transition: none;
+        transform: none;
+    }
 }
 
 /* ── Social Media ────────────────────────────────────────────────── */
@@ -789,11 +1083,79 @@ footer a:hover {
 
 .unit-card-head {
     display: grid;
-    grid-template-columns: 0.7fr 1fr 0.9fr 1.3fr;
+    grid-template-columns: 0.7fr 1fr 0.9fr 1.3fr auto;
     align-items: center;
     gap: 0.75rem;
     padding: 1rem 1.25rem;
     background: var(--bg-warm);
+}
+
+/* With a photo, the row becomes two rows: the name across the top, and the
+   facts beneath it. Applied via a class rather than to every row, because a
+   unit with no photo renders no thumb and an empty fixed column would knock
+   that row's text out of line with its siblings.
+ *
+ * Restructured rather than just adding a sixth column. Five columns sharing one
+ * line left the name about 140px wide — "Charming Coastal Getaway Retro Kitchen
+ * & King Bed" wrapped to five lines — and squeezed the photo down to a size too
+ * small to read at a glance. Lifting the name onto its own full-width row frees
+ * the horizontal space for a photo big enough to actually see. */
+.unit-card-head.has-thumb {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+        "name  name  name"
+        "thumb specs cta"
+        "thumb rent  cta"
+        "thumb allin cta"
+        "thumb avail cta";
+    column-gap: 1rem;
+    row-gap: 0.2rem;
+}
+
+/* Scoped to .has-thumb so the original single-line rows are untouched. The area
+   names match the mobile template below, so only the shape changes per
+   breakpoint, not these assignments. */
+.unit-card-head.has-thumb .unit-specs  { grid-area: specs; }
+.unit-card-head.has-thumb .unit-rent   { grid-area: rent; }
+.unit-card-head.has-thumb .unit-avail  { grid-area: avail; }
+
+/* The title reads as the card's header: full width across the top, with a rule
+   under it. Nothing shares its row, so no neighbour can squeeze it — which is
+   what wrapped a 49-character unit name over six lines when the name sat beside
+   an auto-sized availability column. */
+.unit-card-head.has-thumb .unit-name {
+    grid-area: name;
+    min-width: 0;
+    font-size: 1rem;
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-warm);
+}
+
+/* Stacked beneath each other in one left-aligned column, so the eye runs
+   straight down: what it is, what it costs, when you can have it. */
+.unit-card-head.has-thumb .unit-specs,
+.unit-card-head.has-thumb .unit-rent,
+.unit-card-head.has-thumb .unit-allin,
+.unit-card-head.has-thumb .unit-avail {
+    justify-self: start;
+    min-width: 0;
+}
+
+.unit-card-head.has-thumb .unit-allin {
+    grid-area: allin;
+    justify-self: start;
+    min-width: 0;
+}
+
+.unit-card-head.has-thumb .unit-card__thumb {
+    grid-area: thumb;
+    align-self: center;
+}
+
+@media (min-width: 768px) {
+    /* Spans the three fact rows, centred against them. */
+    .unit-card-head.has-thumb .unit-details-cta { grid-area: cta; align-self: center; }
 }
 
 .unit-card.matched .unit-card-head {
@@ -857,6 +1219,13 @@ footer a:hover {
 
 .unit-utilities.included {
     color: var(--primary-color);
+}
+
+/* Inside a Bootstrap .card-body, which already pads its children — so this
+   variant drops the strip's own padding and top rule. */
+.unit-utilities--inline {
+    padding: 0 0 0.75rem;
+    border-top: 0;
 }
 
 .unit-utilities-list {
@@ -994,14 +1363,47 @@ footer a:hover {
         grid-template-columns: auto 1fr;
         grid-template-areas:
             "name  rent"
-            "specs avail";
+            "specs avail"
+            "cta   cta";
         row-gap: 0.5rem;
+    }
+
+    /* With a thumbnail, it takes a leading column and the text stacks beside it.
+     *
+     * The name and the availability each get a FULL-WIDTH row rather than
+     * sharing one with a neighbour. Pairing them off looks tidier in a mockup
+     * and falls apart with real content: an `auto` column holding "Available
+     * January 10, 2027" takes its whole max-content width, and the name's `1fr`
+     * track — which may shrink to its longest word — collapses to a column one
+     * word wide. That wrapped a unit name over six lines next to a mostly empty
+     * row. Only the short, predictable pair (specs and rent) shares a line. */
+    /* Same shape as desktop — header, then photo beside a stacked column — but
+       the call to action drops to its own full-width bar across the bottom
+       rather than sitting in a third column. */
+    .unit-card-head.has-thumb {
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+            "name  name"
+            "thumb specs"
+            "thumb rent"
+            "thumb allin"
+            "thumb avail"
+            "cta   cta";
+        column-gap: 0.85rem;
+        row-gap: 0.2rem;
     }
 
     .unit-name  { grid-area: name; }
     .unit-rent  { grid-area: rent; justify-self: end; }
     .unit-specs { grid-area: specs; }
     .unit-avail { grid-area: avail; justify-self: start; }
+
+    .unit-card__thumb {
+        grid-area: thumb;
+        align-self: center;
+        width: 100px;
+        height: 75px;
+    }
 
     .unit-rent {
         font-size: 1.375rem;

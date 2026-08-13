@@ -27,13 +27,15 @@ $mapData = mapPayload($mapFocusProperty);
 // render an empty grey box.
 if (empty($mapData['properties'])) return;
 
-const LEAFLET_VERSION  = '1.9.4';
-const LEAFLET_JS_SRI   = 'sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH';
-const LEAFLET_CSS_SRI  = 'sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H';
+// Locals, not constants: this file is an include, and a file-scope `const` is
+// redefined on a second include — a warning today and a fatal error in PHP 9.
+$leafletVersion = '1.9.4';
+$leafletJsSri   = 'sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH';
+$leafletCssSri  = 'sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H';
 ?>
 <link rel="stylesheet"
-      href="https://unpkg.com/leaflet@<?= LEAFLET_VERSION ?>/dist/leaflet.css"
-      integrity="<?= LEAFLET_CSS_SRI ?>"
+      href="https://unpkg.com/leaflet@<?= $leafletVersion ?>/dist/leaflet.css"
+      integrity="<?= $leafletCssSri ?>"
       crossorigin="anonymous"
       referrerpolicy="no-referrer">
 <link rel="stylesheet" href="<?= assetv('assets/styles/property-map.css') ?>">
@@ -59,8 +61,8 @@ window.miCasaMapData = <?= json_encode(
     JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
 ) ?>;
 </script>
-<script src="https://unpkg.com/leaflet@<?= LEAFLET_VERSION ?>/dist/leaflet.js"
-        integrity="<?= LEAFLET_JS_SRI ?>"
+<script src="https://unpkg.com/leaflet@<?= $leafletVersion ?>/dist/leaflet.js"
+        integrity="<?= $leafletJsSri ?>"
         crossorigin="anonymous"
         referrerpolicy="no-referrer"></script>
 <script src="<?= assetv('assets/scripts/property-map.js') ?>"></script>

@@ -7,9 +7,13 @@ Edit a file, reload the page. The only npm dependency is Playwright for tests;
 the site itself needs none.
 
 ```sh
-php -S localhost:8000          # run it
-php bin/validate-data.php      # check the data before you deploy
+php -S localhost:8000 bin/router.php   # run it
+php bin/validate-data.php              # check the data before you deploy
 ```
+
+Pass the router. `php -S` ignores `.htaccess` and serves `index.php` for any
+path it cannot resolve, so without it the short ad routes (`/one-bedroom` and
+friends) answer 200 with the home page instead of the property they name.
 
 ---
 
@@ -19,9 +23,19 @@ php bin/validate-data.php      # check the data before you deploy
 /
 ├── index.php                  Home — hero slider, property grid, map
 ├── listing.php                Property detail (?slug=…), one per property
+├── unit.php                   Unit detail (?unit=…), gallery + live availability
 ├── palmera.php                Downtown Palmera landing page (bespoke design)
+├── corporate-housing.php      Corporate / relocation landing page (data-driven)
+├── api.php                    Public API documentation page
+├── about.php                  About + Gulf Coast Dev network (live feed, lib/network.php)
 ├── property.php               Legacy URL 301 redirector
 ├── mcp.php                    MCP server (JSON-RPC) — an API, not a page
+│
+├── api/                       Public REST API, one file per endpoint — see docs/API.md
+│   ├── index.php              /api/v1 discovery document
+│   ├── pricing.php  units.php  properties.php  catalog.php
+│   ├── availability.php  move-in-costs.php  move-in-ready.php  contact.php
+│   └── openapi.php            OpenAPI 3.1 spec, generated from the registry
 │
 ├── llms.txt  llms-full.txt  sitemap.xml     GENERATED — never hand-edit
 ├── robots.txt                               hand-maintained
@@ -34,14 +48,14 @@ php bin/validate-data.php      # check the data before you deploy
 │   │   ├── data/property-data.php   emits the merged data as a JS global
 │   │   ├── pages/                   per-page renderers
 │   │   └── utils/
-│   ├── styles/                   custom.css · palmera.css · property-map.css
+│   ├── styles/                   custom.css · palmera.css · unit.css · api-docs.css
 │   ├── images/  slider/  logo/
 │
 ├── lib/                       server-side logic
 ├── components/                reusable page parts
 ├── bin/                       maintenance scripts
 ├── schema/                    JSON Schema contracts
-├── docs/                      DATA-SCHEMA.md · MCP.md
+├── docs/                      DATA-SCHEMA.md · MCP.md · API.md
 ├── config/                    secrets (gitignored)
 ├── cache/hospitable/          API cache (gitignored, regenerated at runtime)
 └── tests/
@@ -58,6 +72,7 @@ php bin/validate-data.php      # check the data before you deploy
 | `jsonld.php` | schema.org JSON-LD, server-rendered for crawlers. |
 | `seo-content.php` | Server-rendered HTML for content JS would otherwise inject. |
 | `llms.php` / `sitemap.php` | Builders for the generated static files. |
+| `api.php` | **The public REST API's shared layer** — envelope, CORS, ETag caching, errors, and the endpoint registry every `api/*.php` file, the docs page and the OpenAPI spec read. |
 | `mcp-tools.php` | MCP tool + resource definitions (transport-agnostic). |
 | `schema-validate.php` | Dependency-free JSON Schema validator. |
 | `assets.php` | `assetv()` — cache-busting for local CSS/JS. |
@@ -105,7 +120,10 @@ assets/data/property-data.json          hand-authored source of truth
         │
         ├─ lib/rental-model.php         resolves fees, costs, URLs, distances
         │
-        └──►  listing.php · palmera.php · mcp.php · llms.txt · sitemap.xml · JSON-LD
+        └──►  index.php · listing.php · unit.php · palmera.php
+              corporate-housing.php · api.php
+              api/*.php (REST) · mcp.php (MCP)
+              llms.txt · llms-full.txt · sitemap.xml · JSON-LD
 ```
 
 Nothing should re-read `property-data.json` and derive its own version of a fee
@@ -188,14 +206,33 @@ deploy.
 | `tests/fees-test.php` | Fee resolution, move-in totals, disclosed vs zero | — |
 | `tests/landmarks-test.php` | Haversine distances, honest labelling, map payload | — |
 | `tests/schema-test.php` | The validator itself — mostly negative cases | — |
+| `tests/api-test.php` | Every REST endpoint: envelope, status codes, ETag/304, CORS, filters, error codes, and that no undisclosed fee ever surfaces as `$0` | `php-cgi` |
 | `tests/mcp-test.php` | MCP tool contract, argument validation, error behaviour | reads the catalog |
 | `bin/mcp-smoke.sh` | The MCP endpoint over real HTTP | server on :8000 |
-| `tests/*.spec.js` | Rendered pages, the map, the nearby list | **Node** |
+| `tests/unit-card-js-test.mjs` | The shared client-side helpers, actually executed | Node |
+| `tests/*.spec.js` | Rendered pages, the map, the nearby list | Node + Playwright browsers |
 
 The PHP suites use a small shared harness (`tests/harness.php`) rather than
 PHPUnit, because there is no composer in this project.
 
-**The Playwright specs need Node**, which is not currently installed:
+Node is installed via fnm, which is activated in `~/.zshrc` — read only by
+interactive shells. `bin/test.sh` therefore runs `fnm env` itself when `node` is
+absent from `PATH`, so the JS stages do not silently skip under an editor or CI.
+
+`tests/api-test.php` drives each endpoint through `php-cgi` in its own process.
+It needs no web server, but it does need `php-cgi` on `PATH`: `apiSend()` calls
+`exit()` by design, so including the endpoints in-process would end the suite on
+the first assertion, and only a real CGI request exposes the status line and
+headers the 304/405/CORS checks assert against.
+
+`tests/unit-card-js-test.mjs` needs no `npm install` — plain node, no packages.
+It exists because the PHP suites can only check that the renderers *call* the
+shared helpers; they cannot catch a helper and its callers disagreeing about the
+shape of a result, which is how a featured card once rendered `$NaN/mo`. It runs
+the helpers over the real property data and rejects `NaN`/`undefined` in any
+rendered string, then checks every key each renderer reads actually exists.
+
+**The Playwright specs additionally need the browser binaries:**
 
 ```sh
 npm install && npx playwright install
@@ -226,3 +263,4 @@ so a suite asserts behaviour rather than whatever today's figures happen to be.
 
 - `docs/DATA-SCHEMA.md` — the data contract, fees, and how the join works
 - `docs/MCP.md` — the MCP server, its tools, and how to connect a client
+- `docs/API.md` — the public REST API, its registry, envelope, and route table

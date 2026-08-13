@@ -50,6 +50,18 @@ require_once __DIR__ . '/email-link.php';
                     </ul>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link<?php echo $current_page === 'corporate-housing.php' ? ' active' : ''; ?>" href="corporate-housing.php">Corporate</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link<?php echo $current_page === 'about.php' ? ' active' : ''; ?>" href="about.php">About</a>
+                </li>
+                <?php // In the main nav, not just the footer: the API was invisible to
+                      // people and crawlers alike because nothing above the fold ever
+                      // mentioned it. ?>
+                <li class="nav-item">
+                    <a class="nav-link<?php echo $current_page === 'api.php' ? ' active' : ''; ?>" href="api.php">API</a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link" href="<?php echo $nav_base; ?>#contact">Contact</a>
                 </li>
             </ul>

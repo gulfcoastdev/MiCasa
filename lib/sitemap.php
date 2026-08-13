@@ -30,6 +30,36 @@ function buildSitemapXml(): string {
         'priority'   => '1.0',
     ]];
 
+    // Corporate housing. The highest-intent non-property page we have — it is the
+    // landing page for the relocation, travel-healthcare and temporary-housing
+    // searches — so it ranks just under the home page. Its content is built from
+    // the property data (live prices and availability), hence the data dependency.
+    $urls[] = [
+        'loc'        => SITE_BASE_URL . '/corporate-housing.php',
+        'lastmod'    => lastmodOf('corporate-housing.php', $data),
+        'changefreq' => 'weekly',
+        'priority'   => '0.9',
+    ];
+
+    // The public API documentation. Worth submitting in its own right: it is how
+    // a search engine or an AI assistant discovers that this catalog is
+    // queryable rather than only browsable.
+    $urls[] = [
+        'loc'        => SITE_BASE_URL . '/api.php',
+        'lastmod'    => lastmodOf('api.php', 'lib/api.php', $data),
+        'changefreq' => 'monthly',
+        'priority'   => '0.7',
+    ];
+
+    // About / Gulf Coast Dev network. Static content, so it changes only when the
+    // page itself does.
+    $urls[] = [
+        'loc'        => SITE_BASE_URL . '/about.php',
+        'lastmod'    => lastmodOf('about.php'),
+        'changefreq' => 'monthly',
+        'priority'   => '0.5',
+    ];
+
     foreach ($props as $p) {
         $isCustomPage = !empty($p['pageUrl']);
         $pageFile = $isCustomPage ? basename($p['pageUrl']) : 'listing.php';
@@ -40,6 +70,18 @@ function buildSitemapXml(): string {
             // Palmera (its own page) is the premium property — rank it just below home.
             'priority'   => $isCustomPage ? '0.9' : '0.8',
         ];
+
+        // One entry per unit, now that unit.php answers on these URLs. They are
+        // the pages carrying per-unit rent and availability, so they are what a
+        // search for "1 bedroom furnished Pensacola" should actually land on.
+        foreach ($p['units'] ?? [] as $unit) {
+            $urls[] = [
+                'loc'        => absUrl('unit.php?unit=' . rawurlencode($unit['id'])),
+                'lastmod'    => lastmodOf('unit.php', $data),
+                'changefreq' => 'weekly',
+                'priority'   => '0.7',
+            ];
+        }
     }
 
     $xml  = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";

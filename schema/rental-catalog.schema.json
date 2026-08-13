@@ -5,50 +5,170 @@
   "description": "Contract for what lib/rental-model.php serves: the hand-authored property-data.json joined with live Hospitable availability, with fees resolved per unit and move-in costs derived. This is the shape the MCP server returns and the shape unit.php will render. Every record of a given kind carries an identical key set across every property — null means 'not applicable or unknown', never a missing key. For the authoring file see property-data.schema.json.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "availability", "site", "contact", "universalAmenities", "properties"],
+  "required": [
+    "schemaVersion",
+    "availability",
+    "site",
+    "contact",
+    "universalAmenities",
+    "moveInReady",
+    "properties"
+  ],
   "properties": {
     "schemaVersion": {
       "description": "Semantic version of THIS shape. Minor bump adds fields; major bump removes or retypes one.",
       "type": "string",
       "pattern": "^\\d+\\.\\d+\\.\\d+$"
     },
-    "availability": { "$ref": "#/$defs/availabilityMeta" },
-    "site": { "type": "string", "minLength": 1 },
-    "contact": { "type": ["object", "null"] },
-    "universalAmenities": { "type": "array", "items": { "type": "string" } },
-    "properties": { "type": "array", "items": { "$ref": "#/$defs/property" } }
+    "availability": {
+      "$ref": "#/$defs/availabilityMeta"
+    },
+    "site": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contact": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "universalAmenities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "moveInReady": {
+      "$ref": "#/$defs/moveInReady"
+    },
+    "properties": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/property"
+      }
+    }
   },
-
   "$defs": {
+    "moveInReady": {
+      "description": "The move-in-ready summary: an equipped kitchen, made-up beds, and a starter pack of toiletries and household supplies. A short set of highlights, not a full inventory — detailsNote points anyone needing the complete list at a conversation. Site-wide, so the identical object appears on the catalog and on every property.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "headline",
+        "summary",
+        "highlights",
+        "detailsNote"
+      ],
+      "properties": {
+        "headline": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "summary": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "highlights": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "detailsNote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
     "availabilityMeta": {
       "description": "Provenance of the availability data in this response, read from the Hospitable cache file itself so it describes the data actually being served.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["source", "refreshedAt", "ageSeconds", "ttlSeconds", "stale"],
+      "required": [
+        "source",
+        "refreshedAt",
+        "ageSeconds",
+        "ttlSeconds",
+        "stale"
+      ],
       "properties": {
-        "source": { "type": "string", "enum": ["hospitable"] },
-        "refreshedAt": { "type": ["string", "null"] },
-        "ageSeconds": { "type": ["integer", "null"] },
-        "ttlSeconds": { "type": "integer", "minimum": 0 },
+        "source": {
+          "type": "string",
+          "enum": [
+            "hospitable"
+          ]
+        },
+        "refreshedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ageSeconds": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "ttlSeconds": {
+          "type": "integer",
+          "minimum": 0
+        },
         "stale": {
           "description": "true when the cache is past its TTL or has never been written. The data is still served; it just cannot be shown to be current.",
           "type": "boolean"
         }
       }
     },
-
     "property": {
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "id", "slug", "name", "url", "seo", "description", "address", "squareFootage",
-        "mapInfo", "nearby", "media", "policies", "utilityBundle", "feeDefaults",
-        "screening", "amenities", "reviews", "unitCount", "units"
+        "id",
+        "slug",
+        "name",
+        "url",
+        "seo",
+        "description",
+        "address",
+        "squareFootage",
+        "mapInfo",
+        "nearby",
+        "media",
+        "policies",
+        "utilityBundle",
+        "feeDefaults",
+        "screening",
+        "amenities",
+        "moveInReady",
+        "reviews",
+        "unitCount",
+        "units"
       ],
       "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "slug": { "type": ["string", "null"] },
-        "name": { "type": ["string", "null"] },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slug": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "url": {
           "description": "Canonical property page — the pageUrl override when set, else listing.php?slug=…",
           "type": "string",
@@ -57,156 +177,488 @@
         "seo": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["title", "description"],
+          "required": [
+            "title",
+            "description"
+          ],
           "properties": {
-            "title": { "type": ["string", "null"] },
-            "description": { "type": ["string", "null"] }
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
           }
         },
         "description": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["short", "full"],
+          "required": [
+            "short",
+            "full"
+          ],
           "properties": {
-            "short": { "type": ["string", "null"] },
-            "full": { "type": ["string", "null"] }
+            "short": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "full": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
           }
         },
-        "address": { "type": ["object", "null"] },
-        "squareFootage": { "type": ["integer", "null"] },
-        "mapInfo": { "type": ["object", "null"] },
+        "address": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "squareFootage": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "mapInfo": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
         "nearby": {
           "description": "Nearest placed landmarks, closest first. Distances are STRAIGHT-LINE, not driving — distanceLabel carries the 'direct' qualifier and must not be reworded into a drive time.",
           "type": "array",
-          "items": { "$ref": "#/$defs/nearbyLandmark" }
+          "items": {
+            "$ref": "#/$defs/nearbyLandmark"
+          }
         },
         "media": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["image", "heroVideo", "videoTour"],
+          "required": [
+            "image",
+            "heroVideo",
+            "videoTour"
+          ],
           "properties": {
-            "image": { "type": ["string", "null"] },
-            "heroVideo": { "type": ["string", "null"] },
-            "videoTour": { "type": ["string", "null"] }
+            "image": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "heroVideo": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "videoTour": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
           }
         },
         "policies": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["pets", "parking", "minimumLeaseMonths"],
+          "required": [
+            "pets",
+            "parking",
+            "minimumLeaseMonths"
+          ],
           "properties": {
-            "pets": { "type": ["string", "null"] },
-            "parking": { "type": ["string", "null"] },
-            "minimumLeaseMonths": { "type": ["integer", "null"] }
+            "pets": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "parking": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "minimumLeaseMonths": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
           }
         },
-        "utilityBundle": { "$ref": "#/$defs/utilityBundle" },
+        "utilityBundle": {
+          "$ref": "#/$defs/utilityBundle"
+        },
         "feeDefaults": {
           "description": "The property's authored fee defaults, before any per-unit override. Each unit carries its own already-resolved copy under unit.fees — prefer that one.",
-          "type": ["object", "null"]
+          "type": [
+            "object",
+            "null"
+          ]
         },
-        "screening": { "type": ["object", "null"] },
-        "amenities": { "type": "array", "items": { "type": "string" } },
+        "screening": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "amenities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "moveInReady": {
+          "$ref": "#/$defs/moveInReady"
+        },
         "reviews": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["count", "averageRating", "items"],
+          "required": [
+            "count",
+            "averageRating",
+            "items"
+          ],
           "properties": {
-            "count": { "type": "integer", "minimum": 0 },
-            "averageRating": { "type": ["number", "null"], "minimum": 0, "maximum": 5 },
-            "items": { "type": "array" }
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "averageRating": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 5
+            },
+            "items": {
+              "type": "array"
+            }
           }
         },
-        "unitCount": { "type": "integer", "minimum": 0 },
-        "units": { "type": "array", "items": { "$ref": "#/$defs/unit" } }
+        "unitCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unit"
+          }
+        }
       }
     },
-
     "unit": {
       "description": "A single rentable unit. Every unit across every property has exactly this key set — bin/validate-data.php asserts it.",
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "id", "slug", "name", "url", "propertyId", "propertySlug", "propertyName",
-        "bedrooms", "bathrooms", "sleeps", "squareFootage", "status", "featured",
-        "rent", "fees", "moveInCost", "screening", "availability",
-        "media", "links", "utilityBundle", "amenities"
+        "id",
+        "slug",
+        "name",
+        "description",
+        "summary",
+        "shortName",
+        "url",
+        "propertyId",
+        "propertySlug",
+        "propertyName",
+        "bedrooms",
+        "bathrooms",
+        "sleeps",
+        "squareFootage",
+        "status",
+        "featured",
+        "rent",
+        "fees",
+        "moveInCost",
+        "screening",
+        "availability",
+        "media",
+        "links",
+        "utilityBundle",
+        "amenities"
       ],
       "properties": {
-        "id": { "type": "string", "minLength": 1 },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "slug": {
           "description": "Derived from the property slug and unit name, not stored. `id` is the stable identifier; treat the slug as display-only.",
           "type": "string",
           "minLength": 1
         },
-        "name": { "type": ["string", "null"] },
-        "url": { "type": "string", "minLength": 1 },
-        "propertyId": { "type": "string", "minLength": 1 },
-        "propertySlug": { "type": ["string", "null"] },
-        "propertyName": { "type": ["string", "null"] },
-        "bedrooms": { "type": ["integer", "null"] },
-        "bathrooms": { "type": ["number", "null"] },
-        "sleeps": { "type": ["integer", "null"] },
-        "squareFootage": { "type": ["integer", "null"] },
-        "status": { "type": ["string", "null"] },
-        "featured": { "type": "boolean" },
-
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "propertyId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "propertySlug": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "propertyName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bedrooms": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "bathrooms": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "sleeps": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "squareFootage": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "featured": {
+          "type": "boolean"
+        },
         "rent": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["amount", "currency", "period", "includesUtilities"],
+          "required": [
+            "amount",
+            "currency",
+            "period",
+            "includesUtilities"
+          ],
           "properties": {
-            "amount": { "type": ["integer", "null"], "minimum": 0 },
-            "currency": { "type": "string" },
-            "period": { "type": "string", "enum": ["month"] },
-            "includesUtilities": { "type": "boolean" }
+            "amount": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "currency": {
+              "type": "string"
+            },
+            "period": {
+              "type": "string",
+              "enum": [
+                "month"
+              ]
+            },
+            "includesUtilities": {
+              "type": "boolean"
+            }
           }
         },
-
-        "fees": { "$ref": "#/$defs/resolvedFees" },
-        "moveInCost": { "$ref": "#/$defs/moveInCost" },
-        "screening": { "type": ["object", "null"] },
-        "availability": { "$ref": "#/$defs/availability" },
-
+        "fees": {
+          "$ref": "#/$defs/resolvedFees"
+        },
+        "moveInCost": {
+          "$ref": "#/$defs/moveInCost"
+        },
+        "screening": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "availability": {
+          "$ref": "#/$defs/availability"
+        },
         "media": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["images", "videoTour"],
+          "required": [
+            "images",
+            "videoTour"
+          ],
           "properties": {
-            "images": { "type": "array", "items": { "type": "string" } },
-            "videoTour": { "type": ["string", "null"] }
+            "images": {
+              "description": "Curated photos in display order. Every photo carries alt text — an unlabelled photo is invisible to a screen reader.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "path",
+                  "src",
+                  "alt"
+                ],
+                "properties": {
+                  "path": {
+                    "description": "Site-relative path, for <img src> on a page. Using the absolute form there points every environment at production.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "src": {
+                    "description": "Absolute URL, for JSON-LD, Open Graph and the MCP server, which are consumed off-site.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "alt": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "videoTour": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
           }
         },
-
         "links": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["unit", "property", "booking", "airbnb"],
+          "required": [
+            "unit",
+            "property",
+            "booking",
+            "airbnb"
+          ],
           "properties": {
-            "unit": { "type": "string", "minLength": 1 },
-            "property": { "type": "string", "minLength": 1 },
-            "booking": { "type": ["string", "null"] },
-            "airbnb": { "type": ["string", "null"] }
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "property": {
+              "type": "string",
+              "minLength": 1
+            },
+            "booking": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "airbnb": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
           }
         },
-
-        "utilityBundle": { "$ref": "#/$defs/utilityBundle" },
-        "amenities": { "type": "array", "items": { "type": "string" } }
+        "utilityBundle": {
+          "$ref": "#/$defs/utilityBundle"
+        },
+        "amenities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "shortName": {
+          "description": "Terse label for breadcrumbs, cards and map popups. The marketing name is too long for those surfaces.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "summary": {
+          "description": "Short blurb from Hospitable; null when the unit is not listed there.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "Long-form copy from Hospitable; null when the unit is not listed there. Falls back to the property description on the page.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     },
-
     "nearbyLandmark": {
       "description": "One landmark and its straight-line distance from a property.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "name", "category", "categoryLabel", "icon", "distanceMiles", "distanceLabel", "approximate", "blurb"],
+      "required": [
+        "id",
+        "name",
+        "category",
+        "categoryLabel",
+        "icon",
+        "distanceMiles",
+        "distanceLabel",
+        "approximate",
+        "blurb"
+      ],
       "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "name": { "type": "string", "minLength": 1 },
-        "category": { "type": "string", "minLength": 1 },
-        "categoryLabel": { "type": "string", "minLength": 1 },
-        "icon": { "type": "string", "minLength": 1 },
-        "distanceMiles": { "type": "number", "minimum": 0 },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "categoryLabel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "icon": {
+          "type": "string",
+          "minLength": 1
+        },
+        "distanceMiles": {
+          "type": "number",
+          "minimum": 0
+        },
         "distanceLabel": {
           "description": "Pre-formatted, e.g. \"2.4 mi direct\" or \"3.1 mi direct (approx.)\". Pre-formatted precisely so the straight-line qualifier and the approximation warning travel with the number.",
           "type": "string",
@@ -216,33 +668,62 @@
           "description": "true when the landmark's own pin is a stand-in, so this distance is only roughly right.",
           "type": "boolean"
         },
-        "blurb": { "type": ["string", "null"] }
+        "blurb": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     },
-
     "utilityBundle": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["price", "includedInRent", "includes"],
+      "required": [
+        "price",
+        "includedInRent",
+        "includes"
+      ],
       "properties": {
-        "price": { "type": ["integer", "null"], "minimum": 0 },
+        "price": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
         "includedInRent": {
           "description": "true when the price is already inside the advertised rent; false when it is an optional monthly add-on.",
           "type": "boolean"
         },
-        "includes": { "type": "array", "items": { "type": "string" } }
+        "includes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
-
     "availability": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["availableNow", "availableDate", "label", "live", "source"],
+      "required": [
+        "availableNow",
+        "availableDate",
+        "label",
+        "live",
+        "source"
+      ],
       "properties": {
-        "availableNow": { "type": "boolean" },
+        "availableNow": {
+          "type": "boolean"
+        },
         "availableDate": {
           "description": "First open date per the live Hospitable calendar, or null when unknown.",
-          "type": ["string", "null"],
+          "type": [
+            "string",
+            "null"
+          ],
           "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
         },
         "label": {
@@ -254,104 +735,246 @@
           "description": "false means this unit has no Hospitable calendar at all, so a null availableDate means 'not known' rather than 'fully booked'.",
           "type": "boolean"
         },
-        "source": { "type": "string", "enum": ["hospitable", "none"] }
+        "source": {
+          "type": "string",
+          "enum": [
+            "hospitable",
+            "none"
+          ]
+        }
       }
     },
-
     "resolvedFee": {
       "description": "One fee, resolved for a specific unit. amount is already adjusted for basis: a per_adult fee is multiplied by the applicant count, a one_month_rent fee equals that unit's rent.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["key", "label", "amount", "disclosed", "basis", "refundable", "dueAt", "notes", "perAdult"],
+      "required": [
+        "key",
+        "label",
+        "amount",
+        "disclosed",
+        "basis",
+        "refundable",
+        "dueAt",
+        "notes",
+        "perAdult"
+      ],
       "properties": {
-        "key": { "type": "string", "minLength": 1 },
-        "label": { "type": "string", "minLength": 1 },
-        "amount": { "type": ["integer", "null"], "minimum": 0 },
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "amount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
         "disclosed": {
           "description": "false means the amount has not been published yet — render \"contact us\", never $0.",
           "type": "boolean"
         },
-        "basis": { "type": ["string", "null"], "enum": ["flat", "per_adult", "one_month_rent", null] },
-        "refundable": { "type": ["boolean", "null"] },
-        "dueAt": { "type": ["string", "null"], "enum": ["application", "lease_signing", "move_in", "move_out", null] },
-        "notes": { "type": ["string", "null"] },
+        "basis": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "flat",
+            "per_adult",
+            "one_month_rent",
+            null
+          ]
+        },
+        "refundable": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "dueAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "application",
+            "lease_signing",
+            "move_in",
+            "move_out",
+            null
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "perAdult": {
           "description": "The per-applicant rate for a per_adult fee; null for every other basis.",
-          "type": ["integer", "null"], "minimum": 0
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
         }
       }
     },
-
     "resolvedFees": {
       "description": "The complete fee set for a unit — property defaults with any per-unit override already applied. All four fees are always present.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["currency", "lastMonthRentRequired", "allDisclosed", "securityDeposit", "cleaningFee", "applicationFee", "petFee"],
+      "required": [
+        "currency",
+        "lastMonthRentRequired",
+        "allDisclosed",
+        "securityDeposit",
+        "cleaningFee",
+        "applicationFee",
+        "petFee"
+      ],
       "properties": {
-        "currency": { "type": "string" },
-        "lastMonthRentRequired": { "type": "boolean" },
+        "currency": {
+          "type": "string"
+        },
+        "lastMonthRentRequired": {
+          "type": "boolean"
+        },
         "allDisclosed": {
           "description": "true when every fee needed for a move-in quote is published. petFee is excluded — it is conditional on having a pet.",
           "type": "boolean"
         },
-        "securityDeposit": { "$ref": "#/$defs/resolvedFee" },
-        "cleaningFee": { "$ref": "#/$defs/resolvedFee" },
-        "applicationFee": { "$ref": "#/$defs/resolvedFee" },
-        "petFee": { "$ref": "#/$defs/resolvedFee" }
+        "securityDeposit": {
+          "$ref": "#/$defs/resolvedFee"
+        },
+        "cleaningFee": {
+          "$ref": "#/$defs/resolvedFee"
+        },
+        "applicationFee": {
+          "$ref": "#/$defs/resolvedFee"
+        },
+        "petFee": {
+          "$ref": "#/$defs/resolvedFee"
+        }
       }
     },
-
     "costLine": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["key", "label", "amount", "disclosed", "notes"],
+      "required": [
+        "key",
+        "label",
+        "amount",
+        "disclosed",
+        "notes"
+      ],
       "properties": {
-        "key": { "type": "string", "minLength": 1 },
-        "label": { "type": "string", "minLength": 1 },
-        "amount": { "type": ["integer", "null"], "minimum": 0 },
-        "disclosed": { "type": "boolean" },
-        "notes": { "type": ["string", "null"] }
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "amount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "disclosed": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     },
-
     "moveInCost": {
       "description": "What it costs to take this unit, split by when the money is actually owed.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["currency", "adults", "dueAtMoveIn", "dueLater", "conditional", "total", "complete", "undisclosed", "monthlyOnTop"],
+      "required": [
+        "currency",
+        "adults",
+        "dueAtMoveIn",
+        "dueLater",
+        "conditional",
+        "total",
+        "complete",
+        "undisclosed",
+        "monthlyOnTop"
+      ],
       "properties": {
-        "currency": { "type": "string" },
-        "adults": { "type": "integer", "minimum": 1 },
+        "currency": {
+          "type": "string"
+        },
+        "adults": {
+          "type": "integer",
+          "minimum": 1
+        },
         "dueAtMoveIn": {
           "description": "Owed before or at move-in. These are the lines that make up total.",
-          "type": "array", "items": { "$ref": "#/$defs/costLine" }
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/costLine"
+          }
         },
         "dueLater": {
           "description": "Owed under the lease but not at move-in, e.g. a cleaning fee billed at move-out.",
-          "type": "array", "items": { "$ref": "#/$defs/costLine" }
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/costLine"
+          }
         },
         "conditional": {
           "description": "Owed only if something applies, e.g. a pet fee.",
-          "type": "array", "items": { "$ref": "#/$defs/costLine" }
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/costLine"
+          }
         },
         "total": {
           "description": "Sum of dueAtMoveIn, or null when any line is undisclosed. Never a partial sum — that would read as a complete quote and understate the real cost.",
-          "type": ["integer", "null"], "minimum": 0
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
         },
-        "complete": { "type": "boolean" },
+        "complete": {
+          "type": "boolean"
+        },
         "undisclosed": {
           "description": "Keys of the dueAtMoveIn lines still missing an amount. Empty when complete.",
-          "type": "array", "items": { "type": "string" }
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
         "monthlyOnTop": {
           "description": "Recurring charges beyond rent, reported alongside rather than summed into total.",
           "type": "object",
           "additionalProperties": false,
-          "required": ["utilityBundle"],
+          "required": [
+            "utilityBundle"
+          ],
           "properties": {
             "utilityBundle": {
               "description": "Monthly utility add-on, or 0 when utilities are already inside the rent.",
-              "type": "integer", "minimum": 0
+              "type": "integer",
+              "minimum": 0
             }
           }
         }

@@ -1,19 +1,56 @@
 # Mi Casa Rentals
 
-> Fully furnished short- and long-term rental homes and apartments in Pensacola, Florida. Flexible lease terms, utilities available, and move-in-ready comfort — popular with travel nurses, military personnel, remote workers, business travelers, and relocating professionals.
+> Fully furnished AND fully stocked short- and long-term rental homes and apartments in Pensacola, Florida. Every unit includes cookware, dishware, glasses, cutlery, linens, towels and a starter set of soaps and paper goods, so a tenant moves in with a suitcase and nothing else. Flexible lease terms and utilities available — corporate housing and relocation, travel nurses, military personnel, remote workers, business travelers, and relocating professionals.
 
-Mi Casa Rentals manages 4 furnished rental properties across Pensacola, FL, from single 1-bedroom apartments to a private downtown 3-bedroom home community. Listed prices are for 6+ month leases; shorter stays are typically booked via Airbnb. Live availability and current pricing are shown on each property page linked below.
+Mi Casa Rentals manages 4 furnished rental properties across Pensacola, FL, from single 1-bedroom apartments to a private downtown 3-bedroom home community. Listed prices are for 6+ month leases; shorter stays are typically booked via Airbnb. Live availability and current pricing are shown on each property page linked below — and are also available as a free public JSON API, listed under Data & API below, which is the preferred way to read prices and availability rather than parsing this file.
+
+## Move-in ready from day one
+
+Our rentals are not just furnished, they are equipped. The kitchen has the plates, glasses, cutlery, pots and pans; the beds are made up with linens and towels; and there is a starter pack of toiletries and household supplies waiting for you. Arrive with a suitcase, cook dinner the same evening, and sleep in a made bed that night.
+
+Every unit at every property includes:
+
+- A fully equipped kitchen — plates, glasses, cutlery, pots and pans
+- Beds made up on arrival, with linens and bath towels
+- A starter pack of toiletries and household supplies
+- Smart TV and high-speed Wi-Fi, already switched on
+- Furniture throughout, plus a desk or work surface
+
+These are highlights, not a full inventory. Do not infer that something is missing because it is not named here. Need the full inventory for a particular unit before you commit? Just ask — we are happy to go through exactly what is there.
+
+## Corporate housing & relocation
+
+Corporate housing is a core part of what Mi Casa Rentals does. Monthly rates and flexible terms for corporate relocation, travel nurses and allied health on contract, military PCS and TDY, project teams and contractors, insurance and temporary housing, and remote executives. Multiple units are available in one location for teams. Details: https://www.micasa.rentals/corporate-housing.php
 
 ## Properties
 
 - [Cozy Furnished One Bedroom Apartments](https://www.micasa.rentals/listing.php?slug=pensacola-rebecca-street-one-bedroom): 1-bed / 1-bath furnished homes, at 1625 Rebecca Street, Pensacola, FL 32534, from $1,550/month, utilities included.
-- [Downtown Palmera Furnished Apartments](https://www.micasa.rentals/palmera.php): 3-bed / 2-bath furnished homes, at 1810 W Gadsden St, Pensacola, FL 32501, from $2,150/month. Rated 4.9★ across 21 guest reviews.
-- [Furnished Duplex Near UWF & West Florida Hospital | Pet Friendly](https://www.micasa.rentals/listing.php?slug=pensacola-west-florida-hospital-two-bedroom): 2-bed / 1-bath furnished homes, at 4969 Yacht Harbor Drive, Pensacola, FL 32514, from $1,700/month.
+- [Downtown Palmera Furnished Apartments](https://www.micasa.rentals/palmera.php): 3-bed / 2-bath furnished homes, at 1810 W Gadsden St, Pensacola, FL 32501, from $1,975/month. Rated 4.9★ across 21 guest reviews.
+- [Harbor Villas 2BR/1BA with Large Fenced Yard & Laundry](https://www.micasa.rentals/listing.php?slug=pensacola-west-florida-hospital-two-bedroom): 2-bed / 1-bath furnished homes, at 4969 Yacht Harbor Drive, Pensacola, FL 32514, from $1,700/month.
 - [Downtown Furnished Duplex with Garage and Private Backyard](https://www.micasa.rentals/listing.php?slug=pensacola-downtown-three-bedroom): 3-bed / 2-bath furnished homes, at 1918 W Gadsden St, Pensacola, FL 32501, from $1,950/month.
 
 ## Key pages
 
 - [All rentals](https://www.micasa.rentals/): Browse every furnished property; search by move-in date and bedrooms.
+- [Corporate housing](https://www.micasa.rentals/corporate-housing.php): Furnished, stocked monthly rentals for relocation, travel healthcare, military assignments, project teams and temporary housing.
+- [Developer API](https://www.micasa.rentals/api.php): Documentation for the free public API below.
+
+## Data & API
+
+Everything on this site is published as structured data. Prefer these over scraping the HTML — they are free, require no API key, and return live prices and availability.
+
+- [REST API](https://www.micasa.rentals/api/v1): Discovery document listing every endpoint. Read-only, unauthenticated, CORS-enabled.
+- [Pricing](https://www.micasa.rentals/api/v1/pricing): Monthly rent, utility cost, resolved fees and move-in totals for every unit in one call.
+- [Unit search](https://www.micasa.rentals/api/v1/units): Filter by bedrooms, budget, occupancy and move-in date.
+- [Availability](https://www.micasa.rentals/api/v1/availability): Live day-by-day calendars.
+- [Move-in costs](https://www.micasa.rentals/api/v1/move-in-costs): Itemized, split by when each charge is due.
+- [Move-in-ready inventory](https://www.micasa.rentals/api/v1/move-in-ready): What every unit comes stocked with.
+- [Full catalog](https://www.micasa.rentals/api/v1/catalog): Every property and unit in one response.
+- [OpenAPI 3.1 spec](https://www.micasa.rentals/api/v1/openapi.json): For client generation and agent frameworks.
+- [MCP server](https://www.micasa.rentals/mcp.php): Model Context Protocol endpoint (Streamable HTTP) for live availability, per-unit pricing, fees, and move-in costs.
+- [Record JSON Schema](https://www.micasa.rentals/schema/rental-catalog.schema.json): The exact contract every property and unit conforms to.
+
+Reading the data correctly: all amounts are whole US dollars and rent is monthly for leases of 6+ months. A fee with `disclosed: false` has no published amount — report it as "contact us", never as $0. `moveInCost.total` is null whenever any component is undisclosed, so never present a partial sum as a quote. `availability.live: false` means the unit has no booking calendar, so a null date means unknown, not fully booked.
 
 ## Contact
 
@@ -25,5 +62,5 @@ Mi Casa Rentals manages 4 furnished rental properties across Pensacola, FL, from
 ## Optional
 
 - [Full site details for LLMs](https://www.micasa.rentals/llms-full.txt): Expanded descriptions, amenities, per-unit pricing, and utilities.
-- [MCP server](https://www.micasa.rentals/mcp.php): Model Context Protocol endpoint (Streamable HTTP) for live availability, per-unit pricing, fees, and move-in costs. Connect an MCP client to query it directly rather than parsing this file.
+- [About Mi Casa Rentals](https://www.micasa.rentals/about.php): Who runs the company.
 - [Sitemap](https://www.micasa.rentals/sitemap.xml)

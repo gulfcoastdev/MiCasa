@@ -5,6 +5,7 @@
 // interactive visitors get the JS-enhanced version that replaces it on load.
 
 require_once __DIR__ . '/property-store.php';
+require_once __DIR__ . '/rental-model.php';   // utilityBilling()
 
 function seo_e(?string $s): string {
     return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
@@ -35,10 +36,8 @@ function renderPropertyContentSSR(array $property): string {
             <?php if ($maxSleep): ?><li class="col">👥 Sleeps up to <?= (int) $maxSleep ?></li><?php endif; ?>
             <?php if (!empty($property['parking'])): ?><li class="col">🅿️ <?= seo_e($property['parking']) ?></li><?php endif; ?>
             <?php if (!empty($property['petPolicy'])): ?><li class="col">🐕 <?= seo_e($property['petPolicy']) ?></li><?php endif; ?>
-            <?php if (!empty($property['utilityBundle']['utilitiesIncluded'])): ?>
-                <li class="col">✅ Utilities included: <?= seo_e(implode(', ', $property['utilityBundle']['includes'] ?? [])) ?></li>
-            <?php elseif (!empty($property['utilityBundle']['price'])): ?>
-                <li class="col">💡 Utility bundle available: $<?= (int) $property['utilityBundle']['price'] ?>/month</li>
+            <?php if ($billing = utilityBilling($property['utilityBundle'] ?? null)): ?>
+                <li class="col"><?= $billing['included'] ? '✅' : '💡' ?> <?= seo_e($billing['full']) ?></li>
             <?php endif; ?>
         </ul>
 
@@ -62,8 +61,11 @@ function renderPropertyContentSSR(array $property): string {
                                 <td>$<?= number_format((int) ($u['rent'] ?? 0)) ?>/month</td>
                                 <td><?= seo_e(unitAvailabilityLabel($u)) ?></td>
                                 <td>
-                                    <?php if (!empty($u['airbnb'])): ?><a href="<?= seo_e($u['airbnb']) ?>" rel="nofollow">View on Airbnb</a><?php endif; ?>
-                                    <?php if (!empty($u['bookingUrl'])): ?> <a href="<?= seo_e($u['bookingUrl']) ?>" rel="nofollow">Apply now</a><?php endif; ?>
+                                    <?php // Same destination as the card CTA, so the unit pages are
+                                          // crawlable and reachable without JavaScript. ?>
+                                    <a href="unit.php?unit=<?= seo_e(rawurlencode($u['id'])) ?>">View unit details</a>
+                                    <?php if (!empty($u['airbnb'])): ?> · <a href="<?= seo_e($u['airbnb']) ?>" rel="nofollow">View on Airbnb</a><?php endif; ?>
+                                    <?php if (!empty($u['bookingUrl'])): ?> · <a href="<?= seo_e($u['bookingUrl']) ?>" rel="nofollow">Apply now</a><?php endif; ?>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
