@@ -19,7 +19,10 @@
 #             in a way that looks like an API outage.
 #   cache/    runtime state the site rebuilds itself. Deleting it forces a cold
 #             refetch of every Hospitable calendar on the next request.
-# Both are excluded, and rsync's --delete does not remove excluded paths.
+#   .well-known/  the host's SSL/AutoSSL machinery. ACME writes its validation
+#             challenges here, so deleting it can break certificate RENEWAL —
+#             which fails silently now and takes HTTPS down in ninety days.
+# All are excluded, and rsync's --delete does not remove excluded paths.
 #
 # Settings live in config/deploy.conf (gitignored) — see the .example file.
 
@@ -116,6 +119,51 @@ if [ "$GO" -eq 1 ] && [ -n "${DEPLOY_URL:-}" ]; then
   fi
 fi
 
+# ── Gate 0.5: am I pointed at the right site? ────────────────────────────────
+#
+# This cPanel account hosts several domains — izotx.com, djmobilesoftware.com
+# and others live beside this one, and public_html is izotx.com, NOT us. A typo
+# in DEPLOY_PATH combined with --delete would empty somebody else's live site.
+#
+# So: before syncing anything, confirm the remote directory already looks like
+# THIS project. An empty directory is allowed (a genuine first deploy); a
+# directory with content that is not ours is refused outright.
+echo
+echo "Target"
+printf '  %s:%s\n' "$DEPLOY_HOST" "$DEPLOY_PATH"
+
+REMOTE_CHECK="$($SSH -o BatchMode=yes "$DEPLOY_USER@$DEPLOY_HOST" "
+  d='$DEPLOY_PATH'
+  [ -d \"\$d\" ] || { echo 'NODIR'; exit 0; }
+  n=\$(ls -A \"\$d\" 2>/dev/null | wc -l)
+  [ \"\$n\" -eq 0 ] && { echo 'EMPTY'; exit 0; }
+  hits=0
+  for f in index.php lib/rental-model.php assets/data/property-data.json components/header.php; do
+    [ -e \"\$d/\$f\" ] && hits=\$((hits+1))
+  done
+  echo \"MATCH \$hits\"
+" 2>/dev/null || echo 'UNREACHABLE')"
+
+case "$REMOTE_CHECK" in
+  UNREACHABLE)
+    printf '  %s cannot reach the server over SSH\n' "$(red 'FAIL')"
+    echo "         check DEPLOY_HOST / DEPLOY_PORT / DEPLOY_KEY in $CONF"
+    exit 1 ;;
+  NODIR)
+    printf '  %s %s does not exist on the server\n' "$(red 'FAIL')" "$DEPLOY_PATH"
+    exit 1 ;;
+  EMPTY)
+    printf '  %s directory is empty — treating as a first deploy\n' "$(grey 'note')" ;;
+  "MATCH 4")
+    printf '  %s confirmed: this is the Mi Casa web root\n' "$(green ' ok ')" ;;
+  *)
+    printf '  %s %s has content that is NOT this project (%s of 4 markers)\n' \
+      "$(red 'FAIL')" "$DEPLOY_PATH" "${REMOTE_CHECK#MATCH }"
+    echo "         refusing to sync — --delete would destroy whatever lives there."
+    echo "         This account hosts several sites; check DEPLOY_PATH in $CONF."
+    exit 1 ;;
+esac
+
 # ── Gate 1: the data contract ────────────────────────────────────────────────
 # --source is the offline half — schemas and cross-record rules, no Hospitable
 # calls — and is the half that catches what a human edit breaks.
@@ -156,6 +204,8 @@ RSYNC_ARGS="-az --delete --human-readable
   --exclude=.gitignore
   --exclude=config/
   --exclude=cache/
+  --exclude=.well-known/
+  --exclude=.claude/
   --exclude=tests/
   --exclude=node_modules/
   --exclude=playwright-report/
