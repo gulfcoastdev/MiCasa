@@ -24,6 +24,14 @@
 #             which fails silently now and takes HTTPS down in ninety days.
 # All are excluded, and rsync's --delete does not remove excluded paths.
 #
+# WHAT MUST NEVER BE SENT
+#   admin.php and its lib/assets. It is the only thing in this project that
+#   writes data from a web request, and it has no authentication because its
+#   security model is that it is unreachable. Publishing it would put an
+#   unauthenticated write endpoint on a public host. bin/ is otherwise deployed
+#   in full, so this exclusion is the difference — tests/deploy-test.php fails
+#   if it is removed.
+#
 # Settings live in config/deploy.conf (gitignored) — see the .example file.
 
 set -eu
@@ -211,6 +219,11 @@ RSYNC_ARGS="-acz --delete --human-readable
   --exclude=.well-known/
   --exclude=.claude/
   --exclude=.deployed
+  --exclude=admin.php
+  --exclude=lib/admin.php
+  --exclude=lib/admin-photos.php
+  --exclude=assets/styles/admin.css
+  --exclude=assets/scripts/pages/admin.js
   --exclude=tests/
   --exclude=node_modules/
   --exclude=playwright-report/
@@ -219,6 +232,8 @@ RSYNC_ARGS="-acz --delete --human-readable
   --exclude=package.json
   --exclude=package-lock.json
   --exclude=docs/
+  --exclude=specs/
+  --exclude=.specify/
   --exclude=*.md
   --exclude=Archive.zip
   --exclude=.DS_Store"

@@ -29,6 +29,7 @@ friends) answer 200 with the home page instead of the property they name.
 ├── palmera.php                Downtown Palmera landing page (bespoke design)
 ├── corporate-housing.php      Corporate / relocation landing page (data-driven)
 ├── api.php                    Public API documentation page
+├── admin.php                  Rental data admin — LOCAL ONLY, never deployed
 ├── about.php                  About + Gulf Coast Dev network (live feed, lib/network.php)
 ├── property.php               Legacy URL 301 redirector
 ├── mcp.php                    MCP server (JSON-RPC) — an API, not a page
@@ -78,6 +79,7 @@ friends) answer 200 with the home page instead of the property they name.
 | `mcp-tools.php` | MCP tool + resource definitions (transport-agnostic). |
 | `schema-validate.php` | Dependency-free JSON Schema validator. |
 | `assets.php` | `assetv()` — cache-busting for local CSS/JS. |
+| `admin.php` / `admin-photos.php` | **The admin's logic.** Localhost guard, save pipeline, photo variants. Excluded from deployment. |
 | `palmera-reviews.php` | Reads Palmera reviews out of the shared store. |
 
 ## `bin/` — maintenance
@@ -152,6 +154,25 @@ a dry run and changes nothing.
 Both steps matter on their own too: `llms.txt`, `llms-full.txt` and `sitemap.xml`
 are real static files built from the property data, and they go stale silently
 if you edit prices and skip the regeneration.
+
+### The admin
+
+`admin.php` edits rents, featured flags, status and photos through a form
+instead of by hand, validating before it writes and rebuilding `llms.txt`,
+`llms-full.txt` and `sitemap.xml` in the same action. It can also publish.
+
+```sh
+php -S localhost:8000 bin/router.php   # then open http://localhost:8000/admin.php
+```
+
+**It is local only and is never deployed.** It writes data from a web request
+and has no authentication, because its security model is that it is
+unreachable. Three defences keep it that way: it refuses a non-loopback
+`REMOTE_ADDR`, it refuses anything that is not PHP's built-in server, and
+`bin/deploy.sh` excludes it. `tests/admin-test.php` and `tests/deploy-test.php`
+both fail if the exclusion is removed.
+
+Availability is not editable there — Hospitable overwrites it on every request.
 
 ### Deploying
 

@@ -27,12 +27,6 @@ record rather than an oversight.
 
 ## Correctness
 
-- **`docs/DATA-SCHEMA.md:94` is stale.** It states "All fee amounts are currently `null` —
-  placeholders awaiting real figures." They are filled in: deposit $750, cleaning $150,
-  application $50, pet $100. The paragraph explaining `null` vs `0` is still correct and worth
-  keeping; only the claim about current values is wrong. **Small, do it next time the file is
-  open.**
-
 - **Verify the move-in-ready claims against a real unit.** Two of the five published highlights
   are still my inference rather than confirmed fact: "Furniture throughout, plus a desk or work
   surface" and, within the summary, the spare linen set. Every other line was confirmed. These

@@ -91,8 +91,9 @@ These mean different things and must not be collapsed:
 | `0` | This fee genuinely does not apply | "None" or omit |
 
 Each resolved fee carries a `disclosed` boolean so a consumer never has to infer
-this. **All fee amounts are currently `null`** — placeholders awaiting real
-figures. Fill them in, then re-run `bin/validate-data.php`.
+this. Fee amounts are published: security deposit $750, cleaning $150,
+application $50 per adult, pet $100. After changing any of them, re-run
+`bin/validate-data.php`.
 
 ### `basis`
 
@@ -176,6 +177,28 @@ than something each surface has to remember to say in prose.
 
 **Every other screening field is `null`** pending confirmation; consumers render
 "contact us" rather than asserting a requirement that may not exist.
+
+## Who writes this data
+
+Until the admin existed, `assets/data/property-data.json` had exactly one
+writer: a person with an editor. It now has two.
+
+`admin.php` writes rent, `featured`, `status` and the `images` array, and writes
+`assets/data/unit-photos.json` alongside it. Both files change together or
+neither does, because `photoAltIndex()` joins them on the file path — if they
+drift, alt text silently degrades to a generated fallback and the gallery
+quietly becomes inaccessible.
+
+The admin validates with the same `schemaValidate()` this document describes and
+regenerates the derived files on every save, so nothing about the contract
+changes. But two consequences follow:
+
+- **Editing the file by hand while the admin is open can lose that edit.** The
+  admin re-reads from disk on save, so only the fields it submits are
+  overwritten — but a change to one of those fields will be lost. This is an
+  accepted risk, recorded in `BACKLOG.md`.
+- **A schema change must consider the admin too.** Adding a required field means
+  the admin must supply it, or every save it makes will fail validation.
 
 ## Identifiers
 
