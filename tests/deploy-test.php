@@ -34,6 +34,15 @@ foreach (['config/', 'cache/', '.well-known/'] as $path) {
 // Local tooling has no business in a public web root.
 checkContains('local tooling is excluded', $script, '--exclude=.claude/');
 
+// The deploy stamp is written BY this script and lives only on the server, so
+// --delete would remove it on every run before rewriting it.
+checkContains('the deploy stamp is excluded', $script, '--exclude=.deployed');
+
+// Compare by content, not timestamp: a merge or fresh clone rewrites every
+// mtime, which re-uploads 90MB of unchanged images and buries the one file
+// that actually differs in a dry run listing the whole tree.
+checkContains('rsync compares by checksum', $script, '-acz');
+
 // Everything else is merely noise on the server, but shipping tests and the
 // git history to a public web root is its own small disclosure problem.
 foreach (['.git/', 'tests/', 'node_modules/', 'Archive.zip', 'docs/'] as $path) {

@@ -198,7 +198,11 @@ fi
 
 # ── Sync ─────────────────────────────────────────────────────────────────────
 
-RSYNC_ARGS="-az --delete --human-readable
+# -c compares by CHECKSUM rather than size+mtime. Without it a git merge or a
+# fresh clone rewrites every mtime and rsync re-uploads 90MB of unchanged
+# images — and, worse, a dry run reports the whole tree as "changed", which
+# makes the one file that genuinely differs impossible to spot.
+RSYNC_ARGS="-acz --delete --human-readable
   --exclude=.git/
   --exclude=.github/
   --exclude=.gitignore
@@ -206,6 +210,7 @@ RSYNC_ARGS="-az --delete --human-readable
   --exclude=cache/
   --exclude=.well-known/
   --exclude=.claude/
+  --exclude=.deployed
   --exclude=tests/
   --exclude=node_modules/
   --exclude=playwright-report/
