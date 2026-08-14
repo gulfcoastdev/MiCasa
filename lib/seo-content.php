@@ -11,6 +11,54 @@ function seo_e(?string $s): string {
     return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
 }
 
+// ─── Descriptive link text ───────────────────────────────────────────────────
+//
+// "View unit details" tells a reader nothing they did not already know and
+// tells a search engine nothing at all — every one of the twelve units had the
+// identical anchor. These build the anchor from the unit itself, so the link
+// says what is on the other end of it.
+//
+// Deliberately NOT stuffed: one natural phrase per link. "View 1-bedroom
+// furnished apartment in Pensacola FL monthly rental" is the version that reads
+// as spam to a person and gets discounted by the engine anyway.
+//
+// Mirrored by unitLinkLabel() in assets/scripts/components/unit-card.js, so the
+// server-rendered anchor and the JavaScript-rendered one never disagree —
+// tests/unit-card-test.php enforces that.
+
+// "1-bedroom furnished apartment" / "3-bedroom furnished home".
+// Matches unit.php's own title convention: one bedroom is an apartment, more
+// than one is a home.
+function unitDescriptor(array $unit): string {
+    $beds = (int) ($unit['bedrooms'] ?? 0);
+    $kind = $beds === 1 ? 'apartment' : 'home';
+    return $beds > 0 ? "{$beds}-bedroom furnished {$kind}" : 'furnished rental';
+}
+
+// The anchor for a link to one unit's page.
+function unitLinkLabel(array $unit): string {
+    return 'View ' . unitDescriptor($unit);
+}
+
+// The anchor for a link to a whole property, naming what it contains rather
+// than repeating the marketing name — which is already the heading above it.
+function propertyLinkLabel(array $property): string {
+    $units = $property['units'] ?? [];
+    $beds  = array_values(array_unique(array_filter(
+        array_map(fn($u) => (int) ($u['bedrooms'] ?? 0), $units)
+    )));
+    sort($beds);
+
+    if (!$beds) return 'See this Pensacola rental';
+
+    $kind = (count($beds) === 1 && $beds[0] === 1) ? 'apartments' : 'homes';
+    $list = count($beds) === 1
+        ? "{$beds[0]}-bedroom"
+        : implode(' & ', array_map(fn($b) => "{$b}-bedroom", $beds));
+
+    return "See all {$list} furnished {$kind}";
+}
+
 // Full property detail (name, address, description, features, per-unit pricing &
 // live availability, contact). Mirrors the facts in property-detail.js.
 function renderPropertyContentSSR(array $property): string {
@@ -63,7 +111,7 @@ function renderPropertyContentSSR(array $property): string {
                                 <td>
                                     <?php // Same destination as the card CTA, so the unit pages are
                                           // crawlable and reachable without JavaScript. ?>
-                                    <a href="unit.php?unit=<?= seo_e(rawurlencode($u['id'])) ?>">View unit details</a>
+                                    <a href="unit.php?unit=<?= seo_e(rawurlencode($u['id'])) ?>"><?= seo_e(unitLinkLabel($u)) ?></a>
                                     <?php if (!empty($u['airbnb'])): ?> · <a href="<?= seo_e($u['airbnb']) ?>" rel="nofollow">View on Airbnb</a><?php endif; ?>
                                     <?php if (!empty($u['bookingUrl'])): ?> · <a href="<?= seo_e($u['bookingUrl']) ?>" rel="nofollow">Apply now</a><?php endif; ?>
                                 </td>
@@ -103,9 +151,18 @@ function renderPropertyDirectorySSR(): string {
                     — <?= seo_e($p['address']['display'] ?? '') ?>
                     <?= $count ? ' · ' . $count . ' ' . ($count === 1 ? 'unit' : 'units') : '' ?>
                     <?= $from && $from !== PHP_INT_MAX ? ' · from $' . number_format($from) . '/month' : '' ?>
+                    <?php // A second, descriptive anchor to the same page. The bold one above
+                          // carries the brand name, which is what a returning visitor scans
+                          // for; this one says what the page actually contains, which is what
+                          // a crawler and a first-time visitor need. ?>
+                    <br><a class="small" href="<?= seo_e($url) ?>"><?= seo_e(propertyLinkLabel($p)) ?> in Pensacola</a>
                 </li>
             <?php endforeach; ?>
         </ul>
+        <p class="mt-3 mb-0">
+            <a href="monthly-rentals-pensacola.php">Browse all monthly rentals in Pensacola</a>
+            — live pricing and availability for every furnished apartment and home.
+        </p>
     </div>
     <?php
     return ob_get_clean();

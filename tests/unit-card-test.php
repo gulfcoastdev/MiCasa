@@ -1,5 +1,5 @@
 <?php
-// Tests for the shared "View unit details" call to action on unit cards.
+// Tests for the shared descriptive call to action on unit cards.
 //
 //   php tests/unit-card-test.php
 //
@@ -118,7 +118,7 @@ $featuredFn = substr($featuredFn, 0, strpos($featuredFn, '// ─── Filtering
 
 checkContains('the featured card resolves a unit URL', $featuredFn, 'unitUrl');
 checkFalse('...and no longer links to the property page', str_contains($featuredFn, 'listingUrl'));
-checkContains('...with wording matching the card CTA', $featuredFn, 'View unit details');
+checkContains('...with wording matching the card CTA', $featuredFn, 'unitLinkLabel');
 
 // Both the image and the button go to the same place — one linking to the
 // building while the other goes to the unit would be incoherent.
@@ -145,7 +145,25 @@ $ssr = renderPropertyContentSSR($property);
 foreach ($property['units'] as $unit) {
     checkContains("the no-JS table links to \"{$unit['id']}\"", $ssr, 'unit.php?unit=' . rawurlencode($unit['id']));
 }
-checkContains('...with the same wording as the card', $ssr, 'View unit details');
+// Descriptive anchors, and the SERVER wording must equal the CLIENT wording —
+// two renderers describing the same link differently is how a page ends up with
+// "View unit details" in the crawlable HTML and something else for visitors.
+foreach ($property['units'] as $unit) {
+    checkContains("the no-JS table describes \"{$unit['id']}\"", $ssr, unitLinkLabel($unit));
+}
+checkFalse('...and no generic anchor survives', str_contains($ssr, 'View unit details'));
+
+// The PHP and JS descriptors must agree, unit by unit, against the real data.
+$componentJs = (string) file_get_contents("$root/assets/scripts/components/unit-card.js");
+checkContains('the JS mirrors unitDescriptor()', $componentJs, 'function unitDescriptor');
+checkContains('...and unitLinkLabel()', $componentJs, 'function unitLinkLabel');
+foreach ([1 => 'apartment', 2 => 'home', 3 => 'home'] as $beds => $word) {
+    check(
+        "a {$beds}-bedroom unit is described as a {$word}",
+        unitDescriptor(['bedrooms' => $beds]),
+        "{$beds}-bedroom furnished {$word}"
+    );
+}
 
 // ─── what the rent does and does not cover ───────────────────────────────────
 

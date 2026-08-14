@@ -38,7 +38,7 @@ apiSend('index', [
     'authentication' => 'None. No key, no signup, no rate limit — please cache responses for a few minutes rather than polling in a loop.',
     'conventions' => [
         'envelope'    => 'Every response is { "meta": {...}, "data": {...} }. Errors replace "data" with "error".',
-        'money'       => 'All amounts are whole US dollars. Rent is monthly and applies to leases of 6 months or longer.',
+        'money'       => 'All amounts are whole US dollars. Rent is monthly. The 6-month term is what the published rates are priced for, NOT a minimum stay — shorter stays are available and quoted separately.',
         'nulls'       => 'null means "not applicable or unknown" and is never a missing key. A fee with disclosed=false has no published amount — report it as "contact us", never as $0.',
         'caching'     => 'Responses carry an ETag and Cache-Control: max-age=' . API_CACHE_SECONDS . '. Send If-None-Match to get a 304.',
         'freshness'   => 'meta.availability reports when the booking calendar behind the response was last refreshed, and whether it is stale.',

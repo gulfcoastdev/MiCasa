@@ -278,7 +278,8 @@
           "required": [
             "pets",
             "parking",
-            "minimumLeaseMonths"
+            "ratesPricedForMonths",
+            "shorterStaysAvailable"
           ],
           "properties": {
             "pets": {
@@ -293,9 +294,17 @@
                 "null"
               ]
             },
-            "minimumLeaseMonths": {
+            "ratesPricedForMonths": {
               "type": [
                 "integer",
+                "null"
+              ],
+              "description": "The stay length the advertised rates are priced for. NOT a minimum stay — see shorterStaysAvailable."
+            },
+            "shorterStaysAvailable": {
+              "description": "true means there is NO minimum stay — ratesPricedForMonths is only the term the published rates are priced for. Never present it as a required commitment.",
+              "type": [
+                "boolean",
                 "null"
               ]
             }

@@ -6,6 +6,7 @@
         </div>
 
         <nav class="footer-links d-flex flex-wrap justify-content-center gap-3 mb-3">
+            <a href="monthly-rentals-pensacola.php">Monthly Rentals Pensacola</a>
             <a href="index.php#properties">All Properties</a>
             <a href="corporate-housing.php">Corporate Housing</a>
             <a href="api.php">API / Developer Access</a>

@@ -65,6 +65,7 @@ run "schema"             php tests/schema-test.php
 run "unit page"          php tests/unit-page-test.php
 run "unit card CTA"      php tests/unit-card-test.php
 run "ad routes"          php tests/ad-routes-test.php
+run "deploy excludes"    php tests/deploy-test.php
 
 # The client-side helpers, actually executed. The PHP suites above check that the
 # renderers call them; only a JS runtime catches a helper and its callers

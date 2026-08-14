@@ -41,6 +41,15 @@ function buildSitemapXml(): string {
         'priority'   => '0.9',
     ];
 
+    // The monthly-rentals landing page. Built from the property data (live
+    // prices and availability), so it changes whenever the data does.
+    $urls[] = [
+        'loc'        => SITE_BASE_URL . '/monthly-rentals-pensacola.php',
+        'lastmod'    => lastmodOf('monthly-rentals-pensacola.php', $data),
+        'changefreq' => 'weekly',
+        'priority'   => '0.9',
+    ];
+
     // The public API documentation. Worth submitting in its own right: it is how
     // a search engine or an AI assistant discovers that this catalog is
     // queryable rather than only browsable.

@@ -78,7 +78,8 @@
         "lastMonthRentRequired": false
       },
       "screening": {
-        "minimumLeaseMonths": 6,
+        "ratesPricedForMonths": 6,
+        "shorterStaysAvailable": true,
         "creditCheck": null,
         "backgroundCheck": null,
         "evictionCheck": null,
@@ -334,7 +335,8 @@
         "lastMonthRentRequired": false
       },
       "screening": {
-        "minimumLeaseMonths": 6,
+        "ratesPricedForMonths": 6,
+        "shorterStaysAvailable": true,
         "creditCheck": null,
         "backgroundCheck": null,
         "evictionCheck": null,
@@ -749,7 +751,8 @@
         "lastMonthRentRequired": false
       },
       "screening": {
-        "minimumLeaseMonths": 6,
+        "ratesPricedForMonths": 6,
+        "shorterStaysAvailable": true,
         "creditCheck": null,
         "backgroundCheck": null,
         "evictionCheck": null,
@@ -932,7 +935,8 @@
         "lastMonthRentRequired": false
       },
       "screening": {
-        "minimumLeaseMonths": 6,
+        "ratesPricedForMonths": 6,
+        "shorterStaysAvailable": true,
         "creditCheck": null,
         "backgroundCheck": null,
         "evictionCheck": null,

@@ -8,7 +8,9 @@ the site itself needs none.
 
 ```sh
 php -S localhost:8000 bin/router.php   # run it
-php bin/validate-data.php              # check the data before you deploy
+php bin/validate-data.php              # check the data
+sh bin/deploy.sh                       # dry run — see what would change
+sh bin/deploy.sh --go                  # deploy it
 ```
 
 Pass the router. `php -S` ignores `.htaccess` and serves `index.php` for any
@@ -87,6 +89,7 @@ friends) answer 200 with the home page instead of the property they name.
 | `refresh-availability.php` | Forces a Hospitable refresh (`--force`). |
 | `geocode-landmarks.php` | Fills landmark coordinates from OpenStreetMap. |
 | `mcp-smoke.sh` | End-to-end test of the MCP endpoint (16 checks). |
+| `deploy.sh` | **Deploys to the live server over SSH.** Validates, regenerates, tests, syncs, then smoke-tests the live site. Dry run by default. |
 
 ## External dependencies
 
@@ -142,8 +145,24 @@ php bin/validate-data.php      # catches typos, wrong types, missing keys
 php bin/generate-static.php    # rebuilds llms.txt, llms-full.txt, sitemap.xml
 ```
 
-Both steps matter. This host has no URL rewriting, so those three files are real
-static files that go stale if you skip the second one.
+Or just run `sh bin/deploy.sh --go`, which does both of those, runs the tests,
+syncs, and then checks the live site answered. `sh bin/deploy.sh` on its own is
+a dry run and changes nothing.
+
+Both steps matter on their own too: `llms.txt`, `llms-full.txt` and `sitemap.xml`
+are real static files built from the property data, and they go stale silently
+if you edit prices and skip the regeneration.
+
+### Deploying
+
+`bin/deploy.sh` rsyncs over SSH, with settings in `config/deploy.conf`
+(gitignored — copy `config/deploy.conf.example`). It authenticates with an SSH
+key, so no password is stored anywhere.
+
+`config/` and `cache/` on the server are **never** touched: the Hospitable PAT
+lives only in the former and is gitignored, so a sync from a clean checkout
+would delete it and take availability down sitewide. `tests/deploy-test.php`
+fails if either exclusion is removed.
 
 ### Availability — you don't update this
 
@@ -206,6 +225,7 @@ deploy.
 | `tests/fees-test.php` | Fee resolution, move-in totals, disclosed vs zero | — |
 | `tests/landmarks-test.php` | Haversine distances, honest labelling, map payload | — |
 | `tests/schema-test.php` | The validator itself — mostly negative cases | — |
+| `tests/deploy-test.php` | The deploy script's exclusion list — that `config/` and `cache/` on the server survive an rsync `--delete` | — |
 | `tests/api-test.php` | Every REST endpoint: envelope, status codes, ETag/304, CORS, filters, error codes, and that no undisclosed fee ever surfaces as `$0` | `php-cgi` |
 | `tests/mcp-test.php` | MCP tool contract, argument validation, error behaviour | reads the catalog |
 | `bin/mcp-smoke.sh` | The MCP endpoint over real HTTP | server on :8000 |

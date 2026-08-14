@@ -27,18 +27,39 @@
     return 'unit.php?unit=' + encodeURIComponent(unit.id);
   }
 
-  // "View unit details" call to action.
+  // "1-bedroom furnished apartment" / "3-bedroom furnished home".
+  //
+  // Mirrors unitDescriptor() in lib/seo-content.php — the server-rendered
+  // anchor and this one must read identically, and tests/unit-card-test.php
+  // fails if they drift. Matches unit.php's own convention: one bedroom is an
+  // apartment, more than one is a home.
+  function unitDescriptor(unit) {
+    var beds = Number(unit && unit.bedrooms) || 0;
+    if (!beds) return 'furnished rental';
+    return beds + '-bedroom furnished ' + (beds === 1 ? 'apartment' : 'home');
+  }
+
+  // The anchor for a link to one unit's page.
+  function unitLinkLabel(unit) {
+    return 'View ' + unitDescriptor(unit);
+  }
+
+  // The call to action on a unit card.
   //
   // One element, two presentations, no duplicated markup: CSS turns it into a
   // full-width tappable bar on phones and an inline pill in the row on desktop.
   // It is a real <a>, so it is keyboard-reachable, opens in a new tab on
   // middle-click, and works with JavaScript disabled.
+  //
+  // The label says what is on the other end rather than "View unit details",
+  // which was identical on all twelve links and told a reader — or a search
+  // engine ranking the page — nothing at all.
   function unitDetailsCta(unit) {
     if (!unit || !unit.id) return '';
     return (
       '<a class="unit-details-cta" href="' + escapeAttr(unitUrl(unit)) + '">' +
-        '<span class="unit-details-cta__label">View unit details' +
-          '<span class="unit-details-cta__more"> — photos, fees &amp; map</span>' +
+        '<span class="unit-details-cta__label">' + escapeAttr(unitLinkLabel(unit)) +
+          '<span class="unit-details-cta__more"> in Pensacola — photos &amp; fees</span>' +
         '</span>' +
         '<span class="unit-details-cta__chevron" aria-hidden="true">›</span>' +
       '</a>'
@@ -202,6 +223,8 @@
 
   window.MiCasaUnitCard = {
     unitUrl: unitUrl,
+    unitDescriptor: unitDescriptor,
+    unitLinkLabel: unitLinkLabel,
     unitDetailsCta: unitDetailsCta,
     unitPhotoLink: unitPhotoLink,
     unitThumb: unitThumb,

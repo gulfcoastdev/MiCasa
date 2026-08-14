@@ -587,7 +587,8 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "minimumLeaseMonths",
+        "ratesPricedForMonths",
+        "shorterStaysAvailable",
         "creditCheck",
         "backgroundCheck",
         "evictionCheck",
@@ -599,10 +600,14 @@
         "notes"
       ],
       "properties": {
-        "minimumLeaseMonths": {
-          "description": "Shortest lease the advertised rent applies to. Shorter furnished stays are booked through Airbnb instead.",
+        "ratesPricedForMonths": {
+          "description": "The stay length the advertised rates are PRICED for — a promotional term, not a minimum. It was called minimumLeaseMonths until the name started being read as a rule and repeated as one across the site, the API and the MCP server. See shorterStaysAvailable.",
           "type": "integer",
           "minimum": 1
+        },
+        "shorterStaysAvailable": {
+          "description": "Whether stays shorter than ratesPricedForMonths can be booked at all. true here means there is NO minimum stay — shorter stays are quoted separately, usually through Airbnb or the direct booking site.",
+          "type": "boolean"
         },
         "creditCheck": {
           "type": [
