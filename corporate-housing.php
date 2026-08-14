@@ -71,8 +71,8 @@ $faqs = [
         . 'and there is a starter pack of toiletries and household supplies. An assignee can arrive '
         . 'with a suitcase, cook dinner that night, and sleep in a made bed. If you need the full '
         . 'inventory for a specific unit before placing someone, just ask and we will go through it.',
-    'What is the minimum stay?' =>
-        'Our published rates apply to leases of six months or longer. Shorter furnished stays are available and are usually booked through our direct booking site or Airbnb — contact us and we will tell you honestly which route is cheaper for your dates.',
+    'How short a stay can you do?' =>
+        'There is no six-month minimum — that is simply the term our published rates are priced for. Shorter furnished stays are available and are usually booked through our direct booking site or Airbnb. Tell us your dates and we will quote them and say honestly which route is cheaper.',
     'Can you house a whole team?' =>
         'Yes. Our Downtown Palmera community is a private gated group of four homes and our other properties hold multiple units, so a project crew can be housed together rather than split across hotels. Contact us with your headcount and dates.',
     'Can we pull your availability into our own systems?' =>
@@ -251,8 +251,12 @@ include __DIR__ . '/components/header.php';
                                 <dt class="col-7 fw-normal text-muted">Available now</dt>
                                 <dd class="col-5 text-end fw-bold mb-2"><?= $availableNow ?></dd>
 
-                                <dt class="col-7 fw-normal text-muted">Minimum lease</dt>
-                                <dd class="col-5 text-end fw-bold mb-0">6 months</dd>
+                                <?php // NOT a minimum. Six months is the term the advertised
+                                      // rate is priced for; shorter stays are available and are
+                                      // quoted separately. Labelling it "minimum lease" turned a
+                                      // pricing basis into a rule we do not have. ?>
+                                <dt class="col-7 fw-normal text-muted">Rates priced for</dt>
+                                <dd class="col-5 text-end fw-bold mb-0">6+ month stays</dd>
                             </dl>
                         </div>
                     </div>

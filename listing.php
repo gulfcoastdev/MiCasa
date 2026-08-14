@@ -109,6 +109,29 @@ if ($property) {
             </section>
         <?php endif; ?>
 
+        <?php if ($property): ?>
+            <?php // Contextual, descriptive cross-links. Outside
+                  // #property-detail-container, which property-detail.js replaces. ?>
+            <section class="py-4">
+                <div class="container">
+                    <p class="mb-0 small">
+                        <?php require_once __DIR__ . '/lib/rental-model.php';
+                              $beds = array_values(array_unique(array_map(
+                                  fn($u) => (int) $u['bedrooms'], $property['units'] ?? []))); ?>
+                        <a href="monthly-rentals-pensacola.php">See other monthly rentals in Pensacola</a>
+                        <?php if ($beds): ?>
+                            &middot;
+                            <a href="monthly-rentals-pensacola.php#<?= (int) $beds[0] ?>-bedroom">View all
+                                <?= (int) $beds[0] ?>-bedroom furnished
+                                <?= $beds[0] === 1 ? 'apartments' : 'homes' ?> in Pensacola</a>
+                        <?php endif; ?>
+                        &middot;
+                        <a href="corporate-housing.php">Compare corporate housing in Pensacola</a>
+                    </p>
+                </div>
+            </section>
+        <?php endif; ?>
+
         <?php include 'components/move-in-ready.php'; ?>
 
         <?php // Outside #property-detail-container, which the renderer replaces. ?>

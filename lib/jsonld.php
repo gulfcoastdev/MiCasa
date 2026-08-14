@@ -459,10 +459,13 @@ function jsonLdPropertyFAQ(array $property): ?array {
         $q[] = faqQuestion("What is the pet policy at $name?", rtrim($property['petPolicy'], '.') . ".");
     }
 
-    // Lease term.
+    // Lease term. The question deliberately does NOT ask about a "minimum" —
+    // there isn't one. Six months is the term the listed prices are priced for,
+    // and phrasing it as a minimum invents a rule that turns away shorter
+    // bookings we are happy to take.
     $q[] = faqQuestion(
-        "What is the minimum lease term at $name?",
-        "Listed prices are for leases of 6 months or longer. Shorter furnished stays are typically booked via Airbnb — contact Mi Casa Rentals for details."
+        "How long do I have to stay at $name?",
+        "There is no six-month minimum — that is simply the term the listed prices are priced for. Shorter furnished stays are available and are typically booked via Airbnb. Contact Mi Casa Rentals with your dates for a quote."
     );
 
     // Pricing.

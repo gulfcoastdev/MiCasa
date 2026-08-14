@@ -185,7 +185,9 @@ function mcpInitialize(array $params): array {
             "move-in ready\" — but it returns highlights, not a full inventory, so never tell someone an " .
             "item is missing just because it is not listed.\n\n" .
             "Start with search_units for availability questions and list_properties to orient. " .
-            "Rent is monthly, in USD, for leases of 6+ months, and excludes fees; whether utilities " .
+            "Rent is monthly, in USD, and excludes fees. The 6-month figure is the term the rates are " .
+            "PRICED for, not a minimum stay — shorter stays are available and quoted separately, so never " .
+            "tell a user they must commit to six months. Whether utilities " .
             "are inside that figure varies by property, so check rent.includesUtilities.\n\n" .
             "Availability comes from a live booking calendar and is cached briefly — every response " .
             "carries an availability block with refreshedAt and stale so you can say how current it is. " .

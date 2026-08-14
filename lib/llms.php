@@ -104,6 +104,8 @@ function buildLlmsTxt(): string {
 
     $out .= "\n## Key pages\n\n";
     $out .= "- [All rentals](" . SITE_BASE_URL . "/): Browse every furnished property; search by move-in date and bedrooms.\n";
+    $out .= "- [Monthly rentals in Pensacola](" . SITE_BASE_URL . "/monthly-rentals-pensacola.php): Every unit "
+          . "with live pricing and availability, grouped by bedroom count.\n";
     $out .= "- [Corporate housing](" . SITE_BASE_URL . "/corporate-housing.php): Furnished, stocked monthly rentals for relocation, "
           . "travel healthcare, military assignments, project teams and temporary housing.\n";
     $out .= "- [Developer API](" . SITE_BASE_URL . "/api.php): Documentation for the free public API below.\n";

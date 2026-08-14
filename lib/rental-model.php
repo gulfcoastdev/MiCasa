@@ -23,7 +23,7 @@ require_once __DIR__ . '/jsonld.php';    // absUrl(), propertyCanonicalUrl(), SI
 require_once __DIR__ . '/landmarks.php'; // landmarksNear()
 
 // Bump the minor when adding fields, the major when removing or retyping one.
-const RENTAL_SCHEMA_VERSION = '1.1.0';
+const RENTAL_SCHEMA_VERSION = '2.0.0';
 
 // ─── Fee resolution ───────────────────────────────────────────────────────────
 
@@ -453,7 +453,13 @@ function canonicalProperty(array $property, array $universalAmenities = []): arr
         'policies' => [
             'pets'               => $property['petPolicy'] ?? null,
             'parking'            => $property['parking'] ?? null,
-            'minimumLeaseMonths' => $property['screening']['minimumLeaseMonths'] ?? null,
+            // NOT a minimum. The rates are promotional for this term; shorter
+            // stays are allowed and quoted separately. The old name for this
+            // field was minimumLeaseMonths, and every surface that read it —
+            // the pages, the API, the MCP instructions — repeated it back as a
+            // rule the business does not have.
+            'ratesPricedForMonths' => $property['screening']['ratesPricedForMonths'] ?? null,
+            'shorterStaysAvailable' => $property['screening']['shorterStaysAvailable'] ?? null,
         ],
 
         'utilityBundle' => [

@@ -161,11 +161,21 @@ Consumers: `components/move-in-ready.php` (home, listing and unit pages),
 
 ## Screening
 
-`screening` holds the tenant-screening and application terms. `minimumLeaseMonths`
-is `6` site-wide — that is the lease length the advertised rents apply to, and it
-is a known fact, not a placeholder. **Every other screening field is `null`**
-pending confirmation; consumers render "contact us" rather than asserting a
-requirement that may not exist.
+`screening` holds the tenant-screening and application terms.
+
+`ratesPricedForMonths` is `6` site-wide, and `shorterStaysAvailable` is `true`.
+Read them together: **six months is the term the advertised rates are priced
+for — a promotion, not a minimum stay.** Shorter stays are allowed and quoted
+separately, usually through Airbnb or the direct booking site.
+
+This field was called `minimumLeaseMonths` until 2026-08-13. The name was the
+bug: every consumer that read it repeated it back as a rule, so the site, the
+API and the MCP server all told people they had to commit to six months when
+they did not. `shorterStaysAvailable` exists so the fact is structural rather
+than something each surface has to remember to say in prose.
+
+**Every other screening field is `null`** pending confirmation; consumers render
+"contact us" rather than asserting a requirement that may not exist.
 
 ## Identifiers
 

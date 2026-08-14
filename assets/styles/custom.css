@@ -265,6 +265,19 @@ h1, h2, h3, h4, h5, h6 {
     opacity: 0.88;
 }
 
+.hero-section .hero-inline-link {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    text-decoration-color: rgba(255, 255, 255, 0.55);
+}
+
+.hero-section .hero-inline-link:hover,
+.hero-section .hero-inline-link:focus {
+    text-decoration-color: #fff;
+}
+
 .hero-carousel {
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;

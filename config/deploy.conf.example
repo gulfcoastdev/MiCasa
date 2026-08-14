@@ -1,0 +1,34 @@
+# Deploy settings for bin/deploy.sh — copy to config/deploy.conf and fill in.
+#
+#   cp config/deploy.conf.example config/deploy.conf
+#
+# config/deploy.conf is gitignored. Nothing here is a password: deploys
+# authenticate with an SSH key, so the only secret is the key file itself,
+# which stays in ~/.ssh and is never read by this project.
+#
+# Getting SSH on Arvixe: it is free but off by default on some plans — open a
+# ticket asking them to enable SSH for your cPanel user. Then add your public
+# key so you are not typing a password on every deploy:
+#
+#   ssh-keygen -t ed25519 -C "micasa-deploy" -f ~/.ssh/micasa
+#   ssh-copy-id -i ~/.ssh/micasa.pub -p <port> <user>@<host>
+#   ssh -i ~/.ssh/micasa -p <port> <user>@<host> 'echo connected'
+
+# Hostname or IP of the server.
+DEPLOY_HOST="yourserver.arvixe.com"
+
+# Your cPanel username.
+DEPLOY_USER="yourusername"
+
+# SSH port. Arvixe is usually 22, but some servers use a custom one — check
+# cPanel, or the welcome email.
+DEPLOY_PORT="22"
+
+# Private key for the deploy. Use a dedicated key, not your everyday one.
+DEPLOY_KEY="$HOME/.ssh/micasa"
+
+# Absolute path to the web root on the server. Usually /home/<user>/public_html.
+DEPLOY_PATH="/home/yourusername/public_html"
+
+# Public base URL, used only for the post-deploy smoke test.
+DEPLOY_URL="https://www.micasa.rentals"

@@ -32,6 +32,7 @@ Corporate housing is a core part of what Mi Casa Rentals does. Monthly rates and
 ## Key pages
 
 - [All rentals](https://www.micasa.rentals/): Browse every furnished property; search by move-in date and bedrooms.
+- [Monthly rentals in Pensacola](https://www.micasa.rentals/monthly-rentals-pensacola.php): Every unit with live pricing and availability, grouped by bedroom count.
 - [Corporate housing](https://www.micasa.rentals/corporate-housing.php): Furnished, stocked monthly rentals for relocation, travel healthcare, military assignments, project teams and temporary housing.
 - [Developer API](https://www.micasa.rentals/api.php): Documentation for the free public API below.
 

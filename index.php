@@ -3,12 +3,16 @@ require_once __DIR__ . '/lib/jsonld.php';
 require_once __DIR__ . '/lib/seo-content.php';
 require_once __DIR__ . '/lib/assets.php';
 
-// "Furnished" is what every competitor says, so the description leads with the
-// thing that is actually different — the units are STOCKED, down to the cutlery
-// and the soap — and names the corporate/relocation audience that searches for
-// it. Kept under ~155 characters so it is not truncated in results.
-$pageTitle = 'Furnished Corporate Rentals in Pensacola FL | Mi Casa Rentals';
-$pageDescription = 'Furnished Pensacola FL rentals stocked with cookware, dishware, linens and soaps — move in with just a suitcase. Corporate housing, travel nurses, military.';
+// Title leads with the phrase people actually search — "furnished apartments
+// Pensacola" — then the two intents that convert (monthly, corporate). The
+// brand goes last: it is the part a searcher already knows if they typed it,
+// and the part they do not need if they did not.
+$pageTitle = 'Furnished Apartments Pensacola | Monthly & Corporate Rentals | Mi Casa';
+
+// Under ~155 characters so it is not truncated. Carries the phrase plus the
+// three things that decide a click: utilities, the military discount, and that
+// it is genuinely move-in ready rather than merely furnished.
+$pageDescription = 'Furnished apartments in Pensacola FL for monthly and corporate stays. Utilities available, military discount, fully stocked — arrive with a suitcase.';
 $ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
 ?>
 <!DOCTYPE html>
@@ -85,8 +89,8 @@ $ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
             </div>
             <div class="hero-overlay"></div>
             <div class="container hero-content text-center py-5">
-                <h1 class="display-4 fw-bold mb-3">Furnished Rentals in Pensacola, Florida</h1>
-                <p class="lead mb-4">Move-in ready apartments for short-term stays and long-term leases in beautiful Pensacola</p>
+                <h1 class="display-4 fw-bold mb-3">Furnished Apartments in Pensacola, FL</h1>
+                <p class="lead mb-4">Monthly and corporate rentals, fully stocked and move-in ready &mdash; <a href="monthly-rentals-pensacola.php" class="hero-inline-link">browse all monthly rentals in Pensacola</a></p>
                 <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
                     <?php include_phone_link(['class' => 'btn btn-light btn-lg']); ?>
                     <?php include_email_link(['class' => 'btn btn-outline-light btn-lg']); ?>
@@ -106,8 +110,17 @@ $ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-lg-10 text-center">
-                        <h2 class="mb-4">Furnished, Stocked, and Ready From Day One</h2>
-                        <p class="lead text-muted">Our Pensacola apartments are not just furnished — they are equipped. The kitchen already holds the plates, glasses, cutlery and cookware, the beds are made, the towels are folded, and there is soap by the sink. Arrive with a suitcase, cook dinner the same evening, and sleep in a made bed that night. Ideal for corporate housing and relocation, travel nurses and medical professionals, military personnel, contractors, and extended stays. We proudly offer military discounts as a thank-you to those who serve.</p>
+                        <h2 class="mb-4">Furnished Apartments in Pensacola, Stocked and Ready From Day One</h2>
+                        <?php // The target phrase sits in the first sentence rather than being
+                              // sprinkled through — one natural, early use is what reads well
+                              // and what a search engine weighs; repetition past that reads as
+                              // keyword stuffing to both. ?>
+                        <p class="lead text-muted">Our furnished apartments in Pensacola are not just furnished &mdash; they are equipped. The kitchen already holds the plates, glasses, cutlery and cookware, the beds are made, the towels are folded, and there is soap by the sink. Arrive with a suitcase, cook dinner the same evening, and sleep in a made bed that night. Ideal for <a href="corporate-housing.php">corporate housing and relocation in Pensacola</a>, travel nurses and medical professionals, military personnel, contractors, and extended stays. We proudly offer military discounts as a thank-you to those who serve.</p>
+                        <p class="text-muted mb-0">
+                            Looking for a stay measured in months?
+                            <a href="monthly-rentals-pensacola.php">Browse all monthly rentals in Pensacola</a>
+                            &mdash; live pricing and availability for every unit.
+                        </p>
                     </div>
                 </div>
             </div>

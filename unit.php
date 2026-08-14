@@ -25,6 +25,7 @@
 require_once __DIR__ . '/lib/rental-model.php';
 require_once __DIR__ . '/lib/jsonld.php';
 require_once __DIR__ . '/lib/assets.php';
+require_once __DIR__ . '/lib/seo-content.php';   // propertyLinkLabel()
 
 $requested = isset($_GET['unit']) ? trim((string) $_GET['unit']) : '';
 $unit      = $requested !== '' ? rentalUnitDetail($requested) : null;
@@ -35,7 +36,7 @@ if ($unit === null) {
 } else {
     $property  = $unit['property'];
     $contact   = $unit['contact'];
-    $minMonths = $property['policies']['minimumLeaseMonths'] ?? 6;
+    $pricedFor = $property['policies']['ratesPricedForMonths'] ?? 6;
     $baths     = rtrim(rtrim(number_format((float) $unit['bathrooms'], 1), '0'), '.');
 
     // shortName, not name: the marketing name runs past 50 characters on its
@@ -166,7 +167,7 @@ include __DIR__ . '/components/analytics.php';
       </div>
       <div class="text-lg-end">
         <div class="unitpage-price">$<?= $e(number_format((int) $unit['rent']['amount'])) ?><small>/mo</small></div>
-        <div class="text-muted small mt-1"><?= $e($minMonths) ?>+ month lease</div>
+        <div class="text-muted small mt-1"><?= $e($pricedFor) ?>+ month lease pricing</div>
         <?php // The headline figure is the one people remember, so the caveat rides with it. ?>
         <?php if ($utilityBilling && !$utilityBilling['included']): ?>
           <div class="text-muted small"><?= $e($utilityBilling['short']) ?></div>
@@ -284,7 +285,7 @@ include __DIR__ . '/components/analytics.php';
             // never a number carried over from the design mock.
             $rows = [[
                 'label'  => 'Monthly rent',
-                'note'   => $minMonths . '+ month lease',
+                'note'   => $pricedFor . '+ month lease pricing',
                 'amount' => $money((int) $unit['rent']['amount']),
                 'good'   => true,
             ]];
@@ -351,7 +352,8 @@ include __DIR__ . '/components/analytics.php';
             <?php endif; ?>
           </div>
           <p class="text-muted small mt-2 mb-0">
-            Listed rent reflects a lease of <?= $e($minMonths) ?> months or longer.
+            Listed rent is priced for a stay of <?= $e($pricedFor) ?> months or longer;
+            shorter stays are available and quoted separately.
             <?php if (!$moveIn['complete']): ?>
               Some charges are not published yet — call or email and we'll give you the full figure.
             <?php endif; ?>
@@ -393,7 +395,7 @@ include __DIR__ . '/components/analytics.php';
           <div class="d-flex align-items-baseline justify-content-between gap-2">
             <div>
               <div class="unit-rent" style="font-size:2rem;">$<?= $e(number_format((int) $unit['rent']['amount'])) ?><small class="text-muted fw-semibold" style="font-size:1rem;">/mo</small></div>
-              <div class="text-muted small mt-1"><?= $e($minMonths) ?>+ month lease pricing</div>
+              <div class="text-muted small mt-1"><?= $e($pricedFor) ?>+ month lease pricing</div>
             </div>
             <span class="amenity-badge"><?= $unit['availability']['availableNow'] ? 'Available now' : 'Enquire' ?></span>
           </div>
@@ -421,14 +423,14 @@ include __DIR__ . '/components/analytics.php';
             <?php if (!empty($unit['links']['airbnb'])): ?>
               <a class="unit-btn unit-btn-airbnb" href="<?= $e($unit['links']['airbnb']) ?>" target="_blank" rel="noopener">
                 <span class="unit-btn-main">View on Airbnb</span>
-                <span class="unit-btn-sub">Stays under <?= $e($minMonths) ?> months</span>
+                <span class="unit-btn-sub">Stays under <?= $e($pricedFor) ?> months</span>
               </a>
             <?php endif; ?>
             <?php $apply = $unit['links']['booking'] ?? $contact['longTermRentals'] ?? null; ?>
             <?php if ($apply): ?>
               <a class="unit-btn unit-btn-apply" href="<?= $e($apply) ?>" target="_blank" rel="noopener">
                 <span class="unit-btn-main">Apply now</span>
-                <span class="unit-btn-sub">Leases of <?= $e($minMonths) ?> months or longer</span>
+                <span class="unit-btn-sub">Stays of <?= $e($pricedFor) ?> months or longer</span>
               </a>
             <?php endif; ?>
           </div>
@@ -454,6 +456,20 @@ include __DIR__ . '/components/analytics.php';
   $moveInReadyBg = 'bg-light';
   include __DIR__ . '/components/move-in-ready.php';
   ?>
+
+  <section class="py-4">
+    <div class="container">
+      <p class="mb-0 small">
+        <a href="monthly-rentals-pensacola.php#<?= (int) $unit['bedrooms'] ?>-bedroom">View all
+          <?= (int) $unit['bedrooms'] ?>-bedroom furnished
+          <?= $unit['bedrooms'] === 1 ? 'apartments' : 'homes' ?> in Pensacola</a>
+        &middot;
+        <a href="monthly-rentals-pensacola.php">Browse all monthly rentals in Pensacola</a>
+        &middot;
+        <a href="<?= $e($property['url']) ?>"><?= $e(propertyLinkLabel($property + ['units' => [$unit]])) ?> at <?= $e($property['name']) ?></a>
+      </p>
+    </div>
+  </section>
 
   <?php include __DIR__ . '/components/api-note.php'; ?>
 

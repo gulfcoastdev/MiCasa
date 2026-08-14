@@ -107,7 +107,7 @@ function renderProperty(property, targetDate, bedroomCount) {
                             <p class="small text-muted mb-2">${property.address.display}</p>
                             <p class="small mb-3">${property.squareFootage} sq ft per unit</p>
                             <div class="d-flex flex-wrap gap-2">
-                                ${(property.pageUrl || property.slug) ? `<a href="${property.pageUrl || 'listing.php?slug=' + property.slug}" class="btn btn-primary btn-sm">View Full Details</a>` : ''}
+                                ${(property.pageUrl || property.slug) ? `<a href="${property.pageUrl || 'listing.php?slug=' + property.slug}" class="btn btn-primary btn-sm">See all ${property.units.length} monthly rentals here</a>` : ''}
                                 ${property.listingUrl ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${property.listingUrl}')" class="btn btn-success btn-sm">Book Now</a>` : ''}
                             </div>
                         </div>
@@ -221,7 +221,7 @@ function renderFeaturedUnit(unit, property) {
                                 🎥 Watch Video Tour
                             </button>
                         ` : ''}
-                        <a href="${unitUrl}" class="btn btn-primary w-100">View unit details</a>
+                        <a href="${unitUrl}" class="btn btn-primary w-100">${window.MiCasaUnitCard ? window.MiCasaUnitCard.unitLinkLabel(unit) : 'View unit details'}</a>
                         ${bookingUrl ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${bookingUrl}')" class="btn btn-success w-100">Book Now</a>` : ''}
                     </div>
                 </div>

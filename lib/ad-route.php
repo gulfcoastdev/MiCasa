@@ -1,5 +1,6 @@
 <?php
-// Short landing-page routes, for Google Ads sitelinks.
+// Short, descriptive landing-page routes: Google Ads sitelinks and the SEO
+// landing pages.
 //
 // A sitelink needs a stable, readable URL that goes straight to one property.
 // "listing.php?slug=pensacola-west-florida-hospital-two-bedroom" is neither, so
@@ -30,6 +31,10 @@ function adRoutes(): array {
         'two-bedroom'        => 'two-bedroom.php',
         'downtown-3-bedroom' => 'downtown-3-bedroom.php',
         'palmera'            => 'palmera.php',
+        // Not an ad sitelink — an organic landing page. It shares this table
+        // because it needs exactly the same thing: one readable path, served by
+        // a real file, working with or without mod_rewrite.
+        'monthly-rentals-pensacola' => 'monthly-rentals-pensacola.php',
     ];
 }
 
