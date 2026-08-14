@@ -24,9 +24,15 @@ checkTrue('the deploy script exists', $script !== '');
 
 // ─── the excludes that prevent an outage ─────────────────────────────────────
 
-foreach (['config/', 'cache/'] as $path) {
+// .well-known/ is the host's, not ours: AutoSSL writes ACME challenges there,
+// so deleting it breaks certificate RENEWAL — silent today, no HTTPS in ninety
+// days. A dry run caught this before the first real deploy.
+foreach (['config/', 'cache/', '.well-known/'] as $path) {
     checkContains("server-only \"$path\" is excluded", $script, "--exclude=$path");
 }
+
+// Local tooling has no business in a public web root.
+checkContains('local tooling is excluded', $script, '--exclude=.claude/');
 
 // Everything else is merely noise on the server, but shipping tests and the
 // git history to a public web root is its own small disclosure problem.
@@ -45,6 +51,18 @@ foreach ($needed as $file) {
     checkTrue("\"$file\" exists to be deployed", is_file("$root/$file"));
     checkFalse("...and is not excluded", str_contains($script, "--exclude=$file"));
 }
+
+// ─── it refuses to sync to the wrong site ────────────────────────────────────
+//
+// This cPanel account hosts several domains side by side, and public_html is a
+// DIFFERENT site. A typo in DEPLOY_PATH plus --delete would empty it. So the
+// script fingerprints the remote directory before syncing and refuses anything
+// that is not recognisably this project.
+
+checkContains('it fingerprints the remote directory', $script, 'REMOTE_CHECK');
+checkContains('...refusing content that is not ours', $script, 'is NOT this project');
+checkContains('...but allowing a genuinely empty one', $script, 'EMPTY');
+checkContains('...and reporting an unreachable server', $script, 'UNREACHABLE');
 
 // ─── it must be hard to fire by accident ─────────────────────────────────────
 
