@@ -34,6 +34,23 @@ foreach (['config/', 'cache/', '.well-known/'] as $path) {
 // Local tooling has no business in a public web root.
 checkContains('local tooling is excluded', $script, '--exclude=.claude/');
 
+// The admin writes data from a web request and has NO authentication — its
+// security model is that it is unreachable. bin/ is otherwise deployed in full,
+// so these exclusions are the only thing standing between it and being an
+// unauthenticated write endpoint on a public host.
+foreach ([
+    'admin.php',
+    'lib/admin.php',
+    'lib/admin-photos.php',
+    'assets/styles/admin.css',
+    'assets/scripts/pages/admin.js',
+] as $adminPath) {
+    checkContains("the admin's \"$adminPath\" is excluded", $script, "--exclude=$adminPath");
+}
+
+// Specifications are documentation, not web content.
+checkContains('spec documents are excluded', $script, '--exclude=specs/');
+
 // The deploy stamp is written BY this script and lives only on the server, so
 // --delete would remove it on every run before rewriting it.
 checkContains('the deploy stamp is excluded', $script, '--exclude=.deployed');

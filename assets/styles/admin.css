@@ -1,0 +1,138 @@
+/* Rental data admin — local only, never deployed.
+ *
+ * Declares no colours of its own: every value comes from the tokens already in
+ * custom.css, so the admin cannot drift into a second design system. */
+
+.admin-head {
+    background: var(--bg-sand);
+    border-bottom: 1px solid var(--border-warm);
+}
+
+.admin-note {
+    border-left: 3px solid var(--secondary-color);
+    background: var(--bg-warm);
+    padding: 0.9rem 1.1rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.9rem;
+}
+
+/* ── The unit grid ───────────────────────────────────────────────── */
+
+.admin-grid th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.admin-grid td { font-size: 0.9rem; }
+
+/* Wide enough for five digits without the field looking like a text box. */
+.admin-rent { width: 8.5rem; }
+
+.admin-id {
+    font-size: 0.72rem;
+    color: var(--text-light);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.admin-utility {
+    display: block;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+/* ── Save result ─────────────────────────────────────────────────── */
+
+.admin-result {
+    border-radius: 10px;
+    padding: 1rem 1.15rem;
+    border-left: 4px solid var(--border-light);
+    background: var(--bg-warm);
+}
+
+/* Success is quiet; the diff table below it carries the information. */
+.admin-result--ok    { border-left-color: var(--primary-color); }
+
+/* Failure is loud, because the operator must know nothing was written. */
+.admin-result--error { border-left-color: var(--secondary-color); background: #FDF3EF; }
+
+/* Saved but stale is its OWN state, not a success and not a failure — the data
+   is on disk while the published files still carry the old figures. */
+.admin-result--stale { border-left-color: #B8860B; background: #FDF8E7; }
+
+.admin-result--warn  { border-left-color: var(--accent-color); }
+
+.admin-diff th {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+.admin-diff td { font-size: 0.85rem; }
+
+/* ── Actions ─────────────────────────────────────────────────────── */
+
+.admin-actions {
+    position: sticky;
+    bottom: 0;
+    background: #fff;
+    border-top: 1px solid var(--border-warm);
+    padding: 0.9rem 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* ── Publish ─────────────────────────────────────────────────────── */
+
+.admin-publish {
+    border-top: 1px solid var(--border-warm);
+    padding-top: 1.5rem;
+}
+
+.admin-publish-form { display: inline; }
+
+/* Deploy output is a terminal transcript: monospace, scrollable, and never
+   allowed to stretch the page horizontally. */
+.admin-deploy-output {
+    background: var(--text-dark);
+    color: #E8EDEC;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    max-height: 26rem;
+    overflow: auto;
+    white-space: pre;
+}
+
+/* ── Photo manager ───────────────────────────────────────────────── */
+
+.admin-photos { border-top: 1px solid var(--border-warm); padding-top: 1.5rem; }
+
+.admin-photo { cursor: grab; }
+.admin-photo.is-dragging { opacity: 0.45; }
+
+.admin-photo-img {
+    height: 150px;
+    object-fit: cover;
+    background: var(--bg-sand-light);
+}
+
+.admin-rent-wide { width: 22rem; max-width: 100%; }
+
+.admin-photo-add {
+    border-top: 1px solid var(--border-warm);
+    padding-top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-photo.is-dragging { opacity: 1; }
+}
