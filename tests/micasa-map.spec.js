@@ -108,7 +108,7 @@ test.describe('Property map — home page', () => {
 
 test.describe('Property map — single-property focus mode', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/listing.php?slug=pensacola-rebecca-street-one-bedroom');
+    await page.goto('/rebecca-apartments-pensacola');
     await waitForMap(page);
   });
 
@@ -143,7 +143,7 @@ test.describe('Nearby landmarks list', () => {
     // asserts the list lives outside it and does not depend on JS.
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
-    await page.goto('http://localhost:8000/listing.php?slug=pensacola-rebecca-street-one-bedroom');
+    await page.goto('http://localhost:8000/rebecca-apartments-pensacola');
 
     const items = page.locator('.micasa-nearby__item');
     await expect(items.first()).toBeVisible();
@@ -153,7 +153,7 @@ test.describe('Nearby landmarks list', () => {
   });
 
   test('labels distances as straight-line, never as drive time', async ({ page }) => {
-    await page.goto('/listing.php?slug=pensacola-rebecca-street-one-bedroom');
+    await page.goto('/rebecca-apartments-pensacola');
 
     // "2.4 mi direct" — presenting a straight-line figure as a drive time would
     // understate how far away things really are.
@@ -169,7 +169,7 @@ test.describe('Nearby landmarks list', () => {
   });
 
   test('flags approximate pins so a stand-in never reads as exact', async ({ page }) => {
-    await page.goto('/listing.php?slug=pensacola-downtown-three-bedroom');
+    await page.goto('/downtown-duplex-pensacola');
 
     const data = await payload(page);
     const approximate = data.landmarks.filter((l) => l.approximate);

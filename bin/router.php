@@ -14,6 +14,7 @@
 
 require_once __DIR__ . '/../lib/ad-route.php';
 require_once __DIR__ . '/../lib/api.php';
+require_once __DIR__ . '/../lib/seo-route.php';
 
 $path = (string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 
@@ -33,6 +34,26 @@ if (str_ends_with($path, '/') && isset($routes[trim($path, '/')])) {
 $key = ltrim($path, '/');
 if (isset($routes[$key])) {
     require __DIR__ . '/../' . $routes[$key];
+    return true;
+}
+
+// Readable property and unit URLs. Resolved from the data rather than a fixed
+// table, because units are wildcarded under their property in .htaccess too —
+// a new unit gets its URL here and in production without either being edited.
+//
+// $_GET is set the way the rewrite would, so the page cannot tell the dev server
+// from Apache and the 301-on-legacy-URL logic behaves identically in both.
+$segments = array_values(array_filter(explode('/', $key), fn($p) => $p !== ''));
+
+if (count($segments) === 1 && seoPropertyIdForPath($segments[0]) !== null) {
+    $_GET['path'] = $segments[0];
+    require __DIR__ . '/../listing.php';
+    return true;
+}
+
+if (count($segments) === 2 && seoUnitIdForPath($key) !== null) {
+    $_GET['path'] = $key;
+    require __DIR__ . '/../unit.php';
     return true;
 }
 

@@ -44,11 +44,19 @@ foreach ($ROUTES as $file => $propertyId) {
     checkFalse("$file does not land on \"Property not found\"", str_contains($html, 'Property not found'));
     checkContains("$file serves the right property", $html, $expected['name']);
 
-    // Search engines must credit the canonical listing URL, not the ad route.
+    // Search engines must credit the property's canonical URL, not the ad route.
+    // The ad page renders in place — bouncing paid traffic off the landing page
+    // it just paid for would be far worse than a duplicate — and consolidates
+    // its ranking through the canonical tag instead.
+    $canonical = propertyCanonicalUrl(getPropertyBySlugPHP($expected['slug']));
     checkContains(
-        "$file canonicalises to the listing URL",
+        "$file canonicalises to the property's readable URL",
         $html,
-        '<link rel="canonical" href="https://www.micasa.rentals/listing.php?slug=' . urlencode($expected['slug']) . '">'
+        '<link rel="canonical" href="' . $canonical . '">'
+    );
+    checkFalse(
+        "$file does not redirect away from the ad landing path",
+        str_contains($html, 'Location:')
     );
 
     // The route is only useful if it carries the page's own SEO title, not the

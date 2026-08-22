@@ -227,8 +227,63 @@ function unitSlug(array $unit, array $property): string {
 
 // Canonical URL for a single unit. unit.php does not exist yet; this is the URL
 // it will answer on, and is already what the MCP server and JSON-LD advertise.
+// One unit's address: the property's, with the unit's own house number when it
+// has one. Units that genuinely share a building address (1625 Rebecca Street,
+// 1918 W Gadsden) carry streetNumber null and get the property's unchanged.
+function unitAddress(array $property, array $unit): array {
+    $address = $property['address'] ?? [];
+    $number  = $unit['streetNumber'] ?? null;
+    if ($number === null || $number === '') return $address;
+
+    $address['number'] = $number;
+
+    // Rebuild the display line rather than string-replacing the old number into
+    // it: "1810" appears in more than one place in some display strings, and a
+    // blind replace would corrupt the rest of the line.
+    $tail = array_filter([
+        trim(($address['city'] ?? '') . ', ' . ($address['state'] ?? ''), ' ,'),
+        $address['postcode'] ?? null,
+    ]);
+    $address['display'] = trim($number . ' ' . ($address['street'] ?? ''))
+        . ($tail ? ', ' . implode(' ', $tail) : '');
+
+    return $address;
+}
+
+// The shortest label that still identifies a unit inside its own property.
+//
+// shortName is already terse ("Unit A", "1810 W Gadsden", "4971"), but inside a
+// list about ONE property the street name is repeated noise — "1810 W Gadsden,
+// 1816 W Gadsden and 1818 W Gadsden" says W Gadsden three times to a reader who
+// is already looking at that street. A leading house number identifies the unit
+// on its own, so that is all this keeps.
+//
+// Anything not starting with a number is returned unchanged: "Unit A" is already
+// as short as it gets, and truncating it would identify nothing.
+function unitShortLabel(array $unit): string {
+    $short = trim((string) ($unit['shortName'] ?? $unit['name'] ?? $unit['id'] ?? ''));
+    return preg_match('/^(\d+)\b/', $short, $m) ? $m[1] : $short;
+}
+
+// Join labels the way a sentence does: "a, b and c".
+function joinWithAnd(array $items, string $conjunction = 'and'): string {
+    $items = array_values(array_filter(array_map('strval', $items), fn($v) => $v !== ''));
+    if ($items === [])      return '';
+    if (count($items) === 1) return $items[0];
+    $last = array_pop($items);
+    return implode(', ', $items) . ' ' . $conjunction . ' ' . $last;
+}
+
+// The one URL a unit is indexed under: /<property urlSlug>/<unit urlSlug>.
+//
+// urlPath is joined onto the unit by getPropertyStore(), because a unit record on
+// its own cannot see its property. unit.php?unit=<id> stays as the fallback for a
+// record without one, and still resolves — it 301s here instead of being
+// advertised, so the links already in the wild keep working.
 function unitCanonicalUrl(array $unit): string {
-    return absUrl('unit.php?unit=' . rawurlencode($unit['id']));
+    return !empty($unit['urlPath'])
+        ? absUrl($unit['urlPath'])
+        : absUrl('unit.php?unit=' . rawurlencode($unit['id']));
 }
 
 // How a property's utilities are billed, in one canonical phrasing.
@@ -361,6 +416,16 @@ function canonicalUnit(array $unit, array $property, array $universalAmenities =
         'squareFootage' => $property['squareFootage'] ?? null,
         'status'        => $unit['status'] ?? null,
         'featured'      => (bool) ($unit['featured'] ?? false),
+        // Per unit, never per property: at Downtown Palmera three of the four
+        // homes have a garage and 1812 does not, so a property-level answer
+        // would promise one tenant a garage they are not getting.
+        'garage'        => (bool) ($unit['garage'] ?? false),
+        // This unit's own address. 1812 W Gadsden is not 1810 W Gadsden, and the
+        // page, the JSON-LD and the API all read this rather than falling back to
+        // the community's address and telling a tenant the wrong house number.
+        // Coordinates stay the property's: the units are metres apart and no
+        // per-unit survey exists, so inventing one would be worse than sharing.
+        'address'       => unitAddress($property, $unit),
 
         'rent' => [
             'amount'   => $unit['rent'] ?? null,

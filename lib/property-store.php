@@ -33,6 +33,15 @@ function getPropertyStore(): array {
                 $info = $availability[$unit['id']] ?? null;
                 $unit['availableDate'] = $info['nextAvailableDate'] ?? null;
                 $unit['availableNow']  = (bool) ($info['availableToday'] ?? false);
+
+                // The unit's public path, joined here because a unit record on its
+                // own does not know its property. Stamping it once means the PHP
+                // canonical URL, the JSON-LD, the sitemap and the client-side card
+                // renderers all read the SAME path instead of four places
+                // re-joining property slug to unit slug and drifting apart.
+                $unit['urlPath'] = ($property['urlSlug'] ?? '') !== '' && ($unit['urlSlug'] ?? '') !== ''
+                    ? $property['urlSlug'] . '/' . $unit['urlSlug']
+                    : null;
             }
             unset($unit);
         }

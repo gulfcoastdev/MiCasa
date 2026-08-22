@@ -23,8 +23,14 @@
 
   // Canonical URL for a unit's own page. Mirrors unitCanonicalUrl() in
   // lib/rental-model.php — relative, so it works on any host.
+  //
+  // urlPath is joined onto the unit server-side by getPropertyStore(), so this
+  // reads the same value PHP does rather than re-deriving it. The query form is
+  // the fallback for a record without one; it still resolves, via a 301.
   function unitUrl(unit) {
-    return 'unit.php?unit=' + encodeURIComponent(unit.id);
+    return unit.urlPath
+      ? unit.urlPath.split('/').map(encodeURIComponent).join('/')
+      : 'unit.php?unit=' + encodeURIComponent(unit.id);
   }
 
   // "1-bedroom furnished apartment" / "3-bedroom furnished home".

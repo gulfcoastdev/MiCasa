@@ -1,24 +1,27 @@
 <?php
 // property.php (legacy redirector)
-$old = $_GET['slug'] ?? '';
-$old = strtolower(trim($old));
+//
+// The oldest URL shape the site ever published. It now 301s STRAIGHT to the
+// readable canonical URL rather than to listing.php?slug=, which would be a
+// redirect chain: every extra hop is one more chance for a crawler to stop
+// following and one more place the ranking can leak.
+//
+// The map is by property id, resolved through the live catalog, so a renamed
+// urlSlug updates this redirect automatically instead of silently pointing at
+// a URL that no longer exists.
+require_once __DIR__ . '/lib/rental-model.php';
+require_once __DIR__ . '/lib/seo-route.php';
 
-// Map old slugs to new slugs
+$old = strtolower(trim((string) ($_GET['slug'] ?? '')));
+
+// Old slug -> property id. The old values were the property ids themselves.
 $map = [
-  'rebecca-street'      => 'pensacola-rebecca-street-one-bedroom',
-  'gadsden-community'   => 'pensacola-downtown-gated-three-bedroom',
-  'gadsden-duplex'      => 'pensacola-downtown-three-bedroom',
-  'yacht-harbor'        => 'pensacola-west-florida-hospital-two-bedroom',
-  // add more here...
+    'rebecca-street'    => 'rebecca-street',
+    'gadsden-community' => 'gadsden-community',
+    'gadsden-duplex'    => 'gadsden-duplex',
+    'yacht-harbor'      => 'yacht-harbor',
 ];
 
-if ($old !== '' && isset($map[$old])) {
-  $newSlug = $map[$old];
-  $target = "https://www.micasa.rentals/listing.php?slug=" . rawurlencode($newSlug);
-  header("Location: $target", true, 301);
-  exit;
-}
+$property = isset($map[$old]) ? rentalProperty($map[$old]) : null;
 
-// If no mapping exists, redirect to homepage
-header("Location: https://www.micasa.rentals/", true, 301);
-exit;
+seoRedirect($property['url'] ?? 'https://www.micasa.rentals/');

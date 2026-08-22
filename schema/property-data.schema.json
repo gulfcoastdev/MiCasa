@@ -77,6 +77,7 @@
       "required": [
         "id",
         "slug",
+        "urlSlug",
         "seoTitle",
         "seoDescription",
         "name",
@@ -108,6 +109,26 @@
         },
         "slug": {
           "description": "URL slug used by listing.php?slug=… and in the sitemap. Changing it breaks inbound links.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "community": {
+          "description": "OPTIONAL presentation config for a multi-unit community: the floor-plan and site-layout artwork. Present only where that artwork exists, and its presence is what makes the unit pages render those sections — so a property gains them by getting images, not by anyone editing a page. Purely presentational, which is why it is not in the served catalog shape.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "floorPlanImage": {
+              "description": "Path to the floor-plan image, with extension.",
+              "type": "string"
+            },
+            "siteLayoutImage": {
+              "description": "Path to the site-plan image WITHOUT extension — the component appends .jpg/.webp and the -720 variants for its srcset.",
+              "type": "string"
+            }
+          }
+        },
+        "urlSlug": {
+          "description": "The property's public URL path segment, e.g. rebecca-apartments-pensacola. This is the canonical URL and what the sitemap publishes; `slug` is kept only so the old listing.php?slug= links still resolve and can be redirected. Changing it breaks inbound links and must come with a redirect.",
           "type": "string",
           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
         },
@@ -241,7 +262,10 @@
         "videoTour",
         "airbnb",
         "hospitableId",
-        "bookingUrl"
+        "bookingUrl",
+        "urlSlug",
+        "garage",
+        "streetNumber"
       ],
       "properties": {
         "id": {
@@ -331,6 +355,19 @@
         "fees": {
           "description": "OPTIONAL per-unit override. Omit entirely on units that use the property's fees — which is the normal case. Any fee named here replaces that one fee; unnamed fees still come from the property.",
           "$ref": "#/$defs/feesPartial"
+        },
+        "streetNumber": {
+          "description": "This unit's own house number, when it has one — 1812 W Gadsden is a different address from the community's 1810. null where the units genuinely share one building address (1625 Rebecca Street, 1918 W Gadsden). Only the number differs; street, city and postcode come from the property.",
+          "type": ["string", "null"]
+        },
+        "garage": {
+          "description": "Whether THIS unit comes with a garage. Per-unit, not per-property: at Downtown Palmera 1810, 1816 and 1818 have one and 1812 does not, so a property-level flag would advertise a garage that one tenant will not get.",
+          "type": "boolean"
+        },
+        "urlSlug": {
+          "description": "The unit's URL path segment, appended to its property's urlSlug: /<property urlSlug>/<unit urlSlug>. Bedroom count plus whatever distinguishes the unit within its property (a letter, a street number), e.g. 1-bedroom-unit-a, 2-bedroom-4971. Must be unique within the property. This is the canonical URL — changing it breaks inbound links and needs a redirect.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
         },
         "shortName": {
           "description": "Terse label for breadcrumbs, cards and map popups — \"Unit A\", \"4971\". The marketing name runs to 50+ characters and does not fit those surfaces.",

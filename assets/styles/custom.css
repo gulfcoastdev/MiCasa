@@ -35,6 +35,30 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 600;
 }
 
+/* Cormorant Garamond ships OLD-STYLE figures by default: numerals with varying
+ * heights and descenders, drawn to sit inside lowercase text. In a heading or a
+ * price they read as broken — "1818" comes out with the 1s short and the 8s
+ * tall, "$1,975" drops the 9 and 7 below the baseline.
+ *
+ * font-variant-numeric is an INHERITED property, so declaring it once here
+ * covers every serif heading, price and figure on every page. Hanken Grotesk is
+ * lining-by-default, so this is a no-op wherever the sans is used.
+ *
+ * font-feature-settings restates it for older engines that predate
+ * font-variant-numeric; it is deliberately second so the modern property wins. */
+body {
+    font-feature-settings: "lnum" 1;
+    font-variant-numeric: lining-nums;
+}
+
+/* Money and figures set in columns additionally want EQUAL-WIDTH digits, so the
+ * amounts line up down a fee table instead of drifting with the glyph widths. */
+.unitpage-fee__amount,
+.unitpage-total__figure,
+.unitpage-price {
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
 /* ── Navbar ─────────────────────────────────────────────────────── */
 .navbar {
     background: var(--bg-sand) !important;

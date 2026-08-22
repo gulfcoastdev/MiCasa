@@ -97,7 +97,7 @@ function renderProperty(property, targetDate, bedroomCount) {
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-4 mb-3 mb-md-0">
-                            <a href="${property.pageUrl || (property.slug ? 'listing.php?slug=' + property.slug : '#')}">
+                            <a href="${propertyUrl(property)}">
                                 <img src="${property.image}" alt="${property.name}" class="img-fluid rounded" style="width: 100%; height: 200px; object-fit: cover; display: block;" loading="lazy">
                             </a>
                         </div>
@@ -107,7 +107,7 @@ function renderProperty(property, targetDate, bedroomCount) {
                             <p class="small text-muted mb-2">${property.address.display}</p>
                             <p class="small mb-3">${property.squareFootage} sq ft per unit</p>
                             <div class="d-flex flex-wrap gap-2">
-                                ${(property.pageUrl || property.slug) ? `<a href="${property.pageUrl || 'listing.php?slug=' + property.slug}" class="btn btn-primary btn-sm">See all ${property.units.length} monthly rentals here</a>` : ''}
+                                ${(property.pageUrl || property.urlSlug || property.slug) ? `<a href="${propertyUrl(property)}" class="btn btn-primary btn-sm">See all ${property.units.length} monthly rentals here</a>` : ''}
                                 ${property.listingUrl ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${property.listingUrl}')" class="btn btn-success btn-sm">Book Now</a>` : ''}
                             </div>
                         </div>
@@ -173,13 +173,21 @@ function getFeaturedUnits() {
     return featuredUnits;
 }
 
+// Canonical URL for a property. Mirrors propertyCanonicalUrl() in lib/jsonld.php:
+// a bespoke landing page wins, then the readable path, then the legacy query URL.
+function propertyUrl(property) {
+    if (property.pageUrl) return property.pageUrl;
+    if (property.urlSlug) return encodeURIComponent(property.urlSlug);
+    return property.slug ? 'listing.php?slug=' + encodeURIComponent(property.slug) : '#';
+}
+
 function renderFeaturedUnit(unit, property) {
     const images = unit.images && unit.images.length > 0 ? unit.images : [property.image];
     // A featured card IS a unit — its photo, price and availability are the
     // unit's — so every link on it goes to that unit's page, not the building.
     const unitUrl = window.MiCasaUnitCard
         ? window.MiCasaUnitCard.unitUrl(unit)
-        : `unit.php?unit=${encodeURIComponent(unit.id)}`;
+        : (unit.urlPath || `unit.php?unit=${encodeURIComponent(unit.id)}`);
     const videoTour = unit.videoTour || property.propertyVideoTour;
     const bookingUrl = unit.bookingUrl || property.bookingUrl;
     const uniqueId = `featured-${unit.id}`;

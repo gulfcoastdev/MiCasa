@@ -3,13 +3,42 @@ require_once __DIR__ . '/lib/jsonld.php';
 require_once __DIR__ . '/lib/seo-content.php';
 require_once __DIR__ . '/lib/assets.php';
 require_once __DIR__ . '/lib/rental-model.php';   // rentalProperty() for the map + nearby list
+require_once __DIR__ . '/lib/seo-route.php';
 
-// Get slug from URL parameter
-$slug = isset($_GET['slug']) ? htmlspecialchars($_GET['slug']) : '';
-$canonical_url = $slug ? "https://www.micasa.rentals/listing.php?slug=" . urlencode($slug) : "https://www.micasa.rentals/";
+// Two ways in, and they must not both render.
+//
+//   ?path=<urlSlug>   the readable URL (/rebecca-apartments-pensacola) — canonical
+//   ?slug=<slug>      the old URL, still indexed — 301s to the readable one
+//
+// Serving both would put the same page at two addresses and split its ranking,
+// which is the exact problem the readable URLs are meant to fix.
+$path = isset($_GET['path']) ? trim((string) $_GET['path']) : '';
+$slug = isset($_GET['slug']) ? trim((string) $_GET['slug']) : '';
 
-// Load the matching property (with live Hospitable availability merged in).
-$property = $slug ? getPropertyBySlugPHP($slug) : null;
+if ($path !== '') {
+    $propertyId = seoPropertyIdForPath($path);
+    $property   = $propertyId ? getPropertyBySlugPHP($propertyId) : null;
+
+    // A property with a bespoke landing page (palmera.php) is canonical THERE,
+    // so its readable path forwards rather than rendering a duplicate.
+    if ($property && !empty($property['pageUrl'])) {
+        seoRedirect(propertyCanonicalUrl($property));
+    }
+} else {
+    $property = $slug !== '' ? getPropertyBySlugPHP($slug) : null;
+    // Reached by the legacy URL: hand the caller the canonical one.
+    if ($property) seoRedirect(propertyCanonicalUrl($property));
+}
+
+$canonical_url = $property
+    ? propertyCanonicalUrl($property)
+    : 'https://www.micasa.rentals/';
+
+// What property-detail.js looks the property up by, stamped onto the container.
+// Taken from the resolved record rather than the query string: a readable URL
+// carries no ?slug=, and reading the query there stamped an empty value and
+// rendered "No property specified" on every one of these pages.
+$detailSlug = $property['slug'] ?? $property['id'] ?? '';
 
 // Get property-specific SEO data
 $pageTitle = 'Property Details | Mi Casa Rentals';
@@ -72,7 +101,7 @@ if ($property) {
         <?php // The slug comes from the server, not from window.location: the Ads
               // sitelink routes (one-bedroom.php and friends) serve this page
               // with no query string at all. ?>
-        <div id="property-detail-container" data-slug="<?= htmlspecialchars($slug, ENT_QUOTES, 'UTF-8') ?>">
+        <div id="property-detail-container" data-slug="<?= htmlspecialchars($detailSlug, ENT_QUOTES, 'UTF-8') ?>">
             <?php
             if ($property) {
                 echo renderPropertyContentSSR($property);

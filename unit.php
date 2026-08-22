@@ -2,10 +2,11 @@
 // Unit detail page — implements the "Unit Page" design from the Claude Design
 // project "Downtown Pensacola Rental Community".
 //
-//   /unit.php?unit=rebecca-unit-a      (also accepts the unit slug)
+//   /rebecca-apartments-pensacola/1-bedroom-unit-a    canonical, readable
+//   /unit.php?unit=rebecca-unit-a                     legacy, 301s to the above
 //
-// This is the URL lib/rental-model.php has been advertising via
-// unitCanonicalUrl() all along, so every existing link resolves here.
+// unitCanonicalUrl() advertised the query form for as long as it existed, so
+// those links are in the wild and in the index; they still resolve, by redirect.
 //
 // Built on the site's existing design system, not a parallel one: Bootstrap for
 // layout plus custom.css for the tokens and components (.unit-btn-apply,
@@ -26,9 +27,24 @@ require_once __DIR__ . '/lib/rental-model.php';
 require_once __DIR__ . '/lib/jsonld.php';
 require_once __DIR__ . '/lib/assets.php';
 require_once __DIR__ . '/lib/seo-content.php';   // propertyLinkLabel()
+require_once __DIR__ . '/lib/seo-route.php';
 
+// Two ways in, and only one of them renders.
+//
+//   ?path=<property>/<unit>   the readable URL — canonical, renders here
+//   ?unit=<id|slug>           the old URL, indexed and linked from the wild —
+//                             301s to the readable one rather than serving a
+//                             second copy at a second address
+$path      = isset($_GET['path']) ? trim((string) $_GET['path']) : '';
 $requested = isset($_GET['unit']) ? trim((string) $_GET['unit']) : '';
-$unit      = $requested !== '' ? rentalUnitDetail($requested) : null;
+
+if ($path !== '') {
+    $unitId = seoUnitIdForPath($path);
+    $unit   = $unitId !== null ? rentalUnitDetail($unitId) : null;
+} else {
+    $unit = $requested !== '' ? rentalUnitDetail($requested) : null;
+    if ($unit !== null) seoRedirect($unit['url']);
+}
 
 if ($unit === null) {
     http_response_code(404);
@@ -57,7 +73,7 @@ if ($unit === null) {
     $pageDescription = sprintf(
         '%s at %s. %d bed / %s bath, %s sq ft, fully furnished, $%s per month. %s.',
         $unit['shortName'],
-        $property['address']['display'] ?? 'Pensacola, FL',
+        $unit['address']['display'] ?? $property['address']['display'] ?? 'Pensacola, FL',
         $unit['bedrooms'], $baths,
         number_format((int) $unit['squareFootage']),
         number_format((int) $unit['rent']['amount']),
@@ -118,7 +134,7 @@ include __DIR__ . '/components/analytics.php';
     <main class="container py-5 text-center">
         <h1 class="mb-3">Unit not found</h1>
         <p class="text-muted mb-4">We couldn't find a unit called &ldquo;<?= $e($requested) ?>&rdquo;.</p>
-        <a class="btn btn-primary px-4 py-2" href="index.php">Browse all rentals</a>
+        <a class="btn btn-primary px-4 py-2" href="/index.php">Browse all rentals</a>
     </main>
 <?php else: ?>
 <main>
@@ -131,7 +147,7 @@ include __DIR__ . '/components/analytics.php';
       // a three-level trail on a phone.
       ?>
       <ol class="breadcrumb breadcrumb--collapse">
-        <li class="breadcrumb-item"><a href="index.php">Properties</a></li>
+        <li class="breadcrumb-item"><a href="/index.php">Properties</a></li>
         <li class="breadcrumb-item breadcrumb-item--long">
           <a href="<?= $e($property['url']) ?>" title="<?= $e($property['name']) ?>"><?= $e($property['name']) ?></a>
         </li>
@@ -156,13 +172,20 @@ include __DIR__ . '/components/analytics.php';
           if ($utilityBilling && $utilityBilling['included']): ?>
             <span class="amenity-badge"><?= $e($utilityBilling['short']) ?></span>
           <?php endif; ?>
+          <?php if ($unit['garage']): ?>
+            <span class="amenity-badge">Garage included</span>
+          <?php endif; ?>
         </div>
         <h1><?= $e($unit['name']) ?> &middot; <?= $e($unit['bedrooms']) ?> Bedroom <?= $unit['bedrooms'] === 1 ? 'Apartment' : 'Home' ?></h1>
         <p class="text-muted mb-0 mt-2">
-          <?= $e($property['address']['display']) ?>
+          <?= $e($unit['address']['display'] ?? $property['address']['display']) ?>
           &middot; <?= $e(number_format((int) $unit['squareFootage'])) ?> sq ft
           &middot; <?= $e($unit['bedrooms']) ?> bed / <?= $e($baths) ?> bath
           <?php if ($unit['sleeps']): ?>&middot; sleeps <?= $e($unit['sleeps']) ?><?php endif; ?>
+          <?php // Garage is per unit, and stated on BOTH answers. Saying it only
+                // when true leaves the reader to guess from silence, and at this
+                // property three homes have one and the fourth does not. ?>
+          &middot; <?= $unit['garage'] ? 'garage' : 'no garage' ?>
         </p>
       </div>
       <div class="text-lg-end">
@@ -191,9 +214,12 @@ include __DIR__ . '/components/analytics.php';
   // Each photo carries its own alt text from the manifest. The grid tile loads
   // the 600px variant; the viewer swaps in the full-size one on open.
   $shot = function (array $photo, int $index, string $class = '') use ($e) {
-      // Relative paths: an absolute URL here would point at production, so a
-      // photo not yet deployed renders broken in local and staging.
-      $small = preg_replace('/\.webp$/', '-600.webp', $photo['path']);
+      // Root-relative, not absolute: an absolute URL would point at production,
+      // so a photo not yet deployed renders broken in local and staging. Not
+      // bare-relative either — this page sits one directory deep, where
+      // "assets/..." resolves inside the property folder and 404s.
+      $full  = rootRel($photo['path']);
+      $small = preg_replace('/\.webp$/', '-600.webp', $full);
       // The hero is the Largest Contentful Paint element — lazy-loading it
       // delays the very metric it defines. Everything below the fold stays lazy.
       $loading = $index === 0
@@ -201,7 +227,7 @@ include __DIR__ . '/components/analytics.php';
           : 'loading="lazy" decoding="async"';
       printf(
           '<button type="button" class="unitpage-shot %s" data-full="%s" data-index="%d" aria-label="Open photo %d in gallery"><img src="%s" alt="%s" %s></button>',
-          $e($class), $e($photo['path']), $index, $index + 1, $e($small), $e($photo['alt']), $loading
+          $e($class), $e($full), $index, $index + 1, $e($small), $e($photo['alt']), $loading
       );
   };
   ?>
@@ -362,7 +388,7 @@ include __DIR__ . '/components/analytics.php';
 
         <div>
           <h2 class="mb-2">The neighborhood</h2>
-          <p class="text-muted mb-3"><?= $e($property['address']['display']) ?></p>
+          <p class="text-muted mb-3"><?= $e($unit['address']['display'] ?? $property['address']['display']) ?></p>
           <div class="unitpage-mapcard">
             <?php
             // The design embedded a standalone Leaflet page in an iframe. The
@@ -460,16 +486,38 @@ include __DIR__ . '/components/analytics.php';
   <section class="py-4">
     <div class="container">
       <p class="mb-0 small">
-        <a href="monthly-rentals-pensacola.php#<?= (int) $unit['bedrooms'] ?>-bedroom">View all
+        <a href="/monthly-rentals-pensacola.php#<?= (int) $unit['bedrooms'] ?>-bedroom">View all
           <?= (int) $unit['bedrooms'] ?>-bedroom furnished
           <?= $unit['bedrooms'] === 1 ? 'apartments' : 'homes' ?> in Pensacola</a>
         &middot;
-        <a href="monthly-rentals-pensacola.php">Browse all monthly rentals in Pensacola</a>
+        <a href="/monthly-rentals-pensacola.php">Browse all monthly rentals in Pensacola</a>
         &middot;
         <a href="<?= $e($property['url']) ?>"><?= $e(propertyLinkLabel($property + ['units' => [$unit]])) ?> at <?= $e($property['name']) ?></a>
       </p>
     </div>
   </section>
+
+  <?php
+  // ── Community floor plan + site layout ──────────────────────────────────
+  //
+  // Shown for any property whose record carries a `community` block, i.e. one
+  // that HAS this artwork — not because a property id is named here. A second
+  // community gains both sections by getting images, with no edit to this page.
+  //
+  // Same components palmera.php renders, so the two can never drift.
+  $unitCommunity = getPropertyBySlugPHP($unit['propertyId'])['community'] ?? null;
+
+  if (!empty($unitCommunity['floorPlanImage'])) {
+      $floorPlanProperty = $unit['propertyId'];
+      $floorPlanImage    = $unitCommunity['floorPlanImage'];
+      include __DIR__ . '/components/community-floor-plan.php';
+  }
+  if (!empty($unitCommunity['siteLayoutImage'])) {
+      $siteLayoutProperty = $unit['propertyId'];
+      $siteLayoutImage    = $unitCommunity['siteLayoutImage'];
+      include __DIR__ . '/components/community-site-layout.php';
+  }
+  ?>
 
   <?php include __DIR__ . '/components/api-note.php'; ?>
 

@@ -47,6 +47,15 @@ function adRouteToProperty(string $slug): void {
         exit('Unknown property route.');
     }
 
+    // Enter listing.php by the ?path= door, not ?slug=.
+    //
+    // ?slug= now means "reached by the legacy URL" and 301s to the canonical
+    // one — which on these pages would bounce PAID TRAFFIC straight off the
+    // landing page it just paid for. ?path= renders in place, while the page's
+    // canonical still points at the property's readable URL, which is what
+    // consolidates the ranking without moving the visitor.
+    $raw = getPropertyBySlugPHP($slug);
+    $_GET['path'] = $raw['urlSlug'] ?? '';
     $_GET['slug'] = $slug;
     require __DIR__ . '/../listing.php';
 }

@@ -30,7 +30,7 @@ Landing page: https://www.micasa.rentals/corporate-housing.php
 
 ## Cozy Furnished One Bedroom Apartments
 
-- URL: https://www.micasa.rentals/listing.php?slug=pensacola-rebecca-street-one-bedroom
+- URL: https://www.micasa.rentals/rebecca-apartments-pensacola
 - Address: 1625 Rebecca Street, Pensacola, FL 32534
 - Layout: 1-bed / 1-bath · 4 unit(s) · 550 sq ft
 - Parking: Driveway & Street parking
@@ -68,7 +68,7 @@ Guest reviews: 4.9★ average from 21 reviews.
 
 ## Harbor Villas 2BR/1BA with Large Fenced Yard & Laundry
 
-- URL: https://www.micasa.rentals/listing.php?slug=pensacola-west-florida-hospital-two-bedroom
+- URL: https://www.micasa.rentals/yacht-harbor-villas-pensacola
 - Address: 4969 Yacht Harbor Drive, Pensacola, FL 32514
 - Layout: 2-bed / 1-bath · 2 unit(s) · 850 sq ft
 - Parking: Driveway parking
@@ -84,7 +84,7 @@ Units:
 
 ## Downtown Furnished Duplex with Garage and Private Backyard
 
-- URL: https://www.micasa.rentals/listing.php?slug=pensacola-downtown-three-bedroom
+- URL: https://www.micasa.rentals/downtown-duplex-pensacola
 - Address: 1918 W Gadsden St, Pensacola, FL 32501
 - Layout: 3-bed / 2-bath · 2 unit(s) · 1200 sq ft
 - Parking: Garage parking

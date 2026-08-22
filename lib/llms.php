@@ -11,11 +11,11 @@ require_once __DIR__ . '/jsonld.php';        // absUrl(), SITE_BASE_URL
 require_once __DIR__ . '/rental-model.php';  // moveInReadySpec()
 require_once __DIR__ . '/palmera-reviews.php';
 
-// Canonical absolute URL for a property (pageUrl override, else listing.php).
+// Canonical absolute URL for a property. Delegates rather than restating the
+// rule: this file publishes the URLs an LLM will quote, and they must be the
+// same ones the sitemap and the pages themselves declare.
 function propertyUrl(array $p): string {
-    return !empty($p['pageUrl'])
-        ? absUrl($p['pageUrl'])
-        : absUrl('listing.php?slug=' . rawurlencode($p['slug'] ?? $p['id']));
+    return propertyCanonicalUrl($p);
 }
 
 // "1-bed / 1-bath" or "1–3 bed / 1–2 bath" across a property's units.

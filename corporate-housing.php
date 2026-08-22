@@ -19,6 +19,7 @@
 // marketing arithmetic that stops being true after the next price change.
 
 require_once __DIR__ . '/lib/rental-model.php';
+require_once __DIR__ . '/lib/seo-route.php';   // unitHref()
 require_once __DIR__ . '/lib/jsonld.php';
 require_once __DIR__ . '/lib/assets.php';
 require_once __DIR__ . '/lib/api.php';
@@ -409,7 +410,7 @@ include __DIR__ . '/components/header.php';
                                 </td>
                                 <td class="fw-bold text-nowrap">$<?= number_format($rent + $extra) ?></td>
                                 <td class="small"><?= $e($unit['availability']['label']) ?></td>
-                                <td><a class="small" href="unit.php?unit=<?= $e(rawurlencode($unit['id'])) ?>">Details &rarr;</a></td>
+                                <td><a class="small" href="<?= $e(unitHref($unit)) ?>">Details &rarr;</a></td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>

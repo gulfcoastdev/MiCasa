@@ -46,10 +46,17 @@ function imageUrls(array ...$lists): array {
 
 // Canonical absolute URL for a property: its pageUrl override (e.g. palmera.php)
 // if set, else listing.php?slug=…. Shared by the sitemap, ItemList, and llms.txt.
+// The one URL a property is indexed under.
+//
+// Order matters. A pageUrl override wins because it names a bespoke landing page
+// (palmera.php) that is its own canonical and carries paid traffic. Otherwise the
+// readable path wins. listing.php?slug= remains only as a fallback for a record
+// with no urlSlug — it is the OLD canonical, still served and still resolving,
+// but it now 301s here rather than being advertised.
 function propertyCanonicalUrl(array $p): string {
-    return !empty($p['pageUrl'])
-        ? absUrl($p['pageUrl'])
-        : absUrl('listing.php?slug=' . rawurlencode($p['slug'] ?? $p['id']));
+    if (!empty($p['pageUrl'])) return absUrl($p['pageUrl']);
+    if (!empty($p['urlSlug'])) return absUrl($p['urlSlug']);
+    return absUrl('listing.php?slug=' . rawurlencode($p['slug'] ?? $p['id']));
 }
 
 // The company as a RealEstateAgent (a LocalBusiness subtype). Reused across pages
@@ -170,12 +177,10 @@ function jsonLdUnit(array $unit, array $property, string $propertyUrl): array {
 }
 
 // A whole property page as an ApartmentComplex containing its units.
-// $urlOverride: canonical page URL when it isn't listing.php?slug=… (e.g. palmera.php).
+// $urlOverride: an explicit canonical page URL, when the caller knows better.
 // $reviews: raw review rows (name/rating/date/text) to attach as aggregateRating + review.
 function jsonLdProperty(array $property, ?string $urlOverride = null, array $reviews = []): array {
-    $propertyUrl = $urlOverride
-        ? absUrl($urlOverride)
-        : absUrl('listing.php?slug=' . rawurlencode($property['slug'] ?? $property['id']));
+    $propertyUrl = $urlOverride ? absUrl($urlOverride) : propertyCanonicalUrl($property);
     $addr        = $property['address'] ?? [];
 
     $complex = [
@@ -277,7 +282,9 @@ function jsonLdReviewBlock(array $rows): array {
 // asserting a price a crawler can quote must not be less certain than the page.
 function jsonLdCanonicalUnit(array $unit): array {
     $property = $unit['property'];
-    $address  = $property['address'] ?? [];
+    // The UNIT's address, not the community's — telling a crawler that 1812 W
+    // Gadsden is at 1810 puts the wrong house number in the search result.
+    $address  = $unit['address'] ?? $property['address'] ?? [];
 
     $apartment = [
         '@context'               => 'https://schema.org',
@@ -378,9 +385,7 @@ function jsonLdUnitBreadcrumb(array $unit): array {
 
 // Breadcrumb: Home › Rentals › <property name>.
 function jsonLdBreadcrumb(array $property, ?string $urlOverride = null): array {
-    $propertyUrl = $urlOverride
-        ? absUrl($urlOverride)
-        : absUrl('listing.php?slug=' . rawurlencode($property['slug'] ?? $property['id']));
+    $propertyUrl = $urlOverride ? absUrl($urlOverride) : propertyCanonicalUrl($property);
     return [
         '@context'        => 'https://schema.org',
         '@type'           => 'BreadcrumbList',

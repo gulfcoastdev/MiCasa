@@ -54,4 +54,26 @@
     RewriteRule ^api/v1/calendar\.ics$      api/ical.php          [L]
     RewriteRule ^api/v1/catalog$            api/catalog.php       [L]
     RewriteRule ^api/v1/contact$            api/contact.php       [L]
+
+    # ── Readable property and unit URLs ──────────────────────────────────────
+    #
+    #   /rebecca-apartments-pensacola                   -> the property page
+    #   /rebecca-apartments-pensacola/1-bedroom-unit-a  -> a unit inside it
+    #
+    # ?path= is what marks a request as arriving by the readable URL. The legacy
+    # ?slug= / ?unit= forms reach the same files and 301 here instead of
+    # rendering, so one page never answers at two addresses.
+    #
+    # One rule pair per property, units wildcarded beneath — adding a unit needs
+    # no edit here. This table is restated from seoPropertyRoutes() in
+    # lib/seo-route.php, which Apache cannot read; tests/seo-routes-test.php
+    # fails if the two drift apart.
+    RewriteRule ^rebecca-apartments-pensacola/?$                    listing.php?path=rebecca-apartments-pensacola [L,QSA]
+    RewriteRule ^rebecca-apartments-pensacola/([a-z0-9-]+)/?$       unit.php?path=rebecca-apartments-pensacola/$1 [L,QSA]
+    RewriteRule ^downtown-palmera-pensacola/?$                      listing.php?path=downtown-palmera-pensacola [L,QSA]
+    RewriteRule ^downtown-palmera-pensacola/([a-z0-9-]+)/?$         unit.php?path=downtown-palmera-pensacola/$1 [L,QSA]
+    RewriteRule ^yacht-harbor-villas-pensacola/?$                   listing.php?path=yacht-harbor-villas-pensacola [L,QSA]
+    RewriteRule ^yacht-harbor-villas-pensacola/([a-z0-9-]+)/?$      unit.php?path=yacht-harbor-villas-pensacola/$1 [L,QSA]
+    RewriteRule ^downtown-duplex-pensacola/?$                       listing.php?path=downtown-duplex-pensacola [L,QSA]
+    RewriteRule ^downtown-duplex-pensacola/([a-z0-9-]+)/?$          unit.php?path=downtown-duplex-pensacola/$1 [L,QSA]
 </IfModule>

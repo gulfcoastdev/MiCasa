@@ -394,6 +394,8 @@
         "squareFootage",
         "status",
         "featured",
+        "garage",
+        "address",
         "rent",
         "fees",
         "moveInCost",
@@ -472,6 +474,14 @@
         },
         "featured": {
           "type": "boolean"
+        },
+        "garage": {
+          "description": "Whether this unit has a garage. Per unit, not per property.",
+          "type": "boolean"
+        },
+        "address": {
+          "description": "This unit's own postal address. Differs from its property's where the unit has its own house number (1812 vs the community's 1810). Coordinates are the property's.",
+          "type": "object"
         },
         "rent": {
           "type": "object",
