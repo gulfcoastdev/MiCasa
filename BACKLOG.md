@@ -42,13 +42,6 @@ record rather than an oversight.
 
 ## Features
 
-- **Descriptive unit URLs.** §4 of the SEO brief, deferred deliberately. Moving from
-  `unit.php?unit=<id>` to something like `/1-bedroom-furnished-apartments-pensacola/` changes
-  `unitCanonicalUrl()`, which the REST API's `links.unit`, the MCP server, the JSON-LD and the
-  sitemap all publish. That means 301s from the old form, a `RENTAL_SCHEMA_VERSION` major bump,
-  and re-publishing URLs consumers may already hold. Confirmed feasible — mod_rewrite works in
-  production. **Worth a `/speckit-specify` of its own.**
-
 - **Photos on the listing page unit cards.** The home page rows gained thumbnails; `listing.php`
   renders through a different renderer (`property-detail.js`) and was left alone. Same helper
   (`unitThumb()`) would serve it.
@@ -56,6 +49,27 @@ record rather than an oversight.
 - **Palmera's move-in-ready section.** `palmera.php` carries its own design system and no
   Bootstrap, so the shared component does not fit. Needs the section hand-built in Palmera's
   own styling, or the component made style-agnostic.
+
+- **Unit designators in addresses.** Six units carry their own house number
+  (`streetNumber` in `assets/data/property-data.json`): 1810/1812/1816/1818 W Gadsden and
+  4969/4971 Yacht Harbor Dr — those are live. The remaining six share a street number and need
+  a UNIT DESIGNATOR instead, which `streetNumber` cannot express on its own:
+
+  | Units | Should read |
+  |---|---|
+  | `rebecca-unit-a`…`d` | 1625 Rebecca Street, Apt A / Unit A (…B, C, D) |
+  | `gadsden-duplex-a`/`b` | 1918 W Gadsden St #A / Unit A (and B) |
+
+  Today all four Rebecca units show a bare "1625 Rebecca Street" and both duplex units show
+  "1918 W Gadsden St", so a tenant cannot tell from the page which door is theirs. Deliberately
+  left null rather than guessed: a wrong house number on a rental listing is worse than a
+  shared one.
+
+  Needs a second optional field (`unitDesignator`, e.g. "Apt A") that `unitAddress()` in
+  `lib/rental-model.php` appends after the street line. The exact form — "Apt A" vs "Unit A"
+  vs "#A" — is the open question, and USPS prefers the abbreviated secondary designator ("Apt
+  A", "Unit A") over "#". Whatever is chosen must flow to the JSON-LD `PostalAddress`, which is
+  what a crawler quotes: `streetAddress` should carry the designator too.
 
 - **An `/api/listings` alias.** The catalog is at `/api/v1/units`, but `/api/listings` is the
   path a stranger guesses first. Cheap, and the endpoint registry makes it a one-entry change.
