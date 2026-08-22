@@ -112,6 +112,19 @@ function apiEndpoints(): array {
                 'endDate'   => ['string', 'Window end, YYYY-MM-DD. Defaults to one year out.', '2026-12-31'],
             ],
         ],
+        'ical' => [
+            'file'    => 'api/ical.php',
+            'path'    => '/api/v1/calendar.ics',
+            'title'   => 'iCalendar feed',
+            'summary' => 'Subscribable iCalendar (.ics) availability for one building. A VEVENT means the building is NOT available; a date with no event has at least one unit open. Buildings are pooled — a day is blocked only when every unit in it is booked — so the feed never discloses which unit. Omit `property` for the index of feed URLs.',
+            'params'  => [
+                'property'  => ['string', 'Property id or slug. Omit for a JSON index of every building feed.', 'rebecca-street'],
+                'startDate' => ['string', 'Window start, YYYY-MM-DD. Defaults to today.', '2026-09-01'],
+                'endDate'   => ['string', 'Window end, YYYY-MM-DD. Defaults to one year out.', '2026-12-31'],
+            ],
+            // Only when ?property= is given; the index form is JSON like everything else.
+            'produces' => 'text/calendar',
+        ],
         'move-in-ready' => [
             'file'    => 'api/move-in-ready.php',
             'path'    => '/api/v1/move-in-ready',
@@ -151,11 +164,11 @@ function apiEndpointUrl(string $key): string {
 
 // The pretty-URL table: request path (no leading slash) => the file that answers it.
 //
-// The endpoint files are real files at real paths, so /api/units.php works with
-// no server configuration at all. These versioned aliases are the URLs the docs
-// publish, and they exist ONLY where URL rewriting does — .htaccess restates
-// this table for Apache, bin/router.php reads it directly for `php -S`, and
-// tests/api-test.php fails if the two disagree.
+// These versioned aliases are the URLs the docs publish, and production serves
+// them — .htaccess restates this table for Apache, bin/router.php reads it
+// directly for `php -S`, and tests/api-test.php fails if the two disagree. The
+// endpoint files are also real files at real paths, so /api/units.php keeps
+// working as a fallback.
 //
 // Building it from apiEndpoints() means a new endpoint gets its pretty URL for
 // free in the dev server, and the test then insists .htaccess catches up.
@@ -175,8 +188,12 @@ function apiRoutes(): array {
 // Read-only public data with no cookies and no credentials, so any origin may
 // read it. Access-Control-Allow-Credentials is deliberately never set — with it,
 // a wildcard origin would be both invalid and unsafe.
-function apiBegin(): void {
-    header('Content-Type: application/json; charset=utf-8');
+//
+// $contentType is overridable for the one endpoint that does not answer in JSON:
+// the iCalendar feed. Everything else here — CORS, the method allowlist, the
+// version header — applies to it identically, so it must not fork its own copy.
+function apiBegin(string $contentType = 'application/json; charset=utf-8'): void {
+    header('Content-Type: ' . $contentType);
     header('Access-Control-Allow-Origin: *');
     header('Access-Control-Allow-Methods: GET, HEAD, OPTIONS');
     header('Access-Control-Allow-Headers: Content-Type, Accept');
@@ -257,6 +274,10 @@ function apiSend(string $endpoint, array $data, bool $withAvailability = true): 
 function apiFail(int $status, string $code, string $message, array $extra = []): void {
     http_response_code($status);
     header('Cache-Control: no-store');
+    // Restated rather than inherited from apiBegin(): the iCalendar endpoint has
+    // already set text/calendar, and an error body is JSON whatever the endpoint
+    // returns when it succeeds.
+    header('Content-Type: application/json; charset=utf-8');
 
     $payload = apiEnvelope('error', [], false);
     $payload['error'] = ['status' => $status, 'code' => $code, 'message' => $message] + $extra;

@@ -41,10 +41,18 @@ foreach (apiEndpoints() as $key => $endpoint) {
             'tags'        => ['Rentals'],
             'parameters'  => $parameters,
             'responses'   => [
-                '200' => [
-                    'description' => 'Success. Record shapes inside `data` are specified by ' . OPENAPI_RECORD_SCHEMA,
-                    'content'     => ['application/json' => ['schema' => ['$ref' => '#/components/schemas/Response']]],
-                ],
+                // An endpoint that declares `produces` answers in that media type
+                // instead of the JSON envelope — today only the iCalendar feed,
+                // which is a plain text/calendar body with no envelope at all.
+                '200' => isset($endpoint['produces'])
+                    ? [
+                        'description' => 'Success. Returns ' . $endpoint['produces'] . '.',
+                        'content'     => [$endpoint['produces'] => ['schema' => ['type' => 'string']]],
+                    ]
+                    : [
+                        'description' => 'Success. Record shapes inside `data` are specified by ' . OPENAPI_RECORD_SCHEMA,
+                        'content'     => ['application/json' => ['schema' => ['$ref' => '#/components/schemas/Response']]],
+                    ],
                 '304' => ['description' => 'Not modified — the ETag sent in If-None-Match still matches.'],
                 '400' => [
                     'description' => 'A parameter was missing or malformed.',
