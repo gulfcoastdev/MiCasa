@@ -24,6 +24,7 @@ $ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
     <meta name="description" content="<?php echo htmlspecialchars($pageDescription); ?>">
     <link rel="canonical" href="https://www.micasa.rentals/">
     <?php include __DIR__ . '/components/favicon.php'; ?>
+<?php include __DIR__ . '/components/origin-trial.php'; ?>
     <?php include __DIR__ . '/components/api-discovery.php'; ?>
 
     <!-- Open Graph / Twitter (link previews in AI chats & social) -->
