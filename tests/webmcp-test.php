@@ -13,7 +13,17 @@
 //      malformed tool at registerTool() and the page silently exposes fewer
 //      tools than it thinks.
 //
-// The behaviour of execute() needs a real WebMCP browser and is not covered.
+// The behaviour of execute() needs a real WebMCP browser and is not covered here.
+// It WAS exercised by hand against Chrome 152 on 2026-08-27 — all ten tools
+// registered and returned real payloads. If you automate that later, note the
+// trap: Chrome's executeTool() takes a JSON STRING, not the object the IDL
+// promises, and both arguments are required:
+//
+//   await ctx.executeTool(tool, {})                   // "Failed to parse input arguments"
+//   await ctx.executeTool(tool, JSON.stringify(args)) // works
+//
+// The error names the input arguments, which points at inputSchema and is
+// misleading — a schemaless tool fails identically. See docs/WEBMCP.md.
 
 require_once __DIR__ . '/harness.php';
 require_once __DIR__ . '/../lib/api.php';

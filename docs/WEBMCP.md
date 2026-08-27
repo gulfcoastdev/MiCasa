@@ -5,6 +5,64 @@ visitor's browser**. Same idea as the MCP server in `docs/MCP.md`, different
 transport: no HTTP endpoint, no server round trip to a tool host. The page hands
 the agent a set of functions.
 
+## Verified against Chrome 152 (2026-08-27)
+
+Tested on the live site. **All 10 tools registered and executed successfully.**
+Two things diverge from the spec text, both discovered the hard way — recorded
+here so nobody rediscovers them:
+
+### 1. `navigator.modelContext` is GONE, not merely deprecated
+
+Chrome deprecated it in 150. By **152 it is `undefined`**:
+
+```js
+typeof document.modelContext    // "object"
+typeof navigator.modelContext   // "undefined"
+```
+
+Binding both surfaces was not belt-and-braces — a `navigator`-only implementation
+is dead on a current Chrome. Keep the `document` branch first.
+
+### 2. `executeTool()` takes a JSON STRING, not an object
+
+The IDL in the draft says:
+
+```webidl
+Promise<DOMString> executeTool(RegisteredTool tool, optional object inputObject = {}, ...);
+```
+
+Chrome 152 does not behave that way. An object throws, and the second argument is
+**required** despite being marked optional:
+
+```js
+await ctx.executeTool(tool, {})                    // FAIL "Failed to parse input arguments"
+await ctx.executeTool(tool, null)                  // FAIL "Failed to parse input arguments"
+await ctx.executeTool(tool)                        // FAIL "2 arguments required, but only 1 present"
+await ctx.executeTool('get_contact_info', {})      // FAIL "value is not of type 'RegisteredTool'"
+await ctx.executeTool(tool, JSON.stringify(args))  // ✅ works
+```
+
+The tool handle must come from `await ctx.getTools()` — a name string is rejected.
+
+**This affects callers, not this implementation.** An agent goes through the
+browser's own harness, which does the encoding; it only bites when driving
+`executeTool` by hand from the console or a test. The failure message
+(`Failed to parse input arguments`) points at the tool's `inputSchema`, which is
+misleading — the schema is fine, the *argument encoding* is wrong. Schemaless
+tools fail identically, which is the quickest way to confirm it is not your schema.
+
+### What was actually exercised
+
+| Check | Result |
+|---|---|
+| Registration | 10/10, no rejections, clean console |
+| Read tools | all returned real payloads |
+| `search_units {bedrooms:1, maxRent:1700}` | 4 units, all 1bd, $1550–1595, filters echoed |
+| Unknown id | `unit_not_found` **with all 12 valid ids**, so an agent self-corrects |
+| `get_page_context` | resolved the on-screen unit correctly |
+| `navigate_to_unit` | navigated, re-registered on the new page, context followed |
+| Freshness | `meta.availability` rode along (`stale: false`) |
+
 ## Status: early, and the API moved
 
 WebMCP is a **W3C Community Group draft**, not a standard and not on the standards

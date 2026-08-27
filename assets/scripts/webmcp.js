@@ -14,9 +14,12 @@
  *
  * TWO API SURFACES ON PURPOSE
  * The spec puts this on `document.modelContext`. Chrome shipped it on
- * `navigator.modelContext` first and deprecated that in 150, but the origin trial
- * still serves it — so real browsers in the wild have one or the other. We bind to
- * whichever exists, preferring the spec'd one.
+ * `navigator.modelContext` first and deprecated that in 150. Verified 2026-08-27:
+ * on Chrome 152 `navigator.modelContext` is `undefined` — REMOVED, not merely
+ * deprecated — while older builds still in the origin trial have only that one.
+ * So we bind whichever exists, preferring the spec'd one. Do not drop either
+ * branch: `navigator`-only is dead on a current Chrome, and `document`-only is
+ * dead on the trial builds. See docs/WEBMCP.md.
  *
  * Registration is a no-op where neither exists, which is most browsers today.
  */
