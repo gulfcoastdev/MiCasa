@@ -99,6 +99,7 @@ $money = fn(?int $amount) => $amount === null ? null : '$' . number_format($amou
     <meta name="description" content="<?= $e($pageDescription) ?>">
     <link rel="canonical" href="<?= $e($unit['url']) ?>">
     <?php include __DIR__ . '/components/favicon.php'; ?>
+<?php include __DIR__ . '/components/origin-trial.php'; ?>
     <?php include __DIR__ . '/components/api-discovery.php'; ?>
 
     <meta property="og:type" content="website">

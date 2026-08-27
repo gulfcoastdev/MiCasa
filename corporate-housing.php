@@ -91,6 +91,7 @@ $faqs = [
     <meta name="description" content="<?= $e($pageDescription) ?>">
     <link rel="canonical" href="<?= $e($canonicalUrl) ?>">
     <?php include __DIR__ . '/components/favicon.php'; ?>
+<?php include __DIR__ . '/components/origin-trial.php'; ?>
     <?php include __DIR__ . '/components/api-discovery.php'; ?>
 
     <meta property="og:type" content="website">

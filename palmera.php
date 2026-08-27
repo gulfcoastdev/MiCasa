@@ -18,6 +18,7 @@ $pmImage = absUrl($pmProperty['image'] ?? 'assets/slider/image8.jpeg');
 <meta name="description" content="<?php echo htmlspecialchars($pmDescription); ?>">
 <link rel="canonical" href="<?php echo $pmUrl; ?>">
 <?php include __DIR__ . '/components/favicon.php'; ?>
+<?php include __DIR__ . '/components/origin-trial.php'; ?>
 <?php include __DIR__ . '/components/api-discovery.php'; ?>
 
 <!-- Open Graph / Twitter (link previews in AI chats & social) -->

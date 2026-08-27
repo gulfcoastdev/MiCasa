@@ -128,4 +128,62 @@ $listing = (string) file_get_contents("$root/listing.php");
 checkContains('the property page publishes tools', $listing, "components/webmcp.php");
 checkContains('...stamped with the property', $listing, '$webmcpPropertyId');
 
+// ─── Origin trial token ──────────────────────────────────────────────────────
+//
+// Without a valid token the feature is off for every ordinary visitor, and the
+// only person who sees the tools is someone who set a chrome://flags switch by
+// hand. A token that has expired, or that covers the wrong origin, fails exactly
+// that way — silently, on the live site, with nothing in the console.
+
+ob_start();
+require_once __DIR__ . '/../components/origin-trial.php';
+$originTrialMarkup = (string) ob_get_clean();
+
+checkTrue('a token is configured', ORIGIN_TRIAL_TOKENS !== []);
+
+foreach (ORIGIN_TRIAL_TOKENS as $token => $note) {
+    // The token is base64: a version byte, a 64-byte signature, a 4-byte
+    // big-endian payload length, then the JSON payload.
+    $raw = base64_decode($token, true);
+    checkTrue("the token decodes ($note)", $raw !== false && strlen($raw) > 69);
+
+    $length  = unpack('N', substr($raw, 65, 4))[1];
+    $payload = json_decode(substr($raw, 69, $length), true);
+    checkTrue("...and carries a JSON payload", is_array($payload));
+
+    check("...for the right feature", $payload['feature'] ?? null, 'WebMCP');
+
+    // The canonical URLs are all www, but apex and www BOTH serve with no
+    // redirect. A token without isSubdomain misses every page real traffic
+    // lands on — which is how this was first registered.
+    checkTrue("...covering subdomains, so www is included",
+        ($payload['isSubdomain'] ?? false) === true);
+
+    checkTrue("...matching this site's origin",
+        str_starts_with((string) ($payload['origin'] ?? ''), 'https://micasa.rentals'));
+
+    // Fails a month ahead, so a dead trial surfaces in CI rather than by someone
+    // noticing the tools stopped appearing.
+    $expiry = (int) ($payload['expiry'] ?? 0);
+    checkTrue("...and does not expire within 30 days (expires " . date('Y-m-d', $expiry) . ")",
+        $expiry > time() + 30 * 86400);
+}
+
+// Every page that publishes tools must also carry the token, or the tools are
+// registered into a browser that has the feature switched off.
+foreach (['index.php', 'unit.php', 'listing.php', 'palmera.php', 'about.php',
+          'api.php', 'corporate-housing.php', 'monthly-rentals-pensacola.php'] as $page) {
+    $src = (string) file_get_contents("$root/$page");
+    checkContains("$page includes the origin trial token", $src, 'components/origin-trial.php');
+}
+
+// http-equiv, not httpEquiv: the camelCase form is JSX and HTML ignores it,
+// which would leave the meta tag inert and the trial silently off.
+// Asserted against the RENDERED markup, not the source: the source contains
+// prose about the attribute, and matching that would pass for the wrong reason.
+checkContains('the meta uses http-equiv', $originTrialMarkup, 'http-equiv="origin-trial"');
+checkFalse('...not the inert JSX spelling',
+    str_contains($originTrialMarkup, 'httpEquiv'));
+checkContains('...and carries the token', $originTrialMarkup, array_key_first(ORIGIN_TRIAL_TOKENS));
+
 testReport('webmcp');
