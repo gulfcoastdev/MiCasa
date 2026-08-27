@@ -67,6 +67,7 @@ run "unit page"          php tests/unit-page-test.php
 run "unit card CTA"      php tests/unit-card-test.php
 run "ad routes"          php tests/ad-routes-test.php
 run "seo routes"         php tests/seo-routes-test.php
+run "webmcp"             php tests/webmcp-test.php
 run "deploy excludes"    php tests/deploy-test.php
 run "admin"              php tests/admin-test.php
 

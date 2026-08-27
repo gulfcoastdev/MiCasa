@@ -544,6 +544,13 @@ include __DIR__ . '/components/analytics.php';
 <?php include __DIR__ . '/components/video-modal.php'; ?>
 <?php endif; ?>
 
+<?php
+// Publish this page's tools to a browser AI agent. Stamped with the unit on
+// screen so "this unit" resolves without the agent guessing.
+$webmcpUnitId     = $unit['id'] ?? null;
+$webmcpPropertyId = $unit['propertyId'] ?? null;
+include __DIR__ . '/components/webmcp.php';
+?>
 <?php include __DIR__ . '/components/footer.php'; ?>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

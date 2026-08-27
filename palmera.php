@@ -594,5 +594,11 @@ include __DIR__ . '/components/community-site-layout.php';
 <script src="<?php echo assetv('assets/scripts/components/unit-card.js'); ?>"></script>
 <script src="<?php echo assetv('assets/scripts/pages/palmera.js'); ?>"></script>
 </div>
+<?php
+// This page IS the Downtown Palmera community, so an agent asking about "here"
+// gets the property without guessing.
+$webmcpPropertyId = 'gadsden-community';
+include __DIR__ . '/components/webmcp.php';
+?>
 </body>
 </html>

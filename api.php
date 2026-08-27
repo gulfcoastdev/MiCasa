@@ -528,6 +528,9 @@ include __DIR__ . '/components/analytics.php';
     </section>
 </main>
 
+<?php
+include __DIR__ . '/components/webmcp.php';
+?>
 <?php include __DIR__ . '/components/footer.php'; ?>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
