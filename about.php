@@ -180,7 +180,10 @@ $network = gulfCoastDevNetwork();
         <?php include 'components/cta-section.php'; ?>
     </main>
 
-    <?php include 'components/footer.php'; ?>
+    <?php
+include __DIR__ . '/components/webmcp.php';
+?>
+<?php include 'components/footer.php'; ?>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="<?php echo assetv('assets/scripts/navigation.js'); ?>"></script>

@@ -311,6 +311,46 @@ checkTrue('responses report availability freshness',
 checkTrue('...and whether it is stale',
     is_bool($units['json']['meta']['availability']['stale'] ?? null));
 
+// ─── The iCalendar feed ──────────────────────────────────────────────────────
+//
+// The one endpoint that does not answer in JSON. What matters at this level is
+// that it says it is a calendar, that an importer can parse it, and that its
+// errors are still JSON — a text/calendar error body is unreadable to both.
+
+$feed = apiRequest('ical.php', 'property=rebecca-street');
+check('the feed returns 200', $feed['status'], 200);
+checkContains('...as text/calendar', $feed['headers']['content-type'] ?? '', 'text/calendar');
+checkContains('...opening a VCALENDAR', $feed['body'], 'BEGIN:VCALENDAR');
+checkContains('...closing it', $feed['body'], 'END:VCALENDAR');
+checkTrue('...with CRLF line endings throughout',
+    preg_match('/(?<!\r)\n/', $feed['body']) === 0);
+// Busy-feed polarity: an event means unavailable. Inverting it would publish our
+// vacancies to a channel as blocked dates.
+checkTrue('...and any event reads as unavailable',
+    !str_contains($feed['body'], 'BEGIN:VEVENT') || str_contains($feed['body'], 'SUMMARY:Not available'));
+
+$feedAgain = apiRequest('ical.php', 'property=rebecca-street');
+check('the feed ETag ignores DTSTAMP so caching works',
+    $feed['headers']['etag'] ?? 'a', $feedAgain['headers']['etag'] ?? 'b');
+
+$index = apiRequest('ical.php');
+check('the feed index returns 200', $index['status'], 200);
+checkContains('...as JSON', $index['headers']['content-type'] ?? '', 'application/json');
+check('...listing one feed per property',
+    $index['json']['data']['count'], count(rentalCatalog()['properties']));
+
+$badFeed = apiRequest('ical.php', 'property=no-such-building');
+check('an unknown property is a 404', $badFeed['status'], 404);
+// apiBegin() already sent text/calendar by the time this failed; an error body
+// that is JSON must say so, or the client parses it as a calendar and sees noise.
+checkContains('...answered as JSON, not as a calendar',
+    $badFeed['headers']['content-type'] ?? '', 'application/json');
+check('...with a machine-readable code', $badFeed['json']['error']['code'], 'property_not_found');
+checkTrue('...listing the valid ids', !empty($badFeed['json']['error']['knownPropertyIds']));
+
+$badRange = apiRequest('ical.php', 'property=rebecca-street&startDate=2026-05-01&endDate=2026-04-01');
+check('an inverted date range is a 400', $badRange['status'], 400);
+
 // ─── The OpenAPI spec describes the real API ─────────────────────────────────
 
 $spec = apiRequest('openapi.php')['json']['data'];

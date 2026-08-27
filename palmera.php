@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/lib/jsonld.php';
+require_once __DIR__ . '/lib/seo-route.php';   // propertyHref()
 require_once __DIR__ . '/lib/assets.php';
 
 $pmTitle = 'Mi Casa Palmera · Private 3BR Community · Downtown Pensacola, FL';
@@ -55,7 +56,7 @@ if ($pmProperty) {
 <header id="site-header">
   <div class="pm-header-inner">
 
-    <a href="index.php" class="pm-brand">
+    <a href="/index.php" class="pm-brand">
       <div class="pm-logo-circle">MC</div>
       <div class="pm-logo-text">
         <span class="pm-logo-name">Mi Casa Palmera</span>
@@ -64,22 +65,22 @@ if ($pmProperty) {
     </a>
 
     <nav class="pm-nav" id="pm-nav" aria-label="Site navigation">
-      <a href="index.php#hero" class="pm-nav-link">Home</a>
-      <a href="index.php#properties" class="pm-nav-link">All Properties</a>
+      <a href="/index.php#hero" class="pm-nav-link">Home</a>
+      <a href="/index.php#properties" class="pm-nav-link">All Properties</a>
       <div class="pm-dropdown" id="pm-dropdown">
         <button class="pm-nav-link pm-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
           Properties <span class="pm-caret">&#8964;</span>
         </button>
         <ul class="pm-dropdown-menu" role="menu">
-          <li><a href="listing.php?slug=pensacola-rebecca-street-one-bedroom" role="menuitem">1 Bedroom &ndash; Near UWF &amp; Navy Federal</a></li>
-          <li><a href="listing.php?slug=pensacola-west-florida-hospital-two-bedroom" role="menuitem">2 Bedroom &ndash; West Florida Hospital Area</a></li>
-          <li><a href="listing.php?slug=pensacola-downtown-gated-three-bedroom" role="menuitem">Gated 3 Bedroom &ndash; Downtown &amp; NAS</a></li>
-          <li><a href="listing.php?slug=pensacola-downtown-three-bedroom" role="menuitem">3 Bedroom &ndash; Downtown &amp; NAS</a></li>
+          <li><a href="<?= propertyHref('pensacola-rebecca-street-one-bedroom') ?>" role="menuitem">1 Bedroom &ndash; Near UWF &amp; Navy Federal</a></li>
+          <li><a href="<?= propertyHref('pensacola-west-florida-hospital-two-bedroom') ?>" role="menuitem">2 Bedroom &ndash; West Florida Hospital Area</a></li>
+          <li><a href="<?= propertyHref('pensacola-downtown-gated-three-bedroom') ?>" role="menuitem">Gated 3 Bedroom &ndash; Downtown &amp; NAS</a></li>
+          <li><a href="<?= propertyHref('pensacola-downtown-three-bedroom') ?>" role="menuitem">3 Bedroom &ndash; Downtown &amp; NAS</a></li>
         </ul>
       </div>
-      <a href="corporate-housing.php" class="pm-nav-link">Corporate</a>
-      <a href="api.php" class="pm-nav-link">API</a>
-      <a href="index.php#contact" class="pm-nav-link">Contact</a>
+      <a href="/corporate-housing.php" class="pm-nav-link">Corporate</a>
+      <a href="/api.php" class="pm-nav-link">API</a>
+      <a href="/index.php#contact" class="pm-nav-link">Contact</a>
     </nav>
 
     <div class="pm-header-actions">
@@ -94,14 +95,14 @@ if ($pmProperty) {
 
   <!-- Mobile nav panel -->
   <div class="pm-mobile-nav" id="pm-mobile-nav" aria-hidden="true">
-    <a href="index.php#hero" class="pm-mobile-link">Home</a>
-    <a href="index.php#properties" class="pm-mobile-link">All Properties</a>
+    <a href="/index.php#hero" class="pm-mobile-link">Home</a>
+    <a href="/index.php#properties" class="pm-mobile-link">All Properties</a>
     <span class="pm-mobile-section-label">Properties</span>
-    <a href="listing.php?slug=pensacola-rebecca-street-one-bedroom" class="pm-mobile-sub">1 Bedroom &ndash; Near UWF &amp; Navy Federal</a>
-    <a href="listing.php?slug=pensacola-west-florida-hospital-two-bedroom" class="pm-mobile-sub">2 Bedroom &ndash; West Florida Hospital Area</a>
-    <a href="listing.php?slug=pensacola-downtown-gated-three-bedroom" class="pm-mobile-sub">Gated 3 Bedroom &ndash; Downtown &amp; NAS</a>
-    <a href="listing.php?slug=pensacola-downtown-three-bedroom" class="pm-mobile-sub">3 Bedroom &ndash; Downtown &amp; NAS</a>
-    <a href="index.php#contact" class="pm-mobile-link" style="border-top:1px solid #F0ECE2;">Contact</a>
+    <a href="<?= propertyHref('pensacola-rebecca-street-one-bedroom') ?>" class="pm-mobile-sub">1 Bedroom &ndash; Near UWF &amp; Navy Federal</a>
+    <a href="<?= propertyHref('pensacola-west-florida-hospital-two-bedroom') ?>" class="pm-mobile-sub">2 Bedroom &ndash; West Florida Hospital Area</a>
+    <a href="<?= propertyHref('pensacola-downtown-gated-three-bedroom') ?>" class="pm-mobile-sub">Gated 3 Bedroom &ndash; Downtown &amp; NAS</a>
+    <a href="<?= propertyHref('pensacola-downtown-three-bedroom') ?>" class="pm-mobile-sub">3 Bedroom &ndash; Downtown &amp; NAS</a>
+    <a href="/index.php#contact" class="pm-mobile-link" style="border-top:1px solid #F0ECE2;">Contact</a>
     <div class="pm-mobile-contact">
       <a href="tel:+18509129225" class="pm-mobile-phone">(850) 912-9225</a>
       <a href="#availability" class="btn-orange" style="padding:12px 22px;font-size:14.5px;">Check availability</a>
@@ -369,80 +370,20 @@ if ($pmProperty) {
   </div>
 </section>
 
-<!-- ─── FLOOR PLAN ─────────────────────────────────────────────── -->
-<section id="floorplan" style="background:#84D2D8;padding:clamp(60px,9vw,118px) clamp(18px,4vw,40px);">
-  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(28px,4vw,56px);align-items:center;">
-    <div>
-      <span style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#E07A52;font-weight:700;">Floor Plan</span>
-      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4.6vw,54px);line-height:1.05;font-weight:600;color:#1E2A2A;margin:13px 0 0;max-width:16ch;letter-spacing:-.5px;">Four homes around the garden.</h2>
-      <p style="font-size:16px;line-height:1.65;color:#56605E;margin:20px 0 0;max-width:42ch;">Each of the four units offers three bedrooms and two baths with an open living and dining area, all opening onto the shared private backyard.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:26px;margin-top:28px;">
-        <div><div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:#0B8266;line-height:1;">4</div><div style="font-size:13.5px;color:#66706E;margin-top:5px;">Units total</div></div>
-        <div><div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:#0B8266;line-height:1;">3 / 2</div><div style="font-size:13.5px;color:#66706E;margin-top:5px;">Beds / baths each</div></div>
-        <div><div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:#0B8266;line-height:1;">~1,600</div><div style="font-size:13.5px;color:#66706E;margin-top:5px;">Sq ft per unit</div></div>
-      </div>
-    </div>
-    <div onclick="openLightbox('assets/images/palmera/floorplan.jpeg','image')" style="position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:1px solid #D7CDB7;cursor:pointer;box-shadow:0 20px 50px rgba(11,130,102,.12);">
-      <div style="position:absolute;inset:0;background:url('assets/images/palmera/floorplan.jpeg') center/cover no-repeat;transition:transform .55s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></div>
-    </div>
-  </div>
-</section>
+<!-- ─── FLOOR PLAN & SITE LAYOUT ───────────────────────────────
+     Both sections now live in components/ so the unit pages can show the same
+     thing without a second copy to keep in step. They read their figures from
+     the catalog, so adding a unit or moving a garage updates both places. -->
+<?php
+$floorPlanProperty = 'gadsden-community';
+include __DIR__ . '/components/community-floor-plan.php';
 
-<!-- ─── SITE LAYOUT ────────────────────────────────────────────── -->
-<!-- Green, sitting between the teal floor-plan section and the sand location
-     section, so the page keeps its sand / teal / green rotation with no two
-     adjacent sections sharing a background. -->
-<section id="layout" style="background:#0B8266;padding:clamp(60px,9vw,118px) clamp(18px,4vw,40px);">
-  <div style="max-width:1100px;margin:0 auto;text-align:center;">
-    <span style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#F2A578;font-weight:700;">Site Layout</span>
-    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,58px);line-height:1.04;font-weight:600;color:#F4F1E8;margin:13px auto 0;max-width:18ch;letter-spacing:-.5px;">The whole property, at a glance.</h2>
-    <p style="color:rgba(236,243,239,.78);font-size:16px;line-height:1.6;max-width:52ch;margin:18px auto 0;">Four private homes behind one gate, arranged around a shared garden with the gazebo, fire pit, and grills at its centre.</p>
-
-    <figure style="margin:clamp(34px,5vw,52px) 0 0;">
-      <div onclick="openLightbox('assets/images/palmera/site-layout.jpg','image')"
-           style="position:relative;max-width:900px;margin:0 auto;border-radius:18px;overflow:hidden;border:1px solid rgba(244,241,232,.14);cursor:zoom-in;box-shadow:0 30px 70px rgba(0,0,0,.35);">
-        <picture>
-          <source type="image/webp"
-                  srcset="assets/images/palmera/site-layout-720.webp 720w,
-                          assets/images/palmera/site-layout.webp 1310w"
-                  sizes="(max-width: 940px) 92vw, 900px">
-          <img src="assets/images/palmera/site-layout.jpg"
-               srcset="assets/images/palmera/site-layout-720.jpg 720w,
-                       assets/images/palmera/site-layout.jpg 1310w"
-               sizes="(max-width: 940px) 92vw, 900px"
-               width="1310" height="1200"
-               loading="lazy" decoding="async"
-               alt="Aerial site plan of Downtown Palmera: four three-bedroom homes numbered 1818, 1816, 1812 and 1810 facing a central paved drive, behind a gated entrance, with a shared rear garden containing a gazebo, pergola, grills, fire pit and volleyball net, framed by palm trees."
-               style="display:block;width:100%;height:auto;transition:transform .55s ease;"
-               onmouseover="this.style.transform='scale(1.03)'"
-               onmouseout="this.style.transform='scale(1)'">
-        </picture>
-      </div>
-      <figcaption style="color:rgba(236,243,239,.62);font-size:13px;margin-top:14px;">
-        Tap to enlarge &middot; Units 1810, 1812, 1816 &amp; 1818
-      </figcaption>
-    </figure>
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:clamp(30px,4vw,44px);text-align:left;">
-      <?php
-      // Drawn from the site plan above and the property's own amenity list.
-      $palmeraLayoutFeatures = [
-          ['Gated entrance',      'Private, controlled access'],
-          ['Four 3-bed homes',    '1810 · 1812 · 1816 · 1818'],
-          ['Rear parking',        'Up to three cars per unit'],
-          ['Gazebo & pergola',    'Shaded seating and dining'],
-          ['Fire pit & grills',   'Two grills, seated fire pit'],
-          ['Lawn games',          'Volleyball and cornhole'],
-      ];
-      foreach ($palmeraLayoutFeatures as [$title, $detail]): ?>
-        <div style="background:rgba(244,241,232,.08);border:1px solid rgba(244,241,232,.22);border-radius:14px;padding:15px 17px;">
-          <div style="color:#F4F1E8;font-size:15px;font-weight:600;line-height:1.3;"><?= htmlspecialchars($title) ?></div>
-          <div style="color:rgba(236,243,239,.7);font-size:13px;margin-top:5px;line-height:1.45;"><?= htmlspecialchars($detail) ?></div>
-        </div>
-      <?php endforeach; ?>
-    </div>
-  </div>
-</section>
+// Green between the teal floor-plan section and the sand location section, so
+// the page keeps its sand / teal / green rotation with no two adjacent
+// sections sharing a background.
+$siteLayoutProperty = 'gadsden-community';
+include __DIR__ . '/components/community-site-layout.php';
+?>
 
 <!-- ─── LOCATION ───────────────────────────────────────────────── -->
 <section id="location" style="background:#F4F1E8;padding:clamp(60px,9vw,118px) clamp(18px,4vw,40px);">
@@ -653,5 +594,11 @@ if ($pmProperty) {
 <script src="<?php echo assetv('assets/scripts/components/unit-card.js'); ?>"></script>
 <script src="<?php echo assetv('assets/scripts/pages/palmera.js'); ?>"></script>
 </div>
+<?php
+// This page IS the Downtown Palmera community, so an agent asking about "here"
+// gets the property without guessing.
+$webmcpPropertyId = 'gadsden-community';
+include __DIR__ . '/components/webmcp.php';
+?>
 </body>
 </html>

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/seo-route.php';   // propertyHref(), unitHref()
 // Server-rendered, crawlable HTML for the content that is otherwise injected by
 // JavaScript. Rendered into the same containers the client renderers target, so
 // AI/search bots (which usually do not run JS) see real, factual content — while
@@ -111,7 +112,7 @@ function renderPropertyContentSSR(array $property): string {
                                 <td>
                                     <?php // Same destination as the card CTA, so the unit pages are
                                           // crawlable and reachable without JavaScript. ?>
-                                    <a href="unit.php?unit=<?= seo_e(rawurlencode($u['id'])) ?>"><?= seo_e(unitLinkLabel($u)) ?></a>
+                                    <a href="<?= seo_e(unitHref($u)) ?>"><?= seo_e(unitLinkLabel($u)) ?></a>
                                     <?php if (!empty($u['airbnb'])): ?> · <a href="<?= seo_e($u['airbnb']) ?>" rel="nofollow">View on Airbnb</a><?php endif; ?>
                                     <?php if (!empty($u['bookingUrl'])): ?> · <a href="<?= seo_e($u['bookingUrl']) ?>" rel="nofollow">Apply now</a><?php endif; ?>
                                 </td>
@@ -140,9 +141,7 @@ function renderPropertyDirectorySSR(): string {
     <div class="col-12">
         <ul class="list-unstyled">
             <?php foreach (getPropertyStore()['properties'] as $p):
-                $url = !empty($p['pageUrl'])
-                    ? $p['pageUrl']
-                    : 'listing.php?slug=' . rawurlencode($p['slug'] ?? $p['id']);
+                $url = propertyCanonicalUrl($p);
                 $count = count($p['units'] ?? []);
                 $from  = $p['units'] ? min(array_map(fn($u) => $u['rent'] ?? PHP_INT_MAX, $p['units'])) : 0;
             ?>
@@ -160,7 +159,7 @@ function renderPropertyDirectorySSR(): string {
             <?php endforeach; ?>
         </ul>
         <p class="mt-3 mb-0">
-            <a href="monthly-rentals-pensacola.php">Browse all monthly rentals in Pensacola</a>
+            <a href="/monthly-rentals-pensacola.php">Browse all monthly rentals in Pensacola</a>
             — live pricing and availability for every furnished apartment and home.
         </p>
     </div>

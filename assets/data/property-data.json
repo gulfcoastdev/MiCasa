@@ -3,6 +3,7 @@
     {
       "id": "rebecca-street",
       "slug": "pensacola-rebecca-street-one-bedroom",
+      "urlSlug": "rebecca-apartments-pensacola",
       "seoTitle": "Furnished 1 Bedroom Apartments in Pensacola Near UWF & NAS | MiCasa",
       "seoDescription": "Fully furnished 1-bedroom apartments in Pensacola with flexible monthly rentals near UWF, Navy Federal, NAS Pensacola, and local hospitals. Move-in ready for travel nurses, military personnel, remote workers, and professionals.",
       "name": "Cozy Furnished One Bedroom Apartments",
@@ -132,7 +133,10 @@
           "videoTour": "https://youtu.be/8x_hrrqkpfs",
           "airbnb": "https://airbnb.com/h/cozypcola",
           "hospitableId": "86c11b2b-8771-40a8-98cc-d5a0b5dbfd8c",
-          "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192561"
+          "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192561",
+          "urlSlug": "1-bedroom-unit-a",
+          "garage": false,
+          "streetNumber": null
         },
         {
           "id": "rebecca-unit-b",
@@ -171,7 +175,10 @@
           "videoTour": "https://youtu.be/1Mcm02yAoEs",
           "airbnb": "https://airbnb.com/h/cozypcola2",
           "hospitableId": "36c49551-aefc-4b47-88de-3c70d65dceda",
-          "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192560"
+          "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192560",
+          "urlSlug": "1-bedroom-unit-b",
+          "garage": false,
+          "streetNumber": null
         },
         {
           "id": "rebecca-unit-c",
@@ -211,7 +218,10 @@
           "videoTour": "https://youtu.be/Rd2HIVCPjTo",
           "airbnb": "https://airbnb.com/h/cozypcola3",
           "hospitableId": "95554a44-00b7-45be-998d-187e68d70d9c",
-          "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192560"
+          "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192560",
+          "urlSlug": "1-bedroom-unit-c",
+          "garage": false,
+          "streetNumber": null
         },
         {
           "id": "rebecca-unit-d",
@@ -252,7 +262,10 @@
           "videoTour": "https://youtu.be/r1nkbInTI8k",
           "airbnb": "https://airbnb.com/h/cozypcola4",
           "hospitableId": "0ed6a72c-6647-4b19-8ee1-895f135422a6",
-          "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192561"
+          "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192561",
+          "urlSlug": "1-bedroom-unit-d",
+          "garage": false,
+          "streetNumber": null
         }
       ],
       "reviews": []
@@ -260,6 +273,7 @@
     {
       "id": "gadsden-community",
       "slug": "pensacola-downtown-gated-three-bedroom",
+      "urlSlug": "downtown-palmera-pensacola",
       "seoTitle": "Gated Furnished 3 Bedroom Apartments in Downtown Pensacola | MiCasa",
       "seoDescription": "Modern gated furnished 3-bedroom apartments in downtown Pensacola near Oar House Marina, NAS Pensacola, and Pensacola Beach. Private parking, outdoor amenities, and flexible rental options.",
       "name": "Downtown Palmera Furnished Apartments",
@@ -395,7 +409,10 @@
           "videoTour": null,
           "airbnb": "https://airbnb.com/h/pcola10",
           "hospitableId": "dadd794d-752d-4c32-b848-86e348089744",
-          "bookingUrl": "https://www.zillow.com/homedetails/1810-W-Gadsden-St-Pensacola-FL-32501/44723225_zpid/"
+          "bookingUrl": "https://www.zillow.com/homedetails/1810-W-Gadsden-St-Pensacola-FL-32501/44723225_zpid/",
+          "urlSlug": "3-bedroom-1810",
+          "garage": true,
+          "streetNumber": "1810"
         },
         {
           "id": "gadsden-1812",
@@ -435,7 +452,10 @@
           "videoTour": null,
           "airbnb": "https://airbnb.com/h/pcola12",
           "hospitableId": "87ff7fb1-0b3e-4167-90b6-552cd4a44bf9",
-          "bookingUrl": "https://www.zillow.com/homedetails/1812-W-Gadsden-St-Pensacola-FL-32501/2060531734_zpid/?utm_campaign=zillowwebmessage&utm_medium=referral&utm_source=txtshare"
+          "bookingUrl": "https://www.zillow.com/homedetails/1812-W-Gadsden-St-Pensacola-FL-32501/2060531734_zpid/?utm_campaign=zillowwebmessage&utm_medium=referral&utm_source=txtshare",
+          "urlSlug": "3-bedroom-1812",
+          "garage": false,
+          "streetNumber": "1812"
         },
         {
           "id": "gadsden-1816",
@@ -458,7 +478,10 @@
           "videoTour": null,
           "airbnb": "https://airbnb.com/h/pcola6",
           "hospitableId": "7319e635-0030-4069-86d9-6f4b48fcb55d",
-          "bookingUrl": "https://www.zillow.com/homedetails/44723225_zpid/?view=public"
+          "bookingUrl": "https://www.zillow.com/homedetails/44723225_zpid/?view=public",
+          "urlSlug": "3-bedroom-1816",
+          "garage": true,
+          "streetNumber": "1816"
         },
         {
           "id": "gadsden-1818",
@@ -498,7 +521,10 @@
           "videoTour": null,
           "airbnb": "https://airbnb.com/h/pcola8",
           "hospitableId": "e1042daf-bbc4-49bb-aacb-b50c754b93f1",
-          "bookingUrl": "https://www.zillow.com/homedetails/1818-W-Gadsden-St-Pensacola-FL-32501/447132368_zpid/?utm_campaign=zillowwebmessage&utm_medium=referral&utm_source=txtshare"
+          "bookingUrl": "https://www.zillow.com/homedetails/1818-W-Gadsden-St-Pensacola-FL-32501/447132368_zpid/?utm_campaign=zillowwebmessage&utm_medium=referral&utm_source=txtshare",
+          "urlSlug": "3-bedroom-1818",
+          "garage": true,
+          "streetNumber": "1818"
         }
       ],
       "reviews": [
@@ -670,11 +696,16 @@
           "meta": "3 years on Airbnb",
           "text": "We were very satisfied with the place. Very nice and clean. Very comfortable and felt like a home away from home. If we ever come to Pensacola, FL again we would definitely choose this place again to stay."
         }
-      ]
+      ],
+      "community": {
+        "floorPlanImage": "assets/images/palmera/floorplan.jpeg",
+        "siteLayoutImage": "assets/images/palmera/site-layout"
+      }
     },
     {
       "id": "yacht-harbor",
       "slug": "pensacola-west-florida-hospital-two-bedroom",
+      "urlSlug": "yacht-harbor-villas-pensacola",
       "seoTitle": "Harbor Villas | Furnished 2 Bedroom Duplex in Pensacola Near UWF",
       "seoDescription": "Harbor Villas offers fully furnished 2-bedroom, 1-bath duplex apartments in Pensacola near UWF, West Florida Hospital, and Navy Federal. King beds, in-unit laundry, workspaces, large fenced yard, and flexible rental options.",
       "name": "Harbor Villas 2BR/1BA with Large Fenced Yard & Laundry",
@@ -806,7 +837,10 @@
           "videoTour": "https://www.youtube.com/watch?v=M9pWy3jKBSw",
           "airbnb": "https://airbnb.com/h/uwfpcola1",
           "hospitableId": "65b8c760-8c97-43ee-b55a-803431dcdca4",
-          "bookingUrl": "https://www.avail.co/companies/micasa"
+          "bookingUrl": "https://www.avail.co/companies/micasa",
+          "urlSlug": "2-bedroom-4969",
+          "garage": false,
+          "streetNumber": "4969"
         },
         {
           "id": "yacht-harbor-b",
@@ -852,7 +886,10 @@
           "videoTour": "https://www.youtube.com/watch?v=M9pWy3jKBSw",
           "airbnb": "https://airbnb.com/h/uwfpcola2",
           "hospitableId": "ae93b94e-6902-4f82-83e5-8342cb52155d",
-          "bookingUrl": "https://www.avail.co/companies/micasa"
+          "bookingUrl": "https://www.avail.co/companies/micasa",
+          "urlSlug": "2-bedroom-4971",
+          "garage": false,
+          "streetNumber": "4971"
         }
       ],
       "reviews": []
@@ -860,6 +897,7 @@
     {
       "id": "gadsden-duplex",
       "slug": "pensacola-downtown-three-bedroom",
+      "urlSlug": "downtown-duplex-pensacola",
       "seoTitle": "Furnished 3 Bedroom Duplex Rentals in Downtown Pensacola | MiCasa",
       "seoDescription": "Spacious furnished 3-bedroom duplex rentals in downtown Pensacola with garage parking, private fenced yards, and convenient access to NAS Pensacola, downtown, and local beaches.",
       "name": "Downtown Furnished Duplex with Garage and Private Backyard",
@@ -972,7 +1010,10 @@
           "videoTour": null,
           "airbnb": "https://airbnb.com/h/pcoladowntown1",
           "hospitableId": null,
-          "bookingUrl": "https://www.avail.co/l/60493799"
+          "bookingUrl": "https://www.avail.co/l/60493799",
+          "urlSlug": "3-bedroom-unit-a",
+          "garage": true,
+          "streetNumber": null
         },
         {
           "id": "gadsden-duplex-b",
@@ -993,7 +1034,10 @@
           "videoTour": null,
           "airbnb": null,
           "hospitableId": null,
-          "bookingUrl": "https://www.avail.co/l/60493799"
+          "bookingUrl": "https://www.avail.co/l/60493799",
+          "urlSlug": "3-bedroom-unit-b",
+          "garage": true,
+          "streetNumber": null
         }
       ],
       "reviews": []

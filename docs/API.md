@@ -42,21 +42,21 @@ spec, the discovery document and the dev-server route follow automatically.
 | `/api/v1/pricing` | `api/pricing.php` | rent, utilities, fees and move-in totals for every unit |
 | `/api/v1/move-in-costs` | `api/move-in-costs.php` | itemized move-in cost for one unit (`unit` required) |
 | `/api/v1/availability` | `api/availability.php` | portfolio summary, or a day calendar with `?unit=` |
+| `/api/v1/calendar.ics` | `api/ical.php` | building availability as iCalendar; index of feeds without `?property=` |
 | `/api/v1/move-in-ready` | `api/move-in-ready.php` | the included inventory, grouped by room |
 | `/api/v1/catalog` | `api/catalog.php` | the whole canonical catalog |
 | `/api/v1/contact` | `api/contact.php` | phone, email, booking links |
 | `/api/v1/openapi.json` | `api/openapi.php` | OpenAPI 3.1 spec |
 
-### Pretty URLs are rewrite-only
+### Pretty URLs
 
-The endpoint files are real files, so `/api/units.php` works with no server
-configuration at all. The versioned `/api/v1/...` aliases exist **only where
-mod_rewrite does** — `.htaccess` restates `apiRoutes()` for Apache and
-`bin/router.php` reads it directly for `php -S`.
+The versioned `/api/v1/...` paths are the URLs to publish. Production supports
+mod_rewrite and serves them — verified against the live site, e.g.
+`https://www.micasa.rentals/api/v1/availability` returns 200.
 
-`PROJECT_STRUCTURE.md` records that this host has no URL rewriting. If that is
-still true, the published `/api/v1/...` URLs 404 in production while the `.php`
-form keeps working. **Confirm which form resolves before advertising the API.**
+`.htaccess` restates `apiRoutes()` for Apache; `bin/router.php` reads it directly
+for `php -S`, so the same URLs resolve locally. The endpoint files are also real
+files, so `/api/units.php` keeps working as a fallback.
 
 ## Response envelope
 
@@ -106,6 +106,53 @@ pointless. `If-None-Match` gets a 304 with no body.
 Errors are sent `Cache-Control: no-store`, so a client cannot keep replaying a
 mistake out of its own cache.
 
+## The iCalendar feeds
+
+`/api/v1/calendar.ics?property=<id|slug>` publishes one **building's** availability
+as a subscribable `.ics`. It is the only endpoint that does not answer in the JSON
+envelope; `lib/ical.php` holds the logic, and `tests/ical-test.php` covers it.
+
+One feed per building, four in total:
+
+| Building | `property` | Units |
+|---|---|---|
+| 1625 Rebecca Street | `rebecca-street` | 4 |
+| 1810–1818 W Gadsden St | `gadsden-community` | 4 |
+| 4969 Yacht Harbor Drive | `yacht-harbor` | 2 |
+| 1918 W Gadsden St | `gadsden-duplex` | 2 |
+
+Three rules decide what a feed says, and each exists because breaking it costs
+something specific:
+
+1. **An event means NOT available.** That is the polarity every importer assumes
+   — Airbnb, Vrbo, Hospitable, Google Calendar all read a VEVENT as busy. A date
+   with no event is bookable. Inverting it would publish our vacancies to a
+   channel as blocked dates, which is the worst possible way to be wrong.
+
+2. **Buildings are pooled.** A building can take a booking while any one of its
+   units is open, so a day is blocked only when *every* unit is booked. Rebecca
+   Street with three of four units gone is still an available building. A
+   consequence worth stating: the feed never discloses which unit is free, only
+   that the address has something.
+
+3. **Unknown is not booked.** A day nobody can vouch for produces no event
+   rather than a blocked one — a fabricated block costs a real booking. This
+   applies past the edge of a calendar's fetched window too: ask for `endDate`
+   two years out and the uncovered tail is silent, not busy. If *no* unit at a
+   building has usable data the endpoint returns **503** with an explanation,
+   rather than a year of invented blocks.
+
+Units with no Hospitable calendar (both at 1918 W Gadsden) are derived from the
+authored `availableDate` — booked until then, open after. That date is read
+straight from `assets/data/property-data.json`, **not** from the canonical model:
+`getPropertyStore()` overwrites `availableDate` for every unit from the live
+Hospitable map, so an unlinked unit's authored date is `null` by the time it
+reaches `rentalCatalog()`.
+
+Errors stay JSON even though success is `text/calendar` — `apiFail()` restores the
+content type, because a `text/calendar` error body is unreadable to both a parser
+and a person.
+
 ## Two answers that must never be wrong
 
 These are enforced by `tests/api-test.php` against every unit in the live
@@ -128,7 +175,9 @@ See `docs/DATA-SCHEMA.md#fees` for the underlying rules.
 
 1. Add an entry to `apiEndpoints()` in `lib/api.php`.
 2. Create the file it names under `api/`. Start with `apiBegin()`, end with
-   `apiSend()`.
+   `apiSend()`. If it does not answer in JSON, pass the media type to
+   `apiBegin()` and add a `produces` key to the registry entry so the OpenAPI
+   spec describes it correctly — see `api/ical.php`.
 3. Add the rewrite rule to `.htaccess` (the test insists).
 4. Run `php tests/api-test.php`.
 

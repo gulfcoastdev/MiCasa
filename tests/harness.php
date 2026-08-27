@@ -65,8 +65,18 @@ function checkContains(string $name, $haystack, string $needle): void {
 
 // Renders unit.php for a given unit id and returns the HTML. Lives here because
 // more than one suite asserts against the real page rather than a fixture.
+//
+// Enters by ?path=, the readable URL, because ?unit= now means "reached by the
+// legacy URL" and answers with a 301 — and seoRedirect() calls exit(), which
+// in an in-process include kills the whole suite. That failure is silent: the
+// run ends early with status 0 and prints no assertions, which reads as a pass.
+//
+// An identifier that resolves to no unit is passed through untouched, so the
+// not-found and escaping cases still reach the 404 branch.
 function renderUnitPage(string $identifier): string {
-    $_GET = ['unit' => $identifier];
+    require_once __DIR__ . '/../lib/seo-route.php';
+
+    $_GET = ['path' => seoUnitPathForId($identifier) ?? $identifier];
     $_SERVER['REQUEST_METHOD'] = 'GET';
 
     ob_start();

@@ -1,6 +1,6 @@
 <?php
 // Build sitemap.xml from property-data.json. One canonical URL per property
-// (pageUrl override, e.g. palmera.php, else listing.php?slug=…) plus the home
+// (pageUrl override, e.g. palmera.php, else its readable /urlSlug path) plus the home
 // page. lastmod is derived from the actual source files' modification times, so
 // it reflects real content changes instead of a hand-edited date going stale.
 
@@ -80,12 +80,16 @@ function buildSitemapXml(): string {
             'priority'   => $isCustomPage ? '0.9' : '0.8',
         ];
 
-        // One entry per unit, now that unit.php answers on these URLs. They are
-        // the pages carrying per-unit rent and availability, so they are what a
-        // search for "1 bedroom furnished Pensacola" should actually land on.
+        // One entry per unit. They are the pages carrying per-unit rent and
+        // availability, so they are what a search for "1 bedroom furnished
+        // Pensacola" should actually land on.
+        //
+        // unitCanonicalUrl(), not a URL built here: a sitemap that lists a URL
+        // which redirects is a sitemap of stale addresses, and the two would
+        // drift the moment either changed.
         foreach ($p['units'] ?? [] as $unit) {
             $urls[] = [
-                'loc'        => absUrl('unit.php?unit=' . rawurlencode($unit['id'])),
+                'loc'        => unitCanonicalUrl($unit),
                 'lastmod'    => lastmodOf('unit.php', $data),
                 'changefreq' => 'weekly',
                 'priority'   => '0.7',

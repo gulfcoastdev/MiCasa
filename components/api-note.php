@@ -22,7 +22,7 @@ require_once __DIR__ . '/../lib/jsonld.php';   // SITE_BASE_URL
             <span aria-hidden="true">&#123;&#125;</span>
             Building something with this data? Every price, fee and availability date on
             this page is also available as
-            <a href="api.php">a free public API</a> &mdash; no key, no signup, with an
+            <a href="/api.php">a free public API</a> &mdash; no key, no signup, with an
             <a href="<?= SITE_BASE_URL ?>/api/v1/openapi.json">OpenAPI spec</a> and an
             <a href="<?= SITE_BASE_URL ?>/mcp.php">MCP server</a> for AI agents.
         </p>

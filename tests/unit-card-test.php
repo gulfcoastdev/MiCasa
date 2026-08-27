@@ -23,7 +23,7 @@ $unitCss   = (string) file_get_contents("$root/assets/styles/unit.css");
 
 checkContains('the shared component exists', $component, 'unitDetailsCta');
 checkContains('...and is exported for the page renderers', $component, 'window.MiCasaUnitCard');
-checkContains('...linking to the unit page', $component, 'unit.php?unit=');
+checkContains('...linking to the unit page by its readable path', $component, 'unit.urlPath');
 
 // The markup must not be written out a second time in either renderer — that is
 // how two pages drift apart.
@@ -143,7 +143,7 @@ $property = getPropertyBySlugPHP('pensacola-rebecca-street-one-bedroom');
 $ssr = renderPropertyContentSSR($property);
 
 foreach ($property['units'] as $unit) {
-    checkContains("the no-JS table links to \"{$unit['id']}\"", $ssr, 'unit.php?unit=' . rawurlencode($unit['id']));
+    checkContains("the no-JS table links to \"{$unit['id']}\"", $ssr, 'href="/' . $unit['urlPath'] . '"');
 }
 // Descriptive anchors, and the SERVER wording must equal the CLIENT wording —
 // two renderers describing the same link differently is how a page ends up with

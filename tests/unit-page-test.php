@@ -367,8 +367,7 @@ checkFalse('...so no video section is rendered', str_contains(renderUnitPage('ga
 
 // ─── identifiers and 404 ─────────────────────────────────────────────────────
 
-// unitCanonicalUrl() has advertised unit.php?unit=<id> since before the page
-// existed; every one of those links must resolve.
+// Every unit must render at its readable URL.
 foreach ($units as $u) {
     $page = renderUnitPage($u['id']);
     checkContains("unit \"{$u['id']}\" renders", $page, $u['name']);
@@ -385,12 +384,87 @@ checkContains('...which is marked noindex', renderUnitPage('no-such-unit'), 'noi
 $injected = renderUnitPage('"><script>alert(1)</script>');
 checkFalse('the requested id is escaped, not executed', str_contains($injected, '<script>alert(1)</script>'));
 
+// ─── Garage is per unit ──────────────────────────────────────────────────────
+//
+// The claim that must not slip: at Downtown Palmera three homes have a garage
+// and 1812 does not. A property-level answer would promise one tenant parking
+// they are not getting, so this is asserted per unit and on BOTH answers —
+// stating it only when true leaves the reader to infer "no" from silence.
+
+check('1810 has a garage', rentalUnitDetail('gadsden-1810')['garage'], true);
+check('1812 does NOT', rentalUnitDetail('gadsden-1812')['garage'], false);
+check('1816 has a garage', rentalUnitDetail('gadsden-1816')['garage'], true);
+check('1818 has a garage', rentalUnitDetail('gadsden-1818')['garage'], true);
+
+$has = renderUnitPage('gadsden-1810');
+$not = renderUnitPage('gadsden-1812');
+checkContains('a unit with a garage says so in its facts line', $has, '&middot; garage');
+checkContains('...and carries the badge', $has, 'Garage included');
+checkContains('a unit without one says so explicitly', $not, '&middot; no garage');
+checkFalse('...and carries no garage badge', str_contains($not, 'Garage included'));
+
+// Every unit answers the question one way or the other.
+foreach ($units as $u) {
+    $page = renderUnitPage($u['id']);
+    checkTrue("unit \"{$u['id']}\" states its garage either way",
+        str_contains($page, '&middot; garage') || str_contains($page, '&middot; no garage'));
+}
+
+// ─── A unit's address is its own ─────────────────────────────────────────────
+//
+// 1810 W Gadsden is the COMMUNITY's address. Showing it on 1812's page — on the
+// page and in the JSON-LD a crawler reads — puts the wrong house number in front
+// of a tenant and in the search result.
+
+foreach (['gadsden-1810' => '1810', 'gadsden-1812' => '1812',
+          'gadsden-1816' => '1816', 'gadsden-1818' => '1818',
+          'yacht-harbor-a' => '4969', 'yacht-harbor-b' => '4971'] as $id => $number) {
+    $u = rentalUnitDetail($id);
+    check("\"$id\" carries its own house number", $u['address']['number'], $number);
+    checkContains("...in its display line", $u['address']['display'], $number . ' ');
+    checkContains("...and on its page", renderUnitPage($id), $u['address']['display']);
+
+    // The structured data must agree with the visible page.
+    $ld = jsonLdCanonicalUnit($u);
+    checkContains("...and in its JSON-LD", $ld['address']['streetAddress'], $number . ' ');
+}
+
+// Units that genuinely share one building keep the shared address.
+foreach (['rebecca-unit-a' => '1625', 'gadsden-duplex-a' => '1918'] as $id => $number) {
+    check("\"$id\" shares its building address", rentalUnitDetail($id)['address']['number'], $number);
+}
+
+// ─── Community sections ──────────────────────────────────────────────────────
+//
+// Driven by the property's `community` block, not by a property id written into
+// unit.php — a second community gains these sections by getting artwork.
+
+checkContains('a community unit page shows the floor plan', $has, 'id="floorplan"');
+checkContains('...and the site layout', $has, 'id="layout"');
+checkContains('...naming which units have a garage', $has, '1810, 1816 and 1818');
+checkContains('...and which does not', $has, '1812 uses the shared rear parking');
+
+$plain = renderUnitPage('rebecca-unit-a');
+checkFalse('a property with no community artwork shows no floor plan',
+    str_contains($plain, 'id="floorplan"'));
+checkFalse('...and no site layout', str_contains($plain, 'id="layout"'));
+
+// The same components render on palmera.php, so neither page can drift. Their
+// images must be root-relative or they 404 from a unit URL one directory deep.
+foreach (['floorplan.jpeg', 'site-layout.jpg'] as $img) {
+    checkContains("the community artwork \"$img\" is root-relative", $has, '/assets/images/palmera/' . $img);
+    checkFalse("...and never bare-relative", str_contains($has, '"assets/images/palmera/' . $img));
+}
+
 // ─── sitemap ─────────────────────────────────────────────────────────────────
 
 require_once __DIR__ . '/../lib/sitemap.php';
 $sitemap = buildSitemapXml();
+// The sitemap must list the CANONICAL url, not one that redirects to it — a
+// sitemap of 301s is a sitemap of addresses the site itself says are stale.
 foreach ($units as $u) {
-    checkContains("the sitemap lists \"{$u['id']}\"", $sitemap, 'unit.php?unit=' . rawurlencode($u['id']));
+    checkContains("the sitemap lists \"{$u['id']}\"", $sitemap, '<loc>' . $u['url'] . '</loc>');
+    checkFalse("...and not its legacy URL", str_contains($sitemap, 'unit.php?unit=' . rawurlencode($u['id'])));
 }
 
 testReport('unit page');

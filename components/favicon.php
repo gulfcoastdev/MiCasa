@@ -35,8 +35,8 @@
 require_once __DIR__ . '/../lib/assets.php';   // assetv()
 ?>
     <link rel="icon" href="/favicon.ico" sizes="32x32">
-    <link rel="icon" type="image/png" sizes="32x32" href="/<?= assetv('assets/logo/favicon-32.png') ?>">
-    <link rel="icon" type="image/png" sizes="16x16" href="/<?= assetv('assets/logo/favicon-16.png') ?>">
+    <link rel="icon" type="image/png" sizes="32x32" href="<?= assetv('assets/logo/favicon-32.png') ?>">
+    <link rel="icon" type="image/png" sizes="16x16" href="<?= assetv('assets/logo/favicon-16.png') ?>">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#0B8266">

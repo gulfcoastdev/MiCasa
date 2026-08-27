@@ -60,11 +60,14 @@ echo
 echo "Unit tests (pure, no network)"
 run "availability"       php tests/availability-test.php
 run "fees"               php tests/fees-test.php
+run "ical"               php tests/ical-test.php
 run "landmarks"          php tests/landmarks-test.php
 run "schema"             php tests/schema-test.php
 run "unit page"          php tests/unit-page-test.php
 run "unit card CTA"      php tests/unit-card-test.php
 run "ad routes"          php tests/ad-routes-test.php
+run "seo routes"         php tests/seo-routes-test.php
+run "webmcp"             php tests/webmcp-test.php
 run "deploy excludes"    php tests/deploy-test.php
 run "admin"              php tests/admin-test.php
 

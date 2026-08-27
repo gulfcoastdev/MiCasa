@@ -134,3 +134,7 @@ REDIRECT_STATUS=1 SCRIPT_FILENAME=mcp.php REQUEST_METHOD=POST \
    re-derive values; that is how an MCP client and the website drift apart.
 
 `mcp.php` needs no changes — it only knows the wire protocol.
+
+## See also
+
+- `docs/WEBMCP.md` — the same catalog exposed to an AI agent running in the visitor's browser (`document.modelContext`), rather than over HTTP.
