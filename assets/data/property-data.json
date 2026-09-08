@@ -296,9 +296,9 @@
       "image": "assets/images/palmera/ddf9e77d-57ea-45ff-bdac-2c9d552c3456.jpg",
       "heroVideo": null,
       "propertyVideoTour": "https://www.youtube.com/watch?v=CV8CIkuKBWA",
-      "listingUrl": null,
+      "listingUrl": "https://www.avail.com/l/61574912",
       "pageUrl": "palmera.php",
-      "bookingUrl": null,
+      "bookingUrl": "https://www.avail.com/l/61574912",
       "mapInfo": {
         "title": "1810 W Gadsden Community",
         "type": "gated"
@@ -358,7 +358,7 @@
         "minimumCreditScore": null,
         "governmentIdRequired": null,
         "processingTime": null,
-        "applicationUrl": null,
+        "applicationUrl": "https://www.avail.com/l/61574912",
         "notes": null
       },
       "amenities": [
@@ -379,7 +379,7 @@
           "description": "Welcome to our exclusive, four unit resort style community built in 2022. Each of our units is 3 bed 2 bath and features fully equipped kitchen, with stainless steel appliances, high ceilings, and plenty of natural light in living room.\n\nOur backyard is the best kept secret in Pensacola. Fully fenced, features two grills, fire pit, pergola, gazebo, volleyball net with beautiful mature palm trees all around it. It's a perfect place to start morning with a coffee or unwind and relax after long day. It can easy accommodate multiple large groups at the same time.\n\nThe parking is situated at the back of the community and is very secure. We allow up three cars per unit at our premises, and unlimited parking off-street.\n\nThe community is very conveniently located just few minutes from downtown and Pensacola best restaurants and less than 20 minutes from the beach in a normal traffic conditions. NAS is also less than 20 minutes away.\n\nWe are great for either vacation seekers, remote workers, military or nursing personnel.\nWhether you are coming for few days or stay with us longer we hope you enjoy this special place to call home.\n\nWe will send a code to the door prior to guest arrival.\nGarage at this moment is not included.\nYou will have entire unit for yourself.\nThere is a big fenced shared backyard and shared secure parking in the back for residents only.\n\nThe community is located in one of the oldest parts of town with some houses being 100 years old or more. \n\nOur units are located within a walking distance from Walgreens, and couple restaurants like Saigon Market (Vietnamese market and deli),  Elbow Room (pizza) and outdoor workout station.\n\nIt's very convenient location to drive or bike around town, just minutes from downtown, baseball stadium, port, and restaurants. Bird scooters are now able to rent downtown using the Bird smartphone app. The cost is $1 to start a ride and 39 cents per minute after that.",
           "bedrooms": 3,
           "bathrooms": 2,
-          "rent": 1975,
+          "rent": 1900,
           "sleeps": 6,
           "availableDate": "2026-08-10",
           "status": "available",
@@ -409,7 +409,7 @@
           "videoTour": null,
           "airbnb": "https://airbnb.com/h/pcola10",
           "hospitableId": "dadd794d-752d-4c32-b848-86e348089744",
-          "bookingUrl": "https://www.zillow.com/homedetails/1810-W-Gadsden-St-Pensacola-FL-32501/44723225_zpid/",
+          "bookingUrl": "https://www.avail.com/l/61574912",
           "urlSlug": "3-bedroom-1810",
           "garage": true,
           "streetNumber": "1810"
@@ -422,7 +422,7 @@
           "description": "Welcome to our exclusive, four unit resort style community built in 2022. Each of our units is 3 bed 2 bath and features fully equipped kitchen, with stainless steel appliances, high ceilings, and plenty of natural light in living room.\n\nOur backyard is the best kept secret in Pensacola. Fully fenced, features two grills, fire pit, pergola, gazebo, volleyball net with beautiful mature palm trees all around it. It's a perfect place to start morning with a coffee or unwind and relax after long day. It can easy accommodate multiple large groups at the same time.\n\nThe parking is situated at the back of the community and is very secure. We allow up three cars per unit at our premises, and unlimited parking off-street.\n\nThe community is very conveniently located just few minutes from downtown and Pensacola best restaurants and less than 20 minutes from the beach in a normal traffic conditions. NAS is also less than 20 minutes away.\n\nWe are great for either vacation seekers, remote workers, military or nursing personnel.\nWhether you are coming for few days or stay with us longer we hope you enjoy this special place to call home.\n\nWe will send a code to the door prior to guest arrival.\nGarage at this moment is not included.\nYou will have entire unit for yourself.\nThere is a big fenced shared backyard and shared parking in the back for residents only.\n\nThe community is located in one of the oldest parts of town with some houses being 100 years old or more. In recent years the area has been going through rapid revitalization,  but you will still see a mix of brand new construction as well as older and sometimes neglected houses.\n\nOur units are located within a walking distance from Walgreens, and couple restaurants like Saigon Market (Vietnamese market and deli),  Elbow Room (pizza) and outdoor workout station.\n\nIt's very convenient location to drive or bike around town, just minutes from downtown, baseball stadium, port, and restaurants. Bird scooters are now able to rent downtown using the Bird smartphone app. The cost is $1 to start a ride and 39 cents per minute after that.",
           "bedrooms": 3,
           "bathrooms": 2,
-          "rent": 1975,
+          "rent": 1900,
           "sleeps": 6,
           "availableDate": "2026-12-01",
           "status": "available",
@@ -452,7 +452,7 @@
           "videoTour": null,
           "airbnb": "https://airbnb.com/h/pcola12",
           "hospitableId": "87ff7fb1-0b3e-4167-90b6-552cd4a44bf9",
-          "bookingUrl": "https://www.zillow.com/homedetails/1812-W-Gadsden-St-Pensacola-FL-32501/2060531734_zpid/?utm_campaign=zillowwebmessage&utm_medium=referral&utm_source=txtshare",
+          "bookingUrl": "https://www.avail.com/l/61574912",
           "urlSlug": "3-bedroom-1812",
           "garage": false,
           "streetNumber": "1812"
@@ -465,7 +465,7 @@
           "description": null,
           "bedrooms": 3,
           "bathrooms": 2,
-          "rent": 1975,
+          "rent": 1900,
           "sleeps": 6,
           "availableDate": "2026-12-23",
           "status": "available",
@@ -478,7 +478,7 @@
           "videoTour": null,
           "airbnb": "https://airbnb.com/h/pcola6",
           "hospitableId": "7319e635-0030-4069-86d9-6f4b48fcb55d",
-          "bookingUrl": "https://www.zillow.com/homedetails/44723225_zpid/?view=public",
+          "bookingUrl": "https://www.avail.com/l/61574912",
           "urlSlug": "3-bedroom-1816",
           "garage": true,
           "streetNumber": "1816"
@@ -491,7 +491,7 @@
           "description": "Welcome to our exclusive, four unit resort style community built in 2022. Each of our units is 3 bed 2 bath and features fully equipped kitchen, with stainless steel appliances, high ceilings, and plenty of natural light in living room.\n\nOur backyard is the best kept secret in Pensacola. Fully fenced, features two grills, fire pit, pergola, gazebo, volleyball net with beautiful mature palm trees all around it. It's a perfect place to start morning with a coffee or unwind and relax after long day. It can easy accommodate multiple large groups at the same time.\n\nThe parking is situated at the back of the community and is very secure. We allow up three cars per unit at our premises, and unlimited parking off-street.\n\nThe community is very conveniently located just few minutes from downtown and Pensacola best restaurants and less than 20 minutes from the beach in a normal traffic conditions. NAS is also less than 20 minutes away.\n\nWe are great for either vacation seekers, remote workers, military or nursing personnel.\nWhether you are coming for few days or stay with us longer we hope you enjoy this special place to call home.\n\nWe will send a code to the door prior to guest arrival.\nGarage at this moment is not included.\nYou will have entire unit for yourself.\nThere is a big fenced shared backyard and shared parking in the back for residents only.\n\nThe community is located in one of the oldest parts of town with some houses being 100 years old or more. In recent years the area has been going through rapid revitalization,  but you will still see a mix of brand new construction as well as older and sometimes neglected houses.\n\nOur units are located within a walking distance from Walgreens, and couple restaurants like Saigon Market (Vietnamese market and deli),  Elbow Room (pizza) and outdoor workout station.\n\nIt's very convenient location to drive or bike around town, just minutes from downtown, baseball stadium, port, and restaurants. Bird scooters are now able to rent downtown using the Bird smartphone app. The cost is $1 to start a ride and 39 cents per minute after that.",
           "bedrooms": 3,
           "bathrooms": 2,
-          "rent": 1975,
+          "rent": 1900,
           "sleeps": 6,
           "availableDate": "2026-11-22",
           "status": "available",
@@ -521,7 +521,7 @@
           "videoTour": null,
           "airbnb": "https://airbnb.com/h/pcola8",
           "hospitableId": "e1042daf-bbc4-49bb-aacb-b50c754b93f1",
-          "bookingUrl": "https://www.zillow.com/homedetails/1818-W-Gadsden-St-Pensacola-FL-32501/447132368_zpid/?utm_campaign=zillowwebmessage&utm_medium=referral&utm_source=txtshare",
+          "bookingUrl": "https://www.avail.com/l/61574912",
           "urlSlug": "3-bedroom-1818",
           "garage": true,
           "streetNumber": "1818"
