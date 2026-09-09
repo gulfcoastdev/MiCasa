@@ -51,13 +51,6 @@ function unitAvailabilityHTML(unit) {
     return '<span class="text-success fw-semibold">' + text + '</span>';
 }
 
-function getAmenityIcon(amenity) {
-    if (amenity.toLowerCase().includes('internet') || amenity.toLowerCase().includes('wifi')) return '📶';
-    if (amenity.toLowerCase().includes('tv')) return '📺';
-    if (amenity.toLowerCase().includes('landscap')) return '🌿';
-    if (amenity.toLowerCase().includes('pest')) return '🐛';
-    return '🏡';
-}
 
 // Convert any YouTube URL format to embed format
 function getYouTubeEmbedUrl(url) {
@@ -92,5 +85,4 @@ function getYouTubeEmbedUrl(url) {
 // Make functions globally accessible
 window.formatCurrency = formatCurrency;
 window.formatAvailabilityDate = formatAvailabilityDate;
-window.getAmenityIcon = getAmenityIcon;
 window.getYouTubeEmbedUrl = getYouTubeEmbedUrl;
