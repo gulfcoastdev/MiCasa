@@ -444,6 +444,14 @@ function canonicalUnit(array $unit, array $property, array $universalAmenities =
             // Each entry is { src, alt } — see photoAltIndex().
             'images'    => $images,
             'videoTour' => $unit['videoTour'] ?? null,
+
+            // The tour to actually SHOW for this unit: its own if it has one,
+            // otherwise the community walkthrough. Resolved here because every
+            // surface wants the same answer and each was writing its own
+            // `unit ?: property` chain to get it. videoTour above stays the
+            // unit's OWN tour, which is what unit.php needs to decide whether
+            // to label the player "Property Tour".
+            'tourUrl'   => ($unit['videoTour'] ?? null) ?: ($property['propertyVideoTour'] ?? null),
         ],
 
         'links' => [
@@ -490,6 +498,12 @@ function canonicalProperty(array $property, array $universalAmenities = []): arr
         'id'   => $property['id'],
         'slug' => $property['slug'] ?? null,
         'name' => $property['name'] ?? null,
+        // The brand-short name a card heads with. Resolved HERE rather than by
+        // each consumer: the marketing `name` runs to 38 characters and every
+        // surface that wants the short one would otherwise write its own
+        // fallback, which is how "Downtown Palmera" and "Downtown Palmera
+        // Furnished Apartments" end up on the same page.
+        'shortName' => $property['shortName'] ?: ($property['name'] ?? null),
         'url'  => propertyCanonicalUrl($property),
 
         'seo' => [
@@ -511,6 +525,10 @@ function canonicalProperty(array $property, array $universalAmenities = []): arr
 
         'media' => [
             'image'     => !empty($property['image']) ? absUrl($property['image']) : null,
+            // Relative twin of `image`, for an <img> on this site. Absolute URLs
+            // are right for the API and for og:image; on a page they make a local
+            // dev build quietly load production's photos.
+            'imagePath' => $property['image'] ?? null,
             'heroVideo' => $property['heroVideo'] ?? null,
             'videoTour' => $property['propertyVideoTour'] ?? null,
         ],
@@ -537,6 +555,12 @@ function canonicalProperty(array $property, array $universalAmenities = []): arr
         // carries its own already-resolved copy under unit.fees.
         'feeDefaults' => $property['fees'] ?? null,
         'screening'   => $property['screening'] ?? null,
+
+        // What is true of THIS property and not of every other one. A card wants
+        // these: the universal list is already stated once on the same page, and
+        // repeating it per card buries the handful of things that distinguish a
+        // property under a dozen badges that do not.
+        'ownAmenities' => array_values($property['amenities'] ?? []),
 
         'amenities' => array_values(array_unique(array_merge(
             $property['amenities'] ?? [],

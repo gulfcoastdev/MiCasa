@@ -134,6 +134,7 @@
         "id",
         "slug",
         "name",
+        "shortName",
         "url",
         "seo",
         "description",
@@ -146,6 +147,7 @@
         "utilityBundle",
         "feeDefaults",
         "screening",
+        "ownAmenities",
         "amenities",
         "moveInReady",
         "reviews",
@@ -168,6 +170,11 @@
             "string",
             "null"
           ]
+        },
+        "shortName": {
+          "description": "Brand-short display name for cards. Falls back to `name` when the source declares none, so a consumer never has to.",
+          "type": "string",
+          "minLength": 1
         },
         "url": {
           "description": "Canonical property page — the pageUrl override when set, else listing.php?slug=…",
@@ -248,11 +255,19 @@
           "additionalProperties": false,
           "required": [
             "image",
+            "imagePath",
             "heroVideo",
             "videoTour"
           ],
           "properties": {
             "image": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "imagePath": {
+              "description": "Relative twin of `image`, for an <img> served from this site.",
               "type": [
                 "string",
                 "null"
@@ -325,6 +340,14 @@
             "object",
             "null"
           ]
+        },
+        "ownAmenities": {
+          "description": "Amenities specific to this property, without the site-wide universal list merged in. What a card shows.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
         "amenities": {
           "type": "array",
@@ -534,7 +557,8 @@
           "additionalProperties": false,
           "required": [
             "images",
-            "videoTour"
+            "videoTour",
+            "tourUrl"
           ],
           "properties": {
             "images": {
@@ -567,6 +591,13 @@
               }
             },
             "videoTour": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tourUrl": {
+              "description": "The tour to show for this unit: its own if it has one, else the property walkthrough. Resolved once here so no consumer writes its own fallback.",
               "type": [
                 "string",
                 "null"

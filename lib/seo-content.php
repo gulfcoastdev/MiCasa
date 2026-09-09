@@ -33,12 +33,12 @@ function seo_e(?string $s): string {
 function unitDescriptor(array $unit): string {
     $beds = (int) ($unit['bedrooms'] ?? 0);
     $kind = $beds === 1 ? 'apartment' : 'home';
-    return $beds > 0 ? "{$beds}-bedroom furnished {$kind}" : 'furnished rental';
+    return $beds > 0 ? "{$beds}-bedroom {$kind}" : 'rental';
 }
 
 // The anchor for a link to one unit's page.
 function unitLinkLabel(array $unit): string {
-    return 'View ' . unitDescriptor($unit);
+    return 'More about this furnished ' . unitDescriptor($unit);
 }
 
 // The anchor for a link to a whole property, naming what it contains rather
@@ -131,38 +131,6 @@ function renderPropertyContentSSR(array $property): string {
             </p>
         <?php endif; ?>
     </section>
-    <?php
-    return ob_get_clean();
-}
-
-// Directory list of every property for the home page (into #properties-container).
-function renderPropertyDirectorySSR(): string {
-    ob_start(); ?>
-    <div class="col-12">
-        <ul class="list-unstyled">
-            <?php foreach (getPropertyStore()['properties'] as $p):
-                $url = propertyCanonicalUrl($p);
-                $count = count($p['units'] ?? []);
-                $from  = $p['units'] ? min(array_map(fn($u) => $u['rent'] ?? PHP_INT_MAX, $p['units'])) : 0;
-            ?>
-                <li class="mb-3">
-                    <a href="<?= seo_e($url) ?>"><strong><?= seo_e($p['name']) ?></strong></a>
-                    — <?= seo_e($p['address']['display'] ?? '') ?>
-                    <?= $count ? ' · ' . $count . ' ' . ($count === 1 ? 'unit' : 'units') : '' ?>
-                    <?= $from && $from !== PHP_INT_MAX ? ' · from $' . number_format($from) . '/month' : '' ?>
-                    <?php // A second, descriptive anchor to the same page. The bold one above
-                          // carries the brand name, which is what a returning visitor scans
-                          // for; this one says what the page actually contains, which is what
-                          // a crawler and a first-time visitor need. ?>
-                    <br><a class="small" href="<?= seo_e($url) ?>"><?= seo_e(propertyLinkLabel($p)) ?> in Pensacola</a>
-                </li>
-            <?php endforeach; ?>
-        </ul>
-        <p class="mt-3 mb-0">
-            <a href="/monthly-rentals-pensacola.php">Browse all monthly rentals in Pensacola</a>
-            — live pricing and availability for every furnished apartment and home.
-        </p>
-    </div>
     <?php
     return ob_get_clean();
 }

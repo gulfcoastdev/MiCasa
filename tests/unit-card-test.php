@@ -25,12 +25,23 @@ checkContains('the shared component exists', $component, 'unitDetailsCta');
 checkContains('...and is exported for the page renderers', $component, 'window.MiCasaUnitCard');
 checkContains('...linking to the unit page by its readable path', $component, 'unit.urlPath');
 
-// The markup must not be written out a second time in either renderer — that is
-// how two pages drift apart.
-foreach (['main-page.js' => $mainPage, 'property-detail.js' => $detail] as $name => $src) {
+// The markup must not be written out a second time by a JS renderer — that is
+// how two pages drift apart. main-page.js is not in this list any more: it
+// renders nothing at all now, it only shows and hides server-rendered cards.
+foreach (['property-detail.js' => $detail] as $name => $src) {
     checkContains("$name uses the shared component", $src, 'MiCasaUnitCard.unitDetailsCta');
     checkFalse("$name does not hand-roll the markup", str_contains($src, 'unit-details-cta__label'));
 }
+checkFalse('main-page.js renders no cards at all', str_contains($mainPage, 'unit-details-cta__label'));
+
+// components/building-card.php writes the same CTA server-side. It takes the
+// LABEL from the shared PHP helper — which tests below hold to the JS one — so
+// the wording cannot drift even though the wrapper markup is written twice.
+// (The second copy goes when listing.php moves onto this component too.)
+$building = (string) file_get_contents("$root/components/building-card.php");
+checkContains('the building card takes its descriptor from the helper', $building, 'unitDescriptor($unit)');
+checkContains('...and links to the unit', $building, "\$unit['links']['unit']");
+checkFalse('...with no fallback chains in it', str_contains($building, '||'));
 
 // ─── loaded before the renderers that call it ────────────────────────────────
 
@@ -51,17 +62,20 @@ foreach (['index.php' => 'assets/scripts/pages/main-page.js',
 
 // ─── styled with the other shared components ─────────────────────────────────
 
-checkContains('the CTA is styled in custom.css', $css, '.unit-details-cta');
-checkFalse('...and not duplicated in unit.css', str_contains($unitCss, 'unit-details-cta'));
+// It is one of the card's buttons, not a component of its own. As a bar and
+// pill it had two presentations, its own colours and its own grid row, and at
+// narrow widths it read as a stray banner rather than something the card
+// offered — sitting apart from the three buttons directly beneath it.
+checkContains('the CTA is one of the card buttons', $css, '.unit-btn-details');
+checkContains('...sharing the shape of the booking buttons', $css, ".unit-btn-apply,\n.unit-btn-details");
+checkFalse('...with no bar/pill component left behind', str_contains($css, '.unit-details-cta'));
+checkFalse('...and none in unit.css either', str_contains($unitCss, 'unit-details-cta'));
+checkFalse('...nor a grid row reserved for it', str_contains($css, '"cta   cta"'));
 
-// Two presentations, one element: a full-width bar on phones, a pill from md up.
-checkContains('the header grid reserves a row for the mobile bar', $css, '"cta   cta"');
-checkContains('the desktop pill is scoped to the header row', $css, '.unit-card-head .unit-details-cta');
-checkContains('the row tints on hover', $css, '.unit-card-head:hover');
-
-// The long half of the label only fits the mobile bar.
-checkContains('the label has a mobile-only half', $component, 'unit-details-cta__more');
-checkContains('...hidden on desktop', $css, '.unit-details-cta__more { display: none; }');
+// Twelve links reading "More details" would say nothing, so the descriptor
+// rides in the sub-label the booking buttons already use.
+checkContains('the button carries a descriptor sub-label', $component, 'unit-btn-sub');
+checkContains('...built from the unit', $component, 'unitDescriptor(unit)');
 
 // ─── the card photo is a link too ────────────────────────────────────────────
 
@@ -108,27 +122,31 @@ $palmeraPhp = (string) file_get_contents("$root/palmera.php");
 checkContains('palmera.php loads the component for the shared facts', $palmeraPhp, 'components/unit-card.js');
 checkContains('palmera.js takes its utility sentence from the shared helper', $palmera, 'utilityInfo');
 
-// ─── featured cards point at the unit, not the building ──────────────────────
+// ─── featured cards are server-rendered and print, nothing more ──────────────
 
-// A featured card is a UNIT card — its photo, price and availability are the
-// unit's — so sending "View details" to the property page dropped the visitor
-// on a page about the building instead of the thing they clicked.
-$featuredFn = substr($mainPage, strpos($mainPage, 'function renderFeaturedUnit'));
-$featuredFn = substr($featuredFn, 0, strpos($featuredFn, '// ─── Filtering'));
+// The card used to be built in JavaScript from the raw JSON, which meant every
+// value it showed was re-derived at display time behind a chain of `||`
+// defaults — a second implementation of resolutions lib/rental-model.php had
+// already made. It is now one PHP partial fed a rentalUnitDetail() record.
+$card = (string) file_get_contents("$root/components/featured-card.php");
 
-checkContains('the featured card resolves a unit URL', $featuredFn, 'unitUrl');
-checkFalse('...and no longer links to the property page', str_contains($featuredFn, 'listingUrl'));
-checkContains('...behind a plain "More Details" link', $featuredFn, 'More Details');
+checkContains('the card prints the resolved address', $card, "\$unit['address']['display']");
+checkContains('...the resolved rent', $card, "\$unit['rent']['amount']");
+checkContains('...the resolved availability label', $card, "\$unit['availability']['label']");
+checkContains('...and links to the unit, not the building', $card, "\$unit['links']['unit']");
 
-// Both the image and the button go to the same place — one linking to the
-// building while the other goes to the unit would be incoherent.
-check('every link in the card targets the unit', substr_count($featuredFn, 'href="${unitUrl}"'), 2);
+// The point of the partial: no decisions in it. A `||` here is a fallback that
+// belongs upstream in the model, or a field that belongs in the data.
+checkFalse('the card contains no fallback chains', str_contains($card, '||'));
+checkFalse('...and does not re-read raw property-data.json', str_contains($card, 'propertyVideoTour'));
 
-// One address, not two. The card used to print the unit's shortName AND the
-// property's address line — "1818 W Gadsden \xc2\xb7 1810 W Gadsden St" — which reads
-// like a data error rather than one home on a street of four.
-checkContains('the subtitle is the unit\'s own address', $featuredFn, 'unitAddress(unit, property)');
-checkFalse('...not the property address line', str_contains($featuredFn, 'property.address.display'));
+// index.php renders it server-side, so a crawler sees the cards without JS.
+$index = (string) file_get_contents("$root/index.php");
+checkContains('index.php renders the cards server-side', $index, "include 'components/featured-card.php'");
+
+// The JS that used to build these is gone rather than left dormant.
+checkFalse('main-page.js no longer builds featured cards', str_contains($mainPage, 'renderFeaturedUnit'));
+checkFalse('...and no longer collects them', str_contains($mainPage, 'getFeaturedUnits'));
 
 // Whatever is flagged featured must have a page to land on.
 $featured = array_filter(rentalUnits(), fn($u) => $u['featured']);
@@ -164,7 +182,7 @@ foreach ([1 => 'apartment', 2 => 'home', 3 => 'home'] as $beds => $word) {
     check(
         "a {$beds}-bedroom unit is described as a {$word}",
         unitDescriptor(['bedrooms' => $beds]),
-        "{$beds}-bedroom furnished {$word}"
+        "{$beds}-bedroom {$word}"
     );
 }
 
@@ -188,7 +206,10 @@ foreach (rentalCatalog()['properties'] as $p) {
 
 // One phrasing, one place. The old copy advertised "Utility bundle available",
 // which reads as a perk rather than a cost the advertised rent excludes.
-foreach (['main-page.js' => $mainPage, 'property-detail.js' => $detail,
+// main-page.js is absent deliberately: the featured card was its only caller of
+// the helper, and that card is now components/featured-card.php, which takes the
+// utility FACT from the view model instead of re-deriving it here.
+foreach (['property-detail.js' => $detail,
           'palmera.js' => $palmera] as $name => $src) {
     checkContains("$name takes its utility wording from the helper", $src, 'utilityInfo');
     checkFalse("$name does not phrase it again", str_contains($src, 'utilitiesIncluded'));

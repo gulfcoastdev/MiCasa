@@ -2,6 +2,7 @@
 require_once __DIR__ . '/lib/jsonld.php';
 require_once __DIR__ . '/lib/seo-content.php';
 require_once __DIR__ . '/lib/assets.php';
+require_once __DIR__ . '/lib/rental-model.php';   // featured cards render from the view model
 
 // Title leads with the phrase people actually search — "furnished apartments
 // Pensacola" — then the two intents that convert (monthly, corporate). The
@@ -133,7 +134,10 @@ $ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
                 <h2 class="text-center mb-2">Featured Listings</h2>
                 <p class="text-center text-muted mb-5">Our top picks for you</p>
                 <div id="featured-container" class="row g-4">
-                    <!-- Featured units loaded dynamically -->
+                    <?php foreach (rentalUnits() as $u): ?>
+                        <?php if (!$u['featured']) continue; ?>
+                        <?php $unit = rentalUnitDetail($u['id']); include 'components/featured-card.php'; ?>
+                    <?php endforeach; ?>
                 </div>
             </div>
         </section>
@@ -184,11 +188,18 @@ $ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
 
                 <h2 class="text-center mb-4">Property Details, Amenities & Availability</h2>
 
-                <!-- Server-rendered directory for AI/search crawlers & no-JS fallback;
-                     main-page.js replaces this with the interactive cards on load. -->
+                <?php // One copy of these, server-rendered. The filter controls above
+                      // only toggle visibility on them — they are never re-rendered,
+                      // so what a crawler reads is what a visitor sees. ?>
                 <div id="properties-container" class="row g-4">
-                    <?php echo renderPropertyDirectorySSR(); ?>
+                    <?php foreach (rentalCatalog()['properties'] as $property): ?>
+                        <?php include 'components/building-card.php'; ?>
+                    <?php endforeach; ?>
                 </div>
+
+                <p id="filter-empty" class="col-12 text-center text-muted py-5" hidden>
+                    No rentals match your search right now. Contact us &mdash; new openings come up often.
+                </p>
 
                 <!-- Universal Amenities -->
                 <div id="universal-amenities-container" class="mt-5">
