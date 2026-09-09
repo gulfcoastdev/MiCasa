@@ -1,8 +1,12 @@
 // Interactive property + landmark map.
 //
-// Leaflet over CARTO Positron tiles. No API key is involved anywhere in this
+// Leaflet over Esri's Light Gray Canvas. No API key is involved anywhere in this
 // file — that is deliberate: a key in front-end code is a key that leaks, and a
 // leaked key on a metered mapping service is a billing incident.
+//
+// This was CARTO Positron until CARTO began stamping "API KEY REQUIRED" across
+// the tiles themselves. The tiles still returned HTTP 200 with a valid PNG, so
+// nothing looked broken from the outside — the watermark was in the image.
 //
 // Reads window.miCasaMapData, emitted server-side by components/map.php from the
 // same canonical model the rest of the site uses, so pins cannot drift from the
@@ -14,8 +18,16 @@
 (function () {
   'use strict';
 
-  var CARTO_TILES =
-    'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+  // Esri serves the grey base and its place labels as two layers, so both are
+  // stacked. Note the {y}/{x} order — Esri's is reversed from the usual scheme,
+  // and swapping them silently returns tiles from the wrong hemisphere.
+  var ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+  var BASE_TILES  = ESRI + 'World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
+  var LABEL_TILES = ESRI + 'World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}';
+
+  // The Light Gray Canvas is published to zoom 16; past that Leaflet keeps
+  // asking for tiles that do not exist and the map goes blank.
+  var MAX_ZOOM = 16;
 
   // Roughly Escambia County — stops a bad coordinate from throwing the viewport
   // into the Atlantic and taking every other pin off screen with it.
@@ -117,12 +129,14 @@
       attributionControl: true
     });
 
-    // Attribution is an ODbL/CARTO licence obligation, not decoration.
-    L.tileLayer(CARTO_TILES, {
-      maxZoom: 19,
-      attribution: data.attribution.data + ' | ' + data.attribution.tiles,
-      subdomains: 'abcd'
+    // Attribution is a licence obligation, not decoration.
+    L.tileLayer(BASE_TILES, {
+      maxZoom: MAX_ZOOM,
+      attribution: data.attribution.data + ' | ' + data.attribution.tiles
     }).addTo(map);
+
+    // Place names ride above the base as a transparent overlay.
+    L.tileLayer(LABEL_TILES, { maxZoom: MAX_ZOOM }).addTo(map);
 
     var bounds = [];
     var focusLatLng = null;
