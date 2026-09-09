@@ -1,3 +1,24 @@
+<?php
+// Analytics is production-only. A dev page load is indistinguishable from real
+// demand once it is in the property, and a test click on Book Now bills as an
+// Ads conversion — so on localhost the Google tag is never requested at all,
+// rather than loaded and filtered after the fact.
+$analyticsHost = strtok((string) ($_SERVER['HTTP_HOST'] ?? ''), ':');
+$analyticsLocal = in_array($analyticsHost, ['localhost', '127.0.0.1', '::1', ''], true)
+    || str_ends_with($analyticsHost, '.local')
+    || str_ends_with($analyticsHost, '.test');
+?>
+<?php if ($analyticsLocal): ?>
+<script>
+  // No Google tag here. gtag() is a stub that still runs the event_callback,
+  // because trackConversion() navigates FROM that callback — dropping it would
+  // leave every Book Now link dead in development.
+  function gtag() {
+    var opts = arguments[2];
+    if (opts && opts.event_callback) opts.event_callback();
+  }
+</script>
+<?php else: ?>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1JPY4MQ7H9"></script>
 <script>
@@ -7,7 +28,9 @@
 
   gtag('config', 'G-1JPY4MQ7H9');
   gtag('config', 'AW-17414151203');
-
+</script>
+<?php endif; ?>
+<script>
   // Conversion tracking tags
   var conversionTags = {
     bookNow: 'AW-17414151203/VY93CM6J9e0bEKO42-9A',
