@@ -525,6 +525,10 @@ function canonicalProperty(array $property, array $universalAmenities = []): arr
 
         'media' => [
             'image'     => !empty($property['image']) ? absUrl($property['image']) : null,
+            // Relative twin of `image`, for an <img> on this site. Absolute URLs
+            // are right for the API and for og:image; on a page they make a local
+            // dev build quietly load production's photos.
+            'imagePath' => $property['image'] ?? null,
             'heroVideo' => $property['heroVideo'] ?? null,
             'videoTour' => $property['propertyVideoTour'] ?? null,
         ],

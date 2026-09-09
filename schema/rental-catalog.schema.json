@@ -255,11 +255,19 @@
           "additionalProperties": false,
           "required": [
             "image",
+            "imagePath",
             "heroVideo",
             "videoTour"
           ],
           "properties": {
             "image": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "imagePath": {
+              "description": "Relative twin of `image`, for an <img> served from this site.",
               "type": [
                 "string",
                 "null"

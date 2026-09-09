@@ -120,14 +120,30 @@ if (!$sourceOnly) {
 
     // Every field a card PRINTS must actually be there.
     //
-    // components/featured-card.php has no fallbacks in it on purpose: a missing
-    // address or rent is a data bug, and the old client renderer hid exactly
-    // that behind a chain of `||` defaults, so a blank field looked like a
-    // design choice instead of something to go and fill in. This is the
-    // notification — named unit, named field, deploy blocked.
+    // components/featured-card.php and components/building-card.php have no
+    // fallbacks in them on purpose: a missing address or rent is a data bug,
+    // and the old client renderers hid exactly that behind chains of `||`
+    // defaults, so a blank field looked like a design choice instead of
+    // something to go and fill in. This is the notification — named record,
+    // named field, deploy blocked.
     $missing = [];
+    foreach (rentalCatalog()['properties'] as $p) {
+        foreach ([
+            'name'              => $p['name'] ?? null,
+            'shortName'         => $p['shortName'] ?? null,
+            'url'               => $p['url'] ?? null,
+            'description.short' => $p['description']['short'] ?? null,
+            'address.display'   => $p['address']['display'] ?? null,
+            'squareFootage'     => $p['squareFootage'] ?? null,
+            'media.imagePath'   => $p['media']['imagePath'] ?? null,
+        ] as $field => $value) {
+            if ($value === null || $value === '') {
+                $missing[] = "property \"{$p['id']}\" has no $field — the building card prints it";
+            }
+        }
+    }
+
     foreach (rentalUnits() as $u) {
-        if (!$u['featured']) continue;
         $d = rentalUnitDetail($u['id']);
         $required = [
             'property.shortName'                 => $d['property']['shortName'] ?? null,
@@ -148,11 +164,11 @@ if (!$sourceOnly) {
         }
         foreach ($required as $field => $value) {
             if ($value === null || $value === '') {
-                $missing[] = "featured unit \"{$u['id']}\" has no $field — the card prints it";
+                $missing[] = "unit \"{$u['id']}\" has no $field — a card prints it";
             }
         }
     }
-    $failed = !report('featured cards have what they print', $missing) || $failed;
+    $failed = !report('cards have what they print', $missing) || $failed;
 }
 
 exit($failed ? 1 : 0);

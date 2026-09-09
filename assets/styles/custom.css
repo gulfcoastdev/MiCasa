@@ -183,63 +183,6 @@ body {
  * It is an <a>, not a JS click handler, so it is keyboard-reachable, supports
  * open-in-new-tab, and still works with JavaScript off. */
 
-.unit-details-cta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.7rem 1.25rem;
-    border-top: 1px solid #F0EBDE;
-    background: #EAF4EF;
-    color: var(--primary-color);
-    font-size: 0.9rem;
-    font-weight: 700;
-    text-decoration: none;
-    transition: background 0.16s ease, color 0.16s ease;
-}
-
-.unit-details-cta:hover,
-.unit-details-cta:focus-visible {
-    background: var(--primary-color);
-    color: #fff;
-}
-
-.unit-details-cta__chevron { font-size: 1.15rem; line-height: 1; }
-
-/* Inside a compact card's header row the bar bleeds to the card edges, which
- * means cancelling that row's padding rather than nesting a narrower strip. */
-@media (max-width: 767.98px) {
-    .unit-card-head .unit-details-cta {
-        grid-area: cta;
-        margin: 0.35rem -1.25rem -1rem;
-    }
-}
-
-@media (min-width: 768px) {
-    /* Sits in the header row rather than spanning the card. */
-    .unit-card-head .unit-details-cta {
-        justify-self: end;
-        padding: 0.5rem 0.95rem;
-        border-top: 0;
-        border: 1px solid #CFE6DC;
-        border-radius: 999px;
-        font-size: 0.83rem;
-        white-space: nowrap;
-    }
-
-    /* The long half of the label is mobile-only — the pill has no room for it. */
-    .unit-card-head .unit-details-cta__more { display: none; }
-
-    /* Hovering anywhere on the row tints it and fills the pill, so the whole
-     * row reads as one target the way the mobile bar does. */
-    .unit-card-head:hover { background: #F2F7F4; }
-
-    .unit-card-head:hover .unit-details-cta {
-        background: var(--primary-color);
-        border-color: var(--primary-color);
-        color: #fff;
-    }
-}
 
 /* ── Header contact ──────────────────────────────────────────────── */
 .header-contact a {
@@ -1138,13 +1081,13 @@ footer a:hover {
  * small to read at a glance. Lifting the name onto its own full-width row frees
  * the horizontal space for a photo big enough to actually see. */
 .unit-card-head.has-thumb {
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto 1fr;
     grid-template-areas:
-        "name  name  name"
-        "thumb specs cta"
-        "thumb rent  cta"
-        "thumb allin cta"
-        "thumb avail cta";
+        "name  name"
+        "thumb specs"
+        "thumb rent"
+        "thumb allin"
+        "thumb avail";
     column-gap: 1rem;
     row-gap: 0.2rem;
 }
@@ -1192,7 +1135,6 @@ footer a:hover {
 
 @media (min-width: 768px) {
     /* Spans the three fact rows, centred against them. */
-    .unit-card-head.has-thumb .unit-details-cta { grid-area: cta; align-self: center; }
 }
 
 .unit-card.matched .unit-card-head {
@@ -1270,22 +1212,15 @@ footer a:hover {
     color: var(--text-muted);
 }
 
+/* Chrome only. Bootstrap's .row/.col inside lays the buttons out — two columns
+ * on phones, content-width and right-aligned from md up. */
 .unit-card-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.625rem;
     padding: 0.875rem 1.25rem;
     border-top: 1px solid #F0EBDE;
 }
 
 .unit-card.matched .unit-card-actions {
     background: #EAF6EF;
-}
-
-.unit-actions-spacer {
-    flex: 1;
-    min-width: 0;
 }
 
 .unit-btn {
@@ -1321,10 +1256,23 @@ footer a:hover {
 }
 
 .unit-btn-airbnb,
-.unit-btn-apply {
+.unit-btn-apply,
+.unit-btn-details {
     flex-direction: column;
     gap: 1px;
     padding: 0.6rem 1.25rem;
+}
+
+/* The neutral one of the three: this is where you go to read more, not to
+ * book, so it takes the outline treatment rather than a filled colour. */
+.unit-btn-details {
+    background: #fff;
+    color: var(--primary-color);
+    border: 1.5px solid var(--primary-color);
+}
+
+.unit-btn-details:hover {
+    background: #EAF6F4;
 }
 
 .unit-btn-airbnb {
@@ -1400,8 +1348,7 @@ footer a:hover {
         grid-template-columns: auto 1fr;
         grid-template-areas:
             "name  rent"
-            "specs avail"
-            "cta   cta";
+            "specs avail";
         row-gap: 0.5rem;
     }
 
@@ -1424,8 +1371,7 @@ footer a:hover {
             "thumb specs"
             "thumb rent"
             "thumb allin"
-            "thumb avail"
-            "cta   cta";
+            "thumb avail";
         column-gap: 0.85rem;
         row-gap: 0.2rem;
     }
@@ -1447,13 +1393,9 @@ footer a:hover {
     }
 
     .unit-card-actions {
-        flex-flow: row wrap;
-        align-items: stretch;
-        gap: 0.5rem;
         padding: 0.75rem 1rem;
     }
 
-    .unit-actions-spacer,
     .unit-match-inline {
         display: none;
     }
@@ -1463,20 +1405,12 @@ footer a:hover {
         border-radius: 10px;
     }
 
-    /* Video tour spans its own row; Airbnb + Apply share the row below */
     .unit-btn-video {
-        flex: 1 1 100%;
-        justify-content: center;
         padding: 0.55rem 0.75rem;
         font-size: 0.8rem;
     }
 
-    .unit-btn-airbnb,
-    .unit-btn-apply {
-        flex: 1 1 calc(50% - 0.25rem);
-        align-items: center;
-        text-align: center;
-    }
+    .unit-btn { text-align: center; }
 
     .unit-btn-main { font-size: 0.85rem; }
     .unit-btn-sub  { font-size: 0.68rem; }

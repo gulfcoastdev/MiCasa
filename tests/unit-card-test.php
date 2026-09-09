@@ -25,12 +25,23 @@ checkContains('the shared component exists', $component, 'unitDetailsCta');
 checkContains('...and is exported for the page renderers', $component, 'window.MiCasaUnitCard');
 checkContains('...linking to the unit page by its readable path', $component, 'unit.urlPath');
 
-// The markup must not be written out a second time in either renderer — that is
-// how two pages drift apart.
-foreach (['main-page.js' => $mainPage, 'property-detail.js' => $detail] as $name => $src) {
+// The markup must not be written out a second time by a JS renderer — that is
+// how two pages drift apart. main-page.js is not in this list any more: it
+// renders nothing at all now, it only shows and hides server-rendered cards.
+foreach (['property-detail.js' => $detail] as $name => $src) {
     checkContains("$name uses the shared component", $src, 'MiCasaUnitCard.unitDetailsCta');
     checkFalse("$name does not hand-roll the markup", str_contains($src, 'unit-details-cta__label'));
 }
+checkFalse('main-page.js renders no cards at all', str_contains($mainPage, 'unit-details-cta__label'));
+
+// components/building-card.php writes the same CTA server-side. It takes the
+// LABEL from the shared PHP helper — which tests below hold to the JS one — so
+// the wording cannot drift even though the wrapper markup is written twice.
+// (The second copy goes when listing.php moves onto this component too.)
+$building = (string) file_get_contents("$root/components/building-card.php");
+checkContains('the building card takes its descriptor from the helper', $building, 'unitDescriptor($unit)');
+checkContains('...and links to the unit', $building, "\$unit['links']['unit']");
+checkFalse('...with no fallback chains in it', str_contains($building, '||'));
 
 // ─── loaded before the renderers that call it ────────────────────────────────
 
@@ -51,17 +62,20 @@ foreach (['index.php' => 'assets/scripts/pages/main-page.js',
 
 // ─── styled with the other shared components ─────────────────────────────────
 
-checkContains('the CTA is styled in custom.css', $css, '.unit-details-cta');
-checkFalse('...and not duplicated in unit.css', str_contains($unitCss, 'unit-details-cta'));
+// It is one of the card's buttons, not a component of its own. As a bar and
+// pill it had two presentations, its own colours and its own grid row, and at
+// narrow widths it read as a stray banner rather than something the card
+// offered — sitting apart from the three buttons directly beneath it.
+checkContains('the CTA is one of the card buttons', $css, '.unit-btn-details');
+checkContains('...sharing the shape of the booking buttons', $css, ".unit-btn-apply,\n.unit-btn-details");
+checkFalse('...with no bar/pill component left behind', str_contains($css, '.unit-details-cta'));
+checkFalse('...and none in unit.css either', str_contains($unitCss, 'unit-details-cta'));
+checkFalse('...nor a grid row reserved for it', str_contains($css, '"cta   cta"'));
 
-// Two presentations, one element: a full-width bar on phones, a pill from md up.
-checkContains('the header grid reserves a row for the mobile bar', $css, '"cta   cta"');
-checkContains('the desktop pill is scoped to the header row', $css, '.unit-card-head .unit-details-cta');
-checkContains('the row tints on hover', $css, '.unit-card-head:hover');
-
-// The long half of the label only fits the mobile bar.
-checkContains('the label has a mobile-only half', $component, 'unit-details-cta__more');
-checkContains('...hidden on desktop', $css, '.unit-details-cta__more { display: none; }');
+// Twelve links reading "More details" would say nothing, so the descriptor
+// rides in the sub-label the booking buttons already use.
+checkContains('the button carries a descriptor sub-label', $component, 'unit-btn-sub');
+checkContains('...built from the unit', $component, 'unitDescriptor(unit)');
 
 // ─── the card photo is a link too ────────────────────────────────────────────
 
@@ -168,7 +182,7 @@ foreach ([1 => 'apartment', 2 => 'home', 3 => 'home'] as $beds => $word) {
     check(
         "a {$beds}-bedroom unit is described as a {$word}",
         unitDescriptor(['bedrooms' => $beds]),
-        "{$beds}-bedroom furnished {$word}"
+        "{$beds}-bedroom {$word}"
     );
 }
 

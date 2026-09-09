@@ -41,33 +41,30 @@
   // apartment, more than one is a home.
   function unitDescriptor(unit) {
     var beds = Number(unit && unit.bedrooms) || 0;
-    if (!beds) return 'furnished rental';
-    return beds + '-bedroom furnished ' + (beds === 1 ? 'apartment' : 'home');
+    if (!beds) return 'rental';
+    return beds + '-bedroom ' + (beds === 1 ? 'apartment' : 'home');
   }
 
   // The anchor for a link to one unit's page.
   function unitLinkLabel(unit) {
-    return 'View ' + unitDescriptor(unit);
+    return 'More about this furnished ' + unitDescriptor(unit);
   }
 
   // The call to action on a unit card.
   //
-  // One element, two presentations, no duplicated markup: CSS turns it into a
-  // full-width tappable bar on phones and an inline pill in the row on desktop.
-  // It is a real <a>, so it is keyboard-reachable, opens in a new tab on
-  // middle-click, and works with JavaScript disabled.
+  // Sits in the card's action row and looks like the buttons beside it. It was
+  // a bar/pill of its own for a while, which at narrow widths read as a stray
+  // banner rather than a control the card offered.
   //
-  // The label says what is on the other end rather than "View unit details",
-  // which was identical on all twelve links and told a reader — or a search
-  // engine ranking the page — nothing at all.
+  // The sub-label carries the descriptor so the twelve links do not all say
+  // "More details" — identical anchor text tells a reader, or a search engine
+  // ranking the page, nothing at all.
   function unitDetailsCta(unit) {
     if (!unit || !unit.id) return '';
     return (
-      '<a class="unit-details-cta" href="' + escapeAttr(unitUrl(unit)) + '">' +
-        '<span class="unit-details-cta__label">' + escapeAttr(unitLinkLabel(unit)) +
-          '<span class="unit-details-cta__more"> in Pensacola — photos &amp; fees</span>' +
-        '</span>' +
-        '<span class="unit-details-cta__chevron" aria-hidden="true">›</span>' +
+      '<a class="unit-btn unit-btn-details" href="' + escapeAttr(unitUrl(unit)) + '">' +
+        '<span class="unit-btn-main">More details</span>' +
+        '<span class="unit-btn-sub">' + escapeAttr(unitDescriptor(unit)) + '</span>' +
       '</a>'
     );
   }
