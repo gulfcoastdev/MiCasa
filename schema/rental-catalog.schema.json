@@ -11,6 +11,7 @@
     "site",
     "contact",
     "universalAmenities",
+    "listedOn",
     "moveInReady",
     "properties"
   ],
@@ -37,6 +38,14 @@
       "type": "array",
       "items": {
         "type": "string"
+      }
+    },
+    "listedOn": {
+      "description": "Third-party marketplaces these rentals are listed on.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
       }
     },
     "moveInReady": {

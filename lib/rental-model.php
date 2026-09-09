@@ -626,6 +626,7 @@ function rentalCatalog(): array {
         'site'               => SITE_BASE_URL,
         'contact'            => $store['contact'] ?? null,
         'universalAmenities' => $universal,
+        'listedOn'           => $store['listedOn'] ?? [],
         'moveInReady'        => moveInReadySpec(),
         'properties'         => array_map(
             fn($p) => canonicalProperty($p, $universal),
