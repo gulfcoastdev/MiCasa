@@ -36,7 +36,7 @@ Landing page: https://www.micasa.rentals/corporate-housing.php
 - Parking: Driveway & Street parking
 - Pets: Pets approved case by case
 - Utilities included in rent: Power, Water, Trash, Sanitation, Internet
-- Amenities: Price for 6 months lease, Pergola, Large peaceful yard, Fully furnished
+- Amenities: Fully furnished, Pergola, Large peaceful yard
 
 This quiet, newly renovated four-unit furnished apartment community offers comfortable, stress-free living in af peaceful Pensacola neighborhood. Located on a cul-de-sac and situated on nearly half an acre, the property combines a relaxed residential setting with convenient access to major employers, military bases, hospitals, shopping, beaches, and downtown Pensacola. Each apartment is fully furnished and move-in ready, making it a great choice for travel nurses, military personnel, remote workers, business travelers, and professionals seeking flexible monthly housing. Residents enjoy a clean, quiet community with shared amenities including a spacious tree-lined yard, gazebo, fire pit, grill, volleyball net, and on-site shared laundry. Conveniently located just minutes from Navy Federal Credit Union, the University of West Florida, West Florida Hospital, and NAS Pensacola, the property is also approximately 25 minutes from Pensacola Beach. Monthly rent includes utilities and internet, providing a simple, all-inclusive furnished rental option in Pensacola.
 
@@ -54,7 +54,7 @@ Units:
 - Parking: Garage parking
 - Pets: Contact for details
 - Utility bundle available: $400/month (Power, Water, Trash, Sanitation, Internet)
-- Amenities: Price for 6 months lease, Garage parking (1810, 1816, 1818), Private parking for residents only, Large backyard with Pergola Gazebo, Firepit, Grill, Palm trees
+- Amenities: Fully furnished, Private resident parking, Large resort-style backyard, Pergola, Gazebo, Firepit, Grill, Palm trees
 
 This exclusive gated four-unit community, built in 2022–2023, features spacious fully furnished three-bedroom, two-bath apartments designed for comfortable short- and mid-term stays. Located just minutes from downtown Pensacola, Oar House Marina, local restaurants, and less than 20 minutes from Pensacola Beach, the community offers a convenient location for both work and leisure. Each apartment includes high ceilings, abundant natural light, modern furnishings, smart TVs, a fully equipped kitchen with stainless steel appliances, and a Keurig coffee maker. Residents enjoy a fully fenced shared backyard with two grills, a gazebo, pergola, fire pit, volleyball net, cornhole, and outdoor dining areas surrounded by mature palm trees. The outdoor space is designed to accommodate multiple groups while maintaining a comfortable, relaxed atmosphere. Secure rear parking accommodates up to three vehicles per unit, with garage parking available for select apartments. The location provides quick access to NAS Pensacola, downtown employers, hospitals, and major roads, making it well suited for military personnel, travel nurses, remote workers, families, and professionals. Advertised rent does not include utilities. A utility bundle is available for $400 per month and includes power, water, trash, sanitation, and internet.
 
@@ -74,7 +74,7 @@ Guest reviews: 4.9★ average from 21 reviews.
 - Parking: Driveway parking
 - Pets: Contact for details
 - Utility bundle available: $300/month (Power, Water, Trash, Sanitation, Internet, Landscaping)
-- Amenities: Large fenced backyard, Price for 6 months lease
+- Amenities: Fully furnished, Large fenced backyard, Near UWF, Near West Florida Hospital
 
 Harbor Villas is a quiet two-unit duplex offering comfortable, fully furnished two-bedroom, one-bath apartments on Yacht Harbor Drive in Pensacola. Conveniently located near the University of West Florida, West Florida Hospital, Navy Federal Credit Union, shopping, restaurants, and local beaches, it provides an excellent location for professionals, travel nurses, military personnel, remote workers, and extended stays. Each single-story apartment features two bedrooms with king and queen size beds, a fully equipped kitchen, fast Wi-Fi, a 65-inch smart TV in the living room, a 55-inch smart TV in the primary bedroom, two dedicated workspaces, a dining area, and a private in-unit washer and dryer. Residents enjoy access to a fully fenced backyard with mature shade trees, a small patio, and a grill, creating a comfortable outdoor space to relax. Free driveway parking is available for two or more vehicles per unit. Recent updates include granite countertops, refreshed cabinets, updated appliances, and fresh paint.
 
@@ -90,7 +90,7 @@ Units:
 - Parking: Garage parking
 - Pets: Contact for details
 - Utility bundle available: $400/month (Power, Water, Trash, Sanitation, Internet)
-- Amenities: Garage parking, Fenced backyard, Price for 6 months lease
+- Amenities: Fully furnished, Garage parking, Fenced backyard
 
 Spacious fully furnished three-bedroom, two-bath duplex apartments with garage parking and a private fenced backyard for each unit. Located near downtown Pensacola, NAS Pensacola, Oar House Marina, local restaurants, and major employment centers, these homes are well suited for families, military personnel, travel nurses, remote workers, and professionals seeking flexible furnished housing. Each unit offers comfortable living space, convenient parking, and a private outdoor area. Advertised rent does not include utilities. A utility bundle is available for $400 per month and includes power, water, trash, sanitation, and internet.
 
