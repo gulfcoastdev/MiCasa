@@ -1,38 +1,8 @@
-// Main Page (index.php) Rendering and Functionality - Bootstrap Version
-// Requires: property-data.js, formatters.js
-
-// Render universal amenities
-function renderUniversalAmenities() {
-    const amenitiesHTML = propertyData.universalAmenities.map(amenity => `
-        <span class="amenity-badge me-2 mb-2">${getAmenityIcon(amenity)} ${amenity}</span>
-    `).join('');
-
-    return `
-        <div class="card mt-4">
-            <div class="card-body text-center">
-                <h4 class="card-title mb-4">All Properties Include</h4>
-                <div class="d-flex flex-wrap justify-content-center">
-                    ${amenitiesHTML}
-                </div>
-            </div>
-        </div>
-    `;
-}
-
-// Render social media
-function renderSocialMedia() {
-    const socialMedia = propertyData.contact.socialMedia;
-    if (!socialMedia) return '';
-
-    return `
-        ${socialMedia.facebook ? `
-            <a href="${socialMedia.facebook}" target="_blank" class="social-link">📘</a>
-        ` : ''}
-        ${socialMedia.instagram ? `
-            <a href="${socialMedia.instagram}" target="_blank" class="social-link">📷</a>
-        ` : ''}
-    `;
-}
+// Main Page (index.php) — filtering only.
+//
+// Renders nothing: every card is server-rendered from lib/rental-model.php.
+// This shows and hides them, so the page needs no property data in JavaScript
+// at all. Requires: formatters.js (formatAvailabilityDate).
 
 // Canonical URL for a property. Mirrors propertyCanonicalUrl() in lib/jsonld.php:
 // a bespoke landing page wins, then the readable path, then the legacy query URL.
@@ -145,18 +115,6 @@ function renderFilteredProperties(beds, targetDate) {
 
 // Initialize main page when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
-    // Render universal amenities
-    const universalAmenitiesContainer = document.getElementById('universal-amenities-container');
-    if (universalAmenitiesContainer) {
-        universalAmenitiesContainer.innerHTML = renderUniversalAmenities();
-    }
-
-    // Render social media
-    const socialMediaContainer = document.getElementById('social-media-container');
-    if (socialMediaContainer) {
-        socialMediaContainer.innerHTML = renderSocialMedia();
-    }
-
     // Filter state (bedrooms + move-in date)
     let currentBedrooms = 'all';
     let currentDate = '';

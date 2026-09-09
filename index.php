@@ -203,7 +203,7 @@ $ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
 
                 <!-- Universal Amenities -->
                 <div id="universal-amenities-container" class="mt-5">
-                    <!-- Universal amenities loaded dynamically -->
+                    <?php include 'components/universal-amenities.php'; ?>
                 </div>
             </div>
         </section>
@@ -235,9 +235,6 @@ include __DIR__ . '/components/webmcp.php';
     <script src="<?php echo assetv('assets/scripts/logo-loader.js'); ?>"></script>
     <script src="<?php echo assetv('assets/scripts/video-modal.js'); ?>"></script>
     <script src="<?php echo assetv('assets/scripts/testimonials.js'); ?>"></script>
-    <script>
-<?php include 'assets/scripts/data/property-data.php'; ?>
-</script>
     <script src="<?php echo assetv('assets/scripts/utils/formatters.js'); ?>"></script>
     <script src="<?php echo assetv('assets/scripts/components/unit-card.js'); ?>"></script>
     <script src="<?php echo assetv('assets/scripts/pages/main-page.js'); ?>"></script>
