@@ -81,6 +81,7 @@
         "seoTitle",
         "seoDescription",
         "name",
+        "shortName",
         "address",
         "description",
         "fullDescription",
@@ -142,6 +143,14 @@
         },
         "name": {
           "type": "string",
+          "minLength": 1
+        },
+        "shortName": {
+          "description": "Brand-short display name for cards, when the marketing `name` is too long to head one. null falls back to `name`.",
+          "type": [
+            "string",
+            "null"
+          ],
           "minLength": 1
         },
         "address": {
@@ -358,7 +367,10 @@
         },
         "streetNumber": {
           "description": "This unit's own house number, when it has one — 1812 W Gadsden is a different address from the community's 1810. null where the units genuinely share one building address (1625 Rebecca Street, 1918 W Gadsden). Only the number differs; street, city and postcode come from the property.",
-          "type": ["string", "null"]
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "garage": {
           "description": "Whether THIS unit comes with a garage. Per-unit, not per-property: at Downtown Palmera 1810, 1816 and 1818 have one and 1812 does not, so a property-level flag would advertise a garage that one tenant will not get.",
