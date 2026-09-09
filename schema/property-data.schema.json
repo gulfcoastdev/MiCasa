@@ -8,6 +8,7 @@
   "required": [
     "properties",
     "universalAmenities",
+    "listedOn",
     "moveInReady",
     "contact"
   ],
@@ -22,6 +23,15 @@
     "universalAmenities": {
       "description": "Amenities true of every unit on every property. Merged into each unit's amenity list by lib/rental-model.php.",
       "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "listedOn": {
+      "description": "Third-party marketplaces these rentals are listed on. Shown on the cards so a visitor who hits a stale outbound link knows the other places they can apply.",
+      "type": "array",
+      "minItems": 1,
       "items": {
         "type": "string",
         "minLength": 1

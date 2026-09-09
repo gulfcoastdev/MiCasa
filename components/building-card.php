@@ -137,6 +137,27 @@ $allIn   = $property['utilityBundle']['includedInRent'] ? null : $property['util
         <?php endforeach; ?>
       </div>
 
+      <?php
+      // Sits directly under the Airbnb / Apply buttons, because that is where a
+      // visitor is standing when one of them is stale. Says the two things that
+      // help at that moment: the application can be made elsewhere, and the
+      // broken link can be reported. The marketplace list is data, not copy —
+      // see listedOn in assets/data/property-data.json.
+      $listedOn = rentalCatalog()['listedOn'];
+      $contactEmail = rentalCatalog()['contact']['email'] ?? null;
+      $reportSubject = rawurlencode('Broken link: ' . $property['shortName']);
+      $reportBody = rawurlencode("Which link is broken?\n\nProperty: {$property['name']}\nPage: " . $property['url'] . "\n");
+      ?>
+      <p class="unit-listing-note small text-muted mb-3">
+        Also listed on <?= $e(implode(', ', array_slice($listedOn, 0, -1))) ?>
+        and <?= $e(end($listedOn)) ?> &mdash; and more. We can take your application on any of them.
+        <?php if ($contactEmail): ?>
+          <br>Found a link that no longer works?
+          <a href="mailto:<?= $e($contactEmail) ?>?subject=<?= $reportSubject ?>&amp;body=<?= $reportBody ?>">Tell us</a>
+          and we will fix it.
+        <?php endif; ?>
+      </p>
+
       <div class="mb-3">
         <strong>Property Features:</strong>
         <div class="mt-2">
