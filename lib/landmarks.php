@@ -160,7 +160,7 @@ function mapPayload(?string $focusPropertyId = null): array {
         'categories'      => landmarkStore()['categories'],
         'attribution'     => [
             // Both are licence obligations, not decoration. Do not remove them.
-            'tiles' => '&copy; <a href="https://carto.com/attributions">CARTO</a>',
+            'tiles' => 'Tiles &copy; <a href="https://www.esri.com/">Esri</a>',
             'data'  => '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         ],
     ];

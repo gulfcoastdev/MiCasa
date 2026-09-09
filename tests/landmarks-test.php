@@ -126,9 +126,9 @@ checkTrue('the payload carries properties', count($payload['properties']) > 0);
 check('the payload carries every placed landmark', count($payload['landmarks']), count($placed));
 checkTrue('the payload carries the legend', count($payload['categories']) > 0);
 
-// Attribution is a licence obligation for OpenStreetMap and CARTO both.
+// Attribution is a licence obligation for the data and the tiles both.
 checkContains('OpenStreetMap is credited', $payload['attribution']['data'], 'OpenStreetMap');
-checkContains('CARTO is credited', $payload['attribution']['tiles'], 'CARTO');
+checkContains('the tile provider is credited', $payload['attribution']['tiles'], 'Esri');
 
 check('a focus property is passed through', mapPayload('gadsden-community')['focusPropertyId'], 'gadsden-community');
 
