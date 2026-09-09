@@ -160,92 +160,12 @@ function renderSocialMedia() {
     `;
 }
 
-// Featured Units functionality
-function getFeaturedUnits() {
-    const featuredUnits = [];
-    propertyData.properties.forEach(property => {
-        property.units.forEach(unit => {
-            if (unit.featured) {
-                featuredUnits.push({ unit, property });
-            }
-        });
-    });
-    return featuredUnits;
-}
-
 // Canonical URL for a property. Mirrors propertyCanonicalUrl() in lib/jsonld.php:
 // a bespoke landing page wins, then the readable path, then the legacy query URL.
 function propertyUrl(property) {
     if (property.pageUrl) return property.pageUrl;
     if (property.urlSlug) return encodeURIComponent(property.urlSlug);
     return property.slug ? 'listing.php?slug=' + encodeURIComponent(property.slug) : '#';
-}
-
-function renderFeaturedUnit(unit, property) {
-    const images = unit.images && unit.images.length > 0 ? unit.images : [property.image];
-    // A featured card IS a unit — its photo, price and availability are the
-    // unit's — so every link on it goes to that unit's page, not the building.
-    const unitUrl = window.MiCasaUnitCard
-        ? window.MiCasaUnitCard.unitUrl(unit)
-        : (unit.urlPath || `unit.php?unit=${encodeURIComponent(unit.id)}`);
-    const videoTour = unit.videoTour || property.propertyVideoTour;
-    const bookingUrl = unit.bookingUrl || property.bookingUrl;
-    const uniqueId = `featured-${unit.id}`;
-
-    // Rent, the utility bundle and the all-in total, as two lines. Saying the
-    // same fact three ways was this card's worst habit.
-    const util   = window.MiCasaUnitCard && window.MiCasaUnitCard.utilityInfo(property);
-    const extra  = util && !util.included ? util.price : 0;
-    const months = (property.screening && property.screening.ratesPricedForMonths) || 6;
-    // Both states are stated: silence about utilities on a $1,595 home reads as
-    // "not included" to anyone who just looked at a card that says "+ $400".
-    const utilNote = extra ? ` + ${formatCurrency(extra)} utilities`
-        : (util && util.included ? ', utilities included' : '');
-    const priceLine = `${formatCurrency(unit.rent)}<span class="fs-6 fw-normal text-muted">/month${utilNote}</span>`;
-    const termLine = (extra ? `${formatCurrency(unit.rent + extra)}/month total · ` : '')
-        + `${months}+ month lease`;
-
-    // Garage is per unit — three Palmera homes have one, the fourth does not —
-    // so it cannot sit in the property's shared amenity list.
-    const features = (unit.garage ? ['Garage parking'] : []).concat(property.amenities);
-
-    return `
-        <div class="col-lg-6">
-            <div class="card featured-card h-100">
-                <a href="${unitUrl}">
-                    <img src="${images[0]}" class="card-img-top" alt="${unit.name}" style="height: 220px; object-fit: cover; display: block;" loading="lazy">
-                </a>
-                <div class="card-body d-flex flex-column">
-                    <h5 class="card-title mb-1">${property.shortName || property.name}</h5>
-                    <p class="text-muted small mb-2">${unitAddress(unit, property)}</p>
-                    <p class="mb-2">${unit.bedrooms} Bed · ${unit.bathrooms} Bath · ${Number(property.squareFootage).toLocaleString('en-US')} sq ft</p>
-                    <div class="fs-4 fw-bold text-primary mb-1">${priceLine}</div>
-                    <div class="text-muted small mb-2">${termLine}</div>
-                    <p class="small text-muted mb-3">${unitAvailabilityHTML(unit)}</p>
-                    <div class="mb-3">${features.map(f => `<span class="amenity-badge me-1 mb-1">${f}</span>`).join('')}</div>
-                    <div class="mt-auto d-flex flex-column gap-2">
-                        ${videoTour ? `
-                            <button class="video-tour-btn w-100" onclick="openVideoTour('${videoTour}', '${unit.name} - ${property.name}')">
-                                🎥 Watch Video Tour
-                            </button>
-                        ` : ''}
-                        <a href="${unitUrl}" class="btn btn-outline-primary w-100">More Details</a>
-                        ${bookingUrl ? `<a href="#" onclick="return trackConversion(conversionTags.bookNow, '${bookingUrl}')" class="btn btn-primary w-100">Book Now</a>` : ''}
-                    </div>
-                </div>
-            </div>
-        </div>
-    `;
-}
-
-// One unit's street address. Mirrors unitAddress() in lib/rental-model.php: the
-// property's, with the unit's own house number when it has one. Printing both
-// — "1818 W Gadsden · 1810 W Gadsden St" — read like a data error.
-function unitAddress(unit, property) {
-    const a = property.address || {};
-    const tail = [[a.city, a.state].filter(Boolean).join(', '), a.postcode].filter(Boolean).join(' ');
-    const street = `${unit.streetNumber || a.number || ''} ${a.street || ''}`.trim();
-    return tail ? `${street}, ${tail}` : street;
 }
 
 // ─── Filtering (bedrooms + move-in date) ─────────────────────────
@@ -376,15 +296,6 @@ function renderFilteredProperties(bedroomCount, targetDate) {
 
 // Initialize main page when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
-    // Render featured units
-    const featuredContainer = document.getElementById('featured-container');
-    if (featuredContainer) {
-        const featuredUnits = getFeaturedUnits();
-        featuredContainer.innerHTML = featuredUnits.map(({unit, property}) =>
-            renderFeaturedUnit(unit, property)
-        ).join('');
-    }
-
     // Render properties
     const propertiesContainer = document.getElementById('properties-container');
     if (propertiesContainer) {

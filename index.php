@@ -2,6 +2,7 @@
 require_once __DIR__ . '/lib/jsonld.php';
 require_once __DIR__ . '/lib/seo-content.php';
 require_once __DIR__ . '/lib/assets.php';
+require_once __DIR__ . '/lib/rental-model.php';   // featured cards render from the view model
 
 // Title leads with the phrase people actually search — "furnished apartments
 // Pensacola" — then the two intents that convert (monthly, corporate). The
@@ -133,7 +134,10 @@ $ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
                 <h2 class="text-center mb-2">Featured Listings</h2>
                 <p class="text-center text-muted mb-5">Our top picks for you</p>
                 <div id="featured-container" class="row g-4">
-                    <!-- Featured units loaded dynamically -->
+                    <?php foreach (rentalUnits() as $u): ?>
+                        <?php if (!$u['featured']) continue; ?>
+                        <?php $unit = rentalUnitDetail($u['id']); include 'components/featured-card.php'; ?>
+                    <?php endforeach; ?>
                 </div>
             </div>
         </section>

@@ -108,27 +108,31 @@ $palmeraPhp = (string) file_get_contents("$root/palmera.php");
 checkContains('palmera.php loads the component for the shared facts', $palmeraPhp, 'components/unit-card.js');
 checkContains('palmera.js takes its utility sentence from the shared helper', $palmera, 'utilityInfo');
 
-// ─── featured cards point at the unit, not the building ──────────────────────
+// ─── featured cards are server-rendered and print, nothing more ──────────────
 
-// A featured card is a UNIT card — its photo, price and availability are the
-// unit's — so sending "View details" to the property page dropped the visitor
-// on a page about the building instead of the thing they clicked.
-$featuredFn = substr($mainPage, strpos($mainPage, 'function renderFeaturedUnit'));
-$featuredFn = substr($featuredFn, 0, strpos($featuredFn, '// ─── Filtering'));
+// The card used to be built in JavaScript from the raw JSON, which meant every
+// value it showed was re-derived at display time behind a chain of `||`
+// defaults — a second implementation of resolutions lib/rental-model.php had
+// already made. It is now one PHP partial fed a rentalUnitDetail() record.
+$card = (string) file_get_contents("$root/components/featured-card.php");
 
-checkContains('the featured card resolves a unit URL', $featuredFn, 'unitUrl');
-checkFalse('...and no longer links to the property page', str_contains($featuredFn, 'listingUrl'));
-checkContains('...behind a plain "More Details" link', $featuredFn, 'More Details');
+checkContains('the card prints the resolved address', $card, "\$unit['address']['display']");
+checkContains('...the resolved rent', $card, "\$unit['rent']['amount']");
+checkContains('...the resolved availability label', $card, "\$unit['availability']['label']");
+checkContains('...and links to the unit, not the building', $card, "\$unit['links']['unit']");
 
-// Both the image and the button go to the same place — one linking to the
-// building while the other goes to the unit would be incoherent.
-check('every link in the card targets the unit', substr_count($featuredFn, 'href="${unitUrl}"'), 2);
+// The point of the partial: no decisions in it. A `||` here is a fallback that
+// belongs upstream in the model, or a field that belongs in the data.
+checkFalse('the card contains no fallback chains', str_contains($card, '||'));
+checkFalse('...and does not re-read raw property-data.json', str_contains($card, 'propertyVideoTour'));
 
-// One address, not two. The card used to print the unit's shortName AND the
-// property's address line — "1818 W Gadsden \xc2\xb7 1810 W Gadsden St" — which reads
-// like a data error rather than one home on a street of four.
-checkContains('the subtitle is the unit\'s own address', $featuredFn, 'unitAddress(unit, property)');
-checkFalse('...not the property address line', str_contains($featuredFn, 'property.address.display'));
+// index.php renders it server-side, so a crawler sees the cards without JS.
+$index = (string) file_get_contents("$root/index.php");
+checkContains('index.php renders the cards server-side', $index, "include 'components/featured-card.php'");
+
+// The JS that used to build these is gone rather than left dormant.
+checkFalse('main-page.js no longer builds featured cards', str_contains($mainPage, 'renderFeaturedUnit'));
+checkFalse('...and no longer collects them', str_contains($mainPage, 'getFeaturedUnits'));
 
 // Whatever is flagged featured must have a page to land on.
 $featured = array_filter(rentalUnits(), fn($u) => $u['featured']);
@@ -188,7 +192,10 @@ foreach (rentalCatalog()['properties'] as $p) {
 
 // One phrasing, one place. The old copy advertised "Utility bundle available",
 // which reads as a perk rather than a cost the advertised rent excludes.
-foreach (['main-page.js' => $mainPage, 'property-detail.js' => $detail,
+// main-page.js is absent deliberately: the featured card was its only caller of
+// the helper, and that card is now components/featured-card.php, which takes the
+// utility FACT from the view model instead of re-deriving it here.
+foreach (['property-detail.js' => $detail,
           'palmera.js' => $palmera] as $name => $src) {
     checkContains("$name takes its utility wording from the helper", $src, 'utilityInfo');
     checkFalse("$name does not phrase it again", str_contains($src, 'utilitiesIncluded'));

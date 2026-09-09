@@ -97,8 +97,9 @@ check('...and the note is an empty string', utilityNote({}) === '');
 // reads off that variable is one the helper actually returns.
 const returned = new Set(Object.keys(utilityInfo(data.properties[0])));
 
-for (const file of ['assets/scripts/pages/main-page.js',
-                    'assets/scripts/property-detail.js',
+// main-page.js dropped out when the featured card moved to PHP — it no longer
+// calls utilityInfo() at all, so there is nothing here to keep honest.
+for (const file of ['assets/scripts/property-detail.js',
                     'assets/scripts/pages/palmera.js',
                     'assets/scripts/components/unit-card.js']) {
   const src = read(file);

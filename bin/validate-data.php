@@ -117,6 +117,42 @@ if (!$sourceOnly) {
         }
     }
     $failed = !report('unit shape uniformity', $drift) || $failed;
+
+    // Every field a card PRINTS must actually be there.
+    //
+    // components/featured-card.php has no fallbacks in it on purpose: a missing
+    // address or rent is a data bug, and the old client renderer hid exactly
+    // that behind a chain of `||` defaults, so a blank field looked like a
+    // design choice instead of something to go and fill in. This is the
+    // notification — named unit, named field, deploy blocked.
+    $missing = [];
+    foreach (rentalUnits() as $u) {
+        if (!$u['featured']) continue;
+        $d = rentalUnitDetail($u['id']);
+        $required = [
+            'property.shortName'                 => $d['property']['shortName'] ?? null,
+            'address.display'                    => $d['address']['display'] ?? null,
+            'bedrooms'                           => $d['bedrooms'] ?? null,
+            'bathrooms'                          => $d['bathrooms'] ?? null,
+            'squareFootage'                      => $d['squareFootage'] ?? null,
+            'rent.amount'                        => $d['rent']['amount'] ?? null,
+            'screening.ratesPricedForMonths'     => $d['screening']['ratesPricedForMonths'] ?? null,
+            'availability.label'                 => $d['availability']['label'] ?? null,
+            'links.unit'                         => $d['links']['unit'] ?? null,
+            'media.images[0].src'                => $d['media']['images'][0]['src'] ?? null,
+        ];
+        // Rent that excludes utilities has to name the bundle price, or the
+        // card cannot state the all-in total it promises.
+        if (!($d['utilityBundle']['includedInRent'] ?? false)) {
+            $required['utilityBundle.price'] = $d['utilityBundle']['price'] ?? null;
+        }
+        foreach ($required as $field => $value) {
+            if ($value === null || $value === '') {
+                $missing[] = "featured unit \"{$u['id']}\" has no $field — the card prints it";
+            }
+        }
+    }
+    $failed = !report('featured cards have what they print', $missing) || $failed;
 }
 
 exit($failed ? 1 : 0);
