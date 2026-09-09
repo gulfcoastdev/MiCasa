@@ -118,14 +118,17 @@ $featuredFn = substr($featuredFn, 0, strpos($featuredFn, '// ─── Filtering
 
 checkContains('the featured card resolves a unit URL', $featuredFn, 'unitUrl');
 checkFalse('...and no longer links to the property page', str_contains($featuredFn, 'listingUrl'));
-checkContains('...with wording matching the card CTA', $featuredFn, 'unitLinkLabel');
+checkContains('...behind a plain "More Details" link', $featuredFn, 'More Details');
 
 // Both the image and the button go to the same place — one linking to the
 // building while the other goes to the unit would be incoherent.
 check('every link in the card targets the unit', substr_count($featuredFn, 'href="${unitUrl}"'), 2);
 
-// The subtitle uses the terse label; the marketing names are 50+ characters.
-checkContains('the subtitle uses shortName', $featuredFn, 'unit.shortName');
+// One address, not two. The card used to print the unit's shortName AND the
+// property's address line — "1818 W Gadsden \xc2\xb7 1810 W Gadsden St" — which reads
+// like a data error rather than one home on a street of four.
+checkContains('the subtitle is the unit\'s own address', $featuredFn, 'unitAddress(unit, property)');
+checkFalse('...not the property address line', str_contains($featuredFn, 'property.address.display'));
 
 // Whatever is flagged featured must have a page to land on.
 $featured = array_filter(rentalUnits(), fn($u) => $u['featured']);

@@ -7,6 +7,7 @@
       "seoTitle": "Furnished 1 Bedroom Apartments in Pensacola Near UWF & NAS | MiCasa",
       "seoDescription": "Fully furnished 1-bedroom apartments in Pensacola with flexible monthly rentals near UWF, Navy Federal, NAS Pensacola, and local hospitals. Move-in ready for travel nurses, military personnel, remote workers, and professionals.",
       "name": "Cozy Furnished One Bedroom Apartments",
+      "shortName": null,
       "address": {
         "number": "1625",
         "street": "Rebecca Street",
@@ -92,10 +93,9 @@
         "notes": null
       },
       "amenities": [
-        "Price for 6 months lease",
+        "Fully furnished",
         "Pergola",
-        "Large peaceful yard",
-        "Fully furnished"
+        "Large peaceful yard"
       ],
       "units": [
         {
@@ -237,14 +237,12 @@
           "status": "available",
           "featured": true,
           "images": [
-            "assets/images/units/rebecca-unit-d/orig-01.webp",
             "assets/images/units/rebecca-unit-d/05.webp",
+            "assets/images/units/rebecca-unit-d/orig-01.webp",
             "assets/images/units/rebecca-unit-d/01.webp",
             "assets/images/units/rebecca-unit-d/02.webp",
             "assets/images/units/rebecca-unit-d/03.webp",
             "assets/images/units/rebecca-unit-d/04.webp",
-            "assets/images/units/rebecca-unit-d/06.webp",
-            "assets/images/units/rebecca-unit-d/07.webp",
             "assets/images/units/rebecca-unit-d/08.webp",
             "assets/images/units/rebecca-unit-d/09.webp",
             "assets/images/units/rebecca-unit-d/10.webp",
@@ -277,6 +275,7 @@
       "seoTitle": "Gated Furnished 3 Bedroom Apartments in Downtown Pensacola | MiCasa",
       "seoDescription": "Modern gated furnished 3-bedroom apartments in downtown Pensacola near Oar House Marina, NAS Pensacola, and Pensacola Beach. Private parking, outdoor amenities, and flexible rental options.",
       "name": "Downtown Palmera Furnished Apartments",
+      "shortName": "Downtown Palmera",
       "address": {
         "number": "1810",
         "street": "W Gadsden St",
@@ -362,10 +361,11 @@
         "notes": null
       },
       "amenities": [
-        "Price for 6 months lease",
-        "Garage parking (1810, 1816, 1818)",
-        "Private parking for residents only",
-        "Large backyard with Pergola Gazebo",
+        "Fully furnished",
+        "Private resident parking",
+        "Large resort-style backyard",
+        "Pergola",
+        "Gazebo",
         "Firepit",
         "Grill",
         "Palm trees"
@@ -709,6 +709,7 @@
       "seoTitle": "Harbor Villas | Furnished 2 Bedroom Duplex in Pensacola Near UWF",
       "seoDescription": "Harbor Villas offers fully furnished 2-bedroom, 1-bath duplex apartments in Pensacola near UWF, West Florida Hospital, and Navy Federal. King beds, in-unit laundry, workspaces, large fenced yard, and flexible rental options.",
       "name": "Harbor Villas 2BR/1BA with Large Fenced Yard & Laundry",
+      "shortName": null,
       "address": {
         "number": "4969",
         "street": "Yacht Harbor Drive",
@@ -795,8 +796,10 @@
         "notes": null
       },
       "amenities": [
+        "Fully furnished",
         "Large fenced backyard",
-        "Price for 6 months lease"
+        "Near UWF",
+        "Near West Florida Hospital"
       ],
       "units": [
         {
@@ -901,6 +904,7 @@
       "seoTitle": "Furnished 3 Bedroom Duplex Rentals in Downtown Pensacola | MiCasa",
       "seoDescription": "Spacious furnished 3-bedroom duplex rentals in downtown Pensacola with garage parking, private fenced yards, and convenient access to NAS Pensacola, downtown, and local beaches.",
       "name": "Downtown Furnished Duplex with Garage and Private Backyard",
+      "shortName": null,
       "address": {
         "number": "1918",
         "street": "W Gadsden St",
@@ -986,9 +990,9 @@
         "notes": null
       },
       "amenities": [
+        "Fully furnished",
         "Garage parking",
-        "Fenced backyard",
-        "Price for 6 months lease"
+        "Fenced backyard"
       ],
       "units": [
         {
