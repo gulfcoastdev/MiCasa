@@ -226,31 +226,10 @@ require_once __DIR__ . '/email-link.php';
     </div>
 </section>
 
-<!-- Tenant Requirements Section -->
-<section id="requirements" class="requirements-section py-5">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-8">
-                <h2 class="text-center mb-3">Tenant Requirements</h2>
-                <p class="text-center text-muted mb-4">To maintain a safe and comfortable community for all residents, we have the following requirements:</p>
-
-                <div class="card p-4">
-                    <ul class="requirements-list mb-0">
-                        <li>No evictions</li>
-                        <li>No landlord or utility collections</li>
-                        <li>No criminal record</li>
-                        <li>Stable income required</li>
-                        <li>Credit score of 640+ preferred, but decisions made on a case-by-case basis</li>
-                        <li>No smoking on premises</li>
-                        <li>Pets allowed upon approval</li>
-                    </ul>
-                </div>
-
-                <p class="text-center text-muted mt-4 small">We evaluate each application individually. If you have questions about qualifications, please contact us.</p>
-            </div>
-        </div>
-    </div>
-</section>
+<?php
+require_once __DIR__ . '/tenant-requirements.php';
+include_tenant_requirements();
+?>
 
 <!-- Contact Section -->
 <section id="contact" class="contact-section py-5">
