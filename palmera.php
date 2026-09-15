@@ -448,28 +448,10 @@ include __DIR__ . '/components/community-site-layout.php';
   </div>
 </section>
 
-<!-- ─── TENANT REQUIREMENTS ────────────────────────────────────── -->
-<section id="requirements" style="background:#84D2D8;padding:clamp(60px,9vw,118px) clamp(18px,4vw,40px);">
-  <div style="max-width:1080px;margin:0 auto;">
-    <div style="background:#FFFFFF;border:1px solid #E4E7E0;border-radius:24px;padding:clamp(28px,4vw,52px);box-shadow:0 20px 50px rgba(11,130,102,.08);">
-      <div style="max-width:46ch;margin-bottom:clamp(26px,4vw,38px);">
-        <span style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#E07A52;font-weight:700;">Tenant Requirements</span>
-        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4.4vw,50px);line-height:1.06;font-weight:600;color:#1E2A2A;margin:13px 0 0;letter-spacing:-.5px;">A safe, comfortable community for everyone.</h2>
-        <p style="font-size:15.5px;line-height:1.65;color:#56605E;margin:16px 0 0;">To keep the community welcoming for all residents, we ask that applicants meet the following:</p>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 32px;">
-        <div style="display:flex;align-items:flex-start;gap:13px;padding:14px 0;border-top:1px solid #E8EBE4;"><span style="width:7px;height:7px;background:#0B8266;transform:rotate(45deg);margin-top:7px;flex:none;"></span><span style="font-size:15.5px;color:#33403F;font-weight:600;line-height:1.4;">No evictions</span></div>
-        <div style="display:flex;align-items:flex-start;gap:13px;padding:14px 0;border-top:1px solid #E8EBE4;"><span style="width:7px;height:7px;background:#0B8266;transform:rotate(45deg);margin-top:7px;flex:none;"></span><span style="font-size:15.5px;color:#33403F;font-weight:600;line-height:1.4;">No landlord or utility collections</span></div>
-        <div style="display:flex;align-items:flex-start;gap:13px;padding:14px 0;border-top:1px solid #E8EBE4;"><span style="width:7px;height:7px;background:#0B8266;transform:rotate(45deg);margin-top:7px;flex:none;"></span><span style="font-size:15.5px;color:#33403F;font-weight:600;line-height:1.4;">No criminal record</span></div>
-        <div style="display:flex;align-items:flex-start;gap:13px;padding:14px 0;border-top:1px solid #E8EBE4;"><span style="width:7px;height:7px;background:#0B8266;transform:rotate(45deg);margin-top:7px;flex:none;"></span><span style="font-size:15.5px;color:#33403F;font-weight:600;line-height:1.4;">Stable income required</span></div>
-        <div style="display:flex;align-items:flex-start;gap:13px;padding:14px 0;border-top:1px solid #E8EBE4;"><span style="width:7px;height:7px;background:#0B8266;transform:rotate(45deg);margin-top:7px;flex:none;"></span><span style="font-size:15.5px;color:#33403F;font-weight:600;line-height:1.4;">Credit score of 640+ preferred <span style="color:#7E8B89;font-weight:500;">— case-by-case</span></span></div>
-        <div style="display:flex;align-items:flex-start;gap:13px;padding:14px 0;border-top:1px solid #E8EBE4;"><span style="width:7px;height:7px;background:#0B8266;transform:rotate(45deg);margin-top:7px;flex:none;"></span><span style="font-size:15.5px;color:#33403F;font-weight:600;line-height:1.4;">No smoking on premises</span></div>
-        <div style="display:flex;align-items:flex-start;gap:13px;padding:14px 0;border-top:1px solid #E8EBE4;border-bottom:1px solid #E8EBE4;"><span style="width:7px;height:7px;background:#0B8266;transform:rotate(45deg);margin-top:7px;flex:none;"></span><span style="font-size:15.5px;color:#33403F;font-weight:600;line-height:1.4;">Pets allowed upon approval</span></div>
-      </div>
-      <p style="font-size:13.5px;line-height:1.6;color:#7E8B89;margin:24px 0 0;">Decisions are made on a case-by-case basis. Meeting these guidelines helps us respond to your inquiry faster.</p>
-    </div>
-  </div>
-</section>
+<?php
+require_once __DIR__ . '/components/tenant-requirements.php';
+include_tenant_requirements(['style' => 'palmera']);
+?>
 
 <!-- ─── FOOTER ────────────────────────────────────────────────── -->
 <footer style="background:#095E4A;padding:clamp(46px,6vw,72px) clamp(18px,4vw,40px) 36px;">
