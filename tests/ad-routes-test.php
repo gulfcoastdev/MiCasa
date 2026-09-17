@@ -141,7 +141,8 @@ foreach (['PROJECT_STRUCTURE.md', 'docs/MCP.md', '.claude/skills/run-server/SKIL
 
 // They are duplicates of the canonical listing pages; submitting both asks
 // Google to choose between them.
-$sitemap = (string) file_get_contents("$root/sitemap.xml");
+require_once __DIR__ . '/../lib/sitemap.php';
+$sitemap = buildSitemapXml();   // generated, not the checked-in file — sitemap.xml is untracked
 foreach (array_keys($ROUTES) as $file) {
     checkFalse("sitemap.xml omits $file", str_contains($sitemap, $file));
 }
