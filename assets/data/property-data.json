@@ -426,7 +426,7 @@
           "sleeps": 6,
           "availableDate": "2026-12-01",
           "status": "available",
-          "featured": false,
+          "featured": true,
           "images": [
             "assets/images/units/gadsden-1810/01.webp",
             "assets/images/units/gadsden-1810/02.webp",
@@ -495,7 +495,7 @@
           "sleeps": 6,
           "availableDate": "2026-11-22",
           "status": "available",
-          "featured": true,
+          "featured": false,
           "images": [
             "assets/images/units/gadsden-1810/01.webp",
             "assets/images/units/gadsden-1810/02.webp",
