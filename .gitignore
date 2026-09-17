@@ -164,3 +164,7 @@ cache/hospitable/
 
 # Gulf Coast Dev network feed cache (regenerated at runtime)
 cache/network/
+
+# Generated at deploy time by bin/generate-static.php. Tracked, it was dirty after
+# every deploy because each <lastmod> is rewritten to that day's date.
+sitemap.xml
