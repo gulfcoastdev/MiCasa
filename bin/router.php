@@ -1,7 +1,7 @@
 <?php
 // Dev-server router — the local stand-in for .htaccess.
 //
-//   php -S localhost:8000 bin/router.php
+//   php -d upload_max_filesize=50M -d post_max_size=200M -S localhost:8000 bin/router.php
 //
 // PHP's built-in server ignores .htaccess entirely, and when a path matches no
 // file it walks up the tree and serves index.php. So /one-bedroom answered 200

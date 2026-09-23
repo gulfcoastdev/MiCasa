@@ -1,7 +1,7 @@
 <?php
 // The rental data admin — LOCAL ONLY, never deployed.
 //
-//   http://localhost:8000/admin.php   (php -S localhost:8000 bin/router.php)
+//   http://localhost:8000/admin.php   (see ADMIN_SERVE_CMD in lib/admin.php)
 //
 // Edits rents, featured flags and status through a form rather than by
 // hand-editing JSON, validating before it writes and rebuilding every derived
@@ -32,6 +32,14 @@ $deployKind = '';
 
 $action = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' ? ($_POST['action'] ?? '') : '';
 
+// Over post_max_size PHP discards the whole body, so the upload would vanish
+// without a word. Say why.
+$postTooBig = ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && !$_POST && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0;
+if ($postTooBig) {
+    $photoResult = ['ok' => false, 'warnings' => [], 'stale' => false, 'errors' => [
+        'The upload was larger than PHP\'s ' . ini_get('post_max_size') . ' limit and was discarded. Restart the server with: ' . ADMIN_SERVE_CMD]];
+}
+
 if ($action === 'publish-preview') {
     $deploy = adminPublishPreview();
     $deployKind = 'preview';
@@ -49,7 +57,7 @@ if ($action === 'publish-preview') {
 }
 
 // ── Photo actions ────────────────────────────────────────────────────────────
-$photoResult = null;
+$photoResult ??= null;
 $photoUnit   = isset($_GET['unit']) ? trim((string) $_GET['unit']) : '';
 
 if (in_array($action, ['photo-add', 'photo-remove', 'photo-reorder', 'photo-alt'], true)) {
@@ -64,7 +72,10 @@ if (in_array($action, ['photo-add', 'photo-remove', 'photo-reorder', 'photo-alt'
             foreach ($files['tmp_name'] as $i => $tmpName) {
                 if (($files['error'][$i] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) continue;
                 if (($files['error'][$i] ?? 0) !== UPLOAD_ERR_OK) {
-                    $errors[] = 'Upload failed for "' . ($files['name'][$i] ?? '?') . '".';
+                    $errors[] = 'Upload failed for "' . ($files['name'][$i] ?? '?') . '"'
+                        . (in_array($files['error'][$i], [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)
+                            ? ' — larger than PHP\'s ' . ini_get('upload_max_filesize') . ' limit. Restart the server with: ' . ADMIN_SERVE_CMD
+                            : '.');
                     continue;
                 }
                 $one = adminPhotoAdd($photoUnit, $tmpName, (string) $files['name'][$i], (string) ($_POST['alt'][$i] ?? ''));
