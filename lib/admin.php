@@ -29,6 +29,9 @@ require_once __DIR__ . '/property-store.php';
 
 const ADMIN_DATA_FILE   = __DIR__ . '/../assets/data/property-data.json';
 const ADMIN_SCHEMA_FILE = __DIR__ . '/../schema/property-data.schema.json';
+// PHP's default 2M upload cap rejects most phone/camera photos, so the admin
+// must be served with raised limits (php -S ignores .user.ini).
+const ADMIN_SERVE_CMD = 'php -d upload_max_filesize=50M -d post_max_size=200M -S localhost:8000 bin/router.php';
 
 // ─── Access ───────────────────────────────────────────────────────────────────
 

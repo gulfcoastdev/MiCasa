@@ -4082,9 +4082,9 @@
           "stagedAs": "009.jpg",
           "caption": "",
           "sourceUrl": "https://assets.hospitable.com/property_images/1904204/ub63pQSnZXuzYH7KrA4dIgiyCs4gzm4XB2jqYKEQ.jpg",
-          "status": "kept",
+          "status": "dropped",
           "file": "assets/images/units/yacht-harbor-a/15.webp",
-          "reason": null,
+          "reason": "Removed through the admin.",
           "alt": "Front of the duplex lit up at night"
         },
         {
@@ -4148,10 +4148,10 @@
           "stagedAs": "015.jpg",
           "caption": "",
           "sourceUrl": "https://assets.hospitable.com/property_images/1904204/JjIvGtABni7rlXma6EHSjusoN4WKI6hqv1TRd545.jpg",
-          "status": "kept",
+          "status": "dropped",
           "file": "assets/images/units/yacht-harbor-a/12.webp",
-          "reason": null,
-          "alt": "Bedroom with a king bed and a workspace"
+          "reason": "Removed through the admin.",
+          "alt": "4969 at Harbor Villas 2BR/1BA with Large Fenced Yard & Laundry"
         },
         {
           "sourceId": "po6yKfK3c5ggbblP431rvUnCZqw3MEJ2yEAQvUbu",
@@ -4570,6 +4570,17 @@
           "file": null,
           "reason": "not selected — duplicate angle, detail shot, or lower quality than the chosen 20",
           "alt": null
+        },
+        {
+          "sourceId": null,
+          "order": 53,
+          "stagedAs": "4969outside.png",
+          "caption": "",
+          "sourceUrl": null,
+          "status": "kept",
+          "file": "assets/images/units/yacht-harbor-a/21.webp",
+          "reason": "Added through the admin.",
+          "alt": "Front of 4969 Yacht Harbor Dr — brick duplex with blue shutters and a fenced front lawn"
         }
       ]
     },
@@ -4996,6 +5007,17 @@
           "file": "assets/images/units/yacht-harbor-b/18.webp",
           "reason": null,
           "alt": "Front of the duplex at dusk with a fenced lawn"
+        },
+        {
+          "sourceId": null,
+          "order": 38,
+          "stagedAs": "4971outside.png",
+          "caption": "",
+          "sourceUrl": null,
+          "status": "kept",
+          "file": "assets/images/units/yacht-harbor-b/21.webp",
+          "reason": "Added through the admin.",
+          "alt": "Front of 4971 Yacht Harbor Dr — brick duplex with a white arbor gate and driveway"
         }
       ]
     }
