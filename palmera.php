@@ -296,8 +296,10 @@ if ($pmProperty) {
     <div id="palmera-availability-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:18px;"></div>
     <?php // Same lease, screening and broken-link wording as every other page. ?>
     <?php require_once __DIR__ . '/components/booking-note.php'; ?>
-    <p style="font-size:14px;line-height:1.6;color:#1E3A34;margin:24px 0 0;"><?= htmlspecialchars(leaseTermsStatement() . ' ' . screeningStatement()) ?></p>
-    <?php include_booking_note('Downtown Palmera', $pmUrl, '', 'font-size:13px;line-height:1.55;color:#1E3A34;margin:8px 0 0;'); ?>
+    <div style="margin-top:24px;">
+      <?php include __DIR__ . '/components/lease-terms.php'; ?>
+      <?php include_booking_note('Downtown Palmera', $pmUrl, '', 'font-size:13px;line-height:1.55;color:#1E3A34;margin:10px 0 0;'); ?>
+    </div>
   </div>
 </section>
 

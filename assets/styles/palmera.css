@@ -151,3 +151,8 @@ button.btn-orange:hover{background:#cd6840;}
   .hero-stats{gap:16px!important;}
   .hero-stats .stat-div{width:1px;height:24px!important;}
 }
+
+/* The shared "Lease terms & pricing" banner (components/lease-terms.php).
+   Mirrors .pricing-info in custom.css, which this page does not load. */
+.pricing-info{background:#FFFFFF;border:1px solid #DCEAEA;border-radius:16px;padding:16px 20px;color:#48514F;font-size:15px;line-height:1.55;}
+.pricing-info__title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:#0B8266;margin-right:6px;}

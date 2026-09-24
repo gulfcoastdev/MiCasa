@@ -25,7 +25,7 @@ function palmeraUtilityLine(property) {
 }
 
 // Unit card, mirroring the property-detail (Rebecca) cards: availability line,
-// Airbnb box, video tour, and long-term "Apply Now" box — in the Palmera style.
+// video tour, and Airbnb / Apply buttons — in the Palmera style.
 function buildAvailabilityCard(unit, property) {
   const photo = palmeraUnitPhotos[unit.id] || unit.images[0];
   const specs = `${unit.bedrooms} Bed · ${unit.bathrooms} Bath · Furnished${garageUnits.has(unit.id) ? ' · Garage' : ''}`;
@@ -38,34 +38,24 @@ function buildAvailabilityCard(unit, property) {
     ? `<span style="color:#0B8266;font-weight:700;">Available ${new Date(availDate + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>`
     : `<span style="color:#7E8B89;font-weight:600;">Inquire for availability</span>`;
 
-  // When availability is unknown ("Inquire for availability"), hide the booking
-  // boxes — only the video tour button remains.
-  const airbnbBox = (availDate && unit.airbnb) ? `
-        <div style="background:rgba(132,210,216,.14);border:1px solid #84D2D8;border-radius:12px;padding:14px;margin-top:14px;">
-          <div style="display:flex;align-items:flex-start;gap:10px;">
-            <div style="flex:none;width:34px;height:34px;border-radius:50%;background:#FFE4E9;display:flex;align-items:center;justify-content:center;font-size:16px;">🏡</div>
-            <div>
-              <div style="font-size:13.5px;font-weight:700;color:#1E2A2A;">Shorter stay? We recommend Airbnb</div>
-              <div style="font-size:12.5px;color:#56605E;">For convenience — secure booking, updated photos and reviews. Or inquire for details.</div>
-            </div>
-          </div>
-          <a href="${unit.airbnb}" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:12px;padding:11px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;border:1.5px solid #FF385C;color:#FF385C;background:#fff;">View on Airbnb ↗</a>
-        </div>` : '';
+  // Two compact buttons, like the property-page cards. What each one is for is
+  // said once, in the lease-terms line under the grid (palmera.php). When
+  // availability is unknown they are hidden — only the video tour remains.
+  const btn = 'flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:11px 8px;border-radius:11px;text-decoration:none;text-align:center;';
+  const sub = '<span style="font-size:11.5px;font-weight:500;opacity:.9;">';
+  const airbnbBtn = (availDate && unit.airbnb) ? `
+          <a href="${unit.airbnb}" target="_blank" rel="noopener" style="${btn}background:#E0564B;color:#FFF6F3;">
+            <span style="font-size:13.5px;font-weight:700;">View on Airbnb</span>${sub}Recommended for shorter stays</span>
+          </a>` : '';
+  const applyBtn = (availDate && unit.bookingUrl) ? `
+          <a href="${unit.bookingUrl}" target="_blank" rel="noopener" style="${btn}background:#0B8266;color:#F4F1E8;">
+            <span style="font-size:13.5px;font-weight:700;">Apply now</span>${sub}Lease application</span>
+          </a>` : '';
+  const bookingRow = (airbnbBtn || applyBtn)
+    ? `<div style="display:flex;gap:9px;margin-top:10px;">${airbnbBtn}${applyBtn}</div>` : '';
 
   const videoBtn = videoUrl ? `
-        <button onclick="watchTour()" style="width:100%;margin-top:12px;padding:11px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;background:#F4F1E8;border:1.5px solid #E8E3D6;color:#33403F;">🎥 Watch Video Tour</button>` : '';
-
-  const longTermBox = (availDate && unit.bookingUrl) ? `
-        <div style="background:rgba(224,122,82,.1);border:1px solid #E07A52;border-radius:12px;padding:14px;margin-top:12px;">
-          <div style="display:flex;align-items:flex-start;gap:10px;">
-            <div style="flex:none;width:34px;height:34px;border-radius:50%;background:#FBE3D6;display:flex;align-items:center;justify-content:center;font-size:16px;">📋</div>
-            <div>
-              <div style="font-size:13.5px;font-weight:700;color:#1E2A2A;">Want a lease?</div>
-              <div style="font-size:12.5px;color:#56605E;">Priced for 6+ months; shorter terms on inquiry. Same standard tenant screening, incl. a background check, for every lease. Apply Now or contact us.</div>
-            </div>
-          </div>
-          <a href="${unit.bookingUrl}" target="_blank" rel="noopener" class="btn-orange" style="display:block;text-align:center;margin-top:12px;padding:11px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;">Apply Now</a>
-        </div>` : '';
+        <button onclick="watchTour()" style="width:100%;margin-top:14px;padding:11px;border-radius:11px;font-size:13.5px;font-weight:700;cursor:pointer;background:#FFFFFF;border:1.5px solid #BFE0DD;color:#0B8266;">&#9654; Watch video tour</button>` : '';
 
   return `
     <div style="background:#FFFFFF;border:1px solid #E8E3D6;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;">
@@ -78,9 +68,7 @@ function buildAvailabilityCard(unit, property) {
         <div style="font-size:14px;color:#33403F;font-weight:600;">From <span style="font-family:ui-monospace,monospace;color:#E07A52;">${price}</span>/mo</div>
         ${utility ? `<div style="font-size:12.5px;color:#66706E;margin-top:6px;">${utility}</div>` : ''}
         <div style="font-size:13.5px;margin-top:12px;"><strong style="color:#33403F;">Availability:</strong> ${availHTML}</div>
-        ${airbnbBox}
-        ${videoBtn}
-        ${longTermBox}
+        <div style="margin-top:auto;">${videoBtn}${bookingRow}</div>
       </div>
     </div>`;
 }
