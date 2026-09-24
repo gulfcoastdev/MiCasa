@@ -65,8 +65,8 @@ function buildLlmsTxt(): string {
           . "utilities available — corporate housing and relocation, travel nurses, military personnel, remote "
           . "workers, business travelers, and relocating professionals.\n\n";
     $out .= "Mi Casa Rentals manages $n furnished rental properties across Pensacola, FL, from single 1-bedroom "
-          . "apartments to a private downtown 3-bedroom home community. Listed prices are for 6+ month leases; "
-          . "shorter stays are typically booked via Airbnb. Live availability and current pricing are shown on "
+          . "apartments to a private downtown 3-bedroom home community. " . leaseTermsStatement() . " "
+          . screeningStatement() . " Live availability and current pricing are shown on "
           . "each property page linked below — and are also available as a free public JSON API, listed under "
           . "Data & API below, which is the preferred way to read prices and availability rather than parsing "
           . "this file.\n\n";
@@ -168,7 +168,7 @@ function buildLlmsFullTxt(): string {
     $out  = "# Mi Casa Rentals — Full Property Details\n\n";
     $out .= "> Fully furnished and fully stocked short- and long-term rentals in Pensacola, Florida. This file "
           . "expands on /llms.txt with descriptions, amenities, per-unit pricing, and what's included.\n\n";
-    $out .= "Listed prices are for leases of 6 months or longer; shorter stays are typically booked via Airbnb. "
+    $out .= leaseTermsStatement() . ' ' . screeningStatement() . ' '
           . "Live availability is shown on each property page, and is also queryable as JSON — see Data & API "
           . "at the end of this file.\n\n";
 

@@ -382,8 +382,9 @@ include __DIR__ . '/components/analytics.php';
             <?php endif; ?>
           </div>
           <p class="text-muted small mt-2 mb-0">
-            Listed rent is priced for a stay of <?= $e($pricedFor) ?> months or longer;
-            shorter stays are available and quoted separately.
+            Listed rent is priced for a stay of <?= $e($pricedFor) ?> months or longer. We accept
+            shorter lease terms too &mdash; Airbnb is recommended for convenience, or inquire for details.
+            <?= $e(screeningStatement()) ?>
             <?php if (!$moveIn['complete']): ?>
               Some charges are not published yet — call or email and we'll give you the full figure.
             <?php endif; ?>
@@ -464,6 +465,8 @@ include __DIR__ . '/components/analytics.php';
               </a>
             <?php endif; ?>
           </div>
+          <?php require_once __DIR__ . '/components/booking-note.php';
+                include_booking_note($property['name'], $unit['links']['unit'] ?? $property['url'], 'small text-muted mt-3 mb-0'); ?>
 
           <div class="mt-4 pt-3 border-top d-flex flex-column gap-2">
             <a class="d-flex align-items-center gap-2 text-decoration-none fw-semibold" style="color:var(--text-mid);" href="tel:<?= $e(preg_replace('/\D/', '', $contact['phone'])) ?>">

@@ -4,6 +4,7 @@
 // plain PHP arrays; renderJsonLd() prints them inside a <script> tag.
 
 require_once __DIR__ . '/property-store.php';
+require_once __DIR__ . '/rental-model.php';   // leaseTermsStatement(), screeningStatement()
 
 const SITE_BASE_URL = 'https://www.micasa.rentals';
 
@@ -470,7 +471,7 @@ function jsonLdPropertyFAQ(array $property): ?array {
     // bookings we are happy to take.
     $q[] = faqQuestion(
         "How long do I have to stay at $name?",
-        "There is no six-month minimum — that is simply the term the listed prices are priced for. Shorter furnished stays are available and are typically booked via Airbnb. Contact Mi Casa Rentals with your dates for a quote."
+        leaseTermsStatement() . ' ' . screeningStatement()
     );
 
     // Pricing.
@@ -516,7 +517,7 @@ function jsonLdSiteFAQ(?array $moveInReady = null): array {
         'mainEntity' => [
             faqQuestion(
                 "Does Mi Casa Rentals offer short-term rentals?",
-                "Yes. Leases of 6 months or longer are listed on our site; shorter furnished stays are available via Airbnb. Contact us to arrange a stay."
+                'Yes. ' . leaseTermsStatement() . ' ' . screeningStatement()
             ),
             faqQuestion(
                 "Are Mi Casa rentals furnished?",

@@ -34,7 +34,7 @@ apiSend('pricing', [
     'adults'     => $adults,
     'currency'   => 'USD',
     'period'     => 'month',
-    'leaseTerms' => 'Published rents apply to leases of 6 months or longer. Shorter furnished stays are booked separately — see /api/v1/contact.',
+    'leaseTerms' => leaseTermsStatement() . ' ' . screeningStatement() . ' Booking links: /api/v1/contact.',
     'priceRange' => apiPriceRange($units),
     'pricing'    => array_map(fn(array $u) => apiUnitPricing($u, $adults), $units),
 ]);
