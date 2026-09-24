@@ -96,6 +96,18 @@ if ($property) {
     <?php include 'components/header.php'; ?>
 
     <main>
+        <?php if ($property): ?>
+            <?php // Same banner as the home page. Outside #property-detail-container,
+                  // which the renderer replaces. ?>
+            <section id="lease-terms-band" class="section--teal py-4">
+                <div class="container">
+                    <?php include 'components/lease-terms.php'; ?>
+                    <?php require_once 'components/booking-note.php';
+                          include_booking_note($property['name'] ?? '', propertyCanonicalUrl($property), 'small mb-0'); ?>
+                </div>
+            </section>
+        <?php endif; ?>
+
         <!-- Server-rendered content: real, factual HTML for AI/search crawlers and
              the no-JS fallback. property-detail.js replaces this in-place with the
              interactive version for visitors who have JavaScript. -->
@@ -160,14 +172,6 @@ if ($property) {
                     </p>
                 </div>
             </section>
-        <?php endif; ?>
-
-        <?php if ($property): ?>
-            <?php // Outside #property-detail-container, which the renderer replaces. ?>
-            <div class="container">
-                <?php require_once 'components/booking-note.php';
-                      include_booking_note($property['name'] ?? '', propertyCanonicalUrl($property), 'small text-muted my-3'); ?>
-            </div>
         <?php endif; ?>
 
         <?php include 'components/move-in-ready.php'; ?>

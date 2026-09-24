@@ -104,10 +104,7 @@ $ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
                     <div class="block-head">
                         <h2>Property Details, Amenities &amp; Availability</h2>
                     </div>
-                    <div class="pricing-info">
-                        <span class="pricing-info__title">Lease terms &amp; pricing:</span>
-                        <?= htmlspecialchars(leaseTermsStatement()) ?> <?= htmlspecialchars(screeningStatement()) ?>
-                    </div>
+                    <?php include 'components/lease-terms.php'; ?>
 
                     <?php // One copy of these, server-rendered. The filter controls above
                           // only toggle visibility on them — they are never re-rendered,

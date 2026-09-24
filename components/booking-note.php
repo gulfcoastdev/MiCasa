@@ -11,7 +11,9 @@ require_once __DIR__ . '/../lib/rental-model.php';
 
 function include_booking_note(string $name, string $pageUrl, string $class = 'unit-listing-note', string $style = ''): void {
     $e        = static fn($s): string => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
-    $listedOn = rentalCatalog()['listedOn'];
+    // Airbnb is left out: the note sits beside a "View on Airbnb" button and the
+    // lease-terms sentence that recommends it, so naming it again is repetition.
+    $listedOn = array_values(array_diff(rentalCatalog()['listedOn'], ['Airbnb']));
     $email    = rentalCatalog()['contact']['email'] ?? null;
     $subject  = rawurlencode("Broken link: $name");
     $body     = rawurlencode("Which link is broken?\n\nProperty: $name\nPage: $pageUrl\n");

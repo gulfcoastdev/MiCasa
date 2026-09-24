@@ -163,9 +163,7 @@ include __DIR__ . '/components/header.php';
                     <p class="lead mb-3">
                         Every monthly rental we manage, with live pricing and real availability
                         dates &mdash; <?= count($units) ?> furnished apartments and homes across
-                        <?= count($catalog['properties']) ?> Pensacola properties. The rates shown are
-                        priced for stays of six months or longer; we accept shorter lease terms too
-                        &mdash; Airbnb is recommended for convenience, or inquire for details.
+                        <?= count($catalog['properties']) ?> Pensacola properties. <?= $e(leaseTermsStatement()) ?>
                     </p>
                     <p class="mb-4">
                         All of them are stocked, not just furnished: cookware, dishware, linens,

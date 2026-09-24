@@ -297,6 +297,9 @@ include __DIR__ . '/components/analytics.php';
           <p class="text-body-secondary" style="line-height:1.72;"><?= $e($unit['description'] ?: $property['description']['full']) ?></p>
         </div>
 
+        <?php // Same banner as the home and property pages. ?>
+        <div class="lease-band mb-5"><?php include __DIR__ . '/components/lease-terms.php'; ?></div>
+
         <div class="mb-5">
           <h2 class="mb-3">What's included</h2>
           <div class="d-flex flex-wrap gap-2">
@@ -381,14 +384,11 @@ include __DIR__ . '/components/analytics.php';
               </div>
             <?php endif; ?>
           </div>
-          <p class="text-muted small mt-2 mb-0">
-            Listed rent is priced for a stay of <?= $e($pricedFor) ?> months or longer. We accept
-            shorter lease terms too &mdash; Airbnb is recommended for convenience, or inquire for details.
-            <?= $e(screeningStatement()) ?>
-            <?php if (!$moveIn['complete']): ?>
+          <?php if (!$moveIn['complete']): ?>
+            <p class="text-muted small mt-2 mb-0">
               Some charges are not published yet — call or email and we'll give you the full figure.
-            <?php endif; ?>
-          </p>
+            </p>
+          <?php endif; ?>
         </div>
 
         <div>
@@ -454,14 +454,14 @@ include __DIR__ . '/components/analytics.php';
             <?php if (!empty($unit['links']['airbnb'])): ?>
               <a class="unit-btn unit-btn-airbnb" href="<?= $e($unit['links']['airbnb']) ?>" target="_blank" rel="noopener">
                 <span class="unit-btn-main">View on Airbnb</span>
-                <span class="unit-btn-sub">Stays under <?= $e($pricedFor) ?> months</span>
+                <span class="unit-btn-sub">Recommended for shorter stays</span>
               </a>
             <?php endif; ?>
             <?php $apply = $unit['links']['booking'] ?? $contact['longTermRentals'] ?? null; ?>
             <?php if ($apply): ?>
               <a class="unit-btn unit-btn-apply" href="<?= $e($apply) ?>" target="_blank" rel="noopener">
                 <span class="unit-btn-main">Apply now</span>
-                <span class="unit-btn-sub">Stays of <?= $e($pricedFor) ?> months or longer</span>
+                <span class="unit-btn-sub">Lease application · priced for <?= $e($pricedFor) ?>+ months</span>
               </a>
             <?php endif; ?>
           </div>

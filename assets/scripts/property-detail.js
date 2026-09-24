@@ -36,8 +36,14 @@ function renderPropertyDetail(property) {
         ${renderPropertyHeader(property)}
         ${renderPropertyGallery(property, photos)}
         ${renderPropertyOverview(property)}
+        <div id="lease-terms-slot"></div>
         ${renderUnitsSection(property)}
     `;
+
+    // The lease-terms band is server-rendered (components/lease-terms.php, the
+    // same banner as the home page) outside this container; move it under the description, above the units.
+    const band = document.getElementById('lease-terms-band');
+    if (band) container.querySelector('#lease-terms-slot').replaceWith(band);
 
     // The tiles only exist now, so the viewer is wired up after the write. It
     // gets every photo, not just the ones shown inline.
@@ -273,37 +279,25 @@ function renderUnitCard(unit, index, property) {
 
                     ${window.MiCasaUnitCard ? window.MiCasaUnitCard.unitDetailsCta(unit) : ''}
 
-                    <div class="airbnb-box mb-2">
-                        <div class="airbnb-box-top">
-                            <div class="airbnb-box-icon">🏡</div>
-                            <div class="airbnb-box-text">
-                                <strong>Stays under 6 months? Book on Airbnb</strong>
-                                <span>For a secure, easy booking experience, updated photos and reviews.</span>
-                            </div>
-                        </div>
-                        ${unit.airbnb
-                            ? `<a href="#" onclick="return ${bookingClick(unit.airbnb, 'airbnb_click', 'airbnb', unit, property)}" class="btn-airbnb">View on Airbnb <span>↗</span></a>`
-                            : `<span class="btn-airbnb disabled" aria-disabled="true">View on Airbnb <span>↗</span></span>`
-                        }
-                    </div>
-
                     ${unit.videoTour || property.propertyVideoTour ? `
-                        <button class="video-tour-btn w-100 mb-2" onclick="openVideoTour('${unit.videoTour || property.propertyVideoTour}', '${unit.name} - Virtual Tour')">
-                            <span class="me-2">🎥</span> Watch Video Tour
+                        <button class="unit-btn unit-btn-video w-100 mb-2" onclick="openVideoTour('${unit.videoTour || property.propertyVideoTour}', '${unit.name} - Virtual Tour')">
+                            <span class="play-icon"></span>Watch video tour
                         </button>
                     ` : ''}
-                    ${unit.bookingUrl || property.bookingUrl ? `
-                        <div class="longterm-box">
-                            <div class="longterm-box-top">
-                                <div class="longterm-box-icon">📋</div>
-                                <div class="longterm-box-text">
-                                    <strong>Stays longer than 6 months?</strong>
-                                    <span>Contact us for availability, pricing &amp; lease info or Apply Now.</span>
-                                </div>
-                            </div>
-                            <a href="#" onclick="return ${bookingClick(unit.bookingUrl || property.bookingUrl, 'apply_click', 'direct_apply', unit, property)}" class="btn-longterm">Apply Now</a>
-                        </div>
-                    ` : ''}
+                    <!-- What each button is for is explained once, in the
+                         "How booking works" section under the units (listing.php). -->
+                    <div class="d-flex gap-2">
+                        ${unit.airbnb ? `
+                            <a href="#" onclick="return ${bookingClick(unit.airbnb, 'airbnb_click', 'airbnb', unit, property)}" class="unit-btn unit-btn-airbnb">
+                                <span class="unit-btn-main">View on Airbnb</span><span class="unit-btn-sub">Recommended for shorter stays</span>
+                            </a>
+                        ` : ''}
+                        ${unit.bookingUrl || property.bookingUrl ? `
+                            <a href="#" onclick="return ${bookingClick(unit.bookingUrl || property.bookingUrl, 'apply_click', 'direct_apply', unit, property)}" class="unit-btn unit-btn-apply">
+                                <span class="unit-btn-main">Apply now</span><span class="unit-btn-sub">Lease application</span>
+                            </a>
+                        ` : ''}
+                    </div>
                 </div>
             </div>
         </div>

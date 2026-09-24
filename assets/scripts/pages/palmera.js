@@ -45,8 +45,8 @@ function buildAvailabilityCard(unit, property) {
           <div style="display:flex;align-items:flex-start;gap:10px;">
             <div style="flex:none;width:34px;height:34px;border-radius:50%;background:#FFE4E9;display:flex;align-items:center;justify-content:center;font-size:16px;">🏡</div>
             <div>
-              <div style="font-size:13.5px;font-weight:700;color:#1E2A2A;">Stays under 6 months? Book on Airbnb</div>
-              <div style="font-size:12.5px;color:#56605E;">For a secure, easy booking experience, updated photos and reviews.</div>
+              <div style="font-size:13.5px;font-weight:700;color:#1E2A2A;">Shorter stay? We recommend Airbnb</div>
+              <div style="font-size:12.5px;color:#56605E;">For convenience — secure booking, updated photos and reviews. Or inquire for details.</div>
             </div>
           </div>
           <a href="${unit.airbnb}" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:12px;padding:11px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;border:1.5px solid #FF385C;color:#FF385C;background:#fff;">View on Airbnb ↗</a>
@@ -60,8 +60,8 @@ function buildAvailabilityCard(unit, property) {
           <div style="display:flex;align-items:flex-start;gap:10px;">
             <div style="flex:none;width:34px;height:34px;border-radius:50%;background:#FBE3D6;display:flex;align-items:center;justify-content:center;font-size:16px;">📋</div>
             <div>
-              <div style="font-size:13.5px;font-weight:700;color:#1E2A2A;">Stays longer than 6 months?</div>
-              <div style="font-size:12.5px;color:#56605E;">Contact us for availability, pricing &amp; lease info or Apply Now.</div>
+              <div style="font-size:13.5px;font-weight:700;color:#1E2A2A;">Want a lease?</div>
+              <div style="font-size:12.5px;color:#56605E;">Priced for 6+ months; shorter terms on inquiry. Same standard tenant screening, incl. a background check, for every lease. Apply Now or contact us.</div>
             </div>
           </div>
           <a href="${unit.bookingUrl}" target="_blank" rel="noopener" class="btn-orange" style="display:block;text-align:center;margin-top:12px;padding:11px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;">Apply Now</a>

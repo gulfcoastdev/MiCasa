@@ -446,6 +446,9 @@ h1, h2, h3, h4, h5, h6 {
 .filter-btn.active { background: var(--primary-color); border-color: var(--primary-color); color: var(--bg-sand); }
 
 /* ── Lease-terms note ────────────────────────────────────────────── */
+/* The teal frame the banner sits in when it is not already on a teal section. */
+.lease-band { background: var(--accent-color); border-radius: 20px; padding: 14px; }
+.lease-band .pricing-info { margin-bottom: 0; }
 .pricing-info {
     background: #fff;
     border: 1px solid #DCEAEA;
