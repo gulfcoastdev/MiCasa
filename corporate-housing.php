@@ -73,7 +73,7 @@ $faqs = [
         . 'with a suitcase, cook dinner that night, and sleep in a made bed. If you need the full '
         . 'inventory for a specific unit before placing someone, just ask and we will go through it.',
     'How short a stay can you do?' =>
-        'There is no six-month minimum — that is simply the term our published rates are priced for. Shorter furnished stays are available and are usually booked through our direct booking site or Airbnb. Tell us your dates and we will quote them and say honestly which route is cheaper.',
+        leaseTermsStatement() . ' ' . screeningStatement() . ' Tell us your dates and we will quote them and say honestly which route is cheaper.',
     'Can you house a whole team?' =>
         'Yes. Our Downtown Palmera community is a private gated group of four homes and our other properties hold multiple units, so a project crew can be housed together rather than split across hotels. Contact us with your headcount and dates.',
     'Can we pull your availability into our own systems?' =>

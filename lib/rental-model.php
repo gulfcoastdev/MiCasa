@@ -349,6 +349,19 @@ function utilityBilling(?array $bundle): ?array {
 // changes, and every line is a specific claim a tenant can arrive and disprove.
 // `detailsNote` exists so anyone who genuinely needs the full picture — a
 // relocation coordinator, usually — is invited to ask rather than sold a list.
+// Lease length and screening, worded once. Every page, the FAQ markup, llms.txt,
+// the API and the MCP server print these rather than their own paraphrase, so
+// no surface can say shorter stays are refused or skip screening.
+function leaseTermsStatement(): string {
+    return 'Listed prices are for 6+ month leases. We accept shorter lease terms too — '
+         . 'for convenience we recommend booking shorter stays through Airbnb, or inquire for details.';
+}
+
+function screeningStatement(): string {
+    return 'The process is the same whatever the length: every tenant goes through our standard '
+         . 'tenant screening, including a background check.';
+}
+
 function moveInReadySpec(): array {
     static $spec = null;
     if ($spec !== null) return $spec;

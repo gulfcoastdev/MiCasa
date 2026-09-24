@@ -51,7 +51,7 @@ $e = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 
 $faqs = [
     'How short a stay can you book?' =>
-        'There is no six-month minimum. The rates listed here are priced for stays of six months or longer, but shorter furnished stays are available and are usually booked through our direct booking site or Airbnb. Send us your dates and we will quote them.',
+        leaseTermsStatement() . ' ' . screeningStatement() . ' Send us your dates and we will quote them.',
     'How much are monthly rentals in Pensacola?' => $range['statement'],
     'Are utilities included in the monthly rent?' =>
         'It depends on the property. Rebecca Street includes power, water, trash, sanitation and internet in the rent. The other properties offer the same bundle for a stated monthly figure on top — every listing on this page shows both numbers, so the all-in cost is never a surprise.',
@@ -164,8 +164,8 @@ include __DIR__ . '/components/header.php';
                         Every monthly rental we manage, with live pricing and real availability
                         dates &mdash; <?= count($units) ?> furnished apartments and homes across
                         <?= count($catalog['properties']) ?> Pensacola properties. The rates shown are
-                        priced for stays of six months or longer; shorter stays are available and
-                        quoted separately.
+                        priced for stays of six months or longer; we accept shorter lease terms too
+                        &mdash; Airbnb is recommended for convenience, or inquire for details.
                     </p>
                     <p class="mb-4">
                         All of them are stocked, not just furnished: cookware, dishware, linens,

@@ -106,7 +106,7 @@ $ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
                     </div>
                     <div class="pricing-info">
                         <span class="pricing-info__title">Lease terms &amp; pricing:</span>
-                        <strong>Listed prices are for 6+ month leases.</strong> Shorter-term rentals are most often handled on platforms like Airbnb &mdash; please inquire for details.
+                        <?= htmlspecialchars(leaseTermsStatement()) ?> <?= htmlspecialchars(screeningStatement()) ?>
                     </div>
 
                     <?php // One copy of these, server-rendered. The filter controls above

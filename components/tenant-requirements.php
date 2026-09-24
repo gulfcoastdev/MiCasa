@@ -23,7 +23,8 @@ function tenant_requirements(): array {
 }
 
 function tenant_requirements_intro(): string {
-    return 'All adult occupants must complete screening and sign the lease. '
+    require_once __DIR__ . '/../lib/rental-model.php';
+    return screeningStatement() . ' All adult occupants must complete screening and sign the lease. '
          . 'Applications are evaluated consistently based on the entire household.';
 }
 
@@ -64,7 +65,7 @@ function include_tenant_requirements(array $options = []): void {
         <div class="container">
             <div class="row g-5">
                 <div class="col-lg-5">
-                    <span class="eyebrow">Leases of 6+ months</span>
+                    <span class="eyebrow">Every lease, any length</span>
                     <h2 class="section-title mb-3">Tenant Requirements</h2>
                     <p class="text-muted"><?= $e(tenant_requirements_intro()) ?></p>
                     <p class="small text-muted mb-0"><?= $e(tenant_requirements_note()) ?></p>

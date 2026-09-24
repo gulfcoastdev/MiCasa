@@ -13,6 +13,7 @@
 
 require_once __DIR__ . '/../lib/seo-content.php';   // unitDescriptor()
 require_once __DIR__ . '/../lib/rental-model.php';  // utilityBilling()
+require_once __DIR__ . '/booking-note.php';
 
 $e = static fn($s): string => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
 
@@ -118,22 +119,5 @@ $allIn   = $property['utilityBundle']['includedInRent'] ? null : $property['util
     <?php endforeach; ?>
   </div>
 
-  <?php
-  // Sits directly under the Airbnb / Apply buttons, because that is where a
-  // visitor is standing when one of them is stale. The marketplace list is
-  // data, not copy — see listedOn in assets/data/property-data.json.
-  $listedOn = rentalCatalog()['listedOn'];
-  $contactEmail = rentalCatalog()['contact']['email'] ?? null;
-  $reportSubject = rawurlencode('Broken link: ' . $property['shortName']);
-  $reportBody = rawurlencode("Which link is broken?\n\nProperty: {$property['name']}\nPage: " . $property['url'] . "\n");
-  ?>
-  <p class="unit-listing-note">
-    Also listed on <?= $e(implode(', ', array_slice($listedOn, 0, -1))) ?>
-    and <?= $e(end($listedOn)) ?> &mdash; and more. We can take your application on any of them.
-    <?php if ($contactEmail): ?>
-      Found a link that no longer works?
-      <a href="mailto:<?= $e($contactEmail) ?>?subject=<?= $reportSubject ?>&amp;body=<?= $reportBody ?>">Tell us</a>
-      and we will fix it.
-    <?php endif; ?>
-  </p>
+  <?php include_booking_note($property['shortName'], $property['url']); ?>
 </article>

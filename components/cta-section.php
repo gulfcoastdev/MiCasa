@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/phone-link.php';
 require_once __DIR__ . '/email-link.php';
+require_once __DIR__ . '/../lib/rental-model.php';   // screeningStatement()
 ?>
 <!-- Contact + booking rules. The one #contact on every page; the nav's Contact pill lands here. -->
 <section id="contact" class="section section--white contact-block">
@@ -40,6 +41,7 @@ require_once __DIR__ . '/email-link.php';
                     <strong>Stays of 6 months or longer</strong>
                     <p>Contact us for availability, pricing, screening, and lease information.</p>
                 </div>
+                <p class="small text-muted mb-0 mt-1"><?= htmlspecialchars(screeningStatement()) ?></p>
                 <p class="small text-muted text-center mt-2 mb-0">Special discounts for military &amp; veterans · Equal Housing Opportunity</p>
             </div>
         </div>

@@ -2,7 +2,7 @@
 
 > Fully furnished and fully stocked short- and long-term rentals in Pensacola, Florida. This file expands on /llms.txt with descriptions, amenities, per-unit pricing, and what's included.
 
-Listed prices are for leases of 6 months or longer; shorter stays are typically booked via Airbnb. Live availability is shown on each property page, and is also queryable as JSON — see Data & API at the end of this file.
+Listed prices are for 6+ month leases. We accept shorter lease terms too — for convenience we recommend booking shorter stays through Airbnb, or inquire for details. The process is the same whatever the length: every tenant goes through our standard tenant screening, including a background check. Live availability is shown on each property page, and is also queryable as JSON — see Data & API at the end of this file.
 
 All properties include: High-Speed Internet (part of the utility package), 55+ Inch Smart TV, Landscaping, Pest Control.
 

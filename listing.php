@@ -162,6 +162,14 @@ if ($property) {
             </section>
         <?php endif; ?>
 
+        <?php if ($property): ?>
+            <?php // Outside #property-detail-container, which the renderer replaces. ?>
+            <div class="container">
+                <?php require_once 'components/booking-note.php';
+                      include_booking_note($property['name'] ?? '', propertyCanonicalUrl($property), 'small text-muted my-3'); ?>
+            </div>
+        <?php endif; ?>
+
         <?php include 'components/move-in-ready.php'; ?>
 
         <?php // Outside #property-detail-container, which the renderer replaces. ?>
