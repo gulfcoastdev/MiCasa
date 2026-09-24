@@ -1,33 +1,56 @@
-/* Mi Casa Rentals - Custom Branding Styles */
-/* Bootstrap 5 handles layout — this file applies the Mi Casa design system */
+/* Mi Casa Rentals — site design system (every page but palmera.php).
+ * Bootstrap 5 handles the grid; this file supplies the brand: teal hero band,
+ * sand/white/green/dark section rhythm, serif display type, pill buttons. */
 
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
     --primary-color: #0B8266;
-    --primary-dark: #096b54;
+    --primary-dark: #096C55;
+    --primary-deep: #0B6E57;
     --secondary-color: #E07A52;
-    --secondary-dark: #c96840;
+    --secondary-dark: #CF6B45;
     --accent-color: #84D2D8;
+    --peach: #F2A578;
+    --ink-green: #1E3A34;
     --text-dark: #1E2A2A;
     --text-mid: #33403F;
-    --text-muted: #7E8B89;
+    --text-body: #48514F;
+    --text-muted: #67706E;
     --text-light: #9A9F95;
     --bg-sand: #F4F1E8;
     --bg-sand-light: #F7F4EC;
     --bg-warm: #FBFAF4;
     --border-warm: #E8E3D6;
     --border-light: #DAD3C3;
+    --shadow-green: 0 14px 34px rgba(11, 130, 102, .10);
     --success-color: var(--primary-color);
-    --warning-color: #E07A52;
+    --warning-color: var(--secondary-color);
+
+    /* Bootstrap hooks, so its own components pick up the palette. */
+    --bs-body-font-family: 'Hanken Grotesk', system-ui, sans-serif;
+    --bs-body-color: var(--text-mid);
+    --bs-link-color: var(--primary-color);
+    --bs-link-color-rgb: 11, 130, 102;
+    --bs-link-hover-color: var(--primary-dark);
+    --bs-link-hover-color-rgb: 9, 108, 85;
+    --bs-secondary-color: var(--text-muted);
 }
 
 /* ── Typography ─────────────────────────────────────────────────── */
 body {
-    font-family: 'Hanken Grotesk', 'Segoe UI', sans-serif;
-    color: var(--text-dark);
+    font-family: 'Hanken Grotesk', system-ui, sans-serif;
+    color: var(--text-mid);
     background: #fff;
+    -webkit-font-smoothing: antialiased;
+    /* Cormorant Garamond ships OLD-STYLE figures by default — "1818" comes out
+     * with short 1s and tall 8s. Inherited, so this covers every serif heading
+     * and price; a no-op for Hanken Grotesk, which is lining already. */
+    font-feature-settings: "lnum" 1;
+    font-variant-numeric: lining-nums;
 }
+
+::selection { background: var(--secondary-color); color: #FFF8EF; }
 
 h1, h2, h3, h4, h5, h6 {
     font-family: 'Cormorant Garamond', Georgia, serif;
@@ -35,84 +58,173 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 600;
 }
 
-/* Cormorant Garamond ships OLD-STYLE figures by default: numerals with varying
- * heights and descenders, drawn to sit inside lowercase text. In a heading or a
- * price they read as broken — "1818" comes out with the 1s short and the 8s
- * tall, "$1,975" drops the 9 and 7 below the baseline.
- *
- * font-variant-numeric is an INHERITED property, so declaring it once here
- * covers every serif heading, price and figure on every page. Hanken Grotesk is
- * lining-by-default, so this is a no-op wherever the sans is used.
- *
- * font-feature-settings restates it for older engines that predate
- * font-variant-numeric; it is deliberately second so the modern property wins. */
-body {
-    font-feature-settings: "lnum" 1;
-    font-variant-numeric: lining-nums;
-}
+.text-muted { color: var(--text-muted) !important; }
 
-/* Money and figures set in columns additionally want EQUAL-WIDTH digits, so the
- * amounts line up down a fee table instead of drifting with the glyph widths. */
+/* Money set in columns wants equal-width digits so amounts line up. */
 .unitpage-fee__amount,
 .unitpage-total__figure,
 .unitpage-price {
     font-variant-numeric: lining-nums tabular-nums;
 }
 
-/* ── Navbar ─────────────────────────────────────────────────────── */
-.navbar {
-    background: var(--bg-sand) !important;
-    border-bottom: 1px solid var(--border-warm);
-}
-
-.navbar-brand {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    color: var(--text-dark) !important;
+.eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
     font-weight: 700;
-    font-size: 1.5rem;
-    letter-spacing: -0.01em;
+    color: var(--secondary-color);
+}
+.eyebrow--dark  { color: var(--primary-deep); }
+.eyebrow--light { color: var(--peach); }
+
+.section-title {
+    font-size: clamp(30px, 4.4vw, 50px);
+    line-height: 1.05;
+    letter-spacing: -.5px;
+    margin: 12px 0 0;
+    text-wrap: balance;
 }
 
-.nav-link {
-    color: var(--text-mid) !important;
-    font-weight: 500;
-    font-size: 0.9rem;
-    letter-spacing: 0.01em;
+.diamond {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: var(--peach);
+    transform: rotate(45deg);
 }
 
-.nav-link:hover,
-.nav-link:focus {
-    color: var(--primary-color) !important;
+/* ── Sections ───────────────────────────────────────────────────── */
+.section { padding: clamp(54px, 8vw, 100px) 0; }
+.section--sand  { background: var(--bg-sand); }
+.section--white { background: #fff; border-top: 1px solid var(--border-warm); }
+.section--teal  { background: var(--accent-color); }
+.section--green { background: var(--primary-color); }
+.section--dark  { background: var(--ink-green); }
+
+.section--green, .section--dark { color: #DCEBE6; }
+.section--green .section-title,
+.section--dark .section-title,
+.section--green h3 { color: #F7F4EC; }
+
+.section-head { max-width: 760px; margin: 0 auto clamp(30px, 5vw, 46px); }
+.section-head p { margin: 18px auto 0; line-height: 1.65; }
+
+/* Kept for page-specific sections that still use Bootstrap's bg-light. */
+.bg-light { background: var(--bg-sand) !important; }
+
+/* A white rounded box — the one card shape everything else builds on. */
+.panel,
+.property-card {
+    background: #fff;
+    border: 1px solid var(--border-warm);
+    border-radius: 20px;
+    padding: 20px 24px;
 }
+.panel__label {
+    font-size: 11.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.check-list { list-style: none; padding: 0; margin: 0; }
+.check-list li {
+    position: relative;
+    padding: 14px 0 14px 34px;
+    border-bottom: 1px solid #F0EBDE;
+    line-height: 1.5;
+}
+.check-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 15px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--primary-color) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.5L14 7.5' fill='none' stroke='%23F4F1E8' stroke-width='2'/%3E%3C/svg%3E") center / 20px no-repeat;
+}
+
+/* ── Navbar ─────────────────────────────────────────────────────── */
+.site-nav {
+    background: rgba(244, 241, 232, .94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid #E4E0D3;
+    padding: 10px 0;
+}
+
+.site-brand { display: flex; align-items: center; gap: 12px; }
+.site-brand__mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--primary-color);
+    color: var(--bg-sand);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font: 700 24px/1 'Cormorant Garamond', Georgia, serif;
+    flex: none;
+}
+.site-brand__text { display: flex; flex-direction: column; line-height: 1.05; }
+.site-brand .logo-text {
+    font: 600 22px 'Cormorant Garamond', Georgia, serif;
+    color: var(--text-dark);
+}
+.site-brand__tag {
+    font-size: 10px;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+    color: #7E8B89;
+    font-weight: 600;
+}
+
+.site-nav .nav-link {
+    color: var(--text-mid);
+    font-weight: 600;
+    font-size: 14.5px;
+}
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus,
+.site-nav .nav-link.active { color: var(--primary-color); }
+.site-nav .nav-phone { color: var(--text-dark); font-weight: 700; white-space: nowrap; }
+
+@media (min-width: 992px) {
+    .site-nav .navbar-nav { gap: 12px; }
+    .nav-cta { margin-left: 8px; }
+}
+@media (max-width: 991.98px) {
+    .site-nav .navbar-nav { padding: 10px 0 6px; }
+    .site-nav .nav-link { padding: 12px 0; border-bottom: 1px solid #E8E3D6; }
+    .nav-cta { display: block; margin-top: 12px; padding: 13px; }
+}
+
+.navbar-toggler { border-color: var(--border-light); border-radius: 12px; }
 
 .dropdown-menu {
-    border: 1px solid var(--border-warm);
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-    background: #fff;
+    border: 1px solid #E4E0D3;
+    border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(11, 130, 102, .14);
+    padding: 8px;
+    min-width: 290px;
 }
-
 .dropdown-item {
-    color: var(--text-mid);
-    font-size: 0.9rem;
-    font-weight: 500;
+    border-radius: 9px;
+    padding: 11px 14px;
+    color: var(--text-dark);
+    font-size: 14px;
+    font-weight: 600;
 }
-
-.dropdown-item:hover {
-    background: var(--bg-sand);
-    color: var(--primary-color);
-}
-
-.navbar-toggler {
-    border-color: var(--border-warm);
-}
+.dropdown-item:hover,
+.dropdown-item:focus { background: #F1F7F4; color: var(--primary-color); }
 
 /* ── Breadcrumbs ─────────────────────────────────────────────────── */
-/* Property names are written for search ("Furnished Duplex Near UWF & West
- * Florida Hospital | Pet Friendly" is 64 characters), so a breadcrumb carrying
- * one wraps to three lines on a phone. The trail stays on one line and the long
- * crumb truncates instead. */
-
+/* Property names are written for search and run to 64 characters, so the trail
+ * stays on one line and the long crumb truncates instead of wrapping. */
 .breadcrumb {
     --bs-breadcrumb-divider: '›';
     flex-wrap: nowrap;
@@ -121,17 +233,8 @@ body {
     font-size: 0.85rem;
     min-width: 0;
 }
-
-.breadcrumb-item {
-    min-width: 0;               /* lets a flex item shrink below its content */
-    white-space: nowrap;
-}
-
-.breadcrumb-item + .breadcrumb-item::before {
-    color: var(--text-light);
-    padding-right: 0.5rem;
-}
-
+.breadcrumb-item { min-width: 0; white-space: nowrap; }
+.breadcrumb-item + .breadcrumb-item::before { color: var(--text-light); padding-right: 0.5rem; }
 .breadcrumb-item a {
     display: inline-block;
     max-width: 100%;
@@ -142,27 +245,19 @@ body {
     text-decoration: none;
     font-weight: 500;
 }
-
 .breadcrumb-item a:hover { color: var(--primary-color); text-decoration: underline; }
-
 .breadcrumb-item.active {
     color: var(--text-dark);
     font-weight: 600;
     overflow: hidden;
     text-overflow: ellipsis;
 }
-
-/* The crumb holding a long property name. Capped so it cannot push the current
- * page out of view, with the full text kept in a title attribute. */
 .breadcrumb-item--long a { max-width: 34ch; }
 
-/* Opt-in: below sm, collapse a three-level trail to a single back link to the
- * parent. Showing "Properties › <64 characters> › 4971" on a 360px screen is
- * three lines of chrome above the content someone came for. */
+/* Opt-in: below sm, collapse a three-level trail to a single back link. */
 @media (max-width: 575.98px) {
     .breadcrumb--collapse .breadcrumb-item:first-child,
     .breadcrumb--collapse .breadcrumb-item.active { display: none; }
-
     .breadcrumb--collapse .breadcrumb-item + .breadcrumb-item::before {
         content: '‹';
         padding-right: 0.35rem;
@@ -170,1151 +265,509 @@ body {
         font-size: 1.05rem;
         line-height: 1;
     }
-
     .breadcrumb--collapse .breadcrumb-item--long a { max-width: 100%; }
 }
 
-/* ── Unit "view details" call to action ──────────────────────────── */
-/* One element, two presentations. On a phone it is a full-width tappable bar
- * inside the card — the whole row reads as the tap target. From md up it
- * collapses to a pill sitting in the unit's header row, and the row tints on
- * hover so the affordance is as obvious as the static bar is on mobile.
- *
- * It is an <a>, not a JS click handler, so it is keyboard-reachable, supports
- * open-in-new-tab, and still works with JavaScript off. */
-
-
-/* ── Header contact ──────────────────────────────────────────────── */
-.header-contact a {
-    color: var(--text-mid);
-    text-decoration: none;
-    margin-left: 1rem;
-    font-size: 0.9rem;
-    font-weight: 500;
-}
-
-.header-contact a:hover {
-    color: var(--primary-color);
-}
-
-/* ── Hero ────────────────────────────────────────────────────────── */
-.hero-section {
-    position: relative;
-    min-height: 520px;
-    background: linear-gradient(135deg, var(--text-dark) 0%, #2A3534 100%);
-    color: white;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-}
-
-.hero-section.with-image {
-    background-size: cover;
-    background-position: center;
-}
-
-.hero-section .hero-overlay {
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(11, 35, 30, 0.52);
-}
-
-.hero-section h1 {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    color: white;
-    font-size: 3rem;
-    font-weight: 600;
-    line-height: 1.15;
-}
-
-.hero-section p {
-    font-size: 1.15rem;
-    opacity: 0.88;
-}
-
-.hero-section .hero-inline-link {
-    color: #fff;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-thickness: 1px;
-    text-decoration-color: rgba(255, 255, 255, 0.55);
-}
-
-.hero-section .hero-inline-link:hover,
-.hero-section .hero-inline-link:focus {
-    text-decoration-color: #fff;
-}
-
-.hero-carousel {
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-}
-
-.hero-carousel .carousel-item img {
-    width: 100%;
-    height: 520px;
-    object-fit: cover;
-}
-
-.hero-content {
-    position: relative;
-    z-index: 10;
-}
-
 /* ── Buttons ─────────────────────────────────────────────────────── */
+.btn { font-weight: 700; border-radius: 12px; }
+
 .btn-primary {
-    background: var(--primary-color);
-    border-color: var(--primary-color);
-    color: #fff;
-    font-weight: 600;
-    border-radius: 10px;
-    letter-spacing: 0.01em;
-}
-
-.btn-primary:hover,
-.btn-primary:focus {
-    background: var(--primary-dark);
-    border-color: var(--primary-dark);
-}
-
-.btn-success {
-    background: var(--secondary-color);
-    border-color: var(--secondary-color);
-    color: #fff;
-    font-weight: 600;
-    border-radius: 10px;
-}
-
-.btn-success:hover,
-.btn-success:focus {
-    background: var(--secondary-dark);
-    border-color: var(--secondary-dark);
+    --bs-btn-bg: var(--primary-color);
+    --bs-btn-border-color: var(--primary-color);
+    --bs-btn-hover-bg: var(--primary-dark);
+    --bs-btn-hover-border-color: var(--primary-dark);
+    --bs-btn-active-bg: var(--primary-dark);
+    --bs-btn-active-border-color: var(--primary-dark);
+    --bs-btn-color: var(--bg-sand);
+    --bs-btn-hover-color: var(--bg-sand);
 }
 
 .btn-outline-primary {
-    border-color: var(--primary-color);
+    --bs-btn-color: var(--primary-color);
+    --bs-btn-border-color: var(--primary-color);
+    --bs-btn-hover-bg: var(--primary-color);
+    --bs-btn-hover-border-color: var(--primary-color);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--primary-color);
+}
+
+/* Terracotta: the booking / contact call to action. */
+.btn-accent {
+    background: var(--secondary-color);
+    border: 1px solid var(--secondary-color);
+    color: #FFF8EF;
+    border-radius: 999px;
+    padding: 11px 22px;
+}
+.btn-accent:hover,
+.btn-accent:focus { background: var(--secondary-dark); border-color: var(--secondary-dark); color: #FFF8EF; }
+
+.btn-soft {
+    background: var(--bg-warm);
     color: var(--primary-color);
-    font-weight: 600;
-    border-radius: 10px;
+    border: 1.5px solid #E2DED0;
+    padding: 11px 18px;
 }
+.btn-soft:hover { border-color: var(--primary-color); color: var(--primary-color); background: #EAF6F4; }
 
-.btn-outline-primary:hover {
-    background: var(--primary-color);
-    border-color: var(--primary-color);
-    color: #fff;
+.btn-ghost-light {
+    border: 1px solid #6F8A83;
+    color: var(--bg-sand);
+    border-radius: 999px;
+    padding: 11px 22px;
 }
+.btn-ghost-light:hover { background: rgba(244, 241, 232, .1); color: #fff; }
 
-.btn-light {
+.btn-pill-outline {
     background: #fff;
-    border-color: rgba(255,255,255,0.6);
+    color: var(--primary-color);
+    border: 1.5px solid var(--primary-color);
+    border-radius: 999px;
+    padding: 12px 26px;
+}
+.btn-pill-outline:hover { background: var(--primary-color); color: #fff; }
+
+/* ── Hero (home) ─────────────────────────────────────────────────── */
+/* No photo banner: a teal band holding the headline, the filters and the
+ * listings, so the first screen is the inventory rather than a slideshow. */
+.hero {
+    background: var(--accent-color);
+    padding: clamp(28px, 4vw, 48px) 0 clamp(54px, 8vw, 96px);
+}
+.hero__intro {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+.hero h1 {
+    font-size: clamp(32px, 4.6vw, 54px);
+    line-height: 1.04;
+    max-width: 22ch;
+    margin: 0;
+    letter-spacing: -.5px;
+    text-wrap: balance;
+}
+.hero__intro p { color: #2F3D3B; max-width: 56ch; margin: 0; }
+.hero__intro p a { color: var(--primary-deep); font-weight: 700; }
+.hero__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--primary-color);
+    color: var(--bg-sand);
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.hero__pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--peach); flex: none; }
+
+.hero__results {
+    text-align: center;
+    font-size: 14px;
+    color: var(--ink-green);
+    font-weight: 600;
+    margin: 14px 0 0;
+    min-height: 1.5em;
+}
+.hero__block { margin-top: clamp(32px, 5vw, 52px); scroll-margin-top: 90px; }
+
+.block-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+.block-head h2 { font-size: clamp(28px, 3.4vw, 38px); margin: 0; }
+.block-head span { font-size: 14.5px; color: #2F3D3B; }
+
+/* ── Search card ─────────────────────────────────────────────────── */
+.search-card {
+    margin: clamp(22px, 3vw, 32px) auto 0;
+    max-width: 920px;
+    background: #fff;
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 14px 34px rgba(11, 130, 102, .12);
+}
+.search-card__label {
+    font-size: 12px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #7E8B89;
+    font-weight: 700;
+    padding: 0 4px;
+}
+.search-card__date {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-mid);
+}
+.search-card__date input {
+    padding: 8px 12px;
+    border: 1px solid #CFE2E1;
+    border-radius: 11px;
+    background: var(--bg-warm);
     color: var(--text-dark);
-    font-weight: 600;
-    border-radius: 10px;
+    /* 16px stops iOS Safari auto-zooming when the field is focused. */
+    font-size: 16px;
+}
+.search-card__clear {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: underline;
+    padding: 8px 6px;
 }
 
-.btn-light:hover {
-    background: var(--bg-sand);
+.filter-btn {
+    background: #fff;
+    color: var(--text-mid);
+    border: 1px solid #CFE2E1;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background .15s, color .15s;
 }
+.filter-btn:hover,
+.filter-btn.active { background: var(--primary-color); border-color: var(--primary-color); color: var(--bg-sand); }
 
-.btn-outline-light {
-    border-color: rgba(255,255,255,0.7);
-    color: #fff;
-    font-weight: 600;
-    border-radius: 10px;
+/* ── Lease-terms note ────────────────────────────────────────────── */
+.pricing-info {
+    background: #fff;
+    border: 1px solid #DCEAEA;
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-bottom: 22px;
+    color: var(--text-body);
+    line-height: 1.55;
 }
-
-.btn-outline-light:hover {
-    background: rgba(255,255,255,0.15);
-    color: #fff;
+.pricing-info strong { color: var(--text-dark); }
+.pricing-info__title {
+    font: 600 20px 'Cormorant Garamond', Georgia, serif;
+    color: var(--primary-color);
+    margin-right: 6px;
 }
 
 /* ── Cards ───────────────────────────────────────────────────────── */
-.card {
-    border: 1px solid var(--border-warm);
-    border-radius: 16px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-}
+.card { border: 1px solid var(--border-warm); border-radius: 16px; }
+.card-title { font-family: 'Cormorant Garamond', Georgia, serif; color: var(--text-dark); font-weight: 600; }
 
-.card-title {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    color: var(--text-dark);
+.amenity-badge {
+    display: inline-block;
+    background: var(--bg-sand);
+    border: 1px solid #E6E0D1;
+    color: #5B6462;
+    font-size: 12.5px;
     font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin: 0 4px 6px 0;
 }
+/* A cost the advertised rent does NOT cover — a caveat, not a selling point. */
+.amenity-badge--caveat { background: transparent; color: var(--text-muted); border-style: dashed; }
 
-/* ── Property Cards ──────────────────────────────────────────────── */
-.property-card {
+.badge.bg-success { background: var(--primary-color) !important; }
+.badge.bg-info { background: var(--accent-color) !important; color: var(--text-dark) !important; }
+
+.alert-info {
+    background: var(--bg-sand);
     border: 1px solid var(--border-warm);
+    color: var(--text-mid);
+    border-radius: 12px;
 }
 
-.property-card .card-img-top {
-    height: 200px;
-    object-fit: cover;
-}
-
-.property-card .price {
-    color: var(--primary-color);
-    font-size: 1.25rem;
-    font-weight: 700;
-}
-
-/* ── Featured Cards ──────────────────────────────────────────────── */
+/* Featured listing */
 .featured-card {
-    border: 2px solid var(--border-warm);
-}
-
-/* ── Unit Cards ──────────────────────────────────────────────────── */
-.unit-card {
+    height: 100%;
+    background: #fff;
     border: 1px solid var(--border-warm);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-green);
+}
+.featured-card__photo { display: block; aspect-ratio: 16 / 10; background: #DDE6E2; overflow: hidden; }
+.featured-card__photo img { width: 100%; height: 100%; object-fit: cover; }
+.featured-card__body { padding: 20px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.featured-card h3 { font-size: 24px; margin: 0; line-height: 1.1; }
+.featured-card__addr { font-size: 13.5px; color: var(--text-muted); margin: 5px 0 0; }
+.featured-card__specs { font-size: 13.5px; color: var(--text-body); }
+.featured-card__price { font: 600 24px/1.15 'Cormorant Garamond', Georgia, serif; color: var(--primary-color); }
+.featured-card__note { font-size: 13px; color: var(--text-muted); margin-top: 3px; }
+.featured-card__avail { font-size: 14px; font-weight: 600; color: var(--primary-color); }
+.featured-card__actions { display: flex; flex-direction: column; gap: 9px; margin-top: auto; padding-top: 8px; }
+.featured-card__actions .btn { padding: 12px; }
+
+/* Building (property) card */
+.building-card {
+    background: #fff;
+    border: 1px solid var(--border-warm);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 18px 46px rgba(11, 130, 102, .10);
+}
+.building-card__top {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+}
+.building-card__photo { display: block; min-height: 230px; background: #DDE6E2; overflow: hidden; }
+.building-card__photo img { width: 100%; height: 100%; min-height: 230px; object-fit: cover; display: block; }
+.building-card__info { padding: clamp(22px, 3vw, 32px); display: flex; flex-direction: column; gap: 10px; }
+.building-card h3 { font-size: clamp(28px, 3vw, 36px); line-height: 1.05; margin: 0; }
+.building-card__sub { font-size: 15px; font-weight: 600; color: var(--primary-deep); margin: 0; }
+.building-card__facts { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14.5px; color: var(--text-body); }
+.building-card__facts span::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--primary-color);
+    transform: rotate(45deg);
+    margin: 0 8px 2px 0;
 }
 
-.unit-card .card-img-top {
-    height: 180px;
-    object-fit: cover;
+.units-list {
+    padding: clamp(14px, 2.4vw, 24px);
+    border-top: 1px solid #EDE8DB;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 16px;
 }
 
-/* The card photo links to the unit page. Block + overflow hidden so the image
-   fills the link exactly and the zoom on hover stays inside the card corners. */
-.unit-card__photo {
+.unit-listing-note {
+    margin: 0;
+    padding: 14px clamp(14px, 2.4vw, 24px) 18px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-muted);
+    border-top: 1px solid #F0EBDE;
+}
+.unit-listing-note a { font-weight: 700; }
+
+/* Unit tile — used on the home page building cards and (as a .card) on the
+   monthly-rentals page. */
+.unit-card {
+    background: #fff;
+    border: 1px solid #EDE8DB;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color .2s, box-shadow .2s;
+}
+.unit-card.matched {
+    border: 2px solid var(--primary-color);
+    background: #EEF7F2;
+    box-shadow: 0 12px 30px rgba(11, 130, 102, .20);
+}
+
+.unit-card__link { display: block; color: inherit; text-decoration: none; }
+.unit-card__link:hover { color: inherit; }
+.unit-card-head { display: flex; gap: 14px; padding: 14px; }
+.unit-card__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+
+.unit-name { font-weight: 700; color: var(--text-dark); font-size: 15.5px; }
+.unit-title { font-size: 13px; color: #5B6462; line-height: 1.35; }
+.unit-rent {
+    font: 600 21px 'Cormorant Garamond', Georgia, serif;
+    color: var(--primary-color);
+    white-space: nowrap;
+}
+.unit-specs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    font-size: 13px;
+    color: var(--text-body);
+}
+.unit-avail { display: inline-flex; align-items: center; gap: 6px; color: var(--primary-color); font-weight: 600; font-size: 13px; }
+.unit-avail.has-dot::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    flex: none;
+}
+
+/* The all-in monthly figure where rent excludes utilities. Body colour, not
+   muted: this is the number a tenant actually pays. */
+.unit-allin { display: block; font-size: 13px; color: var(--text-mid); line-height: 1.35; }
+.unit-allin strong { font-weight: 700; color: var(--text-dark); }
+.unit-allin__math { color: var(--text-muted); }
+
+.unit-card__cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: #EAF3EF;
+    border-top: 1px solid #DCE9E3;
+    color: var(--primary-deep);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    transition: background .15s, color .15s;
+}
+.unit-card__link:hover .unit-card__cta { background: var(--primary-color); color: var(--bg-sand); }
+
+.chev {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+    flex: none;
+}
+
+/* The card photo links to the unit page; the zoom stays inside its corners. */
+.unit-card__photo { display: block; overflow: hidden; cursor: pointer; }
+.unit-card__photo img { transition: transform .45s ease; }
+.unit-card__photo:hover img { transform: scale(1.04); }
+
+/* Fixed size so every tile in a row is the same height whatever the photo. */
+.unit-card__thumb {
     display: block;
     overflow: hidden;
-    cursor: pointer;
+    width: 76px;
+    height: 76px;
+    flex: none;
+    border-radius: 11px;
+    background: #DDE6E2;
 }
-
-.unit-card__photo img {
-    transition: transform .45s ease;
-}
-
-.unit-card__photo:hover img {
-    transform: scale(1.04);
-}
+.unit-card__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 @media (prefers-reduced-motion: reduce) {
     .unit-card__photo img,
     .unit-card__photo:hover img { transition: none; transform: none; }
 }
 
-/* The small square variant that leads each unit row on the home page. Fixed
-   dimensions rather than aspect-ratio: the rows sit in a grid whose other
-   columns are fractional, so a thumbnail that sized itself from its own image
-   would make every row a slightly different height. */
-.unit-card__thumb {
-    /* display/overflow repeated rather than relied on from .unit-card__photo:
-       an unlinkable unit renders this class on a bare <span>, which would
-       otherwise be inline and let the image spill out of its corners. */
-    display: block;
-    overflow: hidden;
-    /* Big enough to read the room at a glance. At 64px these were decoration
-       rather than information — you could tell there was a photo but not what
-       of, which is worse than none. 4:3 against three stacked lines of text,
-       which is roughly the height it sits beside. */
-    width: 128px;
-    height: 96px;
-    border-radius: 10px;
-    border: 1px solid var(--border-warm);
-    /* Shows through while the lazy image is still loading, so the row does not
-       flash white against the warm header background. */
-    background: var(--bg-sand-light);
-}
-
-.unit-card__thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-/* The all-in monthly figure, shown only where the advertised rent excludes
-   utilities. Smaller than the headline rent so it does not compete with it, but
-   in body colour rather than muted grey: this is the number a tenant actually
-   pays, and greying it out would repeat the very omission it exists to correct. */
-.unit-allin {
-    display: block;
-    font-size: 0.84rem;
-    color: var(--text-mid);
-    line-height: 1.35;
-}
-
-.unit-allin strong { font-weight: 700; color: var(--text-dark); }
-
-/* The arithmetic, for anyone checking the sum. Subordinate to the total. */
-.unit-allin__math { color: var(--text-muted); }
-
-/* A quiet one-line pointer to the public API on pages that show its data.
-   Deliberately understated — it is a signpost for the few readers who want the
-   endpoint, and must not compete with the booking calls to action nearby. */
-.api-note-strip {
-    border-top: 1px solid var(--border-warm);
-    border-bottom: 1px solid var(--border-warm);
-    background: var(--bg-warm);
-    padding: 0.9rem 0;
-    font-size: 0.85rem;
-    color: var(--text-muted);
-}
-
-.api-note-strip a {
-    color: var(--primary-color);
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.api-note-strip a:hover,
-.api-note-strip a:focus { text-decoration: underline; }
-
-/* ── Badges ──────────────────────────────────────────────────────── */
-.badge.bg-success {
-    background: var(--primary-color) !important;
-}
-
-.badge.bg-info {
-    background: var(--accent-color) !important;
-    color: var(--text-dark) !important;
-}
-
-/* ── Amenity Badges ──────────────────────────────────────────────── */
-.amenity-badge {
-    background: var(--bg-sand);
-    color: var(--text-mid);
-    padding: 0.4rem 0.9rem;
-    border-radius: 20px;
-    font-size: 0.875rem;
-    font-weight: 500;
-    border: 1px solid var(--border-warm);
-    display: inline-block;
-    margin: 2px;
-}
-
-/* A badge that states a cost the advertised rent does NOT cover. Deliberately
-   plainer than its neighbours — this is a caveat, not a selling point, and it
-   should not be mistaken for one at a glance. */
-.amenity-badge--caveat {
-    background: transparent;
-    color: var(--text-muted);
-    border-style: dashed;
-}
-
-/* ── Military Banner ─────────────────────────────────────────────── */
-.military-banner {
-    background: var(--text-dark);
-    color: #fff;
-    padding: 0.75rem 1rem;
-    text-align: center;
-    font-size: 0.9rem;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-}
-
-/* ── Section backgrounds ─────────────────────────────────────────── */
-.bg-light {
-    background: var(--bg-sand) !important;
-}
-
-/* ── Pricing Info ────────────────────────────────────────────────── */
-.pricing-info {
-    background: var(--bg-warm);
-    border-left: 4px solid var(--secondary-color);
-    border-radius: 0 10px 10px 0;
-    padding: 1rem 1.25rem;
-    margin-bottom: 2rem;
-    color: var(--text-mid);
-}
-
-/* ── Testimonials ────────────────────────────────────────────────── */
-.testimonial-card {
-    background: white;
-    border: 1px solid var(--border-warm);
-    border-left: 4px solid var(--accent-color);
-    border-radius: 16px;
-}
-
-.testimonial-card.featured {
-    border-left-color: var(--secondary-color);
-    background: var(--bg-warm);
-}
-
-.testimonial-rating {
-    color: var(--secondary-color);
-    font-size: 1.1rem;
-}
-
-/* ── Benefits Section ────────────────────────────────────────────── */
-.benefits-section {
-    background: var(--bg-sand);
-}
-
-.benefit-icon {
-    font-size: 2.25rem;
-    margin-bottom: 0.75rem;
-    display: block;
-}
-
-/* ── Contact Section ─────────────────────────────────────────────── */
-.contact-section {
-    background: var(--text-dark);
-    color: white;
-}
-
-.contact-section h2,
-.contact-section h4 {
-    color: white;
-    font-family: 'Cormorant Garamond', Georgia, serif;
-}
-
-.contact-card {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 16px;
-    padding: 2rem;
-    text-align: center;
-}
-
-.contact-icon {
-    font-size: 2.25rem;
-    margin-bottom: 1rem;
-    display: block;
-}
-
-.contact-link {
-    color: white;
-    font-size: 1.15rem;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.contact-link:hover {
-    color: var(--accent-color);
-}
-
-/* ── CTA Section ─────────────────────────────────────────────────── */
-.cta-section {
-    background: var(--bg-sand);
-}
-
-.cta-section .contact-link {
-    color: var(--primary-color);
-    font-weight: 600;
-}
-
-.cta-section .contact-link:hover {
-    color: var(--primary-dark);
-}
-
-/* ── Requirements ────────────────────────────────────────────────── */
-.requirements-section {
-    background: #fff;
-}
-
-.requirements-list {
-    list-style: none;
-    padding: 0;
-}
-
-.requirements-list li {
-    padding: 0.5rem 0;
-    padding-left: 2rem;
-    position: relative;
-    color: var(--text-mid);
-    border-bottom: 1px solid var(--border-warm);
-}
-
-.requirements-list li:last-child {
-    border-bottom: none;
-}
-
-.requirements-list li::before {
-    content: "✓";
-    position: absolute;
-    left: 0;
-    color: var(--primary-color);
-    font-weight: 700;
-}
-
-/* ── Footer ──────────────────────────────────────────────────────── */
-footer {
-    background: var(--text-dark);
-    color: rgba(255,255,255,0.75);
-    padding: 2rem 0;
-}
-
-footer a {
-    color: rgba(255, 255, 255, 0.7);
-}
-
-footer a:hover {
-    color: white;
-}
-
-/* Footer nav row. Slightly brighter than the copyright line so the links read
-   as links against the dark footer. */
-.footer-links a {
-    color: rgba(255, 255, 255, 0.85);
-    text-decoration: none;
-    font-size: 0.925rem;
-}
-
-.footer-links a:hover {
-    color: white;
-    text-decoration: underline;
-}
-
-/* ── Gulf Coast Dev network cards (about.php) ────────────────────── */
-.network-card {
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.network-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
-}
-
-/* The card for this site itself — outlined instead of clickable. */
-.network-card--current {
-    border: 2px solid var(--primary-color);
-}
-
-/* Thumbnails come from the network feed at varying sizes; a fixed box with
-   object-fit keeps the grid even whatever arrives. */
-.network-card__img {
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    background: #F2F7F4;
-}
-
-.network-tag {
-    display: inline-block;
-    padding: 0.15rem 0.6rem;
-    margin: 0 0.25rem 0.25rem 0;
-    border-radius: 999px;
-    background: rgba(11, 130, 102, 0.1);
-    color: var(--primary-color);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-}
-
-.network-current-label {
-    display: inline-block;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--primary-color);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .network-card,
-    .network-card:hover {
-        transition: none;
-        transform: none;
-    }
-}
-
-/* ── Social Media ────────────────────────────────────────────────── */
-.social-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255,255,255,0.15);
-    color: white;
-    text-decoration: none;
-    font-size: 1.2rem;
-    transition: background 0.2s;
-}
-
-.social-link:hover {
-    background: var(--primary-color);
-    color: white;
-}
-
-/* ── Filter Buttons ──────────────────────────────────────────────── */
-.filter-btn {
-    border: 1.5px solid var(--border-warm);
-    color: var(--text-mid);
-    background: #fff;
-    border-radius: 999px;
-    padding: 0.45rem 1.1rem;
-    font-weight: 600;
-    font-size: 0.88rem;
-    transition: all 0.2s;
-}
-
-.filter-btn:hover,
-.filter-btn.active {
-    background: var(--primary-color);
-    border-color: var(--primary-color);
-    color: white;
-}
-
-/* ── Sticky Search Bar ───────────────────────────────────────────── */
-/* Sits directly beneath the navbar and stays pinned while scrolling so
-   users can filter from any section of the page. --navbar-height is set
-   in navigation.js so the offset stays correct across breakpoints. */
-.search-bar-sticky {
-    position: sticky;
-    top: var(--navbar-height, 62px);
-    z-index: 1019; /* just under Bootstrap's navbar (1020) */
-    background: #fff;
-    border-bottom: 1px solid var(--border-warm);
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-    padding: 0.6rem 0;
-}
-
-.search-bar-inner {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem 0.9rem;
-}
-
-.search-bar-label {
-    font-weight: 700;
-    color: var(--text-dark);
-    font-size: 0.95rem;
-    white-space: nowrap;
-}
-
-.search-bar-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-}
-
-.search-bar-pills .filter-btn {
-    padding: 0.35rem 0.85rem;
-    font-size: 0.82rem;
-}
-
-.search-bar-date {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-}
-
-.search-bar-date-label {
-    font-size: 0.82rem;
-    color: var(--text-mid);
-    margin: 0;
-    white-space: nowrap;
-}
-
-.search-bar-date input[type="date"] {
-    max-width: 170px;
-    /* 16px min prevents iOS Safari from auto-zooming (and leaving the page
-       shifted with phantom top/left whitespace) when the field is focused. */
-    font-size: 16px;
-}
-
-.search-bar-clear {
-    padding: 0.2rem 0.5rem;
-    font-size: 0.8rem;
-    color: var(--text-mid);
-    text-decoration: none;
-    border: none;
-}
-
-.search-bar-clear:hover {
-    color: var(--primary-color);
-    text-decoration: underline;
-}
-
-.search-bar-results {
-    margin-left: auto;
-    max-width: 340px;
-    text-align: right;
-    line-height: 1.3;
-}
-
-@media (max-width: 991px) {
-    .search-bar-inner { gap: 0.35rem 0.7rem; }
-    .search-bar-label { font-size: 0.85rem; }
-
-    /* Show the results count on its own full-width line, left-aligned */
-    .search-bar-results {
-        flex: 1 1 100%;
-        margin-left: 0;
-        max-width: none;
-        text-align: left;
-        font-size: 0.8rem;
-    }
-}
-
-@media (max-width: 575px) {
-    /* Hide the "Find your rental" heading on phones — the pills make it clear
-       and this frees horizontal space for the filters. */
-    .search-bar-label { display: none; }
-    /* Keep font-size at 16px here too (inherited) so iOS never zooms; only
-       trim the width a little to fit narrow screens. */
-    .search-bar-date input[type="date"] { max-width: 160px; }
-}
-
-/* Shown when no unit is ready by the requested move-in date — introduces the
-   soonest-available fallback list instead of a dead-end "No matches". */
-.fallback-note {
-    background: #FBF3EC;
-    border: 1px solid var(--secondary-color);
-    border-left-width: 4px;
-    border-radius: 12px;
-    padding: 0.9rem 1.1rem;
-    color: var(--text-dark);
-    font-size: 0.95rem;
-    line-height: 1.45;
-    margin-bottom: 0.5rem;
-}
-
-/* ── Map ─────────────────────────────────────────────────────────── */
-.map-container {
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1px solid var(--border-warm);
-}
-
-.map-image {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-/* ── Video Modal ─────────────────────────────────────────────────── */
-.video-modal .modal-content {
-    background: #000;
-}
-
-.video-modal .modal-header {
-    border-bottom: none;
-}
-
-.video-modal .btn-close {
-    filter: invert(1);
-}
-
-.video-modal .ratio {
-    background: #000;
-}
-
-/* ── Airbnb Booking Box ──────────────────────────────────────────── */
-.airbnb-box {
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-    background: rgba(132, 210, 216, 0.12);
-    border: 1px solid var(--accent-color);
-    border-radius: 12px;
-    padding: 0.85rem 1rem;
-}
-
-.airbnb-box-top {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.65rem;
-}
-
-.airbnb-box-icon {
-    flex: none;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: #FFE4E9;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.1rem;
-}
-
-.airbnb-box-text strong {
-    display: block;
-    font-size: 0.85rem;
-    color: var(--text-dark);
-}
-
-.airbnb-box-text span {
-    display: block;
-    font-size: 0.78rem;
-    color: var(--text-mid);
-}
-
-.btn-airbnb {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.35rem;
-    border: 1.5px solid #FF385C;
-    color: #FF385C;
-    background: #fff;
-    border-radius: 10px;
-    padding: 0.5rem 0.75rem;
-    font-weight: 700;
-    font-size: 0.85rem;
-    text-decoration: none;
-    width: 100%;
-    transition: all 0.2s;
-}
-
-.btn-airbnb:hover {
-    background: #FF385C;
-    color: #fff;
-}
-
-.btn-airbnb.disabled {
-    opacity: 0.5;
-    pointer-events: none;
-    cursor: not-allowed;
-}
-
-/* ── Long-Term Stay Box ──────────────────────────────────────────── */
-.longterm-box {
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-    background: rgba(224, 122, 82, 0.1);
-    border: 1px solid var(--secondary-color);
-    border-radius: 12px;
-    padding: 0.85rem 1rem;
-}
-
-.longterm-box-top {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.65rem;
-}
-
-.longterm-box-icon {
-    flex: none;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: #FBE3D6;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.1rem;
-}
-
-.longterm-box-text strong {
-    display: block;
-    font-size: 0.85rem;
-    color: var(--text-dark);
-}
-
-.longterm-box-text span {
-    display: block;
-    font-size: 0.78rem;
-    color: var(--text-mid);
-}
-
-.btn-longterm {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    background: var(--secondary-color);
-    color: #fff;
-    border-radius: 10px;
-    padding: 0.5rem 0.75rem;
-    font-weight: 700;
-    font-size: 0.85rem;
-    width: 100%;
-    transition: background 0.2s;
-}
-
-.btn-longterm:hover {
-    background: var(--secondary-dark);
-    color: #fff;
-}
-
-/* ── Video Tour Button ───────────────────────────────────────────── */
-.video-tour-btn {
-    background: var(--bg-sand);
-    border: 1.5px solid var(--border-warm);
-    color: var(--text-mid);
-    padding: 0.5rem 1rem;
-    border-radius: 10px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 0.9rem;
-    transition: all 0.2s;
-}
-
-.video-tour-btn:hover {
-    background: var(--primary-color);
-    border-color: var(--primary-color);
-    color: white;
-}
-
-/* ── Main-page unit cards (per-unit actions + search highlight) ──── */
-.units-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.875rem;
-}
-
-.unit-card {
-    border: 1px solid #EDE8DB;
-    border-radius: 16px;
-    overflow: hidden;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-/* Highlighted "matches your search" state */
-.unit-card.matched {
-    border: 2px solid var(--primary-color);
-    box-shadow: 0 12px 30px rgba(11, 130, 102, 0.20);
-}
-
-.unit-card-head {
-    display: grid;
-    grid-template-columns: 0.7fr 1fr 0.9fr 1.3fr auto;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 1rem 1.25rem;
-    background: var(--bg-warm);
-}
-
-/* With a photo, the row becomes two rows: the name across the top, and the
-   facts beneath it. Applied via a class rather than to every row, because a
-   unit with no photo renders no thumb and an empty fixed column would knock
-   that row's text out of line with its siblings.
- *
- * Restructured rather than just adding a sixth column. Five columns sharing one
- * line left the name about 140px wide — "Charming Coastal Getaway Retro Kitchen
- * & King Bed" wrapped to five lines — and squeezed the photo down to a size too
- * small to read at a glance. Lifting the name onto its own full-width row frees
- * the horizontal space for a photo big enough to actually see. */
-.unit-card-head.has-thumb {
-    grid-template-columns: auto 1fr;
-    grid-template-areas:
-        "name  name"
-        "thumb specs"
-        "thumb rent"
-        "thumb allin"
-        "thumb avail";
-    column-gap: 1rem;
-    row-gap: 0.2rem;
-}
-
-/* Scoped to .has-thumb so the original single-line rows are untouched. The area
-   names match the mobile template below, so only the shape changes per
-   breakpoint, not these assignments. */
-.unit-card-head.has-thumb .unit-specs  { grid-area: specs; }
-.unit-card-head.has-thumb .unit-rent   { grid-area: rent; }
-.unit-card-head.has-thumb .unit-avail  { grid-area: avail; }
-
-/* The title reads as the card's header: full width across the top, with a rule
-   under it. Nothing shares its row, so no neighbour can squeeze it — which is
-   what wrapped a 49-character unit name over six lines when the name sat beside
-   an auto-sized availability column. */
-.unit-card-head.has-thumb .unit-name {
-    grid-area: name;
-    min-width: 0;
-    font-size: 1rem;
-    padding-bottom: 0.6rem;
-    margin-bottom: 0.5rem;
-    border-bottom: 1px solid var(--border-warm);
-}
-
-/* Stacked beneath each other in one left-aligned column, so the eye runs
-   straight down: what it is, what it costs, when you can have it. */
-.unit-card-head.has-thumb .unit-specs,
-.unit-card-head.has-thumb .unit-rent,
-.unit-card-head.has-thumb .unit-allin,
-.unit-card-head.has-thumb .unit-avail {
-    justify-self: start;
-    min-width: 0;
-}
-
-.unit-card-head.has-thumb .unit-allin {
-    grid-area: allin;
-    justify-self: start;
-    min-width: 0;
-}
-
-.unit-card-head.has-thumb .unit-card__thumb {
-    grid-area: thumb;
-    align-self: center;
-}
-
-@media (min-width: 768px) {
-    /* Spans the three fact rows, centred against them. */
-}
-
-.unit-card.matched .unit-card-head {
-    background: #DDF0E5;
-}
-
-.unit-name {
-    font-weight: 700;
-    color: var(--text-dark);
-    font-size: 0.95rem;
-}
-
-.unit-specs {
-    color: #48514F;
-    font-size: 0.9rem;
-}
-
-.unit-rent {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-weight: 700;
-    font-size: 1.25rem;
-    color: var(--primary-color);
-}
-
-.unit-avail {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--primary-color);
-    font-weight: 600;
-    font-size: 0.875rem;
-}
-
-.unit-avail.has-dot::before {
-    content: '';
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--primary-color);
-    flex: none;
-}
-
-.unit-avail .text-success {
-    color: var(--primary-color) !important;
-    font-weight: 600;
-}
-
-.unit-avail .text-muted {
-    color: var(--text-muted) !important;
-    font-weight: 500;
-}
-
-/* Actions row (video tour + Airbnb + Apply) */
 .unit-utilities {
-    padding: 0.6rem 1.25rem;
-    border-top: 1px solid #F0EBDE;
-    font-size: 0.85rem;
-    font-weight: 600;
+    padding: 11px 14px;
+    font-size: 13px;
+    line-height: 1.45;
     color: var(--text-mid);
+    border-top: 1px solid #E7F0EA;
+    background: #F6FBF8;
 }
+.unit-utilities.included { color: var(--primary-deep); }
+/* Inside a .card-body, which already pads — drop the strip's own chrome. */
+.unit-utilities--inline { padding: 0 0 0.75rem; border-top: 0; background: none; }
 
-.unit-utilities.included {
-    color: var(--primary-color);
-}
-
-/* Inside a Bootstrap .card-body, which already pads its children — so this
-   variant drops the strip's own padding and top rule. */
-.unit-utilities--inline {
-    padding: 0 0 0.75rem;
-    border-top: 0;
-}
-
-.unit-utilities-list {
-    font-weight: 500;
-    color: var(--text-muted);
-}
-
-/* Chrome only. Bootstrap's .row/.col inside lays the buttons out — two columns
- * on phones, content-width and right-aligned from md up. */
 .unit-card-actions {
-    padding: 0.875rem 1.25rem;
+    padding: 12px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
     border-top: 1px solid #F0EBDE;
-}
-
-.unit-card.matched .unit-card-actions {
-    background: #EAF6EF;
+    margin-top: auto;
 }
 
 .unit-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-radius: 12px;
+    gap: 8px;
+    border-radius: 11px;
     text-decoration: none;
-    white-space: nowrap;
+    text-align: center;
     cursor: pointer;
     border: none;
-    transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
+    transition: background .18s, border-color .18s;
 }
-
 .unit-btn-video {
-    gap: 0.5rem;
     background: #fff;
     color: var(--primary-color);
     border: 1.5px solid #BFE0DD;
-    padding: 0.7rem 1.125rem;
-    font-size: 0.85rem;
+    padding: 11px;
+    font-size: 13.5px;
     font-weight: 700;
 }
-
-.unit-btn-video:hover {
-    background: #EAF6F4;
-    border-color: var(--primary-color);
-}
-
-.unit-btn-icon {
-    font-size: 0.9rem;
-    line-height: 1;
-}
+.unit-btn-video:hover { background: #EAF6F4; border-color: var(--primary-color); }
 
 .unit-btn-airbnb,
 .unit-btn-apply,
 .unit-btn-details {
+    flex: 1;
     flex-direction: column;
-    gap: 1px;
-    padding: 0.6rem 1.25rem;
+    gap: 2px;
+    padding: 11px 8px;
+}
+/* Where you go to read more, not to book — outline rather than filled. */
+.unit-btn-details { background: #fff; color: var(--primary-color); border: 1.5px solid var(--primary-color); }
+.unit-btn-details:hover { background: #EAF6F4; }
+.unit-btn-airbnb { background: #E0564B; color: #FFF6F3; }
+.unit-btn-airbnb:hover { background: #CE4A40; color: #FFF6F3; }
+.unit-btn-apply { background: var(--primary-color); color: var(--bg-sand); }
+.unit-btn-apply:hover { background: var(--primary-dark); color: var(--bg-sand); }
+.unit-btn-main { font-size: 13.5px; font-weight: 700; }
+.unit-btn-sub { font-size: 11.5px; opacity: .9; }
+.unit-btn-icon { font-size: 0.9rem; line-height: 1; }
+
+.play-icon {
+    position: relative;
+    display: inline-flex;
+    width: 15px;
+    height: 11px;
+    border: 1.5px solid currentColor;
+    border-radius: 3px;
+    margin-right: 6px;
+}
+.play-icon::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: 1px;
+    border-left: 6px solid currentColor;
+    border-top: 3.5px solid transparent;
+    border-bottom: 3.5px solid transparent;
 }
 
-/* The neutral one of the three: this is where you go to read more, not to
- * book, so it takes the outline treatment rather than a filled colour. */
-.unit-btn-details {
-    background: #fff;
-    color: var(--primary-color);
-    border: 1.5px solid var(--primary-color);
-}
-
-.unit-btn-details:hover {
-    background: #EAF6F4;
-}
-
-.unit-btn-airbnb {
-    background: #E0564B;
-    color: #FFF6F3;
-    box-shadow: 0 8px 20px rgba(224, 86, 75, 0.24);
-}
-
-.unit-btn-apply {
-    background: var(--primary-color);
-    color: #F4F1E8;
-    box-shadow: 0 8px 20px rgba(11, 130, 102, 0.24);
-}
-
-.unit-btn-airbnb:hover,
-.unit-btn-apply:hover {
-    transform: translateY(-1px);
-    color: #fff;
-}
-
-.unit-btn-main {
-    font-size: 0.875rem;
-    font-weight: 700;
-}
-
-.unit-btn-sub {
-    font-size: 0.7rem;
-    opacity: 0.85;
-}
-
-/* "Matches your search" indicator — inline on desktop, full-width bar on mobile */
+/* "Matches your search" — inline on wide screens, a full-width bar on phones. */
 .unit-match-inline {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     color: var(--primary-color);
-    font-size: 0.84rem;
+    font-size: 12.5px;
     font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .4px;
 }
-
 .unit-match-bar {
     display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 9px 14px;
+    background: var(--primary-color);
+    color: var(--bg-sand);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+}
+@media (max-width: 767.98px) {
+    .unit-match-inline { display: none; }
+    .unit-match-bar:not([hidden]) { display: flex; }
 }
 
 .unit-check {
@@ -1327,142 +780,252 @@ footer a:hover {
     justify-content: center;
     flex: none;
 }
-
 .unit-check::after {
     content: '';
     width: 8px;
     height: 4px;
-    border-left: 2px solid #F4F1E8;
-    border-bottom: 2px solid #F4F1E8;
+    border-left: 2px solid var(--bg-sand);
+    border-bottom: 2px solid var(--bg-sand);
     transform: rotate(-45deg);
     margin-top: -2px;
 }
+.unit-check.light { background: rgba(244, 241, 232, .22); }
 
-.unit-check.light {
-    background: rgba(244, 241, 232, 0.22);
-}
-
-/* Mobile: stack head, stack buttons full-width, matches-bar at card bottom */
-@media (max-width: 768px) {
-    .unit-card-head {
-        grid-template-columns: auto 1fr;
-        grid-template-areas:
-            "name  rent"
-            "specs avail";
-        row-gap: 0.5rem;
-    }
-
-    /* With a thumbnail, it takes a leading column and the text stacks beside it.
-     *
-     * The name and the availability each get a FULL-WIDTH row rather than
-     * sharing one with a neighbour. Pairing them off looks tidier in a mockup
-     * and falls apart with real content: an `auto` column holding "Available
-     * January 10, 2027" takes its whole max-content width, and the name's `1fr`
-     * track — which may shrink to its longest word — collapses to a column one
-     * word wide. That wrapped a unit name over six lines next to a mostly empty
-     * row. Only the short, predictable pair (specs and rent) shares a line. */
-    /* Same shape as desktop — header, then photo beside a stacked column — but
-       the call to action drops to its own full-width bar across the bottom
-       rather than sitting in a third column. */
-    .unit-card-head.has-thumb {
-        grid-template-columns: auto 1fr;
-        grid-template-areas:
-            "name  name"
-            "thumb specs"
-            "thumb rent"
-            "thumb allin"
-            "thumb avail";
-        column-gap: 0.85rem;
-        row-gap: 0.2rem;
-    }
-
-    .unit-name  { grid-area: name; }
-    .unit-rent  { grid-area: rent; justify-self: end; }
-    .unit-specs { grid-area: specs; }
-    .unit-avail { grid-area: avail; justify-self: start; }
-
-    .unit-card__thumb {
-        grid-area: thumb;
-        align-self: center;
-        width: 100px;
-        height: 75px;
-    }
-
-    .unit-rent {
-        font-size: 1.375rem;
-    }
-
-    .unit-card-actions {
-        padding: 0.75rem 1rem;
-    }
-
-    .unit-match-inline {
-        display: none;
-    }
-
-    .unit-btn {
-        padding: 0.5rem 0.75rem;
-        border-radius: 10px;
-    }
-
-    .unit-btn-video {
-        padding: 0.55rem 0.75rem;
-        font-size: 0.8rem;
-    }
-
-    .unit-btn { text-align: center; }
-
-    .unit-btn-main { font-size: 0.85rem; }
-    .unit-btn-sub  { font-size: 0.68rem; }
-
-    .unit-match-bar {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        padding: 0.75rem 1rem;
-        background: var(--primary-color);
-        color: #F4F1E8;
-        font-size: 0.84rem;
-        font-weight: 700;
-    }
-}
-
-/* ── Alert overrides ─────────────────────────────────────────────── */
-.alert-info {
-    background: var(--bg-sand);
-    border: 1px solid var(--border-warm);
-    color: var(--text-mid);
+/* ── Listing page (property-detail.js) booking boxes ─────────────── */
+.airbnb-box,
+.longterm-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
     border-radius: 12px;
+    padding: 0.85rem 1rem;
+}
+.airbnb-box { background: rgba(132, 210, 216, .12); border: 1px solid var(--accent-color); }
+.longterm-box { background: rgba(224, 122, 82, .1); border: 1px solid var(--secondary-color); }
+.airbnb-box-top,
+.longterm-box-top { display: flex; align-items: flex-start; gap: 0.65rem; }
+.airbnb-box-icon,
+.longterm-box-icon {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+.airbnb-box-icon { background: #FFE4E9; }
+.longterm-box-icon { background: #FBE3D6; }
+.airbnb-box-text strong,
+.longterm-box-text strong { display: block; font-size: 0.85rem; color: var(--text-dark); }
+.airbnb-box-text span,
+.longterm-box-text span { display: block; font-size: 0.78rem; color: var(--text-mid); }
+
+.btn-airbnb,
+.btn-longterm {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    border-radius: 10px;
+    padding: 0.5rem 0.75rem;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-decoration: none;
+    width: 100%;
+    transition: background .2s, color .2s;
+}
+.btn-airbnb { border: 1.5px solid #E0564B; color: #E0564B; background: #fff; }
+.btn-airbnb:hover { background: #E0564B; color: #fff; }
+.btn-airbnb.disabled { opacity: 0.5; pointer-events: none; cursor: not-allowed; }
+.btn-longterm { background: var(--secondary-color); color: #fff; }
+.btn-longterm:hover { background: var(--secondary-dark); color: #fff; }
+
+.video-tour-btn {
+    background: #fff;
+    border: 1.5px solid #BFE0DD;
+    color: var(--primary-color);
+    padding: 0.5rem 1rem;
+    border-radius: 11px;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+.video-tour-btn:hover { background: #EAF6F4; border-color: var(--primary-color); }
+
+/* ── Why / reviews / requirements / contact ──────────────────────── */
+.why-card {
+    height: 100%;
+    background: rgba(244, 241, 232, .06);
+    border: 1px solid rgba(244, 241, 232, .18);
+    border-radius: 18px;
+    padding: 24px;
+}
+.why-card .diamond { display: block; margin-bottom: 14px; }
+.why-card h3 { font-size: 22px; margin: 0 0 6px; }
+.why-card p { font-size: 14.5px; line-height: 1.55; margin: 0; }
+
+.testimonial-card {
+    height: 100%;
+    background: #fff;
+    border: 1px solid var(--border-warm);
+    border-radius: 20px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.testimonial-rating { display: flex; gap: 6px; }
+.testimonial-rating .diamond { background: var(--secondary-color); }
+.testimonial-quote {
+    font: 500 21px/1.4 'Cormorant Garamond', Georgia, serif;
+    color: #2A3534;
+    margin: 0;
+}
+.testimonial-card strong { color: var(--text-dark); }
+
+.hidden-testimonial { display: none; }
+.hidden-testimonial.show { display: block; }
+
+.requirements-list { list-style: none; padding: 8px 24px; }
+.requirements-list li {
+    position: relative;
+    padding: 12px 0 12px 20px;
+    border-bottom: 1px solid #F0EBDE;
+    line-height: 1.5;
+}
+.requirements-list li:last-child { border-bottom: none; }
+.requirements-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 20px;
+    width: 6px;
+    height: 6px;
+    background: var(--primary-color);
+    transform: rotate(45deg);
 }
 
-/* ── Hidden testimonials ─────────────────────────────────────────── */
-.hidden-testimonial {
-    display: none;
+.contact-tile {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-warm);
+    border-radius: 14px;
+    padding: 14px 16px;
+}
+.contact-tile__label {
+    font-size: 11.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #7E8B89;
+    font-weight: 700;
+}
+.contact-tile__value {
+    font: 700 19px 'Cormorant Garamond', Georgia, serif;
+    color: var(--text-dark);
+    text-decoration: none;
+    word-break: break-word;
+}
+.contact-tile__value:hover { color: var(--primary-color); }
+.contact-tile__note { font-size: 12.5px; color: var(--text-muted); }
+
+.rule-card { background: var(--bg-sand); border-radius: 14px; padding: 16px 18px; }
+.rule-card strong { color: var(--text-dark); }
+.rule-card p { font-size: 14px; line-height: 1.55; color: #56605E; margin: 5px 0 0; }
+
+/* A sand band for page-specific calls to action (e.g. unit.php). */
+.cta-section { background: var(--bg-sand); }
+
+/* ── Footer ──────────────────────────────────────────────────────── */
+.site-footer {
+    background: var(--primary-color);
+    color: #DCEBE6;
+    padding: clamp(48px, 6vw, 72px) 0 30px;
+    font-size: 14.5px;
+}
+.site-footer p { line-height: 1.7; max-width: 30ch; }
+.site-footer__brand {
+    font: 600 22px 'Cormorant Garamond', Georgia, serif;
+    color: #F7F4EC;
+    margin-bottom: 10px;
+}
+.site-footer__head {
+    font-size: 11.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--peach);
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+.footer-links { display: flex; flex-direction: column; gap: 8px; }
+.footer-links a { color: #E6F0EC; text-decoration: none; }
+.footer-links a:hover { color: #fff; text-decoration: underline; }
+.site-footer__pill {
+    border: 1px solid rgba(244, 241, 232, .35);
+    color: var(--bg-sand);
+    padding: 8px 14px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+.site-footer__pill:hover { background: rgba(244, 241, 232, .12); color: #fff; }
+.site-footer__legal {
+    margin-top: 34px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(244, 241, 232, .18);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12.5px;
+    color: #BFD8D0;
+}
+.site-footer__legal a { color: var(--bg-sand); }
+
+/* ── Misc shared pieces ──────────────────────────────────────────── */
+/* A quiet pointer to the public API on pages that show its data. */
+.api-note-strip {
+    border-top: 1px solid var(--border-warm);
+    border-bottom: 1px solid var(--border-warm);
+    background: var(--bg-warm);
+    padding: 0.9rem 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+.api-note-strip a { color: var(--primary-color); font-weight: 600; text-decoration: none; }
+.api-note-strip a:hover,
+.api-note-strip a:focus { text-decoration: underline; }
+
+/* Gulf Coast Dev network cards (about.php) */
+.network-card { transition: transform .2s ease, box-shadow .2s ease; }
+.network-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0, 0, 0, .12); }
+.network-card--current { border: 2px solid var(--primary-color); }
+.network-card__img { aspect-ratio: 16 / 9; object-fit: cover; background: #F2F7F4; }
+.network-tag {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    margin: 0 0.25rem 0.25rem 0;
+    border-radius: 999px;
+    background: rgba(11, 130, 102, .1);
+    color: var(--primary-color);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.network-current-label { display: inline-block; font-size: 0.85rem; font-weight: 600; color: var(--primary-color); }
+@media (prefers-reduced-motion: reduce) {
+    .network-card,
+    .network-card:hover { transition: none; transform: none; }
 }
 
-.hidden-testimonial.show {
-    display: block;
-}
+.video-modal .modal-content { background: #000; }
+.video-modal .modal-header { border-bottom: none; }
+.video-modal .btn-close { filter: invert(1); }
+.video-modal .ratio { background: #000; }
 
-/* ── Responsive ──────────────────────────────────────────────────── */
+/* Listing page carousel: touch swipe works; the arrows are unreliable on touch. */
 @media (max-width: 768px) {
-    .hero-section {
-        min-height: 400px;
-    }
-
-    .hero-section h1 {
-        font-size: 2rem;
-    }
-
-    .hero-carousel .carousel-item img {
-        height: 400px;
-    }
-
-    /* Hide carousel prev/next buttons on the listing page for mobile
-       (touch swipe still works; buttons are unreliable on touch devices) */
     #property-detail-container .carousel-control-prev,
-    #property-detail-container .carousel-control-next {
-        display: none;
-    }
+    #property-detail-container .carousel-control-next { display: none; }
 }

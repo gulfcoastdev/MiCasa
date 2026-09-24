@@ -15,7 +15,7 @@
 //
 // Usage, from any page that has already required lib/rental-model.php:
 //
-//     $moveInReadyBg = 'bg-light';   // optional, alternates against the section above
+//     $moveInReadyBg = 'section--white';   // optional, alternates against the section above
 //     include __DIR__ . '/components/move-in-ready.php';
 
 require_once __DIR__ . '/../lib/rental-model.php';
@@ -26,32 +26,41 @@ $mir = moveInReadySpec();
 // advertise a benefit with no content behind it.
 if (empty($mir['highlights'])) return;
 
-$mirBg      = $moveInReadyBg ?? '';
+$mirBg      = $moveInReadyBg ?? 'section--sand';
 $mirHeading = $moveInReadyHeading ?? $mir['headline'];
+$mirNote    = $moveInReadyNote ?? '';   // optional trusted HTML paragraph under the summary
 $mirE       = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+$mirAll     = rentalCatalog()['universalAmenities'];
 ?>
-<section id="move-in-ready" class="py-5 <?= $mirE($mirBg) ?>">
+<section id="move-in-ready" class="section <?= $mirE($mirBg) ?>">
     <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-9 text-center">
-                <h2 class="mb-3"><?= $mirE($mirHeading) ?></h2>
-                <p class="lead text-muted mb-5"><?= $mirE($mir['summary']) ?></p>
+        <div class="row g-5 align-items-start">
+            <div class="col-lg-6 d-flex flex-column gap-3">
+                <span class="eyebrow">Stocked &amp; ready from day one</span>
+                <h2 class="section-title"><?= $mirE($mirHeading) ?></h2>
+                <p class="text-muted mb-0"><?= $mirE($mir['summary']) ?></p>
+                <?php if ($mirNote): ?><p class="text-muted mb-0"><?= $mirNote ?></p><?php endif; ?>
             </div>
-        </div>
-
-        <div class="row justify-content-center">
-            <div class="col-lg-9">
-                <ul class="list-unstyled row row-cols-1 row-cols-md-2 g-3 mb-0">
-                    <?php foreach ($mir['highlights'] as $highlight): ?>
-                        <li class="col d-flex gap-2">
-                            <span aria-hidden="true" style="color:var(--primary-color);">&check;</span>
-                            <span><?= $mirE($highlight) ?></span>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
-
-                <?php if (!empty($mir['detailsNote'])): ?>
-                    <p class="text-center text-muted small mt-4 mb-0"><?= $mirE($mir['detailsNote']) ?></p>
+            <div class="col-lg-6 d-flex flex-column gap-3">
+                <div class="panel">
+                    <ul class="check-list">
+                        <?php foreach ($mir['highlights'] as $highlight): ?>
+                            <li><?= $mirE($highlight) ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                    <?php if (!empty($mir['detailsNote'])): ?>
+                        <p class="small text-muted mt-3 mb-2"><?= $mirE($mir['detailsNote']) ?></p>
+                    <?php endif; ?>
+                </div>
+                <?php if ($mirAll): ?>
+                    <div class="panel">
+                        <div class="panel__label">All properties include</div>
+                        <div class="row row-cols-2 g-2 fw-semibold">
+                            <?php foreach ($mirAll as $amenity): ?>
+                                <span class="col"><?= $mirE($amenity) ?></span>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
                 <?php endif; ?>
             </div>
         </div>
@@ -60,4 +69,4 @@ $mirE       = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 <?php
 // Scoped to this include so a page rendering the section twice — or rendering
 // another component afterwards — does not inherit these settings.
-unset($moveInReadyBg, $moveInReadyHeading, $mir, $mirBg, $mirHeading, $mirE);
+unset($moveInReadyBg, $moveInReadyHeading, $moveInReadyNote, $mir, $mirBg, $mirHeading, $mirNote, $mirE, $mirAll);
