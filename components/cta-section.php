@@ -30,7 +30,7 @@ require_once __DIR__ . '/../lib/rental-model.php';   // screeningStatement()
             </div>
             <div class="col-lg-7 d-flex flex-column gap-2">
                 <div class="rule-card">
-                    <strong>First-time guests — stays under 6 months</strong>
+                    <strong>First-time guests — shorter stays</strong>
                     <p>For convenience, we generally recommend booking through Airbnb, VRBO, or another booking platform linked on the individual unit page. If you have any questions, feel free to contact us.</p>
                 </div>
                 <div class="rule-card">
@@ -38,8 +38,8 @@ require_once __DIR__ . '/../lib/rental-model.php';   // screeningStatement()
                     <p>Guests who have stayed with us before are welcome to contact us about direct booking options.</p>
                 </div>
                 <div class="rule-card">
-                    <strong>Stays of 6 months or longer</strong>
-                    <p>Contact us for availability, pricing, screening, and lease information.</p>
+                    <strong>Leases</strong>
+                    <p>Listed prices are for 6+ month leases; shorter lease terms are available on inquiry. Contact us for availability, pricing, screening, and lease information.</p>
                 </div>
                 <p class="small text-muted mb-0 mt-1"><?= htmlspecialchars(screeningStatement()) ?></p>
                 <p class="small text-muted text-center mt-2 mb-0">Special discounts for military &amp; veterans · Equal Housing Opportunity</p>

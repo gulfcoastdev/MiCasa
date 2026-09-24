@@ -104,13 +104,13 @@ $allIn   = $property['utilityBundle']['includedInRent'] ? null : $property['util
             <?php if ($unit['links']['airbnb']): ?>
               <a href="<?= $e($unit['links']['airbnb']) ?>" class="unit-btn unit-btn-airbnb"
                  onclick="return trackConversion(conversionTags.bookNow, <?= $e(json_encode($unit['links']['airbnb'])) ?>, 'airbnb_click', <?= $e(json_encode(['unit_id' => $unit['id'], 'unit_name' => $unit['name'], 'property_name' => $property['name'], 'price' => $unit['rent']['amount'], 'booking_platform' => 'airbnb'])) ?>)">
-                <span class="unit-btn-main">View on Airbnb</span><span class="unit-btn-sub">Under 6 months</span>
+                <span class="unit-btn-main">View on Airbnb</span><span class="unit-btn-sub">Recommended for shorter stays</span>
               </a>
             <?php endif; ?>
             <?php if ($unit['links']['booking']): ?>
               <a href="<?= $e($unit['links']['booking']) ?>" class="unit-btn unit-btn-apply"
                  onclick="return trackConversion(conversionTags.bookNow, <?= $e(json_encode($unit['links']['booking'])) ?>, 'apply_click', <?= $e(json_encode(['unit_id' => $unit['id'], 'unit_name' => $unit['name'], 'property_name' => $property['name'], 'price' => $unit['rent']['amount'], 'booking_platform' => 'direct_apply'])) ?>)">
-                <span class="unit-btn-main">Apply now</span><span class="unit-btn-sub">6 months or longer</span>
+                <span class="unit-btn-main">Apply now</span><span class="unit-btn-sub">Lease application</span>
               </a>
             <?php endif; ?>
           </div>
