@@ -301,7 +301,7 @@ include __DIR__ . '/components/header.php';
 
     <!-- ── The move-in-ready inventory ─────────────────────────────── -->
     <?php
-    $moveInReadyBg = 'bg-light';
+    $moveInReadyBg = 'section--white';
     $moveInReadyHeading = 'What your assignee walks into';
     include __DIR__ . '/components/move-in-ready.php';
     ?>

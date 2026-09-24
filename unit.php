@@ -483,7 +483,7 @@ include __DIR__ . '/components/analytics.php';
   // The itemized inventory. The "What's included" block above covers amenities
   // and what the rent buys; this answers the different question a tenant has on
   // the night they arrive — is there a pan, a plate, a towel, any soap.
-  $moveInReadyBg = 'bg-light';
+  $moveInReadyBg = 'section--white';
   include __DIR__ . '/components/move-in-ready.php';
   ?>
 
@@ -542,6 +542,8 @@ include __DIR__ . '/components/analytics.php';
     </div>
   </section>
 
+  <?php include __DIR__ . '/components/cta-section.php'; ?>
+
 </main>
 
 <?php include __DIR__ . '/components/photo-viewer.php'; ?>
@@ -559,7 +561,6 @@ include __DIR__ . '/components/webmcp.php';
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="<?= assetv('assets/scripts/navigation.js') ?>"></script>
-<script src="<?= assetv('assets/scripts/logo-loader.js') ?>"></script>
 <?php if ($unit): ?>
 <script src="<?= assetv('assets/scripts/video-modal.js') ?>"></script>
 <script src="<?= assetv('assets/scripts/unit-gallery.js') ?>"></script>

@@ -22,52 +22,55 @@ $photo     = $unit['media']['images'][0];
 // so it cannot live in the property's shared amenity list.
 $features = array_merge($unit['garage'] ? ['Garage parking'] : [], $unit['property']['ownAmenities']);
 ?>
-<div class="col-lg-6">
-  <div class="card featured-card h-100">
-    <a href="<?= $e($unit['links']['unit']) ?>">
-      <img src="<?= $e($photo['path']) ?>" class="card-img-top" alt="<?= $e($photo['alt']) ?>"
-           style="height: 220px; object-fit: cover; display: block;" loading="lazy">
+<div class="col-md-6 col-lg-4">
+  <article class="featured-card">
+    <a class="featured-card__photo" href="<?= $e($unit['links']['unit']) ?>">
+      <img src="<?= $e($photo['path']) ?>" alt="<?= $e($photo['alt']) ?>" loading="lazy">
     </a>
-    <div class="card-body d-flex flex-column">
-      <h5 class="card-title mb-1"><?= $e($unit['property']['shortName']) ?></h5>
-      <p class="text-muted small mb-2"><?= $e($unit['address']['display']) ?></p>
-      <p class="mb-2">
+    <div class="featured-card__body">
+      <div>
+        <h3><?= $e($unit['property']['shortName']) ?></h3>
+        <p class="featured-card__addr"><?= $e($unit['address']['display']) ?></p>
+      </div>
+      <span class="featured-card__specs">
         <?= $e($unit['bedrooms']) ?> Bed &middot; <?= $e($unit['bathrooms']) ?> Bath
         &middot; <?= $e(number_format($unit['squareFootage'])) ?> sq ft
-      </p>
+      </span>
 
       <?php // Utilities are stated in BOTH directions. Silence on a $1,595 home
             // reads as "not included" to someone who just saw "+ $400". ?>
-      <div class="fs-4 fw-bold text-primary mb-1">
-        $<?= $e(number_format($rent)) ?><span class="fs-6 fw-normal text-muted">/month<?=
-          $utilities ? ' + $' . $e(number_format($utilities)) . ' utilities' : ', utilities included'
-        ?></span>
-      </div>
-      <div class="text-muted small mb-2">
-        <?= $utilities ? '$' . $e(number_format($rent + $utilities)) . '/month total &middot; ' : '' ?>
-        <?= $e($months) ?>+ month lease
+      <div>
+        <div class="featured-card__price">
+          $<?= $e(number_format($rent)) ?>/month<?= $utilities ? ' + $' . $e(number_format($utilities)) . ' utilities' : '' ?>
+        </div>
+        <div class="featured-card__note">
+          <?= $utilities ? '$' . $e(number_format($rent + $utilities)) . '/month total' : 'Utilities included' ?>
+          &middot; <?= $e($months) ?>+ month lease
+        </div>
       </div>
 
-      <p class="small text-muted mb-3"><?= $e($unit['availability']['label']) ?></p>
-      <div class="mb-3">
+      <span class="featured-card__avail"><?= $e($unit['availability']['label']) ?></span>
+      <div>
         <?php foreach ($features as $feature): ?>
-          <span class="amenity-badge me-1 mb-1"><?= $e($feature) ?></span>
+          <span class="amenity-badge"><?= $e($feature) ?></span>
         <?php endforeach; ?>
       </div>
 
-      <div class="mt-auto d-flex flex-column gap-2">
+      <div class="featured-card__actions">
         <?php if ($unit['media']['tourUrl']): ?>
-          <button class="video-tour-btn w-100"
+          <button class="unit-btn unit-btn-video"
                   onclick="openVideoTour(<?= $e(json_encode($unit['media']['tourUrl'])) ?>, <?= $e(json_encode($unit['name'])) ?>)">
-            &#127909; Watch Video Tour
+            <span class="play-icon"></span>Watch video tour
           </button>
         <?php endif; ?>
-        <a href="<?= $e($unit['links']['unit']) ?>" class="btn btn-outline-primary w-100">More Details</a>
-        <?php if ($unit['links']['booking']): ?>
-          <a href="#" class="btn btn-primary w-100"
-             onclick="return trackConversion(conversionTags.bookNow, <?= $e(json_encode($unit['links']['booking'])) ?>)">Book Now</a>
-        <?php endif; ?>
+        <div class="d-flex gap-2">
+          <a href="<?= $e($unit['links']['unit']) ?>" class="btn btn-primary flex-fill">More details</a>
+          <?php if ($unit['links']['booking']): ?>
+            <a href="#" class="btn btn-accent flex-fill"
+               onclick="return trackConversion(conversionTags.bookNow, <?= $e(json_encode($unit['links']['booking'])) ?>)">Book now</a>
+          <?php endif; ?>
+        </div>
       </div>
     </div>
-  </div>
+  </article>
 </div>

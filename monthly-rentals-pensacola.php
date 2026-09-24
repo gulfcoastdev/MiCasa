@@ -308,7 +308,7 @@ include __DIR__ . '/components/header.php';
         </div>
     </section>
 
-    <?php $moveInReadyBg = 'bg-light';
+    <?php $moveInReadyBg = 'section--white';
           $moveInReadyHeading = 'What comes with every monthly rental';
           include __DIR__ . '/components/move-in-ready.php'; ?>
 

@@ -527,6 +527,7 @@ include __DIR__ . '/components/analytics.php';
             </div>
         </div>
     </section>
+    <?php include __DIR__ . '/components/cta-section.php'; ?>
 </main>
 
 <?php

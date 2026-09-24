@@ -1,38 +1,52 @@
-<footer class="py-4">
+<?php
+// Server-rendered from the view model, so the links are on every page and cost
+// no JavaScript.
+require_once __DIR__ . '/../lib/rental-model.php';
+require_once __DIR__ . '/../lib/seo-route.php';   // navPropertyLinks()
+require_once __DIR__ . '/phone-link.php';
+require_once __DIR__ . '/email-link.php';
+$footerSocial = rentalCatalog()['contact']['socialMedia'] ?? [];
+$footer_e = static fn($s): string => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
+?>
+<footer class="site-footer">
     <div class="container">
-        <?php
-        // Server-rendered from the view model. This was filled in by
-        // main-page.js off window.propertyData, which meant the links appeared
-        // on the home page and nowhere else — every other page carried an empty
-        // container. They are on every page now, and cost no JavaScript.
-        require_once __DIR__ . '/../lib/rental-model.php';
-        $footerSocial = rentalCatalog()['contact']['socialMedia'] ?? [];
-        $footer_e = static fn($s): string => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
-        ?>
-        <?php if (array_filter($footerSocial)): ?>
-            <div id="social-media-container" class="d-flex justify-content-center gap-3 mb-3">
-                <?php if (!empty($footerSocial['facebook'])): ?>
-                    <a href="<?= $footer_e($footerSocial['facebook']) ?>" target="_blank" rel="noopener"
-                       class="social-link" aria-label="Mi Casa Rentals on Facebook">&#128218;</a>
-                <?php endif; ?>
-                <?php if (!empty($footerSocial['instagram'])): ?>
-                    <a href="<?= $footer_e($footerSocial['instagram']) ?>" target="_blank" rel="noopener"
-                       class="social-link" aria-label="Mi Casa Rentals on Instagram">&#128247;</a>
-                <?php endif; ?>
+        <div class="row g-4">
+            <div class="col-sm-6 col-lg-3">
+                <div class="site-footer__brand">Mi Casa Rentals</div>
+                <p>Furnished monthly and corporate rentals in Pensacola, Florida.</p>
+                <div class="d-flex gap-2">
+                    <?php if (!empty($footerSocial['facebook'])): ?>
+                        <a class="site-footer__pill" href="<?= $footer_e($footerSocial['facebook']) ?>" target="_blank" rel="noopener">Facebook</a>
+                    <?php endif; ?>
+                    <?php if (!empty($footerSocial['instagram'])): ?>
+                        <a class="site-footer__pill" href="<?= $footer_e($footerSocial['instagram']) ?>" target="_blank" rel="noopener">Instagram</a>
+                    <?php endif; ?>
+                </div>
             </div>
-        <?php endif; ?>
-
-        <nav class="footer-links d-flex flex-wrap justify-content-center gap-3 mb-3">
-            <a href="/monthly-rentals-pensacola.php">Monthly Rentals Pensacola</a>
-            <a href="/index.php#properties">All Properties</a>
-            <a href="/corporate-housing.php">Corporate Housing</a>
-            <a href="/api.php">API / Developer Access</a>
-            <a href="/about.php">About</a>
-            <a href="/about.php#network">Gulf Coast Dev Network</a>
-            <a href="/index.php#contact">Contact</a>
-        </nav>
-
-        <p class="text-center mb-0 opacity-75">&copy; <?php echo date('Y'); ?> Mi Casa Rentals - Pensacola, Florida. All rights reserved.</p>
-        <p class="text-center small mb-0 opacity-75">Part of the <a href="/about.php#network">Gulf Coast Dev network</a>.</p>
+            <nav class="col-sm-6 col-lg-3 footer-links" aria-label="Explore">
+                <div class="site-footer__head">Explore</div>
+                <a href="/monthly-rentals-pensacola.php">Monthly Rentals Pensacola</a>
+                <a href="/index.php#properties">All Properties</a>
+                <a href="/corporate-housing.php">Corporate Housing</a>
+                <a href="/api.php">API / Developer Access</a>
+                <a href="/about.php">About</a>
+            </nav>
+            <nav class="col-sm-6 col-lg-3 footer-links" aria-label="Properties">
+                <div class="site-footer__head">Properties</div>
+                <?php foreach (navPropertyLinks() as $label => $href): ?>
+                    <a href="<?= $footer_e($href) ?>"><?= $footer_e($label) ?></a>
+                <?php endforeach; ?>
+            </nav>
+            <div class="col-sm-6 col-lg-3 footer-links">
+                <div class="site-footer__head">Contact</div>
+                <?php include_phone_link(['icon' => false]); ?>
+                <?php include_email_link(['icon' => false]); ?>
+                <span>Pensacola, Florida</span>
+            </div>
+        </div>
+        <div class="site-footer__legal">
+            <span>&copy; <?= date('Y') ?> Mi Casa Rentals - Pensacola, Florida. All rights reserved.</span>
+            <span>Part of the <a href="/about.php#network">Gulf Coast Dev network</a> · Equal Housing Opportunity</span>
+        </div>
     </div>
 </footer>

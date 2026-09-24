@@ -86,6 +86,16 @@ function seoRedirect(string $url): void {
 // alike, and rather than bare-relative so it survives the extra directory level
 // of a unit URL. Resolved through the catalog by id, slug OR urlSlug, so a
 // renamed urlSlug updates every navbar link instead of leaving a 301 behind.
+// The Properties menu, shared by the header dropdown and the footer column.
+function navPropertyLinks(): array {
+    return [
+        '1 Bedroom - Near UWF & Navy Federal'    => propertyHref('pensacola-rebecca-street-one-bedroom'),
+        '2 Bedroom - West Florida Hospital Area' => propertyHref('pensacola-west-florida-hospital-two-bedroom'),
+        'Gated 3 Bedroom - Downtown & NAS'       => propertyHref('pensacola-downtown-gated-three-bedroom'),
+        '3 Bedroom - Downtown & NAS'             => propertyHref('pensacola-downtown-three-bedroom'),
+    ];
+}
+
 function propertyHref(string $idOrSlug): string {
     $raw = getPropertyBySlugPHP($idOrSlug);
     if ($raw === null) return '/';

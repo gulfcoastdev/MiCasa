@@ -60,22 +60,21 @@ function include_tenant_requirements(array $options = []): void {
         return;
     }
     ?>
-    <section id="requirements" class="requirements-section py-5">
+    <section id="requirements" class="section section--sand">
         <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <h2 class="text-center mb-3">Tenant Requirements</h2>
-                    <p class="text-center text-muted mb-4"><?= $e(tenant_requirements_intro()) ?></p>
-
-                    <div class="card p-4">
-                        <ul class="requirements-list mb-0">
-                            <?php foreach ($items as $item): ?>
-                            <li><?= $e($item) ?></li>
-                            <?php endforeach; ?>
-                        </ul>
-                    </div>
-
-                    <p class="text-center text-muted mt-4 small"><?= $e(tenant_requirements_note()) ?></p>
+            <div class="row g-5">
+                <div class="col-lg-5">
+                    <span class="eyebrow">Leases of 6+ months</span>
+                    <h2 class="section-title mb-3">Tenant Requirements</h2>
+                    <p class="text-muted"><?= $e(tenant_requirements_intro()) ?></p>
+                    <p class="small text-muted mb-0"><?= $e(tenant_requirements_note()) ?></p>
+                </div>
+                <div class="col-lg-7">
+                    <ul class="requirements-list panel mb-0">
+                        <?php foreach ($items as $item): ?>
+                        <li><?= $e($item) ?></li>
+                        <?php endforeach; ?>
+                    </ul>
                 </div>
             </div>
         </div>

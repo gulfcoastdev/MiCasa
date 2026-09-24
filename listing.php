@@ -167,9 +167,7 @@ if ($property) {
         <?php // Outside #property-detail-container, which the renderer replaces. ?>
         <?php include 'components/api-note.php'; ?>
 
-        <?php include 'components/cta-section.php'; ?>
-
-        <!-- Marketing Component -->
+        <!-- Why / reviews / requirements / contact -->
         <?php include 'components/marketing.php'; ?>
     </main>
 
@@ -183,7 +181,6 @@ include __DIR__ . '/components/webmcp.php';
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="<?php echo assetv('assets/scripts/navigation.js'); ?>"></script>
-    <script src="<?php echo assetv('assets/scripts/logo-loader.js'); ?>"></script>
     <script src="<?php echo assetv('assets/scripts/video-modal.js'); ?>"></script>
     <script src="<?php echo assetv('assets/scripts/testimonials.js'); ?>"></script>
     <script>
