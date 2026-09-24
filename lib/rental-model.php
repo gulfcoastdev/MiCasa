@@ -358,8 +358,8 @@ function leaseTermsStatement(): string {
 }
 
 function screeningStatement(): string {
-    return 'The process is the same whatever the length: every tenant staying over a week goes through '
-         . 'our standard tenant screening, including a background check.';
+    return 'Every tenant staying over a week goes through our standard tenant screening, '
+         . 'including a background check.';
 }
 
 function moveInReadySpec(): array {
