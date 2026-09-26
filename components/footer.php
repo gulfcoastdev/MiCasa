@@ -28,9 +28,9 @@ $footer_e = static fn($s): string => htmlspecialchars((string) $s, ENT_QUOTES, '
                 <a href="/monthly-rentals-pensacola.php">Monthly Rentals Pensacola</a>
                 <a href="/index.php#properties">All Properties</a>
                 <a href="/corporate-housing.php">Corporate Housing</a>
-                <a href="/travel-nurse-housing-pensacola.php">Travel Nurse Housing</a>
-                <a href="/military-housing-nas-pensacola.php">Near NAS Pensacola</a>
-                <a href="/furnished-rentals-near-uwf.php">Near UWF</a>
+                <a href="/travel-nurse-housing-pensacola">Travel Nurse Housing</a>
+                <a href="/military-housing-nas-pensacola">Near NAS Pensacola</a>
+                <a href="/furnished-rentals-near-uwf">Near UWF</a>
                 <a href="/api.php">API / Developer Access</a>
                 <a href="/about.php">About</a>
             </nav>

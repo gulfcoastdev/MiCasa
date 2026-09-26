@@ -18,6 +18,7 @@ function audiencePages(): array {
     return [
         'travel-nurse' => [
             'file'        => 'travel-nurse-housing-pensacola.php',
+            'path'        => 'travel-nurse-housing-pensacola',   // clean URL, rewritten by .htaccess (adRoutes())
             'title'       => 'Travel Nurse Housing Pensacola | Furnished Monthly Rentals',
             'description' => 'Furnished travel nurse housing in Pensacola near West Florida Hospital, Baptist and Sacred Heart. Fully stocked, monthly terms, live availability.',
             'breadcrumb'  => 'Travel nurse housing',
@@ -37,6 +38,7 @@ function audiencePages(): array {
         ],
         'military' => [
             'file'        => 'military-housing-nas-pensacola.php',
+            'path'        => 'military-housing-nas-pensacola',   // clean URL, rewritten by .htaccess (adRoutes())
             'title'       => 'Furnished Rentals Near NAS Pensacola | Military Housing',
             'description' => 'Furnished monthly rentals near NAS Pensacola and Corry Station for PCS, TDY and training. Military discount, fully stocked, move in with a suitcase.',
             'breadcrumb'  => 'Military housing near NAS Pensacola',
@@ -56,6 +58,7 @@ function audiencePages(): array {
         ],
         'uwf' => [
             'file'        => 'furnished-rentals-near-uwf.php',
+            'path'        => 'furnished-rentals-near-uwf',   // clean URL, rewritten by .htaccess (adRoutes())
             'title'       => 'Furnished Rentals Near UWF | Pensacola Monthly Housing',
             'description' => 'Furnished monthly rentals near the University of West Florida and West Florida Hospital — Harbor Villas and Rebecca Street. Stocked, live availability.',
             'breadcrumb'  => 'Furnished rentals near UWF',

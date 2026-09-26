@@ -55,7 +55,7 @@ function buildSitemapXml(): string {
     require_once __DIR__ . '/audience-pages.php';
     foreach (audiencePages() as $a) {
         $urls[] = [
-            'loc'        => SITE_BASE_URL . '/' . $a['file'],
+            'loc'        => SITE_BASE_URL . '/' . $a['path'],
             'lastmod'    => lastmodOf($a['file'], 'lib/audience-pages.php', 'components/audience-page.php', $data),
             'changefreq' => 'weekly',
             'priority'   => '0.9',

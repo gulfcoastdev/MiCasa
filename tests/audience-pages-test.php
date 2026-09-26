@@ -11,6 +11,7 @@ require_once __DIR__ . '/harness.php';
 require_once __DIR__ . '/../lib/audience-pages.php';
 require_once __DIR__ . '/../lib/sitemap.php';
 require_once __DIR__ . '/../lib/llms.php';
+require_once __DIR__ . '/../lib/ad-route.php';
 
 $root    = dirname(__DIR__);
 $pages   = audiencePages();
@@ -23,9 +24,10 @@ foreach ($pages as $key => $a) {
     checkTrue("$key: page file exists", is_file("$root/{$a['file']}"));
     checkTrue("$key: title fits a result (" . mb_strlen($a['title']) . ')', mb_strlen($a['title']) <= 60);
     checkTrue("$key: description fits (" . mb_strlen($a['description']) . ')', mb_strlen($a['description']) <= 160);
-    checkContains("$key: in sitemap", $sitemap, SITE_BASE_URL . '/' . $a['file']);
-    checkContains("$key: in llms.txt", $llms, SITE_BASE_URL . '/' . $a['file']);
-    checkContains("$key: linked from the footer", $footer, '/' . $a['file']);
+    check("$key: clean URL is a registered route", adRoutes()[$a['path']] ?? null, $a['file']);
+    checkContains("$key: in sitemap (clean URL)", $sitemap, '<loc>' . SITE_BASE_URL . '/' . $a['path'] . '</loc>');
+    checkContains("$key: in llms.txt (clean URL)", $llms, SITE_BASE_URL . '/' . $a['path'] . ')');
+    checkContains("$key: linked from the footer (clean URL)", $footer, 'href="/' . $a['path'] . '"');
 
     $t = audienceDistanceTable($a['landmarks'], $catalog['properties']);
     check("$key: every landmark resolves", count($t['landmarks']), count($a['landmarks']));
@@ -38,7 +40,7 @@ foreach ($pages as $key => $a) {
     checkContains("$key: title rendered", $out, '<title>' . htmlspecialchars($a['title'], ENT_QUOTES) . '</title>');
     checkContains("$key: h1 rendered", $out, htmlspecialchars($a['h1'], ENT_QUOTES) . '</h1>');
     checkContains("$key: direct answer rendered", $out, htmlspecialchars($a['answer'], ENT_QUOTES));
-    checkContains("$key: canonical", $out, 'rel="canonical" href="' . SITE_BASE_URL . '/' . $a['file'] . '"');
+    checkContains("$key: canonical is the clean URL", $out, 'rel="canonical" href="' . SITE_BASE_URL . '/' . $a['path'] . '"');
     checkContains("$key: FAQ structured data", $out, '"@type": "FAQPage"');
     checkContains("$key: origin trial token (webmcp tools)", $out, 'http-equiv="origin-trial"');
     check("$key: one unit card per unit", substr_count($out, 'class="card h-100 unit-card"'), count(rentalUnits()));

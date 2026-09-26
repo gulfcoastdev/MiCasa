@@ -34,9 +34,9 @@ Corporate housing is a core part of what Mi Casa Rentals does. Monthly rates and
 - [All rentals](https://www.micasa.rentals/): Browse every furnished property; search by move-in date and bedrooms.
 - [Monthly rentals in Pensacola](https://www.micasa.rentals/monthly-rentals-pensacola.php): Every unit with live pricing and availability, grouped by bedroom count.
 - [Corporate housing](https://www.micasa.rentals/corporate-housing.php): Furnished, stocked monthly rentals for relocation, travel healthcare, military assignments, project teams and temporary housing.
-- [Travel Nurse Housing in Pensacola](https://www.micasa.rentals/travel-nurse-housing-pensacola.php): Furnished travel nurse housing in Pensacola near West Florida Hospital, Baptist and Sacred Heart. Fully stocked, monthly terms, live availability.
-- [Furnished Rentals Near NAS Pensacola](https://www.micasa.rentals/military-housing-nas-pensacola.php): Furnished monthly rentals near NAS Pensacola and Corry Station for PCS, TDY and training. Military discount, fully stocked, move in with a suitcase.
-- [Furnished Rentals Near UWF](https://www.micasa.rentals/furnished-rentals-near-uwf.php): Furnished monthly rentals near the University of West Florida and West Florida Hospital — Harbor Villas and Rebecca Street. Stocked, live availability.
+- [Travel Nurse Housing in Pensacola](https://www.micasa.rentals/travel-nurse-housing-pensacola): Furnished travel nurse housing in Pensacola near West Florida Hospital, Baptist and Sacred Heart. Fully stocked, monthly terms, live availability.
+- [Furnished Rentals Near NAS Pensacola](https://www.micasa.rentals/military-housing-nas-pensacola): Furnished monthly rentals near NAS Pensacola and Corry Station for PCS, TDY and training. Military discount, fully stocked, move in with a suitcase.
+- [Furnished Rentals Near UWF](https://www.micasa.rentals/furnished-rentals-near-uwf): Furnished monthly rentals near the University of West Florida and West Florida Hospital — Harbor Villas and Rebecca Street. Stocked, live availability.
 - [Developer API](https://www.micasa.rentals/api.php): Documentation for the free public API below.
 
 ## Data & API
