@@ -36,13 +36,16 @@
 
     # Every asset path on these pages is relative, so a trailing slash would
     # resolve them one directory too deep. Normalise it away.
-    RewriteRule ^(one-bedroom|two-bedroom|downtown-3-bedroom|palmera|monthly-rentals-pensacola)/$ /$1 [R=301,L]
+    RewriteRule ^(one-bedroom|two-bedroom|downtown-3-bedroom|palmera|monthly-rentals-pensacola|travel-nurse-housing-pensacola|military-housing-nas-pensacola|furnished-rentals-near-uwf)/$ /$1 [R=301,L]
 
     RewriteRule ^one-bedroom$        one-bedroom.php        [L]
     RewriteRule ^two-bedroom$        two-bedroom.php        [L]
     RewriteRule ^downtown-3-bedroom$ downtown-3-bedroom.php [L]
     RewriteRule ^palmera$            palmera.php            [L]
     RewriteRule ^monthly-rentals-pensacola$ monthly-rentals-pensacola.php [L]
+    RewriteRule ^travel-nurse-housing-pensacola$ travel-nurse-housing-pensacola.php [L]
+    RewriteRule ^military-housing-nas-pensacola$ military-housing-nas-pensacola.php [L]
+    RewriteRule ^furnished-rentals-near-uwf$ furnished-rentals-near-uwf.php [L]
 
     # ── Public REST API ──────────────────────────────────────────────────────
     #

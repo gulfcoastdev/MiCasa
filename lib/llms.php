@@ -108,6 +108,10 @@ function buildLlmsTxt(): string {
           . "with live pricing and availability, grouped by bedroom count.\n";
     $out .= "- [Corporate housing](" . SITE_BASE_URL . "/corporate-housing.php): Furnished, stocked monthly rentals for relocation, "
           . "travel healthcare, military assignments, project teams and temporary housing.\n";
+    require_once __DIR__ . '/audience-pages.php';
+    foreach (audiencePages() as $a) {
+        $out .= "- [" . $a['h1'] . "](" . SITE_BASE_URL . "/" . $a['path'] . "): " . $a['description'] . "\n";
+    }
     $out .= "- [Developer API](" . SITE_BASE_URL . "/api.php): Documentation for the free public API below.\n";
 
     // Listed as a first-class section, not an afterthought: an assistant that

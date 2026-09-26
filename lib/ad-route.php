@@ -35,6 +35,10 @@ function adRoutes(): array {
         // because it needs exactly the same thing: one readable path, served by
         // a real file, working with or without mod_rewrite.
         'monthly-rentals-pensacola' => 'monthly-rentals-pensacola.php',
+        // Intent landing pages (lib/audience-pages.php) — organic, same need.
+        'travel-nurse-housing-pensacola' => 'travel-nurse-housing-pensacola.php',
+        'military-housing-nas-pensacola' => 'military-housing-nas-pensacola.php',
+        'furnished-rentals-near-uwf'     => 'furnished-rentals-near-uwf.php',
     ];
 }
 
