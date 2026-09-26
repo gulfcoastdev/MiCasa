@@ -41,10 +41,10 @@ Landing page: https://www.micasa.rentals/corporate-housing.php
 This quiet, newly renovated four-unit furnished apartment community offers comfortable, stress-free living in af peaceful Pensacola neighborhood. Located on a cul-de-sac and situated on nearly half an acre, the property combines a relaxed residential setting with convenient access to major employers, military bases, hospitals, shopping, beaches, and downtown Pensacola. Each apartment is fully furnished and move-in ready, making it a great choice for travel nurses, military personnel, remote workers, business travelers, and professionals seeking flexible monthly housing. Residents enjoy a clean, quiet community with shared amenities including a spacious tree-lined yard, gazebo, fire pit, grill, volleyball net, and on-site shared laundry. Conveniently located just minutes from Navy Federal Credit Union, the University of West Florida, West Florida Hospital, and NAS Pensacola, the property is also approximately 25 minutes from Pensacola Beach. Monthly rent includes utilities and internet, providing a simple, all-inclusive furnished rental option in Pensacola.
 
 Units:
-- Charming Coastal Getaway Retro Kitchen & King Bed: 1 bed / 1 bath, sleeps 4 — $1,595/month
-- Cozy Apt with King Bed · 25 Mins to Beach · Unit B: 1 bed / 1 bath, sleeps 4 — $1,595/month
-- Cozy Apt with King Bed · 25 Mins to Beach · Unit C: 1 bed / 1 bath, sleeps 4 — $1,550/month
-- Cozy Apt with King Bed · 25 Mins to Beach · Unit D: 1 bed / 1 bath, sleeps 4 — $1,595/month
+- Retro Kitchen King Suite · Ground Floor: 1 bed / 1 bath, sleeps 4 — $1,595/month
+- Ground-Floor King Apartment · Retro Kitchen: 1 bed / 1 bath, sleeps 4 — $1,595/month
+- Upstairs King Apartment with Bathtub: 1 bed / 1 bath, sleeps 4 — $1,550/month
+- Sunny Upstairs King Apartment with Bathtub: 1 bed / 1 bath, sleeps 4 — $1,595/month
 
 ## Downtown Palmera Furnished Apartments
 
@@ -76,11 +76,11 @@ Guest reviews: 4.9★ average from 21 reviews.
 - Utility bundle available: $300/month (Power, Water, Trash, Sanitation, Internet, Landscaping)
 - Amenities: Fully furnished, Large fenced backyard, Near UWF, Near West Florida Hospital
 
-Harbor Villas is a quiet two-unit duplex offering comfortable, fully furnished two-bedroom, one-bath apartments on Yacht Harbor Drive in Pensacola. Conveniently located near the University of West Florida, West Florida Hospital, Navy Federal Credit Union, shopping, restaurants, and local beaches, it provides an excellent location for professionals, travel nurses, military personnel, remote workers, and extended stays. Each single-story apartment features two bedrooms with king and queen size beds, a fully equipped kitchen, fast Wi-Fi, a 65-inch smart TV in the living room, a 55-inch smart TV in the primary bedroom, two dedicated workspaces, a dining area, and a private in-unit washer and dryer. Residents enjoy access to a fully fenced backyard with mature shade trees, a small patio, and a grill, creating a comfortable outdoor space to relax. Free driveway parking is available for two or more vehicles per unit. Recent updates include granite countertops, refreshed cabinets, updated appliances, and fresh paint.
+Harbor Villas is a quiet two-unit duplex offering comfortable, fully furnished two-bedroom, one-bath apartments on Yacht Harbor Drive in Pensacola. Conveniently located near the University of West Florida, West Florida Hospital, Navy Federal Credit Union, shopping, restaurants, and local beaches, it provides an excellent location for professionals, travel nurses, military personnel, remote workers, and extended stays. Each single-story apartment has two bedrooms — 4969 with two king beds, 4971 with a king and a queen — a fully equipped kitchen, fast Wi-Fi, a 65-inch smart TV in the living room, a 55-inch smart TV in the primary bedroom, two dedicated workspaces, a dining area, and a private in-unit washer and dryer. Residents enjoy access to a fully fenced backyard with mature shade trees, a small patio, and a grill, creating a comfortable outdoor space to relax. Free driveway parking is available for two or more vehicles per unit. Recent updates include granite countertops, refreshed cabinets, updated appliances, and fresh paint.
 
 Units:
-- Charming Getaway · 2 King Beds · Laundry · Backyard: 2 bed / 1 bath — $1,700/month
-- Charming 2 Bedrooms · Laundry · Backyard · Office: 2 bed / 1 bath, sleeps 6 — $1,650/month
+- Two King Beds · In-Unit Laundry · Fenced Yard: 2 bed / 1 bath, sleeps 6 — $1,700/month
+- King & Queen · Electric Fireplace · Fenced Yard: 2 bed / 1 bath, sleeps 6 — $1,650/month
 
 ## Downtown Furnished Duplex with Garage and Private Backyard
 

@@ -50,6 +50,18 @@ function buildSitemapXml(): string {
         'priority'   => '0.9',
     ];
 
+    // Intent landing pages (travel nurses, NAS Pensacola, UWF). Built from the
+    // property data (distances, prices), so they change when it does.
+    require_once __DIR__ . '/audience-pages.php';
+    foreach (audiencePages() as $a) {
+        $urls[] = [
+            'loc'        => SITE_BASE_URL . '/' . $a['file'],
+            'lastmod'    => lastmodOf($a['file'], 'lib/audience-pages.php', 'components/audience-page.php', $data),
+            'changefreq' => 'weekly',
+            'priority'   => '0.9',
+        ];
+    }
+
     // The public API documentation. Worth submitting in its own right: it is how
     // a search engine or an AI assistant discovers that this catalog is
     // queryable rather than only browsable.
