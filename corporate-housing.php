@@ -36,9 +36,9 @@ $availableNow = count(array_filter($units, fn($u) => $u['availability']['availab
 // happen to be the same figure here (the cheapest property bundles utilities),
 // but quoting the rent field would silently start understating the moment that
 // changes.
-$pageTitle = 'Corporate Housing Pensacola FL | Furnished, Fully Stocked Monthly Rentals';
+$pageTitle = 'Corporate Housing Pensacola FL | Furnished Monthly Rentals';
 $pageDescription = sprintf(
-    'Corporate housing in Pensacola, FL from $%s/month all-in. Fully furnished and completely stocked — cookware, dishware, cutlery, linens and starter supplies included, so an assignee moves in with a suitcase. %d units, flexible terms, live availability.',
+    'Corporate housing in Pensacola, FL from $%s/month all-in. Fully furnished and stocked — linens, cookware, starter supplies. %d units, flexible terms.',
     number_format((int) $range['allIn']['min']),
     count($units)
 );

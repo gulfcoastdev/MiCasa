@@ -217,4 +217,17 @@ foreach ($pages as [$file, $query]) {
     check("$file links to no redirecting URL", $found[1], []);
 }
 
+// ─── One canonical host ──────────────────────────────────────────────────────
+//
+// http:// and the bare domain must 301 to https://www., and that rule must run
+// before the real-file short-circuit, or every .php page would skip it.
+
+$htaccess = (string) file_get_contents(__DIR__ . '/../.htaccess');
+checkContains('.htaccess redirects to the canonical host', $htaccess,
+    'RewriteRule ^ https://www.micasa.rentals%{REQUEST_URI} [R=301,L]');
+checkContains('the host redirect is scoped to micasa.rentals', $htaccess,
+    'RewriteCond %{HTTP_HOST} (^|\.)micasa\.rentals$ [NC]');
+checkTrue('the host redirect runs before the real-file rule',
+    strpos($htaccess, 'https://www.micasa.rentals%{REQUEST_URI}') < strpos($htaccess, 'REQUEST_FILENAME} -f'));
+
 testReport('seo-routes');

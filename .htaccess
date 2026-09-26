@@ -18,6 +18,16 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    # One host for search engines: http:// and the bare domain both answered 200,
+    # so every page existed at three addresses and only the canonical tag held
+    # them together. Send them to https://www. permanently. Scoped to
+    # micasa.rentals so local and staging hosts are never redirected. Must come
+    # before the real-file rule below, which would otherwise end processing.
+    RewriteCond %{HTTP_HOST} (^|\.)micasa\.rentals$ [NC]
+    RewriteCond %{HTTPS} off [OR]
+    RewriteCond %{HTTP_HOST} ^micasa\.rentals$ [NC]
+    RewriteRule ^ https://www.micasa.rentals%{REQUEST_URI} [R=301,L]
+
     # Never rewrite a request that already maps to a real file or directory,
     # or the rules below would swallow assets and the existing .php pages.
     RewriteCond %{REQUEST_FILENAME} -f [OR]

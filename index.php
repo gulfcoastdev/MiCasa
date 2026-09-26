@@ -4,11 +4,12 @@ require_once __DIR__ . '/lib/seo-content.php';
 require_once __DIR__ . '/lib/assets.php';
 require_once __DIR__ . '/lib/rental-model.php';   // featured cards render from the view model
 
-// Title leads with the phrase people actually search — "furnished apartments
-// Pensacola" — then the two intents that convert (monthly, corporate). The
+// Title leads with the two phrases people actually search — "furnished rentals
+// Pensacola" and "furnished apartments Pensacola" — and stays under ~60
+// characters so it is not truncated in results (the old title ran 74). The
 // brand goes last: it is the part a searcher already knows if they typed it,
 // and the part they do not need if they did not.
-$pageTitle = 'Furnished Apartments Pensacola | Monthly & Corporate Rentals | Mi Casa';
+$pageTitle = 'Furnished Rentals & Apartments Pensacola FL | Mi Casa';
 
 // Under ~155 characters so it is not truncated. Carries the phrase plus the
 // three things that decide a click: utilities, the military discount, and that

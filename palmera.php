@@ -4,7 +4,7 @@ require_once __DIR__ . '/lib/seo-route.php';   // propertyHref()
 require_once __DIR__ . '/lib/assets.php';
 
 $pmTitle = 'Mi Casa Palmera · Private 3BR Community · Downtown Pensacola, FL';
-$pmDescription = 'Modern private 4-home community in downtown Pensacola. Four furnished 3-bed, 2-bath homes with a resort-style shared backyard. Built 2022–2023. Minutes from Pensacola Beach.';
+$pmDescription = 'Private community of four furnished 3-bed, 2-bath homes in downtown Pensacola, built 2022–2023, with a resort-style shared backyard. Minutes from the beach.';
 $pmUrl = 'https://www.micasa.rentals/palmera.php';
 $pmProperty = getPropertyBySlugPHP('gadsden-community');
 $pmImage = absUrl($pmProperty['image'] ?? 'assets/slider/image8.jpeg');
