@@ -816,6 +816,8 @@
           "status": "available",
           "featured": false,
           "images": [
+            "assets/images/units/yacht-harbor-a/22.webp",
+            "assets/images/units/yacht-harbor-a/23.webp",
             "assets/images/units/yacht-harbor-a/01.webp",
             "assets/images/units/yacht-harbor-a/02.webp",
             "assets/images/units/yacht-harbor-a/03.webp",
@@ -834,7 +836,8 @@
             "assets/images/units/yacht-harbor-a/18.webp",
             "assets/images/units/yacht-harbor-a/19.webp",
             "assets/images/units/yacht-harbor-a/20.webp",
-            "assets/images/units/yacht-harbor-a/21.webp"
+            "assets/images/units/yacht-harbor-a/21.webp",
+            "assets/images/units/yacht-harbor-a/24.webp"
           ],
           "videoTour": "https://www.youtube.com/watch?v=M9pWy3jKBSw",
           "airbnb": "https://airbnb.com/h/uwfpcola1",

@@ -357,7 +357,7 @@ if (adminMagickAvailable()) {
         exec('magick identify -format %wx%h ' . escapeshellarg($file) . ' 2>/dev/null', $out);
         return trim($out[0] ?? '');
     };
-    check('the full variant is 1200x900', $dims("$outDir/01.webp"), '1200x900');
+    check('the full variant is 1600x1200', $dims("$outDir/01.webp"), '1600x1200');
     check('the thumbnail is 600x450',     $dims("$outDir/01-600.webp"), '600x450');
     check('the jpg fallback is 600x450',  $dims("$outDir/01-600.jpg"), '600x450');
 
@@ -373,6 +373,13 @@ if (adminMagickAvailable()) {
     $smallOut = adminPhotoVariants($small, $outDir, '99');
     checkTrue('a small source still produces variants', $smallOut['ok']);
     check('...without being upscaled', $dims("$outDir/99.webp"), '400x300');
+
+    // A near-full-size source (Hospitable's 1280px originals) IS upscaled.
+    $mid = sys_get_temp_dir() . '/admin-test-mid-' . getmypid() . '.png';
+    exec('magick -size 1280x960 xc:#84D2D8 ' . escapeshellarg($mid) . ' 2>/dev/null');
+    register_shutdown_function(fn() => @unlink($mid));
+    adminPhotoVariants($mid, $outDir, '98');
+    check('a 1280px source is upscaled to full size', $dims("$outDir/98.webp"), '1600x1200');
 
     // The next stem must not collide with what is already there.
     check('the next stem follows the highest existing', adminNextStem($outDir), '100');

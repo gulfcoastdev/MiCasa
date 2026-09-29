@@ -3990,7 +3990,7 @@
       "photos": [
         {
           "sourceId": "8nI7us8W7TkeLQx8Ynco9QesvoJmngKDH84JCecB",
-          "order": 0,
+          "order": 12,
           "stagedAs": "001.jpg",
           "caption": "",
           "sourceUrl": "https://assets.hospitable.com/property_images/1904204/8nI7us8W7TkeLQx8Ynco9QesvoJmngKDH84JCecB.jpg",
@@ -4001,7 +4001,7 @@
         },
         {
           "sourceId": "aGeeRXq0m3RYuGzlLNBrMIwG3bMWt2BuBTwZKO92",
-          "order": 1,
+          "order": 3,
           "stagedAs": "002.jpg",
           "caption": "",
           "sourceUrl": "https://assets.hospitable.com/property_images/1904204/aGeeRXq0m3RYuGzlLNBrMIwG3bMWt2BuBTwZKO92.jpg",
@@ -4023,7 +4023,7 @@
         },
         {
           "sourceId": "LzBs7ZEcfNMhtqY13GmwOyd8suMhYQHFRclMnOfe",
-          "order": 3,
+          "order": 5,
           "stagedAs": "004.jpg",
           "caption": "",
           "sourceUrl": "https://assets.hospitable.com/property_images/1904204/LzBs7ZEcfNMhtqY13GmwOyd8suMhYQHFRclMnOfe.jpg",
@@ -4045,7 +4045,7 @@
         },
         {
           "sourceId": "zVdHDSXlMwJ6L4vc4zgOGkP8pr8iSnldq8r6Fmnu",
-          "order": 5,
+          "order": 19,
           "stagedAs": "006.jpg",
           "caption": "",
           "sourceUrl": "https://assets.hospitable.com/property_images/1904204/zVdHDSXlMwJ6L4vc4zgOGkP8pr8iSnldq8r6Fmnu.jpg",
@@ -4067,7 +4067,7 @@
         },
         {
           "sourceId": "rq6ZHPRlRAYfD7pHQ2RqVCG2sTzmSBUcEyV4omD1",
-          "order": 7,
+          "order": 11,
           "stagedAs": "008.jpg",
           "caption": "",
           "sourceUrl": "https://assets.hospitable.com/property_images/1904204/rq6ZHPRlRAYfD7pHQ2RqVCG2sTzmSBUcEyV4omD1.jpg",
@@ -4155,7 +4155,7 @@
         },
         {
           "sourceId": "po6yKfK3c5ggbblP431rvUnCZqw3MEJ2yEAQvUbu",
-          "order": 15,
+          "order": 13,
           "stagedAs": "016.jpg",
           "caption": "",
           "sourceUrl": "https://assets.hospitable.com/property_images/1904204/po6yKfK3c5ggbblP431rvUnCZqw3MEJ2yEAQvUbu.jpg",
@@ -4199,7 +4199,7 @@
         },
         {
           "sourceId": "GwOzcJhiU4JYi4wiV6RFo04hZ0eY4QgGS4o158eJ",
-          "order": 19,
+          "order": 14,
           "stagedAs": "020.jpg",
           "caption": "",
           "sourceUrl": "https://assets.hospitable.com/property_images/1904204/GwOzcJhiU4JYi4wiV6RFo04hZ0eY4QgGS4o158eJ.jpg",
@@ -4232,7 +4232,7 @@
         },
         {
           "sourceId": "L9NgrRXTQE5a3XKolL0ddNt5yY6VNn79zk1lKVMS",
-          "order": 22,
+          "order": 15,
           "stagedAs": "023.jpg",
           "caption": "",
           "sourceUrl": "https://assets.hospitable.com/property_images/1904204/L9NgrRXTQE5a3XKolL0ddNt5yY6VNn79zk1lKVMS.jpg",
@@ -4243,7 +4243,7 @@
         },
         {
           "sourceId": "dasQvYLwLTtUzrdPluwFCTjoG4RtbUXgHVEu4WJQ",
-          "order": 23,
+          "order": 16,
           "stagedAs": "024.jpg",
           "caption": "",
           "sourceUrl": "https://assets.hospitable.com/property_images/1904204/dasQvYLwLTtUzrdPluwFCTjoG4RtbUXgHVEu4WJQ.jpg",
@@ -4254,7 +4254,7 @@
         },
         {
           "sourceId": "lUHSgrYc0a43yYXeoXw5qXFDlvEqRYfOLleSExUU",
-          "order": 24,
+          "order": 17,
           "stagedAs": "025.jpg",
           "caption": "",
           "sourceUrl": "https://assets.hospitable.com/property_images/1904204/lUHSgrYc0a43yYXeoXw5qXFDlvEqRYfOLleSExUU.jpg",
@@ -4265,7 +4265,7 @@
         },
         {
           "sourceId": "U5vZjZTED9ablBD1DAZM0B9K6hLMR8XPrkg4QJWZ",
-          "order": 25,
+          "order": 18,
           "stagedAs": "026.jpg",
           "caption": "",
           "sourceUrl": "https://assets.hospitable.com/property_images/1904204/U5vZjZTED9ablBD1DAZM0B9K6hLMR8XPrkg4QJWZ.jpg",
@@ -4276,7 +4276,7 @@
         },
         {
           "sourceId": "gDlNvq7EcUzz81E8vMxSZFonLe6kZvw7Qlx7GVOZ",
-          "order": 26,
+          "order": 2,
           "stagedAs": "027.jpg",
           "caption": "",
           "sourceUrl": "https://assets.hospitable.com/property_images/1904204/gDlNvq7EcUzz81E8vMxSZFonLe6kZvw7Qlx7GVOZ.jpg",
@@ -4287,7 +4287,7 @@
         },
         {
           "sourceId": "krOAAMcYWrrOv7Zlnj3HfZjuO1DkKgd8bazN1OEC",
-          "order": 27,
+          "order": 4,
           "stagedAs": "028.jpg",
           "caption": "",
           "sourceUrl": "https://assets.hospitable.com/property_images/1904204/krOAAMcYWrrOv7Zlnj3HfZjuO1DkKgd8bazN1OEC.jpg",
@@ -4320,7 +4320,7 @@
         },
         {
           "sourceId": "Bwo4wi7nB1awRYsXlqSvBbGNZESldcHnsuELn8Wo",
-          "order": 30,
+          "order": 6,
           "stagedAs": "031.jpg",
           "caption": "",
           "sourceUrl": "https://assets.hospitable.com/property_images/1904204/Bwo4wi7nB1awRYsXlqSvBbGNZESldcHnsuELn8Wo.jpg",
@@ -4375,7 +4375,7 @@
         },
         {
           "sourceId": "2zqhONWSfBnFVdsF0pwoqkfp3dKo1pGbW9VJcAkm",
-          "order": 35,
+          "order": 8,
           "stagedAs": "036.jpg",
           "caption": "",
           "sourceUrl": "https://assets.hospitable.com/property_images/1904204/2zqhONWSfBnFVdsF0pwoqkfp3dKo1pGbW9VJcAkm.jpg",
@@ -4386,7 +4386,7 @@
         },
         {
           "sourceId": "4DArO1NLQ98CQ1xqqQc5uZdzSq60RiSZwaezFvCt",
-          "order": 36,
+          "order": 9,
           "stagedAs": "037.jpg",
           "caption": "",
           "sourceUrl": "https://assets.hospitable.com/property_images/1904204/4DArO1NLQ98CQ1xqqQc5uZdzSq60RiSZwaezFvCt.jpg",
@@ -4430,7 +4430,7 @@
         },
         {
           "sourceId": "Ld2MVuRxXl2KUHzTYEOUXcREvaAb4o6hMSJkA2Kf",
-          "order": 40,
+          "order": 7,
           "stagedAs": "041.jpg",
           "caption": "",
           "sourceUrl": "https://assets.hospitable.com/property_images/1904204/Ld2MVuRxXl2KUHzTYEOUXcREvaAb4o6hMSJkA2Kf.jpg",
@@ -4463,7 +4463,7 @@
         },
         {
           "sourceId": "PyTZ1nNawzejLTaAO5qEGkJTLQiqBrwY28RC5fSn",
-          "order": 43,
+          "order": 10,
           "stagedAs": "044.jpg",
           "caption": "",
           "sourceUrl": "https://assets.hospitable.com/property_images/1904204/PyTZ1nNawzejLTaAO5qEGkJTLQiqBrwY28RC5fSn.jpg",
@@ -4573,7 +4573,7 @@
         },
         {
           "sourceId": null,
-          "order": 53,
+          "order": 20,
           "stagedAs": "4969outside.png",
           "caption": "",
           "sourceUrl": null,
@@ -4581,6 +4581,39 @@
           "file": "assets/images/units/yacht-harbor-a/21.webp",
           "reason": "Added through the admin.",
           "alt": "Front of 4969 Yacht Harbor Dr — brick duplex with blue shutters and a fenced front lawn"
+        },
+        {
+          "sourceId": null,
+          "order": 0,
+          "stagedAs": "5.jpg",
+          "caption": "",
+          "sourceUrl": null,
+          "status": "kept",
+          "file": "assets/images/units/yacht-harbor-a/22.webp",
+          "reason": "Added through the admin.",
+          "alt": "Front of the 4969 and 4971 Yacht Harbor duplex with a white picket fence, arbor, and shade trees"
+        },
+        {
+          "sourceId": null,
+          "order": 1,
+          "stagedAs": "6.jpg",
+          "caption": "",
+          "sourceUrl": null,
+          "status": "kept",
+          "file": "assets/images/units/yacht-harbor-a/23.webp",
+          "reason": "Added through the admin.",
+          "alt": "Fenced backyard with a patio dining set, fire pit, pergola with string lights, and grill"
+        },
+        {
+          "sourceId": null,
+          "order": 21,
+          "stagedAs": "4.jpg",
+          "caption": "",
+          "sourceUrl": null,
+          "status": "kept",
+          "file": "assets/images/units/yacht-harbor-a/24.webp",
+          "reason": "Added through the admin.",
+          "alt": "Brick duplex with blue shutters, flowering shrubs, and hanging baskets on the front porch"
         }
       ]
     },
