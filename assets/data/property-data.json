@@ -726,7 +726,7 @@
       "description": "Two Furnished 2-Bedroom Duplex Units",
       "fullDescription": "Harbor Villas is a quiet two-unit duplex offering comfortable, fully furnished two-bedroom, one-bath apartments on Yacht Harbor Drive in Pensacola. Conveniently located near the University of West Florida, West Florida Hospital, Navy Federal Credit Union, shopping, restaurants, and local beaches, it provides an excellent location for professionals, travel nurses, military personnel, remote workers, and extended stays. Each single-story apartment has two bedrooms — 4969 with two king beds, 4971 with a king and a queen — a fully equipped kitchen, fast Wi-Fi, a 65-inch smart TV in the living room, a 55-inch smart TV in the primary bedroom, two dedicated workspaces, a dining area, and a private in-unit washer and dryer. Residents enjoy access to a fully fenced backyard with mature shade trees, a small patio, and a grill, creating a comfortable outdoor space to relax. Free driveway parking is available for two or more vehicles per unit. Recent updates include granite countertops, refreshed cabinets, updated appliances, and fresh paint.",
       "squareFootage": 850,
-      "image": "assets/images/4971/4971-1.jpg",
+      "image": "assets/images/units/yacht-harbor-a/22.webp",
       "heroVideo": null,
       "propertyVideoTour": "https://www.youtube.com/watch?v=M9pWy3jKBSw",
       "listingUrl": "https://www.zillow.com/homedetails/4969-Yacht-Harbour-Dr-Pensacola-FL-32514/348869065_zpid/",
@@ -816,6 +816,8 @@
           "status": "available",
           "featured": false,
           "images": [
+            "assets/images/units/yacht-harbor-a/22.webp",
+            "assets/images/units/yacht-harbor-a/23.webp",
             "assets/images/units/yacht-harbor-a/01.webp",
             "assets/images/units/yacht-harbor-a/02.webp",
             "assets/images/units/yacht-harbor-a/03.webp",
@@ -834,7 +836,8 @@
             "assets/images/units/yacht-harbor-a/18.webp",
             "assets/images/units/yacht-harbor-a/19.webp",
             "assets/images/units/yacht-harbor-a/20.webp",
-            "assets/images/units/yacht-harbor-a/21.webp"
+            "assets/images/units/yacht-harbor-a/21.webp",
+            "assets/images/units/yacht-harbor-a/24.webp"
           ],
           "videoTour": "https://www.youtube.com/watch?v=M9pWy3jKBSw",
           "airbnb": "https://airbnb.com/h/uwfpcola1",

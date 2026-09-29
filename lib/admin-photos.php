@@ -30,14 +30,28 @@ require_once __DIR__ . '/admin.php';
 const ADMIN_PHOTOS_FILE = __DIR__ . '/../assets/data/unit-photos.json';
 const ADMIN_IMAGE_DIR   = __DIR__ . '/../assets/images/units';
 
-// Matches the existing files. Quality 82 reproduces their character; the owner's
-// constraint is that where size and quality conflict, quality wins — these are
-// marketing photographs and a soft one costs more than the bytes it saves.
-const ADMIN_PHOTO_FULL_W  = 1200;
-const ADMIN_PHOTO_FULL_H  = 900;
+// The owner's constraint is that where size and quality conflict, quality wins —
+// these are marketing photographs and a soft one costs more than the bytes it
+// saves. 1600px / q88 since 2026-09-29 (was 1200px / q82, which looked soft).
+const ADMIN_PHOTO_FULL_W  = 1600;
+const ADMIN_PHOTO_FULL_H  = 1200;
 const ADMIN_PHOTO_THUMB_W = 600;
 const ADMIN_PHOTO_THUMB_H = 450;
-const ADMIN_PHOTO_QUALITY = 82;
+const ADMIN_PHOTO_QUALITY = 88;
+
+// A source at least this big is upscaled to fill the full box (Hospitable
+// serves 1280px originals); anything smaller is left alone rather than blown up.
+const ADMIN_PHOTO_UPSCALE_MIN = 1000;
+
+// Brighten and punch up phone photos: lift midtones, gentle contrast curve,
+// +20% saturation, light sharpen. Tuned on real unit photos 2026-09-29;
+// `-auto-gamma` was tried and darkened already-bright rooms.
+const ADMIN_PHOTO_ENHANCE = [
+    '-level', '0%,97%,1.12',
+    '-sigmoidal-contrast', '2,40%',
+    '-modulate', '104,120,100',
+    '-unsharp', '0x1+0.6+0.02',
+];
 
 // ─── Accepting an upload ──────────────────────────────────────────────────────
 
@@ -82,9 +96,9 @@ function adminMagickAvailable(): bool {
 
 // Produce all three variants from one source.
 //
-// Never upscales: a source smaller than the target is stored at its own size
-// rather than being stretched into a blurry 1200px image. `>` in the geometry
-// is what tells ImageMagick "shrink only".
+// Upscales only a source that is already close to full size (see
+// ADMIN_PHOTO_UPSCALE_MIN); a small source is stored at its own size rather than
+// being stretched into a blurry one. `>` in the geometry means "shrink only".
 //
 // Returns the list of files written, or an error. On error, anything already
 // written is removed — a partial variant set is exactly the broken-card failure
@@ -102,8 +116,11 @@ function adminPhotoVariants(string $source, string $destDir, string $stem): arra
     $thumbJpg  = "$destDir/$stem-600.jpg";
     $written   = [];
 
+    $probe = adminMagick(['identify', '-format', '%[fx:max(w,h)]', $source . '[0]']);
+    $upscale = $probe['ok'] && (int) $probe['output'] >= ADMIN_PHOTO_UPSCALE_MIN;
+
     $jobs = [
-        [$full,      ADMIN_PHOTO_FULL_W  . 'x' . ADMIN_PHOTO_FULL_H  . '>'],
+        [$full,      ADMIN_PHOTO_FULL_W  . 'x' . ADMIN_PHOTO_FULL_H  . ($upscale ? '' : '>')],
         [$thumbWebp, ADMIN_PHOTO_THUMB_W . 'x' . ADMIN_PHOTO_THUMB_H . '>'],
         [$thumbJpg,  ADMIN_PHOTO_THUMB_W . 'x' . ADMIN_PHOTO_THUMB_H . '>'],
     ];
@@ -113,7 +130,9 @@ function adminPhotoVariants(string $source, string $destDir, string $stem): arra
             $source,
             '-auto-orient',                       // honour the camera's rotation
             '-strip',                             // drop EXIF, including GPS
+            '-filter', 'Lanczos',
             '-resize', $geometry,
+            ...ADMIN_PHOTO_ENHANCE,
             '-quality', (string) ADMIN_PHOTO_QUALITY,
             $target,
         ]);
