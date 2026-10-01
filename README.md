@@ -23,10 +23,6 @@ Mi Casa Rentals offers beautifully furnished accommodations for both short-term 
 
 ## 🛠️ Development
 
-This is a static HTML/CSS/JavaScript website with:
-- Vanilla JavaScript for slider functionality
-- Beach-themed CSS with glassmorphism effects
-- Automatic image loading system
-- Mobile-responsive design
+PHP pages, vanilla JavaScript and Bootstrap 5. Property and unit data live in `assets/data/property-data.json`.
 
 See [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) for detailed file organization and development notes.

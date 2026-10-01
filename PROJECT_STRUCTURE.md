@@ -23,7 +23,7 @@ friends) answer 200 with the home page instead of the property they name.
 
 ```
 /
-├── index.php                  Home — hero slider, property grid, map
+├── index.php                  Home — hero, property grid, map
 ├── listing.php                Property detail (?slug=…), one per property
 ├── unit.php                   Unit detail (?unit=…), gallery + live availability
 ├── palmera.php                Downtown Palmera landing page (bespoke design)
@@ -52,7 +52,7 @@ friends) answer 200 with the home page instead of the property they name.
 │   │   ├── pages/                   per-page renderers
 │   │   └── utils/
 │   ├── styles/                   custom.css · palmera.css · unit.css · api-docs.css
-│   ├── images/  slider/  logo/
+│   ├── images/  (units/ · palmera/ · share/ = link-preview images)  logo/
 │
 ├── lib/                       server-side logic
 ├── components/                reusable page parts
@@ -204,8 +204,8 @@ fills entries with `coordinates: null`, so hand-corrections survive a re-run. Se
 
 ### Photos
 
-Drop files in `assets/images/` or `assets/slider/`, reference the path in the
-JSON. **Optimize first** — those folders are already ~64 MB, the single biggest
+Drop files in `assets/images/`, reference the path in the
+JSON. **Optimize first** — that folder is already ~64 MB, the single biggest
 performance problem on the site. Roughly:
 
 ```sh

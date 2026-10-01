@@ -18,7 +18,7 @@ require_once __DIR__ . '/lib/assets.php';
 $pageTitle = 'Free Rental Data API — Live Prices, Fees & Availability | Mi Casa Rentals';
 $pageDescription = 'A free, public, no-key REST API for furnished corporate rentals in Pensacola, FL: live monthly prices, itemized move-in costs, day-by-day availability, and what every unit comes stocked with. OpenAPI 3.1 and MCP included.';
 $canonicalUrl = SITE_BASE_URL . '/api.php';
-$ogImage      = SITE_BASE_URL . '/assets/slider/image1.jpeg';
+$ogImage      = DEFAULT_SHARE_IMAGE;
 
 $endpoints = apiEndpoints();
 $catalog   = rentalCatalog();

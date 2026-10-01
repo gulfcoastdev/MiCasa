@@ -43,7 +43,7 @@ $detailSlug = $property['slug'] ?? $property['id'] ?? '';
 // Get property-specific SEO data
 $pageTitle = 'Property Details | Mi Casa Rentals';
 $pageDescription = 'View detailed information about this furnished rental property in Pensacola, FL';
-$ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
+$ogImage = DEFAULT_SHARE_IMAGE;
 
 if ($property) {
     $pageTitle = $property['seoTitle'] ?? $pageTitle;

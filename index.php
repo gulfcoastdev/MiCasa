@@ -15,7 +15,7 @@ $pageTitle = 'Furnished Rentals & Apartments Pensacola FL | Mi Casa';
 // three things that decide a click: utilities, the military discount, and that
 // it is genuinely move-in ready rather than merely furnished.
 $pageDescription = 'Furnished apartments in Pensacola FL for monthly and corporate stays. Utilities available, military discount, fully stocked — arrive with a suitcase.';
-$ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
+$ogImage = DEFAULT_SHARE_IMAGE;
 ?>
 <!DOCTYPE html>
 <html lang="en">
