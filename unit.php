@@ -107,8 +107,18 @@ $money = fn(?int $amount) => $amount === null ? null : '$' . number_format($amou
     <meta property="og:title" content="<?= $e($pageTitle) ?>">
     <meta property="og:description" content="<?= $e($pageDescription) ?>">
     <meta property="og:url" content="<?= $e($unit['url']) ?>">
-    <?php if (!empty($unit['media']['images'][0])): ?>
-    <meta property="og:image" content="<?= $e($unit['media']['images'][0]['src']) ?>">
+    <?php
+    // A hand-cropped 1200×630 share image when there is one, else the first photo.
+    $sharePath = 'assets/images/share/' . $unit['id'] . '.jpg';
+    $hasShare  = is_file(__DIR__ . '/' . $sharePath);
+    $ogImage   = $hasShare ? absUrl($sharePath) : ($unit['media']['images'][0]['src'] ?? null);
+    ?>
+    <?php if ($ogImage): ?>
+    <meta property="og:image" content="<?= $e($ogImage) ?>">
+    <?php if ($hasShare): ?>
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <?php endif; ?>
     <?php endif; ?>
     <meta name="twitter:card" content="summary_large_image">
 <?php else: ?>
