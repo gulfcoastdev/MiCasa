@@ -46,7 +46,7 @@ if (mb_strlen($pageDescription) > 158) {
 }
 
 $canonicalUrl = SITE_BASE_URL . '/monthly-rentals-pensacola.php';
-$ogImage      = SITE_BASE_URL . '/assets/slider/image1.jpeg';
+$ogImage      = DEFAULT_SHARE_IMAGE;
 $e = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 
 $faqs = [

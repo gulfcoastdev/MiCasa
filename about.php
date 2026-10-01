@@ -5,7 +5,7 @@ require_once __DIR__ . '/lib/network.php';
 
 $pageTitle = 'About Mi Casa Rentals | Part of the Gulf Coast Dev Network';
 $pageDescription = 'Mi Casa Rentals is a family-run furnished rental company in Pensacola, FL, and part of the Gulf Coast Dev network of independently built products and websites.';
-$ogImage = 'https://www.micasa.rentals/assets/slider/image1.jpeg';
+$ogImage = DEFAULT_SHARE_IMAGE;
 $canonical_url = 'https://www.micasa.rentals/about.php';
 
 $network = gulfCoastDevNetwork();

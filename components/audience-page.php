@@ -23,7 +23,7 @@ foreach ($table['rows'] as $row) {
 $pageTitle       = $page['title'];
 $pageDescription = $page['description'];
 $canonicalUrl    = SITE_BASE_URL . '/' . $page['path'];
-$ogImage         = SITE_BASE_URL . '/assets/slider/image1.jpeg';
+$ogImage         = DEFAULT_SHARE_IMAGE;
 $faqs            = $page['faqs'];
 $e = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 ?>

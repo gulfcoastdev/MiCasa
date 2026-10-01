@@ -43,7 +43,7 @@ $pageDescription = sprintf(
     count($units)
 );
 $canonicalUrl = SITE_BASE_URL . '/corporate-housing.php';
-$ogImage      = SITE_BASE_URL . '/assets/slider/image1.jpeg';
+$ogImage      = DEFAULT_SHARE_IMAGE;
 
 $e = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 

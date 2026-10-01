@@ -4,7 +4,7 @@
 
 // ─── AVAILABILITY ────────────────────────────────────────────────
 
-// Photos from /assets/images/palmera/ folder — separate from the slider images in property-data.json
+// Photos from /assets/images/palmera/ folder — separate from the unit photos in property-data.json
 const palmeraUnitPhotos = {
   'gadsden-1810': 'assets/images/palmera/5ccb0ee1-9e41-43e6-8238-3f0c934f412a.jpeg',
   'gadsden-1812': 'assets/images/palmera/2bb4128c-eedc-4949-8a66-a3f225a447e6.jpeg',

@@ -8,6 +8,9 @@ require_once __DIR__ . '/rental-model.php';   // leaseTermsStatement(), screenin
 
 const SITE_BASE_URL = 'https://www.micasa.rentals';
 
+// Link-preview image for pages that have no photo of their own.
+const DEFAULT_SHARE_IMAGE = SITE_BASE_URL . '/assets/images/share/default.jpeg';
+
 // Print one or more JSON-LD objects as a <script type="application/ld+json">.
 function renderJsonLd($data): void {
     if (empty($data)) return;
@@ -76,7 +79,7 @@ function jsonLdOrganization(): array {
         'name'        => 'Mi Casa Rentals',
         'url'         => SITE_BASE_URL . '/',
         'logo'        => absUrl('assets/logo/logo.png'),
-        'image'       => absUrl('assets/slider/image1.jpeg'),
+        'image'       => DEFAULT_SHARE_IMAGE,
         'description' => 'Fully furnished, fully stocked short- and long-term rental homes and apartments in Pensacola, Florida. Every unit includes cookware, dishware, cutlery, linens, towels and starter supplies, so a tenant can move in with a suitcase. Corporate housing, relocation, travel nurse and military stays, with flexible lease terms and utilities available.',
         'knowsAbout'  => [
             'Corporate housing', 'Furnished rentals', 'Relocation housing',
