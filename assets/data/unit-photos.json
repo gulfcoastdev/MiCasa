@@ -4330,7 +4330,7 @@
           "sourceId": "0WCxcUNgRklggfs8llZgnEHnMPG7am3jOSG539sV",
           "order": 6,
           "sourceUrl": "https://assets.hospitable.com/property_images/2094098/0WCxcUNgRklggfs8llZgnEHnMPG7am3jOSG539sV.jpg",
-          "caption": "Fenced backyard lawn with a pergola and Adirondack chairs",
+          "caption": "Laundry room with a washer, dryer, water heater and storage shelves",
           "status": "kept",
           "file": "assets/images/units/yacht-harbor-b/06.webp",
           "reason": null,
@@ -4560,21 +4560,21 @@
           "sourceId": "V2dRgYKRhxK1en2p4YQwPjIskZsOR8hc20PSbNPi",
           "order": 33,
           "sourceUrl": "https://assets.hospitable.com/property_images/2094098/V2dRgYKRhxK1en2p4YQwPjIskZsOR8hc20PSbNPi.jpg",
-          "caption": "Modern sofa bed with built-in charging in a bright, stylish living room",
+          "caption": "Sofa bed",
           "status": "kept",
           "file": "assets/images/units/yacht-harbor-b/29.webp",
           "reason": null,
-          "alt": "Sofa bed with built-in charging ports"
+          "alt": "Sofa bed"
         },
         {
           "sourceId": "2hZMBbGLmmO4QRIa0gKMR4Iu9HD0HThzd3Zf4aEr",
           "order": 34,
           "sourceUrl": "https://assets.hospitable.com/property_images/2094098/2hZMBbGLmmO4QRIa0gKMR4Iu9HD0HThzd3Zf4aEr.jpg",
-          "caption": "Peaceful fenced yard with bird feeders and charming wildlife views",
+          "caption": "Fenced yard with a pergola and bird feeders",
           "status": "kept",
           "file": "assets/images/units/yacht-harbor-b/30.webp",
           "reason": null,
-          "alt": "Fenced yard with bird feeders"
+          "alt": "Fenced yard with a pergola and bird feeders"
         }
       ]
     }
