@@ -108,14 +108,12 @@ $money = fn(?int $amount) => $amount === null ? null : '$' . number_format($amou
     <meta property="og:description" content="<?= $e($pageDescription) ?>">
     <meta property="og:url" content="<?= $e($unit['url']) ?>">
     <?php
-    // A hand-cropped 1200×630 share image when there is one, else the first photo.
-    $sharePath = 'assets/images/share/' . $unit['id'] . '.jpg';
-    $hasShare  = is_file(__DIR__ . '/' . $sharePath);
-    $ogImage   = $hasShare ? absUrl($sharePath) : ($unit['media']['images'][0]['src'] ?? null);
+    $shareImage = shareImage($unit['id']);
+    $ogImage    = $shareImage ?? ($unit['media']['images'][0]['src'] ?? null);
     ?>
     <?php if ($ogImage): ?>
     <meta property="og:image" content="<?= $e($ogImage) ?>">
-    <?php if ($hasShare): ?>
+    <?php if ($shareImage): ?>
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <?php endif; ?>

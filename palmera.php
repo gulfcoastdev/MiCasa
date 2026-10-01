@@ -14,7 +14,7 @@ $e        = static fn($s): string => htmlspecialchars((string) $s, ENT_QUOTES, '
 $billing  = utilityBilling($property['utilityBundle']);
 $allIn    = $property['utilityBundle']['includedInRent'] ? null : $property['utilityBundle']['price'];
 $minRent  = min(array_map(fn($u) => $u['rent']['amount'], $property['units']));
-$pmImage = !empty($pmProperty['image']) ? absUrl($pmProperty['image']) : DEFAULT_SHARE_IMAGE;
+$pmImage = shareImage('gadsden-community') ?? (!empty($pmProperty['image']) ? absUrl($pmProperty['image']) : DEFAULT_SHARE_IMAGE);
 ?>
 <!DOCTYPE html>
 <html lang="en">
