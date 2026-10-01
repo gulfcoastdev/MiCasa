@@ -252,7 +252,10 @@ fi
 
 echo "Deploying to $DEPLOY_HOST"
 # shellcheck disable=SC2086
-rsync $RSYNC_ARGS -e "$SSH" ./ "$TARGET" | sed 's/^/  /'
+# No pipe: in POSIX sh a pipeline's status is the LAST command's, so
+# `rsync … | sed` let a dropped connection report "files synced" and stamp the
+# server with a commit it never received (2026-10-01). set -e stops here instead.
+rsync $RSYNC_ARGS -e "$SSH" ./ "$TARGET"
 printf '  %s files synced\n' "$(green ' ok ')"
 
 # Record what was deployed. A dotfile: Apache does not serve dotfiles by

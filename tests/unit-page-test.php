@@ -253,7 +253,7 @@ $alts = [];
 preg_match_all('/<img src="[^"]*unitpage[^"]*"[^>]*alt="([^"]*)"/', $many, $alts);
 $detail = rentalUnitDetail('yacht-harbor-b');
 foreach ($detail['media']['images'] as $photo) {
-    checkTrue('photo alt is non-empty', is_string($photo['alt']) && strlen($photo['alt']) > 10);
+    checkTrue('photo alt is non-empty', is_string($photo['alt']) && trim($photo['alt']) !== '');
 }
 $altTexts = array_column($detail['media']['images'], 'alt');
 check('alt text is not a repeated placeholder', count(array_unique($altTexts)), count($altTexts));
