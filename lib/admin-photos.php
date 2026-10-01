@@ -103,7 +103,9 @@ function adminMagickAvailable(): bool {
 // Returns the list of files written, or an error. On error, anything already
 // written is removed — a partial variant set is exactly the broken-card failure
 // this file exists to prevent.
-function adminPhotoVariants(string $source, string $destDir, string $stem): array {
+// $enhance = false for photos that were already colour-corrected elsewhere
+// (e.g. the AI-enhanced Hospitable sets) — a second pass oversaturates them.
+function adminPhotoVariants(string $source, string $destDir, string $stem, bool $enhance = true): array {
     if (!adminMagickAvailable()) {
         return ['ok' => false, 'error' => 'ImageMagick is not installed, so photos cannot be resized. Install it with: brew install imagemagick', 'files' => []];
     }
@@ -132,7 +134,7 @@ function adminPhotoVariants(string $source, string $destDir, string $stem): arra
             '-strip',                             // drop EXIF, including GPS
             '-filter', 'Lanczos',
             '-resize', $geometry,
-            ...ADMIN_PHOTO_ENHANCE,
+            ...($enhance ? ADMIN_PHOTO_ENHANCE : []),
             '-quality', (string) ADMIN_PHOTO_QUALITY,
             $target,
         ]);
