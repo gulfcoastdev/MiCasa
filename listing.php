@@ -48,7 +48,7 @@ $ogImage = DEFAULT_SHARE_IMAGE;
 if ($property) {
     $pageTitle = $property['seoTitle'] ?? $pageTitle;
     $pageDescription = $property['seoDescription'] ?? $pageDescription;
-    if (!empty($property['image'])) $ogImage = absUrl($property['image']);
+    $ogImage = shareImage($property['id']) ?? (!empty($property['image']) ? absUrl($property['image']) : $ogImage);
 }
 ?>
 <!DOCTYPE html>

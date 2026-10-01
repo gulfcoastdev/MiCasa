@@ -11,6 +11,13 @@ const SITE_BASE_URL = 'https://www.micasa.rentals';
 // Link-preview image for pages that have no photo of their own.
 const DEFAULT_SHARE_IMAGE = SITE_BASE_URL . '/assets/images/share/default.jpeg';
 
+// A hand-cropped 1200×630 link-preview image for a unit or property id
+// (assets/images/share/<id>.jpg), or null when there is none.
+function shareImage(string $id): ?string {
+    $path = "assets/images/share/$id.jpg";
+    return is_file(__DIR__ . "/../$path") ? absUrl($path) : null;
+}
+
 // Print one or more JSON-LD objects as a <script type="application/ld+json">.
 function renderJsonLd($data): void {
     if (empty($data)) return;
