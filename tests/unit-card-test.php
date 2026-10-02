@@ -16,7 +16,7 @@ $component = (string) file_get_contents("$root/assets/scripts/components/unit-ca
 $mainPage  = (string) file_get_contents("$root/assets/scripts/pages/main-page.js");
 $detail    = (string) file_get_contents("$root/assets/scripts/property-detail.js");
 $palmera   = (string) file_get_contents("$root/assets/scripts/pages/palmera.js");
-$css       = (string) file_get_contents("$root/assets/styles/custom.css");
+$css       = (string) file_get_contents("$root/assets/styles/unit-card.css");
 $unitCss   = (string) file_get_contents("$root/assets/styles/unit.css");
 
 // ─── defined once ────────────────────────────────────────────────────────────
@@ -34,11 +34,11 @@ foreach (['property-detail.js' => $detail] as $name => $src) {
 }
 checkFalse('main-page.js renders no cards at all', str_contains($mainPage, 'unit-details-cta__label'));
 
-// components/building-card.php writes the same CTA server-side. It takes the
+// components/unit-row.php writes the same CTA server-side. It takes the
 // LABEL from the shared PHP helper — which tests below hold to the JS one — so
 // the wording cannot drift even though the wrapper markup is written twice.
 // (The second copy goes when listing.php moves onto this component too.)
-$building = (string) file_get_contents("$root/components/building-card.php");
+$building = (string) file_get_contents("$root/components/unit-row.php");
 checkContains('the building card takes its descriptor from the helper', $building, 'unitDescriptor($unit)');
 checkContains('...and links to the unit', $building, "\$unit['links']['unit']");
 checkFalse('...with no fallback chains in it', str_contains($building, '||'));
@@ -82,7 +82,7 @@ checkContains('...built from the unit', $component, 'unitDescriptor(unit)');
 // Clicking the picture is what people try first, so it goes where the card goes.
 checkContains('the shared component exposes a photo link', $component, 'unitPhotoLink');
 checkContains('...and it is exported', $component, 'unitPhotoLink: unitPhotoLink');
-checkContains('...styled in custom.css', $css, '.unit-card__photo');
+checkContains('...styled in unit-card.css', $css, '.unit-card__photo');
 
 // The renderers must use the shared wrapper rather than hand-rolling an anchor,
 // for the same reason the CTA is shared: two pages drifting apart.
@@ -107,20 +107,14 @@ checkTrue(
 // same destination is noise for keyboard users.
 checkContains('the photo link is out of the tab order', $component, 'tabindex="-1"');
 
-// ─── Palmera keeps its own cards ─────────────────────────────────────────────
+// ─── Palmera uses the same unit row as the home page ─────────────────────────
 
-// palmera.php has its own design system and its own cards, so none of the
-// shared card markup may leak into it.
-checkFalse('palmera.js does not use the shared CTA', str_contains($palmera, 'unitDetailsCta'));
-checkFalse('palmera.js does not use the shared photo link', str_contains($palmera, 'unitPhotoLink'));
-checkFalse('palmera.js does not use the shared card utility strip', str_contains($palmera, 'utilityNote'));
-
-// It does load the component, but only for utilityInfo(): what rent covers is a
-// fact about the property, not a styling choice, and it must read identically on
-// every page. Phrasing it again here is how the two drift apart.
+// One clickable row everywhere: palmera.php renders components/unit-row.php
+// server-side, and palmera.js no longer builds cards of its own.
 $palmeraPhp = (string) file_get_contents("$root/palmera.php");
-checkContains('palmera.php loads the component for the shared facts', $palmeraPhp, 'components/unit-card.js');
-checkContains('palmera.js takes its utility sentence from the shared helper', $palmera, 'utilityInfo');
+checkContains('palmera.php renders the shared unit row', $palmeraPhp, 'components/unit-row.php');
+checkContains('palmera.php takes the utility sentence from the shared helper', $palmeraPhp, 'utilityBilling(');
+checkFalse('palmera.js builds no unit cards', str_contains($palmera, 'buildAvailabilityCard'));
 
 // ─── featured cards are server-rendered and print, nothing more ──────────────
 
@@ -209,8 +203,7 @@ foreach (rentalCatalog()['properties'] as $p) {
 // main-page.js is absent deliberately: the featured card was its only caller of
 // the helper, and that card is now components/featured-card.php, which takes the
 // utility FACT from the view model instead of re-deriving it here.
-foreach (['property-detail.js' => $detail,
-          'palmera.js' => $palmera] as $name => $src) {
+foreach (['property-detail.js' => $detail] as $name => $src) {
     checkContains("$name takes its utility wording from the helper", $src, 'utilityInfo');
     checkFalse("$name does not phrase it again", str_contains($src, 'utilitiesIncluded'));
     checkFalse("$name drops the old ambiguous copy", str_contains($src, 'bundle available'));

@@ -1,96 +1,6 @@
-// Palmera page — availability + testimonials renderer
+// Palmera page — testimonials renderer
 // Requires: property-data.php (propertyData) loaded before this script.
 // Reviews are read from propertyData (gadsden-community.reviews).
-
-// ─── AVAILABILITY ────────────────────────────────────────────────
-
-// Photos from /assets/images/palmera/ folder — separate from the unit photos in property-data.json
-const palmeraUnitPhotos = {
-  'gadsden-1810': 'assets/images/palmera/5ccb0ee1-9e41-43e6-8238-3f0c934f412a.jpeg',
-  'gadsden-1812': 'assets/images/palmera/2bb4128c-eedc-4949-8a66-a3f225a447e6.jpeg',
-  'gadsden-1816': 'assets/images/palmera/423958fb-f499-44a1-94a4-c3cef13e887d.jpeg',
-  'gadsden-1818': 'assets/images/palmera/6fd9740e-5aef-45ee-9996-26488299e036.jpeg',
-};
-
-const garageUnits = new Set(['gadsden-1810', 'gadsden-1816', 'gadsden-1818']);
-
-// Utility line from the property's utilityBundle (referenced in property-data.json).
-//
-// Palmera keeps its own markup — it does not share the Bootstrap unit card — but
-// the sentence must match the rest of the site, so it comes from the same helper
-// (utilityInfo() in components/unit-card.js) rather than being phrased again here.
-function palmeraUtilityLine(property) {
-  const info = window.MiCasaUnitCard && window.MiCasaUnitCard.utilityInfo(property);
-  return info ? info.short : '';
-}
-
-// Unit card, mirroring the property-detail (Rebecca) cards: availability line,
-// video tour, and Airbnb / Apply buttons — in the Palmera style.
-function buildAvailabilityCard(unit, property) {
-  const photo = palmeraUnitPhotos[unit.id] || unit.images[0];
-  const specs = `${unit.bedrooms} Bed · ${unit.bathrooms} Bath · Furnished${garageUnits.has(unit.id) ? ' · Garage' : ''}`;
-  const price = '$' + unit.rent.toLocaleString();
-  const availDate = unit.availableDate;
-  const utility = palmeraUtilityLine(property);
-  const videoUrl = unit.videoTour || property.propertyVideoTour;
-
-  const availHTML = availDate
-    ? `<span style="color:#0B8266;font-weight:700;">Available ${new Date(availDate + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>`
-    : `<span style="color:#7E8B89;font-weight:600;">Inquire for availability</span>`;
-
-  // Two compact buttons, like the property-page cards. What each one is for is
-  // said once, in the lease-terms line under the grid (palmera.php). When
-  // availability is unknown they are hidden — only the video tour remains.
-  const btn = 'flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:11px 8px;border-radius:11px;text-decoration:none;text-align:center;';
-  const sub = '<span style="font-size:11.5px;font-weight:500;opacity:.9;">';
-  const airbnbBtn = (availDate && unit.airbnb) ? `
-          <a href="${unit.airbnb}" target="_blank" rel="noopener" style="${btn}background:#E0564B;color:#FFF6F3;">
-            <span style="font-size:13.5px;font-weight:700;">View on Airbnb</span>${sub}Recommended for shorter stays</span>
-          </a>` : '';
-  const applyBtn = (availDate && unit.bookingUrl) ? `
-          <a href="${unit.bookingUrl}" target="_blank" rel="noopener" style="${btn}background:#0B8266;color:#F4F1E8;">
-            <span style="font-size:13.5px;font-weight:700;">Apply now</span>${sub}Lease application</span>
-          </a>` : '';
-  const bookingRow = (airbnbBtn || applyBtn)
-    ? `<div style="display:flex;gap:9px;margin-top:10px;">${airbnbBtn}${applyBtn}</div>` : '';
-
-  const videoBtn = videoUrl ? `
-        <button onclick="watchTour()" style="width:100%;margin-top:14px;padding:11px;border-radius:11px;font-size:13.5px;font-weight:700;cursor:pointer;background:#FFFFFF;border:1.5px solid #BFE0DD;color:#0B8266;">&#9654; Watch video tour</button>` : '';
-
-  return `
-    <div style="background:#FFFFFF;border:1px solid #E8E3D6;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;">
-      <div style="position:relative;height:170px;overflow:hidden;border-bottom:1px solid #E8E3D6;">
-        <div style="position:absolute;inset:0;background:url('${photo}') center/cover no-repeat;transition:transform .55s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></div>
-      </div>
-      <div style="padding:22px;display:flex;flex-direction:column;flex:1;">
-        <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#1E2A2A;line-height:1;">${unit.name}</div>
-        <div style="font-size:13.5px;color:#66706E;margin:8px 0 12px;">${specs}</div>
-        <div style="font-size:14px;color:#33403F;font-weight:600;">From <span style="font-family:ui-monospace,monospace;color:#E07A52;">${price}</span>/mo</div>
-        ${utility ? `<div style="font-size:12.5px;color:#66706E;margin-top:6px;">${utility}</div>` : ''}
-        <div style="font-size:13.5px;margin-top:12px;"><strong style="color:#33403F;">Availability:</strong> ${availHTML}</div>
-        <div style="margin-top:auto;">${videoBtn}${bookingRow}</div>
-      </div>
-    </div>`;
-}
-
-function renderAvailability() {
-  const grid = document.getElementById('palmera-availability-grid');
-  if (!grid || typeof propertyData === 'undefined') return;
-
-  const property = propertyData.properties.find(p => p.id === 'gadsden-community');
-  if (!property) return;
-
-  // Each unit's availableDate is the live Hospitable date (merged in by
-  // property-data.php), or null -> "Inquire for availability".
-  grid.innerHTML = property.units.map(u => buildAvailabilityCard(u, property)).join('');
-
-  const minRent = Math.min(...property.units.map(u => u.rent));
-  const rentEl = document.getElementById('palmera-min-rent');
-  if (rentEl) rentEl.textContent = '$' + minRent.toLocaleString();
-
-  const utilEl = document.getElementById('palmera-util-price');
-  if (utilEl && property.utilityBundle) utilEl.textContent = '$' + property.utilityBundle.price.toLocaleString();
-}
 
 const REVIEWS_PER_PAGE = 6;
 
@@ -159,6 +69,5 @@ function renderTestimonials() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  renderAvailability();
   renderTestimonials();
 });

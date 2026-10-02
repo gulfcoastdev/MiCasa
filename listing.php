@@ -77,6 +77,7 @@ if ($property) {
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="<?php echo assetv('assets/styles/custom.css'); ?>">
+    <link rel="stylesheet" href="<?php echo assetv('assets/styles/unit-card.css'); ?>">
     <?php // The photo gallery and viewer are the unit page's, reused here. ?>
     <link rel="stylesheet" href="<?php echo assetv('assets/styles/unit.css'); ?>">
 
