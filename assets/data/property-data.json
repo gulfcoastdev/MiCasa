@@ -133,7 +133,7 @@
           "videoTour": "https://youtu.be/8x_hrrqkpfs",
           "airbnb": "https://airbnb.com/h/cozypcola",
           "hospitableId": "86c11b2b-8771-40a8-98cc-d5a0b5dbfd8c",
-          "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192561",
+          "bookingUrl": "https://www.avail.com/l/61452985",
           "urlSlug": "1-bedroom-unit-a",
           "garage": false,
           "streetNumber": null
@@ -175,7 +175,7 @@
           "videoTour": "https://youtu.be/1Mcm02yAoEs",
           "airbnb": "https://airbnb.com/h/cozypcola2",
           "hospitableId": "36c49551-aefc-4b47-88de-3c70d65dceda",
-          "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192560",
+          "bookingUrl": "https://www.avail.com/l/61486218",
           "urlSlug": "1-bedroom-unit-b",
           "garage": false,
           "streetNumber": null
@@ -218,7 +218,7 @@
           "videoTour": "https://youtu.be/Rd2HIVCPjTo",
           "airbnb": "https://airbnb.com/h/cozypcola3",
           "hospitableId": "95554a44-00b7-45be-998d-187e68d70d9c",
-          "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192560",
+          "bookingUrl": "https://www.avail.com/l/61109049",
           "urlSlug": "1-bedroom-unit-c",
           "garage": false,
           "streetNumber": null
@@ -260,7 +260,7 @@
           "videoTour": "https://youtu.be/r1nkbInTI8k",
           "airbnb": "https://airbnb.com/h/cozypcola4",
           "hospitableId": "0ed6a72c-6647-4b19-8ee1-895f135422a6",
-          "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192561",
+          "bookingUrl": "https://www.avail.com/l/61505119",
           "urlSlug": "1-bedroom-unit-d",
           "garage": false,
           "streetNumber": null
@@ -295,7 +295,7 @@
       "image": "assets/images/palmera/ddf9e77d-57ea-45ff-bdac-2c9d552c3456.jpg",
       "heroVideo": null,
       "propertyVideoTour": "https://www.youtube.com/watch?v=CV8CIkuKBWA",
-      "listingUrl": "https://www.avail.com/l/61574912",
+      "listingUrl": "https://www.avail.com/companies/micasa",
       "pageUrl": "palmera.php",
       "bookingUrl": "https://www.avail.com/l/61574912",
       "mapInfo": {
@@ -409,7 +409,7 @@
           "videoTour": null,
           "airbnb": "https://airbnb.com/h/pcola10",
           "hospitableId": "dadd794d-752d-4c32-b848-86e348089744",
-          "bookingUrl": "https://www.avail.com/l/61574912",
+          "bookingUrl": "https://www.avail.com/l/60590948",
           "urlSlug": "3-bedroom-1810",
           "garage": true,
           "streetNumber": "1810"
@@ -478,7 +478,7 @@
           "videoTour": null,
           "airbnb": "https://airbnb.com/h/pcola6",
           "hospitableId": "7319e635-0030-4069-86d9-6f4b48fcb55d",
-          "bookingUrl": "https://www.avail.com/l/61574912",
+          "bookingUrl": "https://www.avail.com/l/60733274",
           "urlSlug": "3-bedroom-1816",
           "garage": true,
           "streetNumber": "1816"
@@ -521,7 +521,7 @@
           "videoTour": null,
           "airbnb": "https://airbnb.com/h/pcola8",
           "hospitableId": "e1042daf-bbc4-49bb-aacb-b50c754b93f1",
-          "bookingUrl": "https://www.avail.com/l/61574912",
+          "bookingUrl": "https://www.avail.com/l/61710061",
           "urlSlug": "3-bedroom-1818",
           "garage": true,
           "streetNumber": "1818"
@@ -729,9 +729,9 @@
       "image": "assets/images/units/yacht-harbor-a/01.webp",
       "heroVideo": null,
       "propertyVideoTour": "https://www.youtube.com/watch?v=M9pWy3jKBSw",
-      "listingUrl": "https://www.zillow.com/homedetails/4969-Yacht-Harbour-Dr-Pensacola-FL-32514/348869065_zpid/",
+      "listingUrl": "https://www.avail.com/companies/micasa",
       "pageUrl": null,
-      "bookingUrl": "https://www.zillow.com/homedetails/4969-Yacht-Harbour-Dr-Pensacola-FL-32514/348869065_zpid/",
+      "bookingUrl": "https://www.avail.com/companies/micasa",
       "mapInfo": {
         "title": "4969 Yacht Harbor Dr",
         "type": "single"
@@ -848,7 +848,7 @@
           "videoTour": "https://www.youtube.com/watch?v=M9pWy3jKBSw",
           "airbnb": "https://airbnb.com/h/uwfpcola1",
           "hospitableId": "65b8c760-8c97-43ee-b55a-803431dcdca4",
-          "bookingUrl": "https://www.avail.co/companies/micasa",
+          "bookingUrl": "https://www.avail.com/l/61710112",
           "urlSlug": "2-bedroom-4969",
           "garage": false,
           "streetNumber": "4969"
@@ -901,7 +901,7 @@
           "videoTour": "https://www.youtube.com/watch?v=M9pWy3jKBSw",
           "airbnb": "https://airbnb.com/h/uwfpcola2",
           "hospitableId": "ae93b94e-6902-4f82-83e5-8342cb52155d",
-          "bookingUrl": "https://www.avail.co/companies/micasa",
+          "bookingUrl": "https://www.avail.com/l/61710113",
           "urlSlug": "2-bedroom-4971",
           "garage": false,
           "streetNumber": "4971"
@@ -1026,7 +1026,7 @@
           "videoTour": null,
           "airbnb": "https://airbnb.com/h/pcoladowntown1",
           "hospitableId": null,
-          "bookingUrl": "https://www.avail.co/l/60493799",
+          "bookingUrl": "https://www.avail.com/l/60493799",
           "urlSlug": "3-bedroom-unit-a",
           "garage": true,
           "streetNumber": null
