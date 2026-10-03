@@ -5,10 +5,6 @@
 // a unit cannot drift between them. lib/seo-content.php renders the same call to
 // action server-side for crawlers and the no-JS path.
 //
-// Palmera builds its own cards — palmera.php has its own design system — but it
-// loads this file for utilityInfo(), so the one sentence about what rent does
-// and does not cover is identical on every page.
-//
 // Loaded as a plain script (no modules anywhere in this project), so it hangs
 // its exports off window.
 
@@ -140,10 +136,7 @@
   function utilityInfo(property) {
     var bundle = (property && property.utilityBundle) || {};
     var list = (bundle.includes || []).join(', ');
-    // palmera.php loads this file without formatters.js, so the fallback still
-    // has to group thousands — "$1200/mo" reads as a typo.
-    var money = window.formatCurrency
-      || function (n) { return '$' + Number(n).toLocaleString('en-US'); };
+    var money = window.formatCurrency;
 
     if (bundle.utilitiesIncluded) {
       return {

@@ -43,6 +43,7 @@ $ogImage = DEFAULT_SHARE_IMAGE;
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="<?php echo assetv('assets/styles/custom.css'); ?>">
+    <link rel="stylesheet" href="<?php echo assetv('assets/styles/unit-card.css'); ?>">
 
     <!-- Structured data (server-rendered so no-JS AI crawlers see it) -->
     <?php

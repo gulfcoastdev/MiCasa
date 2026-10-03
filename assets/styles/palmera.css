@@ -156,3 +156,12 @@ button.btn-orange:hover{background:#cd6840;}
    Mirrors .pricing-info in custom.css, which this page does not load. */
 .pricing-info{background:#FFFFFF;border:1px solid #DCEAEA;border-radius:16px;padding:16px 20px;color:#48514F;font-size:15px;line-height:1.55;}
 .pricing-info__title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:#0B8266;margin-right:6px;}
+
+/* Shared unit rows (unit-card.css) read these tokens; custom.css defines them
+   for the rest of the site. */
+:root {
+  --primary-color: #0B8266; --primary-dark: #096C55; --primary-deep: #0B6E57;
+  --bg-sand: #F4F1E8; --text-dark: #1E2A2A; --text-mid: #33403F;
+  --text-body: #48514F; --text-muted: #67706E;
+}
+.palmera-units { padding: 0; border-top: 0; }

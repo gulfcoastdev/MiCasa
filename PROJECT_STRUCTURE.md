@@ -109,7 +109,9 @@ is a billing incident.
 
 `palmera.php` deliberately does **not** load Bootstrap. It has its own design
 system: Cormorant Garamond + Hanken Grotesk, and a sand / teal / green section
-rotation where no two adjacent sections share a background.
+rotation where no two adjacent sections share a background. Its unit cards are
+the same `components/unit-row.php` as the home page, styled by
+`assets/styles/unit-card.css` (no Bootstrap, so palmera can load it).
 
 ---
 
