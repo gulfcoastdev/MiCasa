@@ -332,12 +332,13 @@ include __DIR__ . '/components/analytics.php';
                 'good'   => true,
             ]];
 
-            foreach (['securityDeposit', 'applicationFee', 'cleaningFee'] as $key) {
+            foreach (['securityDeposit', 'applicationFee', 'cleaningFee', 'petFee'] as $key) {
                 $fee   = $unit['fees'][$key];
                 $notes = [
                     'securityDeposit' => $fee['refundable'] ? 'Refundable, due at signing' : 'Due at signing',
                     'applicationFee'  => 'Per adult, non-refundable',
-                    'cleaningFee'     => $fee['dueAt'] === 'move_out' ? 'One-time, at move-out' : 'One-time, due at signing',
+                    'cleaningFee'     => ['move_out' => 'One-time, at move-out', 'move_in' => 'One-time, due at move-in'][$fee['dueAt']] ?? 'One-time, due at signing',
+                    'petFee'          => $fee['notes'] ?? 'Only if a pet is approved',
                 ];
                 $rows[] = [
                     'label'  => $fee['label'],
