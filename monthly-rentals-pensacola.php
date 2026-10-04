@@ -83,6 +83,7 @@ $faqs = [
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="<?= assetv('assets/styles/custom.css') ?>">
+    <link rel="stylesheet" href="<?= assetv('assets/styles/unit-card.css') ?>">
 
 <?php
 renderJsonLd(['@context' => 'https://schema.org', '@graph' => [jsonLdOrganization()]]);

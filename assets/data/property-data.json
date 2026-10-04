@@ -385,6 +385,7 @@
           "status": "available",
           "featured": false,
           "images": [
+            "assets/images/units/gadsden-1810/17.webp",
             "assets/images/units/gadsden-1810/01.webp",
             "assets/images/units/gadsden-1810/02.webp",
             "assets/images/units/gadsden-1810/03.webp",
@@ -401,7 +402,6 @@
             "assets/images/units/gadsden-1810/14.webp",
             "assets/images/units/gadsden-1810/15.webp",
             "assets/images/units/gadsden-1810/16.webp",
-            "assets/images/units/gadsden-1810/17.webp",
             "assets/images/units/gadsden-1810/18.webp",
             "assets/images/units/gadsden-1810/19.webp",
             "assets/images/units/gadsden-1810/20.webp"
@@ -428,6 +428,7 @@
           "status": "available",
           "featured": true,
           "images": [
+            "assets/images/units/gadsden-1810/17.webp",
             "assets/images/units/gadsden-1810/01.webp",
             "assets/images/units/gadsden-1810/02.webp",
             "assets/images/units/gadsden-1810/03.webp",
@@ -444,7 +445,6 @@
             "assets/images/units/gadsden-1810/14.webp",
             "assets/images/units/gadsden-1810/15.webp",
             "assets/images/units/gadsden-1810/16.webp",
-            "assets/images/units/gadsden-1810/17.webp",
             "assets/images/units/gadsden-1810/18.webp",
             "assets/images/units/gadsden-1810/19.webp",
             "assets/images/units/gadsden-1810/20.webp"
@@ -471,6 +471,7 @@
           "status": "available",
           "featured": false,
           "images": [
+            "assets/images/units/gadsden-1810/17.webp",
             "assets/images/palmera/76d5d81d-30a6-498f-abf0-f6e573eb9f45.jpeg",
             "assets/images/palmera/d467f0be-494a-48c2-8a0e-90d30b2f4a08.jpeg",
             "assets/images/palmera/4ec7367d-8a47-48bd-82cb-3f90d466acf9.jpg"
@@ -497,6 +498,7 @@
           "status": "available",
           "featured": false,
           "images": [
+            "assets/images/units/gadsden-1810/17.webp",
             "assets/images/units/gadsden-1810/01.webp",
             "assets/images/units/gadsden-1810/02.webp",
             "assets/images/units/gadsden-1810/03.webp",
@@ -513,7 +515,6 @@
             "assets/images/units/gadsden-1810/14.webp",
             "assets/images/units/gadsden-1810/15.webp",
             "assets/images/units/gadsden-1810/16.webp",
-            "assets/images/units/gadsden-1810/17.webp",
             "assets/images/units/gadsden-1810/18.webp",
             "assets/images/units/gadsden-1810/19.webp",
             "assets/images/units/gadsden-1810/20.webp"

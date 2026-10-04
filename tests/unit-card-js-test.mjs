@@ -98,9 +98,9 @@ check('...and the note is an empty string', utilityNote({}) === '');
 const returned = new Set(Object.keys(utilityInfo(data.properties[0])));
 
 // main-page.js dropped out when the featured card moved to PHP — it no longer
-// calls utilityInfo() at all, so there is nothing here to keep honest.
+// calls utilityInfo() at all, so there is nothing here to keep honest. Same for
+// pages/palmera.js since its unit cards became the server-rendered unit rows.
 for (const file of ['assets/scripts/property-detail.js',
-                    'assets/scripts/pages/palmera.js',
                     'assets/scripts/components/unit-card.js']) {
   const src = read(file);
   const vars = [...src.matchAll(/(?:const|let|var)\s+(\w+)\s*=[^;]*?utilityInfo\(/g)].map((m) => m[1]);

@@ -48,7 +48,7 @@ $ogImage = DEFAULT_SHARE_IMAGE;
 if ($property) {
     $pageTitle = $property['seoTitle'] ?? $pageTitle;
     $pageDescription = $property['seoDescription'] ?? $pageDescription;
-    if (!empty($property['image'])) $ogImage = absUrl($property['image']);
+    $ogImage = shareImage($property['id']) ?? (!empty($property['image']) ? absUrl($property['image']) : $ogImage);
 }
 ?>
 <!DOCTYPE html>
@@ -77,6 +77,7 @@ if ($property) {
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="<?php echo assetv('assets/styles/custom.css'); ?>">
+    <link rel="stylesheet" href="<?php echo assetv('assets/styles/unit-card.css'); ?>">
     <?php // The photo gallery and viewer are the unit page's, reused here. ?>
     <link rel="stylesheet" href="<?php echo assetv('assets/styles/unit.css'); ?>">
 
