@@ -33,6 +33,7 @@ function buildAvailabilityCard(unit, property) {
   const availDate = unit.availableDate;
   const utility = palmeraUtilityLine(property);
   const videoUrl = unit.videoTour || property.propertyVideoTour;
+  const unitHref = window.MiCasaUnitCard.unitUrl(unit);
 
   const availHTML = availDate
     ? `<span style="color:#0B8266;font-weight:700;">Available ${new Date(availDate + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>`
@@ -59,11 +60,11 @@ function buildAvailabilityCard(unit, property) {
 
   return `
     <div style="background:#FFFFFF;border:1px solid #E8E3D6;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;">
-      <div style="position:relative;height:170px;overflow:hidden;border-bottom:1px solid #E8E3D6;">
+      <a href="${unitHref}" tabindex="-1" aria-hidden="true" style="display:block;position:relative;height:170px;overflow:hidden;border-bottom:1px solid #E8E3D6;">
         <div style="position:absolute;inset:0;background:url('${photo}') center/cover no-repeat;transition:transform .55s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></div>
-      </div>
+      </a>
       <div style="padding:22px;display:flex;flex-direction:column;flex:1;">
-        <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#1E2A2A;line-height:1;">${unit.name}</div>
+        <a href="${unitHref}" style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#1E2A2A;line-height:1;text-decoration:none;">${unit.name}</a>
         <div style="font-size:13.5px;color:#66706E;margin:8px 0 12px;">${specs}</div>
         <div style="font-size:14px;color:#33403F;font-weight:600;">From <span style="font-family:ui-monospace,monospace;color:#E07A52;">${price}</span>/mo</div>
         ${utility ? `<div style="font-size:12.5px;color:#66706E;margin-top:6px;">${utility}</div>` : ''}

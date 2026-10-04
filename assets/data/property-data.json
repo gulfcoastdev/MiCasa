@@ -60,7 +60,7 @@
           "amount": 150,
           "basis": "flat",
           "refundable": false,
-          "dueAt": "lease_signing",
+          "dueAt": "move_in",
           "notes": null
         },
         "applicationFee": {
@@ -74,8 +74,8 @@
           "amount": 100,
           "basis": "flat",
           "refundable": false,
-          "dueAt": "lease_signing",
-          "notes": null
+          "dueAt": "move_in",
+          "notes": "Per approved pet."
         },
         "lastMonthRentRequired": false
       },
@@ -133,7 +133,7 @@
           "videoTour": "https://youtu.be/8x_hrrqkpfs",
           "airbnb": "https://airbnb.com/h/cozypcola",
           "hospitableId": "86c11b2b-8771-40a8-98cc-d5a0b5dbfd8c",
-          "bookingUrl": "https://www.avail.com/l/61452985",
+          "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192561",
           "urlSlug": "1-bedroom-unit-a",
           "garage": false,
           "streetNumber": null
@@ -175,7 +175,7 @@
           "videoTour": "https://youtu.be/1Mcm02yAoEs",
           "airbnb": "https://airbnb.com/h/cozypcola2",
           "hospitableId": "36c49551-aefc-4b47-88de-3c70d65dceda",
-          "bookingUrl": "https://www.avail.com/l/61486218",
+          "bookingUrl": "https://listings1260393.tenantcloud.com/listings/192560",
           "urlSlug": "1-bedroom-unit-b",
           "garage": false,
           "streetNumber": null
@@ -218,7 +218,7 @@
           "videoTour": "https://youtu.be/Rd2HIVCPjTo",
           "airbnb": "https://airbnb.com/h/cozypcola3",
           "hospitableId": "95554a44-00b7-45be-998d-187e68d70d9c",
-          "bookingUrl": "https://www.avail.com/l/61109049",
+          "bookingUrl": "https://listings1260393.tenantcloud.com/listings/187486",
           "urlSlug": "1-bedroom-unit-c",
           "garage": false,
           "streetNumber": null
@@ -260,7 +260,7 @@
           "videoTour": "https://youtu.be/r1nkbInTI8k",
           "airbnb": "https://airbnb.com/h/cozypcola4",
           "hospitableId": "0ed6a72c-6647-4b19-8ee1-895f135422a6",
-          "bookingUrl": "https://www.avail.com/l/61505119",
+          "bookingUrl": "https://listings1260393.tenantcloud.com/listings/181886",
           "urlSlug": "1-bedroom-unit-d",
           "garage": false,
           "streetNumber": null
@@ -328,7 +328,7 @@
           "amount": 150,
           "basis": "flat",
           "refundable": false,
-          "dueAt": "lease_signing",
+          "dueAt": "move_in",
           "notes": null
         },
         "applicationFee": {
@@ -342,8 +342,8 @@
           "amount": 100,
           "basis": "flat",
           "refundable": false,
-          "dueAt": "lease_signing",
-          "notes": null
+          "dueAt": "move_in",
+          "notes": "Per approved pet."
         },
         "lastMonthRentRequired": false
       },
@@ -763,7 +763,7 @@
           "amount": 150,
           "basis": "flat",
           "refundable": false,
-          "dueAt": "lease_signing",
+          "dueAt": "move_in",
           "notes": null
         },
         "applicationFee": {
@@ -777,8 +777,8 @@
           "amount": 100,
           "basis": "flat",
           "refundable": false,
-          "dueAt": "lease_signing",
-          "notes": null
+          "dueAt": "move_in",
+          "notes": "Per approved pet."
         },
         "lastMonthRentRequired": false
       },
@@ -969,7 +969,7 @@
           "amount": 150,
           "basis": "flat",
           "refundable": false,
-          "dueAt": "lease_signing",
+          "dueAt": "move_in",
           "notes": null
         },
         "applicationFee": {
@@ -983,8 +983,8 @@
           "amount": 100,
           "basis": "flat",
           "refundable": false,
-          "dueAt": "lease_signing",
-          "notes": null
+          "dueAt": "move_in",
+          "notes": "Per approved pet."
         },
         "lastMonthRentRequired": false
       },
