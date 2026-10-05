@@ -268,10 +268,10 @@ foreach ($units as $u) {
     preg_match('/<title>(.*?)<\/title>/s', $page, $m);
     $title = html_entity_decode(trim($m[1] ?? ''));
     // Owner's format (2026-10-05): keywords first, unit last — "Furnished 2BR
-    // Near UWF | West Florida Hospital | Backyard | Laundry 4969". Past ~60
-    // characters a result truncates, and only the unit tag is lost.
+    // Near UWF Pensacola | Laundry | Fenced Yard | 4969". Past ~60 characters a
+    // result truncates; the cap keeps any loss to the unit tag.
     checkTrue("title for \"{$u['id']}\" is the hand-written seoTitle", $title === $u['seoTitle']);
-    checkTrue("...and stays reasonable (" . mb_strlen($title) . ' chars)', mb_strlen($title) <= 80);
+    checkTrue("...and stays reasonable (" . mb_strlen($title) . ' chars)', mb_strlen($title) <= 65);
 
     preg_match('/name="description" content="([^"]*)"/', $page, $m);
     $desc = html_entity_decode(trim($m[1] ?? ''));

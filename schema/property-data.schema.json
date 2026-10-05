@@ -398,7 +398,7 @@
           "minLength": 1
         },
         "seoTitle": {
-          "description": "The unit page's <title> and og:title, hand-written: what it is, what it is near, what sets it apart, then the unit — \"Furnished 2BR Near UWF | West Florida Hospital | Backyard | Laundry 4969\".",
+          "description": "The unit page's <title> and og:title, hand-written: what it is, what it is near, what sets it apart, then the unit — \"Furnished 2BR Near UWF Pensacola | Laundry | Fenced Yard | 4969\".",
           "type": "string",
           "minLength": 1
         },
