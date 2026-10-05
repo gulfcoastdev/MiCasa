@@ -7,7 +7,7 @@ $active = static fn(string $page): string => $current_page === $page ? ' active'
 ?>
 <nav class="navbar navbar-expand-lg sticky-top site-nav">
     <div class="container">
-        <a class="navbar-brand site-brand" href="/index.php">
+        <a class="navbar-brand site-brand" href="/">
             <span class="site-brand__mark">M</span>
             <span class="site-brand__text">
                 <span class="logo-text">Mi Casa Rentals</span>

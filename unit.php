@@ -55,24 +55,13 @@ if ($unit === null) {
     $pricedFor = $property['policies']['ratesPricedForMonths'] ?? 6;
     $baths     = rtrim(rtrim(number_format((float) $unit['bathrooms'], 1), '0'), '.');
 
-    // shortName, not name: the marketing name runs past 50 characters on its
-    // own, which pushed every title past the ~60 characters a search result
-    // shows before truncating.
-    //
-    // No "| Mi Casa Rentals" suffix here, unlike the property pages. Spending
-    // 17 of ~60 characters on the brand pushed these back over the limit, and
-    // the room buys "Furnished" instead — the term people actually search for
-    // alongside "Pensacola". Search engines commonly append the site name to
-    // the result anyway.
-    $pageTitle = sprintf(
-        '%s · %d Bed Furnished %s in Pensacola, FL',
-        $unit['shortName'], $unit['bedrooms'], $unit['bedrooms'] === 1 ? 'Apartment' : 'Home'
-    );
+    // Hand-written per unit in property-data.json (seoTitle): what it is, what
+    // it is near, what sets it apart, then the unit.
+    $pageTitle = $unit['seoTitle'];
 
     // Kept under ~155 characters so it is not cut off mid-sentence in results.
     $pageDescription = sprintf(
-        '%s at %s. %d bed / %s bath, %s sq ft, fully furnished, $%s per month. %s.',
-        $unit['shortName'],
+        '%s. %d bed / %s bath, %s sq ft, fully furnished, $%s per month. %s.',
         $unit['address']['display'] ?? $property['address']['display'] ?? 'Pensacola, FL',
         $unit['bedrooms'], $baths,
         number_format((int) $unit['squareFootage']),
@@ -144,7 +133,7 @@ include __DIR__ . '/components/analytics.php';
     <main class="container py-5 text-center">
         <h1 class="mb-3">Unit not found</h1>
         <p class="text-muted mb-4">We couldn't find a unit called &ldquo;<?= $e($requested) ?>&rdquo;.</p>
-        <a class="btn btn-primary px-4 py-2" href="/index.php">Browse all rentals</a>
+        <a class="btn btn-primary px-4 py-2" href="/">Browse all rentals</a>
     </main>
 <?php else: ?>
 <main>
@@ -157,7 +146,7 @@ include __DIR__ . '/components/analytics.php';
       // a three-level trail on a phone.
       ?>
       <ol class="breadcrumb breadcrumb--collapse">
-        <li class="breadcrumb-item"><a href="/index.php">Properties</a></li>
+        <li class="breadcrumb-item"><a href="/">Properties</a></li>
         <li class="breadcrumb-item breadcrumb-item--long">
           <a href="<?= $e($property['url']) ?>" title="<?= $e($property['name']) ?>"><?= $e($property['name']) ?></a>
         </li>

@@ -26,7 +26,7 @@ $footer_e = static fn($s): string => htmlspecialchars((string) $s, ENT_QUOTES, '
             <nav class="col-sm-6 col-lg-3 footer-links" aria-label="Explore">
                 <div class="site-footer__head">Explore</div>
                 <a href="/monthly-rentals-pensacola.php">Monthly Rentals Pensacola</a>
-                <a href="/index.php#properties">All Properties</a>
+                <a href="/#properties">All Properties</a>
                 <a href="/corporate-housing.php">Corporate Housing</a>
                 <a href="/travel-nurse-housing-pensacola">Travel Nurse Housing</a>
                 <a href="/military-housing-nas-pensacola">Near NAS Pensacola</a>

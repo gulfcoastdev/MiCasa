@@ -416,6 +416,7 @@ function canonicalUnit(array $unit, array $property, array $universalAmenities =
         'slug'         => unitSlug($unit, $property),
         'name'         => $unit['name'] ?? null,
         'shortName'    => $unit['shortName'] ?? $unit['name'] ?? null,
+        'seoTitle'     => $unit['seoTitle'] ?? null,
         'summary'      => $unit['summary'] ?? null,
         'description'  => $unit['description'] ?? null,
         'url'          => unitCanonicalUrl($unit),

@@ -267,17 +267,22 @@ foreach ($units as $u) {
     $page = renderUnitPage($u['id']);
     preg_match('/<title>(.*?)<\/title>/s', $page, $m);
     $title = html_entity_decode(trim($m[1] ?? ''));
-    checkTrue("title for \"{$u['id']}\" fits a search result (" . mb_strlen($title) . ' chars)', mb_strlen($title) <= 60);
-    checkContains("...and carries the terse label", $title, $u['shortName']);
+    // Owner's format (2026-10-05): keywords first, unit last — "Furnished 2BR
+    // Near UWF Pensacola | Laundry | Fenced Yard | 4969". Past ~60 characters a
+    // result truncates; the cap keeps any loss to the unit tag.
+    checkTrue("title for \"{$u['id']}\" is the hand-written seoTitle", $title === $u['seoTitle']);
+    checkTrue("...and stays reasonable (" . mb_strlen($title) . ' chars)', mb_strlen($title) <= 65);
 
     preg_match('/name="description" content="([^"]*)"/', $page, $m);
     $desc = html_entity_decode(trim($m[1] ?? ''));
     checkTrue("description for \"{$u['id']}\" fits (" . mb_strlen($desc) . ' chars)', mb_strlen($desc) <= 160);
 }
 
-// "Furnished" is the term people search alongside "Pensacola"; it earns its
-// place in the title more than the brand suffix does.
-checkContains('the title carries the primary search term', renderUnitPage('rebecca-unit-a'), 'Furnished Apartment in Pensacola');
+// "Furnished" is the term people search alongside "Pensacola", so every unit
+// title leads with it.
+foreach ($units as $u) {
+    checkTrue("title for \"{$u['id']}\" leads with Furnished", str_starts_with($u['seoTitle'], 'Furnished '));
+}
 
 // ─── the hero image is not lazy-loaded ───────────────────────────────────────
 

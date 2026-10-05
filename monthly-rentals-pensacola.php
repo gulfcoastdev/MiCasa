@@ -153,7 +153,7 @@ include __DIR__ . '/components/header.php';
         <div class="container">
             <nav aria-label="Breadcrumb">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="index.php">Furnished apartments Pensacola</a></li>
+                    <li class="breadcrumb-item"><a href="/">Furnished apartments Pensacola</a></li>
                     <li class="breadcrumb-item active" aria-current="page">Monthly rentals</li>
                 </ol>
             </nav>

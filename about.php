@@ -100,8 +100,8 @@ $network = gulfCoastDevNetwork();
                             can actually answer your question about the unit.
                         </p>
                         <p class="mb-0">
-                            <a href="index.php#properties" class="btn btn-primary">Browse our rentals</a>
-                            <a href="index.php#contact" class="btn btn-outline-primary ms-2">Get in touch</a>
+                            <a href="/#properties" class="btn btn-primary">Browse our rentals</a>
+                            <a href="/#contact" class="btn btn-outline-primary ms-2">Get in touch</a>
                         </p>
                     </div>
                 </div>
