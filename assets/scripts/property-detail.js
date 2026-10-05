@@ -312,7 +312,7 @@ function showError(message) {
                 <h4 class="alert-heading">Error</h4>
                 <p class="mb-0">${message}</p>
             </div>
-            <a href="index.php" class="btn btn-primary mt-3">Back to Properties</a>
+            <a href="/" class="btn btn-primary mt-3">Back to Properties</a>
         </div>
     `;
 }

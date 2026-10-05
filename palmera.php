@@ -65,7 +65,7 @@ if ($pmProperty) {
 <header id="site-header">
   <div class="pm-header-inner">
 
-    <a href="/index.php" class="pm-brand">
+    <a href="/" class="pm-brand">
       <div class="pm-logo-circle">MC</div>
       <div class="pm-logo-text">
         <span class="pm-logo-name">Mi Casa Palmera</span>
@@ -74,8 +74,8 @@ if ($pmProperty) {
     </a>
 
     <nav class="pm-nav" id="pm-nav" aria-label="Site navigation">
-      <a href="/index.php#hero" class="pm-nav-link">Home</a>
-      <a href="/index.php#properties" class="pm-nav-link">All Properties</a>
+      <a href="/#hero" class="pm-nav-link">Home</a>
+      <a href="/#properties" class="pm-nav-link">All Properties</a>
       <div class="pm-dropdown" id="pm-dropdown">
         <button class="pm-nav-link pm-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
           Properties <span class="pm-caret">&#8964;</span>
@@ -89,7 +89,7 @@ if ($pmProperty) {
       </div>
       <a href="/corporate-housing.php" class="pm-nav-link">Corporate</a>
       <a href="/api.php" class="pm-nav-link">API</a>
-      <a href="/index.php#contact" class="pm-nav-link">Contact</a>
+      <a href="/#contact" class="pm-nav-link">Contact</a>
     </nav>
 
     <div class="pm-header-actions">
@@ -104,14 +104,14 @@ if ($pmProperty) {
 
   <!-- Mobile nav panel -->
   <div class="pm-mobile-nav" id="pm-mobile-nav" aria-hidden="true">
-    <a href="/index.php#hero" class="pm-mobile-link">Home</a>
-    <a href="/index.php#properties" class="pm-mobile-link">All Properties</a>
+    <a href="/#hero" class="pm-mobile-link">Home</a>
+    <a href="/#properties" class="pm-mobile-link">All Properties</a>
     <span class="pm-mobile-section-label">Properties</span>
     <a href="<?= propertyHref('pensacola-rebecca-street-one-bedroom') ?>" class="pm-mobile-sub">1 Bedroom &ndash; Near UWF &amp; Navy Federal</a>
     <a href="<?= propertyHref('pensacola-west-florida-hospital-two-bedroom') ?>" class="pm-mobile-sub">2 Bedroom &ndash; West Florida Hospital Area</a>
     <a href="<?= propertyHref('pensacola-downtown-gated-three-bedroom') ?>" class="pm-mobile-sub">Gated 3 Bedroom &ndash; Downtown &amp; NAS</a>
     <a href="<?= propertyHref('pensacola-downtown-three-bedroom') ?>" class="pm-mobile-sub">3 Bedroom &ndash; Downtown &amp; NAS</a>
-    <a href="/index.php#contact" class="pm-mobile-link" style="border-top:1px solid #F0ECE2;">Contact</a>
+    <a href="/#contact" class="pm-mobile-link" style="border-top:1px solid #F0ECE2;">Contact</a>
     <div class="pm-mobile-contact">
       <a href="tel:+18509129225" class="pm-mobile-phone">(850) 912-9225</a>
       <a href="#availability" class="btn-orange" style="padding:12px 22px;font-size:14.5px;">Check availability</a>

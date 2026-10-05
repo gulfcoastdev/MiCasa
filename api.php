@@ -451,7 +451,7 @@ include __DIR__ . '/components/analytics.php';
                         </li>
                         <li class="mb-2">
                             <strong>Model Context Protocol</strong> &mdash; a live MCP server at
-                            <a href="<?= $e(SITE_BASE_URL) ?>/mcp.php"><?= $e(SITE_BASE_URL) ?>/mcp.php</a>
+                            <a href="<?= $e(SITE_BASE_URL) ?>/mcp.php" rel="nofollow"><?= $e(SITE_BASE_URL) ?>/mcp.php</a>
                             (Streamable HTTP), with tools for search, pricing, move-in costs and
                             availability.
                         </li>

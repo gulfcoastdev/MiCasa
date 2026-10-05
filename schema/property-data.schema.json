@@ -268,6 +268,7 @@
         "id",
         "name",
         "shortName",
+        "seoTitle",
         "summary",
         "description",
         "bedrooms",
@@ -393,6 +394,11 @@
         },
         "shortName": {
           "description": "Terse label for breadcrumbs, cards and map popups — \"Unit A\", \"4971\". The marketing name runs to 50+ characters and does not fit those surfaces.",
+          "type": "string",
+          "minLength": 1
+        },
+        "seoTitle": {
+          "description": "The unit page's <title> and og:title, hand-written: what it is, what it is near, what sets it apart, then the unit — \"Furnished 2BR Near UWF | West Florida Hospital | Backyard | Laundry 4969\".",
           "type": "string",
           "minLength": 1
         },

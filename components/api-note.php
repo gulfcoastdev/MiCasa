@@ -24,7 +24,7 @@ require_once __DIR__ . '/../lib/jsonld.php';   // SITE_BASE_URL
             this page is also available as
             <a href="/api.php">a free public API</a> &mdash; no key, no signup, with an
             <a href="<?= SITE_BASE_URL ?>/api/v1/openapi.json">OpenAPI spec</a> and an
-            <a href="<?= SITE_BASE_URL ?>/mcp.php">MCP server</a> for AI agents.
+            <a href="<?= SITE_BASE_URL ?>/mcp.php" rel="nofollow">MCP server</a> for AI agents.
         </p>
     </div>
 </div>

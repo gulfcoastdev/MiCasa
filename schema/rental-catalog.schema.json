@@ -416,6 +416,7 @@
         "description",
         "summary",
         "shortName",
+        "seoTitle",
         "url",
         "propertyId",
         "propertySlug",
@@ -657,6 +658,13 @@
         },
         "shortName": {
           "description": "Terse label for breadcrumbs, cards and map popups. The marketing name is too long for those surfaces.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seoTitle": {
+          "description": "The unit page's search-result title, hand-written per unit.",
           "type": [
             "string",
             "null"

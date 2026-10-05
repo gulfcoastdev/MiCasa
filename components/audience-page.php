@@ -81,7 +81,7 @@ include __DIR__ . '/header.php';
         <div class="container">
             <nav aria-label="Breadcrumb">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="index.php">Furnished rentals Pensacola</a></li>
+                    <li class="breadcrumb-item"><a href="/">Furnished rentals Pensacola</a></li>
                     <li class="breadcrumb-item active" aria-current="page"><?= $e($page['breadcrumb']) ?></li>
                 </ol>
             </nav>
