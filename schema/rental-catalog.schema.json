@@ -506,6 +506,7 @@
           ]
         },
         "featured": {
+          "description": "Computed, not authored: true for the unit with the earliest availableDate in its property (one per property; none when no unit has a date).",
           "type": "boolean"
         },
         "garage": {

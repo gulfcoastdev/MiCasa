@@ -209,15 +209,6 @@ function adminApplyEdits(array $data, array $edits): array {
                     $unit['rent'] = $new;
                 }
             }
-            if (array_key_exists('featured', $edit)) {
-                $new = (bool) $edit['featured'];
-                if ($new !== (bool) $unit['featured']) {
-                    $changes[] = ['unit' => $id, 'label' => $label, 'field' => 'featured',
-                                  'before' => $unit['featured'] ? 'yes' : 'no',
-                                  'after'  => $new ? 'yes' : 'no'];
-                    $unit['featured'] = $new;
-                }
-            }
             if (array_key_exists('status', $edit)) {
                 $new = trim((string) $edit['status']);
                 if ($new !== (string) $unit['status']) {

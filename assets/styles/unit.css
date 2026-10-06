@@ -188,28 +188,10 @@
 .unitpage-aside {
     position: sticky;
     top: 88px;
-    box-shadow: 0 24px 60px rgba(11, 130, 102, .12);
 }
 
-.unitpage-specs {
-    border: 1px solid #EDE8DB;
-    border-radius: 13px;
-    overflow: hidden;
-}
-
-.unitpage-spec {
-    display: flex;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.7rem 0.9rem;
-    font-size: 0.875rem;
-    border-top: 1px solid #F2EDE0;
-}
-
-.unitpage-spec:first-child { border-top: 0; }
-.unitpage-spec:nth-child(odd) { background: var(--bg-warm); }
-.unitpage-spec__key { color: #67706E; }
-.unitpage-spec__val { font-weight: 700; color: var(--text-dark); text-align: right; }
+/* The shared unit card links to this unit's page; on that page it would link to itself. */
+.unitpage-aside .unit-card__cta { display: none; }
 
 /* ── Map + nearby strip ───────────────────────────────────────────────────*/
 .unitpage-mapcard {

@@ -421,49 +421,12 @@ include __DIR__ . '/components/analytics.php';
       </div>
 
       <div class="col-lg-5 col-xl-4">
-        <div class="property-card unitpage-aside p-4" id="book">
-          <div class="d-flex align-items-baseline justify-content-between gap-2">
-            <div>
-              <div class="unit-rent" style="font-size:2rem;">$<?= $e(number_format((int) $unit['rent']['amount'])) ?><small class="text-muted fw-semibold" style="font-size:1rem;">/mo</small></div>
-              <div class="text-muted small mt-1"><?= $e($pricedFor) ?>+ month lease pricing</div>
-            </div>
-            <span class="amenity-badge"><?= $unit['availability']['availableNow'] ? 'Available now' : 'Enquire' ?></span>
-          </div>
-
-          <div class="unitpage-specs my-3">
-            <div class="unitpage-spec"><span class="unitpage-spec__key">Bed / bath</span><span class="unitpage-spec__val"><?= $e($unit['bedrooms']) ?> / <?= $e($baths) ?></span></div>
-            <div class="unitpage-spec"><span class="unitpage-spec__key">Size</span><span class="unitpage-spec__val"><?= $e(number_format((int) $unit['squareFootage'])) ?> sq ft</span></div>
-            <?php if ($unit['sleeps']): ?>
-            <div class="unitpage-spec"><span class="unitpage-spec__key">Sleeps</span><span class="unitpage-spec__val"><?= $e($unit['sleeps']) ?></span></div>
-            <?php endif; ?>
-            <div class="unitpage-spec">
-              <span class="unitpage-spec__key">Available</span>
-              <span class="unitpage-spec__val text-success"><?= $e($unit['availability']['label']) ?></span>
-            </div>
-          </div>
-
-          <div class="d-grid gap-2">
-            <?php if ($videoUrl): ?>
-              <?php // Opens in the site's shared video modal, same as listing.php. ?>
-              <button type="button" class="unit-btn unit-btn-video w-100"
-                      onclick="openVideoTour(<?= $e(json_encode($videoUrl)) ?>, <?= $e(json_encode($videoTitle)) ?>)">
-                <span class="unit-btn-icon" aria-hidden="true">&#9654;</span> Video tour
-              </button>
-            <?php endif; ?>
-            <?php if (!empty($unit['links']['airbnb'])): ?>
-              <a class="unit-btn unit-btn-airbnb" href="<?= $e($unit['links']['airbnb']) ?>" target="_blank" rel="noopener">
-                <span class="unit-btn-main">View on Airbnb</span>
-                <span class="unit-btn-sub">Recommended for shorter stays</span>
-              </a>
-            <?php endif; ?>
-            <?php $apply = $unit['links']['booking'] ?? $contact['longTermRentals'] ?? null; ?>
-            <?php if ($apply): ?>
-              <a class="unit-btn unit-btn-apply" href="<?= $e($apply) ?>" target="_blank" rel="noopener">
-                <span class="unit-btn-main">Apply now</span>
-                <span class="unit-btn-sub">Lease application · priced for <?= $e($pricedFor) ?>+ months</span>
-              </a>
-            <?php endif; ?>
-          </div>
+        <div class="unitpage-aside" id="book">
+          <?php // The same unit card as the home page and palmera.php — one card everywhere.
+                require_once __DIR__ . '/lib/seo-content.php';   // unitDescriptor()
+                $billing = utilityBilling($property['utilityBundle']);
+                $allIn   = $property['utilityBundle']['includedInRent'] ? null : $property['utilityBundle']['price'];
+                include __DIR__ . '/components/unit-row.php'; ?>
           <?php require_once __DIR__ . '/components/booking-note.php';
                 include_booking_note($property['name'], $unit['links']['unit'] ?? $property['url'], 'small text-muted mt-3 mb-0'); ?>
 

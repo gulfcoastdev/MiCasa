@@ -429,7 +429,7 @@ function canonicalUnit(array $unit, array $property, array $universalAmenities =
         'sleeps'        => $unit['sleeps'] ?? null,
         'squareFootage' => $property['squareFootage'] ?? null,
         'status'        => $unit['status'] ?? null,
-        'featured'      => (bool) ($unit['featured'] ?? false),
+        'featured'      => false,   // set by canonicalProperty() — see featureEarliest()
         // Per unit, never per property: at Downtown Palmera three of the four
         // homes have a garage and 1812 does not, so a property-level answer
         // would promise one tenant a garage they are not getting.
@@ -593,11 +593,25 @@ function canonicalProperty(array $property, array $universalAmenities = []): arr
         ],
 
         'unitCount' => count($property['units'] ?? []),
-        'units'     => array_map(
+        'units'     => featureEarliest(array_map(
             fn($u) => canonicalUnit($u, $property, $universalAmenities),
             $property['units'] ?? []
-        ),
+        )),
     ];
+}
+
+// Featured is derived, never authored: each property's featured unit is the one
+// that opens up first, so a unit that just got booked drops off the home page on
+// the next availability refresh instead of waiting for someone to untick it.
+// A property with no dated unit (1918 W Gadsden, not in Hospitable) features none.
+function featureEarliest(array $units): array {
+    $pick = null;
+    foreach ($units as $i => $u) {
+        $date = $u['availability']['availableDate'];
+        if ($date !== null && ($pick === null || $date < $units[$pick]['availability']['availableDate'])) $pick = $i;
+    }
+    if ($pick !== null) $units[$pick]['featured'] = true;
+    return $units;
 }
 
 // ─── Entry points ─────────────────────────────────────────────────────────────
