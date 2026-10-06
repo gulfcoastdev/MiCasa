@@ -3,7 +3,7 @@
 //
 //   http://localhost:8000/admin.php   (see ADMIN_SERVE_CMD in lib/admin.php)
 //
-// Edits rents, featured flags and status through a form rather than by
+// Edits rents and status through a form rather than by
 // hand-editing JSON, validating before it writes and rebuilding every derived
 // file in the same action — so a price can never go live while llms.txt and
 // sitemap.xml still carry the old one.
@@ -249,7 +249,6 @@ $statuses = adminKnownStatuses();
                         // A failed save echoes back what was typed, so nothing
                         // has to be retyped. A successful one re-reads from disk.
                         $rent = $submitted[$id]['rent'] ?? $unit['rent'];
-                        $feat = isset($submitted[$id]) ? !empty($submitted[$id]['featured']) : $unit['featured'];
                         $stat = $submitted[$id]['status'] ?? $unit['status'];
                     ?>
                         <tr>
@@ -276,14 +275,9 @@ $statuses = adminKnownStatuses();
                                     <span class="text-muted">incl.</span>
                                 <?php endif; ?>
                             </td>
-                            <td>
-                                <?php // Absent checkbox means false, so a hidden
-                                      // field carries the off state explicitly. ?>
-                                <input type="hidden" name="units[<?= $e($id) ?>][featured]" value="0">
-                                <input class="form-check-input" type="checkbox" value="1"
-                                       name="units[<?= $e($id) ?>][featured]"
-                                       <?= $feat ? 'checked' : '' ?>
-                                       aria-label="Featured: <?= $e($unit['shortName']) ?>">
+                            <td class="small text-muted">
+                                <?php // Read-only: the earliest-available unit per property. ?>
+                                <?= $unit['featured'] ? 'Yes (auto)' : '' ?>
                             </td>
                             <td>
                                 <select class="form-select form-select-sm" name="units[<?= $e($id) ?>][status]"

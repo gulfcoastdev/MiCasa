@@ -8,6 +8,8 @@
 // $allIn (bundle price when utilities are extra, else null).
 ?>
 <?php
+require_once __DIR__ . '/../lib/assets.php';   // rootRel(): unit pages sit two levels deep
+
 // The two attributes the filter reads. Everything it needs to decide
 // whether a row belongs in a result is on the row itself.
 $available = $unit['availability']['availableDate'];
@@ -18,7 +20,7 @@ $available = $unit['availability']['availableDate'];
   <a class="unit-card__link" href="<?= $e($unit['links']['unit']) ?>">
     <div class="unit-card-head">
       <span class="unit-card__thumb">
-        <img src="<?= $e($unit['media']['images'][0]['path']) ?>" alt="<?= $e($unit['shortName']) ?>"
+        <img src="<?= $e(rootRel($unit['media']['images'][0]['path'])) ?>" alt="<?= $e($unit['shortName']) ?>"
              width="76" height="76" loading="lazy" decoding="async">
       </span>
       <div class="unit-card__text">

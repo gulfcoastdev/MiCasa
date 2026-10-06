@@ -58,7 +58,7 @@ foreach ([
     'unit-btn-apply'  => 'the apply button',
     'unit-btn-airbnb' => 'the Airbnb button',
     'amenity-badge'   => 'the amenity chip',
-    'property-card'   => 'the card chrome',
+    'unit-card'       => 'the shared unit card (components/unit-row.php)',
     'unit-avail'      => 'the availability treatment',
 ] as $class => $what) {
     checkContains("reuses $what (.$class)", $html, $class);
@@ -291,7 +291,8 @@ foreach ($units as $u) {
 $gallery = renderUnitPage('yacht-harbor-b');
 check('exactly one image is eager', substr_count($gallery, 'loading="eager"'), 1);
 check('...and flagged high priority', substr_count($gallery, 'fetchpriority="high"'), 1);
-checkTrue('every other photo stays lazy', substr_count($gallery, 'loading="lazy"') === $manyCount - 1);
+// Gallery photos minus the eager hero, plus the booking card's thumbnail.
+checkTrue('every other photo stays lazy', substr_count($gallery, 'loading="lazy"') === ($manyCount - 1) + 1);
 
 // The eager one must be the hero, not an arbitrary tile.
 $firstShot = rentalUnitDetail('yacht-harbor-b')['media']['images'][0]['path'];

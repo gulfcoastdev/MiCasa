@@ -1,7 +1,7 @@
 // Rental data admin — browser behaviour. LOCAL ONLY, never deployed.
 //
-// Everything essential works WITHOUT this file. Editing rents, featured flags
-// and status is a plain form POST, so the admin is fully usable with JavaScript
+// Everything essential works WITHOUT this file. Editing rents and status
+// is a plain form POST, so the admin is fully usable with JavaScript
 // disabled or broken. This adds conveniences only.
 //
 // Keep it that way. The moment a field only saves via JS, a scripting error

@@ -277,7 +277,6 @@
         "sleeps",
         "availableDate",
         "status",
-        "featured",
         "images",
         "videoTour",
         "airbnb",
@@ -334,9 +333,6 @@
             "occupied",
             "unavailable"
           ]
-        },
-        "featured": {
-          "type": "boolean"
         },
         "images": {
           "type": "array",

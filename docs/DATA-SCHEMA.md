@@ -183,7 +183,7 @@ than something each surface has to remember to say in prose.
 Until the admin existed, `assets/data/property-data.json` had exactly one
 writer: a person with an editor. It now has two.
 
-`admin.php` writes rent, `featured`, `status` and the `images` array, and writes
+`admin.php` writes rent, `status` and the `images` array, and writes
 `assets/data/unit-photos.json` alongside it. Both files change together or
 neither does, because `photoAltIndex()` joins them on the file path — if they
 drift, alt text silently degrades to a generated fallback and the gallery

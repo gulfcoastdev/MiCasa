@@ -111,7 +111,6 @@
           "sleeps": 4,
           "availableDate": "2026-08-15",
           "status": "available",
-          "featured": false,
           "images": [
             "assets/images/units/rebecca-unit-a/orig-01.webp",
             "assets/images/units/rebecca-unit-a/01.webp",
@@ -152,7 +151,6 @@
           "sleeps": 4,
           "availableDate": "2026-08-10",
           "status": "available",
-          "featured": false,
           "images": [
             "assets/images/units/rebecca-unit-b/01.webp",
             "assets/images/units/rebecca-unit-b/03.webp",
@@ -195,7 +193,6 @@
           "sleeps": 4,
           "availableDate": "2026-08-31",
           "status": "available",
-          "featured": false,
           "images": [
             "assets/images/units/rebecca-unit-c/11.webp",
             "assets/images/units/rebecca-unit-c/01.webp",
@@ -239,7 +236,6 @@
           "sleeps": 4,
           "availableDate": "2026-07-15",
           "status": "available",
-          "featured": true,
           "images": [
             "assets/images/units/rebecca-unit-d/05.webp",
             "assets/images/units/rebecca-unit-d/orig-01.webp",
@@ -388,7 +384,6 @@
           "sleeps": 6,
           "availableDate": "2026-08-10",
           "status": "available",
-          "featured": false,
           "images": [
             "assets/images/units/gadsden-1810/17.webp",
             "assets/images/units/gadsden-1810/01.webp",
@@ -432,7 +427,6 @@
           "sleeps": 6,
           "availableDate": "2026-12-01",
           "status": "available",
-          "featured": true,
           "images": [
             "assets/images/units/gadsden-1810/17.webp",
             "assets/images/units/gadsden-1810/01.webp",
@@ -476,7 +470,6 @@
           "sleeps": 6,
           "availableDate": "2026-12-23",
           "status": "available",
-          "featured": false,
           "images": [
             "assets/images/units/gadsden-1810/17.webp",
             "assets/images/palmera/76d5d81d-30a6-498f-abf0-f6e573eb9f45.jpeg",
@@ -504,7 +497,6 @@
           "sleeps": 6,
           "availableDate": "2026-11-22",
           "status": "available",
-          "featured": false,
           "images": [
             "assets/images/units/gadsden-1810/17.webp",
             "assets/images/units/gadsden-1810/01.webp",
@@ -824,7 +816,6 @@
           "sleeps": 6,
           "availableDate": "2026-09-01",
           "status": "available",
-          "featured": false,
           "images": [
             "assets/images/units/yacht-harbor-a/01.webp",
             "assets/images/units/yacht-harbor-a/02.webp",
@@ -876,7 +867,6 @@
           "sleeps": 6,
           "availableDate": "2026-08-01",
           "status": "available",
-          "featured": true,
           "images": [
             "assets/images/units/yacht-harbor-b/01.webp",
             "assets/images/units/yacht-harbor-b/02.webp",
@@ -1031,7 +1021,6 @@
           "sleeps": 7,
           "availableDate": "2027-08-01",
           "status": "available",
-          "featured": false,
           "images": [
             "assets/images/units/gadsden-duplex-a/orig-01.webp"
           ],
@@ -1056,7 +1045,6 @@
           "sleeps": 6,
           "availableDate": "2027-09-01",
           "status": "available",
-          "featured": false,
           "images": [
             "assets/images/units/gadsden-duplex-a/orig-01.webp"
           ],
