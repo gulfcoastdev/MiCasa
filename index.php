@@ -74,7 +74,7 @@ $ogImage = DEFAULT_SHARE_IMAGE;
                 </div>
 
                 <div class="search-card" id="search-bar">
-                    <span class="search-card__label">Find your rental</span>
+                    <span class="search-card__label">Browse prices &amp; availability</span>
                     <div class="d-flex flex-wrap gap-2">
                         <button class="filter-btn active" data-bedrooms="all">All</button>
                         <button class="filter-btn" data-bedrooms="1">1 Bed</button>
@@ -168,6 +168,7 @@ $ogImage = DEFAULT_SHARE_IMAGE;
     <?php
 include __DIR__ . '/components/webmcp.php';
 ?>
+<?php $hideCtaBar = true; // the sticky filter bar is this page's CTA ?>
 <?php include 'components/footer.php'; ?>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

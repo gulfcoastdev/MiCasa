@@ -396,6 +396,7 @@ h1, h2, h3, h4, h5, h6 {
     align-items: center;
     gap: 12px;
     box-shadow: 0 14px 34px rgba(11, 130, 102, .12);
+    position: sticky; top: 8px; z-index: 1020;   /* stays in view while scrolling listings */
 }
 .search-card__label {
     font-size: 12px;
@@ -793,5 +794,5 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: 0 -2px 10px rgba(0, 0, 0, .12); font-size: 14.5px;
 }
 .cta-bar__link { color: var(--primary-color); font-weight: 600; }
-body { padding-bottom: 64px; }
-@media (max-width: 575px) { body { padding-bottom: 96px; } .cta-bar__text { display: none; } }
+body:has(.cta-bar) { padding-bottom: 64px; }
+@media (max-width: 575px) { body:has(.cta-bar) { padding-bottom: 96px; } .cta-bar__text { display: none; } }
