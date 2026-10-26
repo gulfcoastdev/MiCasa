@@ -63,18 +63,8 @@ $ogImage = DEFAULT_SHARE_IMAGE;
     ?>
 
     <main>
-        <!-- Hero: headline, filters and the listings themselves, on one teal band -->
-        <section id="top" class="hero">
-            <div class="container">
-                <div class="hero__intro">
-                    <span class="eyebrow eyebrow--dark">Monthly &amp; corporate rentals · Move-in ready</span>
-                    <h1>Furnished Apartments in Pensacola, FL</h1>
-                    <p>Monthly and corporate rentals, fully stocked and move-in ready &mdash; <a href="monthly-rentals-pensacola.php">browse all monthly rentals in Pensacola</a></p>
-                    <span class="hero__pill"><span class="dot"></span>Proud to serve those who served — special discounts for Military &amp; Veterans</span>
-                </div>
-
-                <div class="search-card" id="search-bar">
-                    <span class="search-card__label">Find your rental</span>
+        <div class="search-card" id="search-bar"><div class="container d-flex flex-wrap align-items-center gap-3">
+                    <span class="search-card__label">Browse prices &amp; availability</span>
                     <div class="d-flex flex-wrap gap-2">
                         <button class="filter-btn active" data-bedrooms="all">All</button>
                         <button class="filter-btn" data-bedrooms="1">1 Bed</button>
@@ -86,7 +76,20 @@ $ogImage = DEFAULT_SHARE_IMAGE;
                         <input type="date" id="availability-date">
                     </label>
                     <button id="clear-date" class="search-card__clear">Clear</button>
+                    <p class="search-card__note">Please check availability and book using one of the links. If you have questions, message us with the property, move-in date and length of stay. Due to call volume, we respond to text messages the fastest. Thank you!
+                        <?php include_phone_link(['class' => 'search-card__phone', 'text' => 'Text (850) 912-9225']); ?></p>
+                </div></div>
+
+        <!-- Hero: headline, filters and the listings themselves, on one teal band -->
+        <section id="top" class="hero">
+            <div class="container">
+                <div class="hero__intro">
+                    <span class="eyebrow eyebrow--dark">Monthly &amp; corporate rentals · Move-in ready</span>
+                    <h1>Furnished Apartments in Pensacola, FL</h1>
+                    <p>Monthly and corporate rentals, fully stocked and move-in ready &mdash; <a href="monthly-rentals-pensacola.php">browse all monthly rentals in Pensacola</a></p>
+                    <span class="hero__pill"><span class="dot"></span>Proud to serve those who served — special discounts for Military &amp; Veterans</span>
                 </div>
+
                 <p id="filter-results" class="hero__results"></p>
 
                 <div id="featured" class="hero__block">
@@ -168,6 +171,7 @@ $ogImage = DEFAULT_SHARE_IMAGE;
     <?php
 include __DIR__ . '/components/webmcp.php';
 ?>
+<?php $hideCtaBar = true; // the sticky filter bar is this page's CTA ?>
 <?php include 'components/footer.php'; ?>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
