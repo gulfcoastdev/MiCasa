@@ -158,3 +158,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
     console.log('Main page loaded successfully');
 });
+
+// The filter bar sticks directly under the sticky nav, whatever height the nav is
+// (it grows when the mobile menu opens).
+(function () {
+    const nav = document.querySelector('.site-nav');
+    if (!nav) return;
+    const set = () => document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px');
+    set();
+    window.addEventListener('resize', set);
+    new ResizeObserver(set).observe(nav);
+})();
