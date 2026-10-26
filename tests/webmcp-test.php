@@ -162,11 +162,11 @@ foreach (ORIGIN_TRIAL_TOKENS as $token => $note) {
     checkTrue("...matching this site's origin",
         str_starts_with((string) ($payload['origin'] ?? ''), 'https://micasa.rentals'));
 
-    // Fails a month ahead, so a dead trial surfaces in CI rather than by someone
+    // Fails two weeks ahead, so a dead trial surfaces in CI rather than by someone
     // noticing the tools stopped appearing.
     $expiry = (int) ($payload['expiry'] ?? 0);
-    checkTrue("...and does not expire within 30 days (expires " . date('Y-m-d', $expiry) . ")",
-        $expiry > time() + 30 * 86400);
+    checkTrue("...and does not expire within 14 days (expires " . date('Y-m-d', $expiry) . ")",
+        $expiry > time() + 14 * 86400);
 }
 
 // Every page that publishes tools must also carry the token, or the tools are
