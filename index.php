@@ -63,17 +63,7 @@ $ogImage = DEFAULT_SHARE_IMAGE;
     ?>
 
     <main>
-        <!-- Hero: headline, filters and the listings themselves, on one teal band -->
-        <section id="top" class="hero">
-            <div class="container">
-                <div class="hero__intro">
-                    <span class="eyebrow eyebrow--dark">Monthly &amp; corporate rentals · Move-in ready</span>
-                    <h1>Furnished Apartments in Pensacola, FL</h1>
-                    <p>Monthly and corporate rentals, fully stocked and move-in ready &mdash; <a href="monthly-rentals-pensacola.php">browse all monthly rentals in Pensacola</a></p>
-                    <span class="hero__pill"><span class="dot"></span>Proud to serve those who served — special discounts for Military &amp; Veterans</span>
-                </div>
-
-                <div class="search-card" id="search-bar">
+        <div class="search-card" id="search-bar"><div class="container d-flex flex-wrap align-items-center gap-3">
                     <span class="search-card__label">Browse prices &amp; availability</span>
                     <div class="d-flex flex-wrap gap-2">
                         <button class="filter-btn active" data-bedrooms="all">All</button>
@@ -86,7 +76,18 @@ $ogImage = DEFAULT_SHARE_IMAGE;
                         <input type="date" id="availability-date">
                     </label>
                     <button id="clear-date" class="search-card__clear">Clear</button>
+                </div></div>
+
+        <!-- Hero: headline, filters and the listings themselves, on one teal band -->
+        <section id="top" class="hero">
+            <div class="container">
+                <div class="hero__intro">
+                    <span class="eyebrow eyebrow--dark">Monthly &amp; corporate rentals · Move-in ready</span>
+                    <h1>Furnished Apartments in Pensacola, FL</h1>
+                    <p>Monthly and corporate rentals, fully stocked and move-in ready &mdash; <a href="monthly-rentals-pensacola.php">browse all monthly rentals in Pensacola</a></p>
+                    <span class="hero__pill"><span class="dot"></span>Proud to serve those who served — special discounts for Military &amp; Veterans</span>
                 </div>
+
                 <p id="filter-results" class="hero__results"></p>
 
                 <div id="featured" class="hero__block">

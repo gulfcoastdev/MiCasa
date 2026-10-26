@@ -386,18 +386,14 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ── Search card ─────────────────────────────────────────────────── */
 .search-card {
-    margin: clamp(22px, 3vw, 32px) auto 0;
-    max-width: 920px;
+    position: sticky; top: 0; z-index: 1020;   /* full-width bar pinned to the top */
+    width: 100%;
     background: #fff;
-    border-radius: 20px;
-    padding: 16px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    box-shadow: 0 14px 34px rgba(11, 130, 102, .12);
-    position: sticky; top: 8px; z-index: 1020;   /* stays in view while scrolling listings */
+    padding: 10px 0;
+    box-shadow: 0 2px 12px rgba(11, 130, 102, .18);
+    border-bottom: 2px solid var(--primary-color);
 }
+.search-card .filter-btn { padding: 6px 14px; }
 .search-card__label {
     font-size: 12px;
     letter-spacing: 1.4px;
