@@ -393,6 +393,8 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: 0 2px 12px rgba(11, 130, 102, .18);
     border-bottom: 2px solid var(--primary-color);
 }
+.search-card__note { flex-basis: 100%; margin: 0; font-size: 13.5px; color: var(--text-mid); }
+.search-card__phone { color: var(--primary-color); font-weight: 700; white-space: nowrap; margin-left: 6px; }
 .search-card .filter-btn { padding: 6px 14px; }
 .search-card__label {
     font-size: 12px;

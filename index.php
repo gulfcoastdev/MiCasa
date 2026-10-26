@@ -76,6 +76,8 @@ $ogImage = DEFAULT_SHARE_IMAGE;
                         <input type="date" id="availability-date">
                     </label>
                     <button id="clear-date" class="search-card__clear">Clear</button>
+                    <p class="search-card__note">Please check availability first &mdash; we reply to messages fastest. Tell us which property you're interested in. Thank you! &#128578;
+                        <?php include_phone_link(['class' => 'search-card__phone', 'text' => 'Call or text (850) 912-9225']); ?></p>
                 </div></div>
 
         <!-- Hero: headline, filters and the listings themselves, on one teal band -->
