@@ -343,7 +343,7 @@
       "fees": {
         "currency": "USD",
         "securityDeposit": {
-          "amount": 1250,
+          "amount": 1500,
           "basis": "flat",
           "refundable": true,
           "dueAt": "lease_signing",
