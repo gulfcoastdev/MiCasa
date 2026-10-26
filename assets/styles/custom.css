@@ -784,3 +784,14 @@ h1, h2, h3, h4, h5, h6 {
     #property-detail-container .carousel-control-prev,
     #property-detail-container .carousel-control-next { display: none; }
 }
+
+/* Sticky bottom CTA bar (components/footer.php) */
+.cta-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 1030;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px;
+    padding: 10px 16px; background: #fff; border-top: 2px solid var(--primary-color);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, .12); font-size: 14.5px;
+}
+.cta-bar__link { color: var(--primary-color); font-weight: 600; }
+body { padding-bottom: 64px; }
+@media (max-width: 575px) { body { padding-bottom: 96px; } .cta-bar__text { display: none; } }

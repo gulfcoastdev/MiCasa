@@ -53,3 +53,9 @@ $footer_e = static fn($s): string => htmlspecialchars((string) $s, ENT_QUOTES, '
         </div>
     </div>
 </footer>
+
+<div class="cta-bar" role="region" aria-label="Browse availability">
+    <span class="cta-bar__text">See our current prices and availability first. It saves everyone time.</span>
+    <a class="btn btn-accent btn-sm" href="/#properties">Browse availability</a>
+    <?php include_phone_link(['class' => 'cta-bar__link', 'icon' => false, 'text' => 'Questions? Call (850) 912-9225']); ?>
+</div>
