@@ -41,10 +41,10 @@ Landing page: https://www.micasa.rentals/corporate-housing.php
 This quiet, newly renovated four-unit furnished apartment community offers comfortable, stress-free living in af peaceful Pensacola neighborhood. Located on a cul-de-sac and situated on nearly half an acre, the property combines a relaxed residential setting with convenient access to major employers, military bases, hospitals, shopping, beaches, and downtown Pensacola. Each apartment is fully furnished and move-in ready, making it a great choice for travel nurses, military personnel, remote workers, business travelers, and professionals seeking flexible monthly housing. Residents enjoy a clean, quiet community with shared amenities including a spacious tree-lined yard, gazebo, fire pit, grill, volleyball net, and on-site shared laundry. Conveniently located just minutes from Navy Federal Credit Union, the University of West Florida, West Florida Hospital, and NAS Pensacola, the property is also approximately 25 minutes from Pensacola Beach. Monthly rent includes utilities and internet, providing a simple, all-inclusive furnished rental option in Pensacola.
 
 Units:
-- Retro Kitchen King Suite · Ground Floor: 1 bed / 1 bath, sleeps 4 — $1,750/month
-- Ground-Floor King Apartment · Retro Kitchen: 1 bed / 1 bath, sleeps 4 — $1,750/month
-- Upstairs King Apartment with Bathtub: 1 bed / 1 bath, sleeps 4 — $1,750/month
-- Sunny Upstairs King Apartment with Bathtub: 1 bed / 1 bath, sleeps 4 — $1,750/month
+- Retro Kitchen King Suite · Ground Floor: 1 bed / 1 bath, sleeps 4 — $1,700/month
+- Ground-Floor King Apartment · Retro Kitchen: 1 bed / 1 bath, sleeps 4 — $1,700/month
+- Upstairs King Apartment with Bathtub: 1 bed / 1 bath, sleeps 4 — $1,700/month
+- Sunny Upstairs King Apartment with Bathtub: 1 bed / 1 bath, sleeps 4 — $1,700/month
 
 ## Downtown Palmera Furnished Apartments
 
