@@ -185,6 +185,10 @@
           "type": "string",
           "minLength": 1
         },
+        "ownerEntity": {
+          "description": "Legal entity (LLC) that owns the property; null where not confirmed.",
+          "type": ["string", "null"]
+        },
         "url": {
           "description": "Canonical property page — the pageUrl override when set, else listing.php?slug=…",
           "type": "string",

@@ -9,6 +9,11 @@ $ogImage = DEFAULT_SHARE_IMAGE;
 $canonical_url = 'https://www.micasa.rentals/about.php';
 
 $network = gulfCoastDevNetwork();
+require_once __DIR__ . '/lib/rental-model.php';
+$owners = [];
+foreach (rentalCatalog()['properties'] as $p) {
+    if (!empty($p['ownerEntity'])) $owners[] = [$p['shortName'], $p['address']['display'] ?? '', $p['ownerEntity']];
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -103,6 +108,26 @@ $network = gulfCoastDevNetwork();
                             <a href="/#properties" class="btn btn-primary">Browse our rentals</a>
                             <a href="/#contact" class="btn btn-outline-primary ms-2">Get in touch</a>
                         </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ownership" class="py-5">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <h2 class="mb-3">Ownership</h2>
+                        <ul>
+                            <?php foreach ($owners as [$name, $addr, $llc]): ?>
+                                <li><strong><?php echo htmlspecialchars($name); ?></strong>
+                                    (<?php echo htmlspecialchars($addr); ?>) is owned by
+                                    <?php echo htmlspecialchars($llc); ?>.</li>
+                            <?php endforeach; ?>
+                        </ul>
+                        <h2 id="guest-id" class="mb-3 mt-4">Community security &amp; guest identification rule</h2>
+                        <p class="text-muted small">Adopted <?php echo COMMUNITY_SECURITY_RULE_DATE; ?> by the owner of each building listed above.</p>
+                        <p class="mb-0"><?php echo htmlspecialchars(guestIdPolicyStatement()); ?></p>
                     </div>
                 </div>
             </div>
