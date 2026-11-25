@@ -225,52 +225,7 @@ include __DIR__ . '/components/header.php';
                 from $<?= number_format($lowRent) ?>/month.
             </p>
 
-            <div class="row g-4">
-                <?php foreach ($group as $u):
-                    $img      = $u['media']['images'][0] ?? null;
-                    $included = (bool) $u['utilityBundle']['includedInRent'];
-                    $extra    = $included ? 0 : (int) $u['utilityBundle']['price'];
-                    $rent     = (int) $u['rent']['amount'];
-                    $baths    = rtrim(rtrim(number_format((float) $u['bathrooms'], 1), '0'), '.'); ?>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="card h-100 unit-card">
-                            <?php if ($img): ?>
-                                <a href="<?= $e($u['url']) ?>" tabindex="-1" class="unit-card__photo">
-                                    <img src="<?= $e($img['path']) ?>" alt="<?= $e($img['alt']) ?>"
-                                         class="card-img-top" style="height:180px;object-fit:cover;"
-                                         loading="lazy" decoding="async">
-                                </a>
-                            <?php endif; ?>
-                            <div class="card-body d-flex flex-column">
-                                <h3 class="h6 card-title mb-1"><?= $e($u['shortName']) ?></h3>
-                                <p class="small text-muted mb-2"><?= $e($u['propertyName']) ?></p>
-                                <p class="small mb-2">
-                                    <?= (int) $u['bedrooms'] ?> bed / <?= $e($baths) ?> bath
-                                    <?php if ($u['sleeps']): ?> &middot; sleeps <?= (int) $u['sleeps'] ?><?php endif; ?>
-                                </p>
-                                <p class="mb-1">
-                                    <span class="fs-5 fw-bold" style="color:var(--primary-color);">$<?= number_format($rent) ?></span>
-                                    <span class="text-muted small">/month</span>
-                                </p>
-                                <?php if ($extra): ?>
-                                    <p class="unit-allin mb-2">
-                                        <strong>$<?= number_format($rent + $extra) ?>/mo</strong> with utilities
-                                        <span class="unit-allin__math">(+$<?= number_format($extra) ?>)</span>
-                                    </p>
-                                <?php else: ?>
-                                    <p class="unit-allin mb-2"><strong>Utilities included</strong> in the rent</p>
-                                <?php endif; ?>
-                                <p class="small mb-3"><?= $e($u['availability']['label']) ?></p>
-
-                                <?php // Descriptive anchor, not "view details" — see unitLinkLabel(). ?>
-                                <a class="btn btn-outline-primary btn-sm mt-auto" href="<?= $e($u['url']) ?>">
-                                    <?= $e(unitLinkLabel($u)) ?> &rarr;
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
-            </div>
+            <?php $gridUnits = $group; include __DIR__ . '/components/unit-grid.php'; ?>
         </div>
     </section>
     <?php endforeach; ?>
@@ -339,7 +294,9 @@ include __DIR__ . '/components/header.php';
 <?php
 include __DIR__ . '/components/webmcp.php';
 ?>
+<?php include __DIR__ . '/components/video-modal.php'; ?>
 <?php include __DIR__ . '/components/footer.php'; ?>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="<?= assetv('assets/scripts/video-modal.js') ?>"></script>
 </body>
 </html>

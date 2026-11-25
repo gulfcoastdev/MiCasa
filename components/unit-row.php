@@ -3,6 +3,9 @@
 // the video / Airbnb / apply buttons. Shared by components/building-card.php
 // (home page) and palmera.php so every page shows the same, clickable card.
 //
+// Also used by components/unit-grid.php for cross-property lists, which sets
+// $showProperty to name the building in the header.
+//
 // Expects, from the including scope: $unit and $property (rentalCatalog()
 // shapes), $e (escaper), $billing (utilityBilling() of the property) and
 // $allIn (bundle price when utilities are extra, else null).
@@ -18,6 +21,7 @@ $available = $unit['availability']['availableDate'];
      data-bedrooms="<?= $e($unit['bedrooms']) ?>"
      data-available="<?= $e($available) ?>">
   <a class="unit-card__link" href="<?= $e($unit['links']['unit']) ?>">
+    <?php include __DIR__ . '/card-header.php'; ?>
     <div class="unit-card-head">
       <span class="unit-card__thumb">
         <img src="<?= $e(rootRel($unit['media']['images'][0]['path'])) ?>" alt="<?= $e($unit['shortName']) ?>"
@@ -35,7 +39,6 @@ $available = $unit['availability']['availableDate'];
           </span>
         <?php endif; ?>
         <span class="unit-specs">
-          <?= $e($unit['bedrooms']) ?> bed / <?= $e($unit['bathrooms']) ?> bath
           <span class="unit-avail<?= $available ? ' has-dot' : '' ?>"><?= $e($unit['availability']['label']) ?></span>
           <span class="unit-match-badge" hidden></span>
         </span>

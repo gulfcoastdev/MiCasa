@@ -43,7 +43,7 @@ foreach ($pages as $key => $a) {
     checkContains("$key: canonical is the clean URL", $out, 'rel="canonical" href="' . SITE_BASE_URL . '/' . $a['path'] . '"');
     checkContains("$key: FAQ structured data", $out, '"@type": "FAQPage"');
     checkContains("$key: origin trial token (webmcp tools)", $out, 'http-equiv="origin-trial"');
-    check("$key: one unit card per unit", substr_count($out, 'class="card h-100 unit-card"'), count(rentalUnits()));
+    check("$key: one unit card per unit", substr_count($out, 'class="unit-card" data-unit'), count(rentalUnits()));
     preg_match_all('/<script type="application\/ld\+json">(.*?)<\/script>/s', $out, $ld);
     foreach ($ld[1] as $i => $json) checkTrue("$key: JSON-LD block $i parses", json_decode($json) !== null);
     preg_match_all('/href="([^"]*(?:listing\.php\?slug=|unit\.php\?unit=|property\.php\?)[^"]*)"/', $out, $bad);

@@ -24,6 +24,7 @@ $features = array_merge($unit['garage'] ? ['Garage parking'] : [], $unit['proper
 ?>
 <div class="col-md-6 col-lg-4">
   <article class="featured-card">
+    <?php include __DIR__ . '/card-header.php'; ?>
     <a class="featured-card__photo" href="<?= $e($unit['links']['unit']) ?>">
       <img src="<?= $e($photo['path']) ?>" alt="<?= $e($photo['alt']) ?>" loading="lazy">
     </a>
@@ -33,8 +34,7 @@ $features = array_merge($unit['garage'] ? ['Garage parking'] : [], $unit['proper
         <p class="featured-card__addr"><?= $e($unit['address']['display']) ?></p>
       </div>
       <span class="featured-card__specs">
-        <?= $e($unit['bedrooms']) ?> Bed &middot; <?= $e($unit['bathrooms']) ?> Bath
-        &middot; <?= $e(number_format($unit['squareFootage'])) ?> sq ft
+        <?= $e(number_format($unit['squareFootage'])) ?> sq ft
       </span>
 
       <?php // Utilities are stated in BOTH directions. Silence on a $1,595 home

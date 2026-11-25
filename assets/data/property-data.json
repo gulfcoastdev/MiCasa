@@ -8,6 +8,7 @@
       "seoDescription": "Furnished 1-bedroom apartments in Pensacola, inspected and approved by NAS Pensacola. King beds, on-site laundry, near UWF and Navy Federal. Monthly stays.",
       "name": "Cozy Furnished One Bedroom Apartments",
       "shortName": "Mi Casa Rebecca",
+      "ownerEntity": "Mi Casa Rebecca LLC",
       "address": {
         "number": "1625",
         "street": "Rebecca Street",
@@ -301,6 +302,7 @@
       "seoDescription": "Gated furnished 3-bedroom apartments in downtown Pensacola, 20 min from the beach. Shared yard with fire pit and volleyball, private parking. Monthly stays.",
       "name": "Downtown Palmera Furnished Apartments",
       "shortName": "Downtown Palmera",
+      "ownerEntity": "QOZ Investments LLC",
       "address": {
         "number": "1810",
         "street": "W Gadsden St",

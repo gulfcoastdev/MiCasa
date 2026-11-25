@@ -28,8 +28,8 @@ const ORIGIN_TRIAL_TOKENS = [
     // covers www.micasa.rentals as well. The apex and www BOTH serve the site
     // with no redirect between them, and every canonical URL is www, so a token
     // without subdomain matching would miss every page that actually gets
-    // traffic. Expires 2026-11-17; trial runs to Chrome 156.
-    'ApQRb2MySQMoum4Yr/+1CRaLO/6rHy2AD+dqFSiYavfmlnGqIldHMXPDIyqwaeyZywPKfmFkfynDbrFzfxL4fA4AAABheyJvcmlnaW4iOiJodHRwczovL21pY2FzYS5yZW50YWxzOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE3OTQ4NzM2MDAsImlzU3ViZG9tYWluIjp0cnVlfQ==' => 'WebMCP, expires 2026-11-17',
+    // traffic. Expires 2027-03-30; trial runs to Chrome 156.
+    'AoqN19Tmr4T5+AsKnbPPdc7pGtMXKDESPW0zOLmh0pMrUHx9Ej1qziHNCVIC8YeLsrzPwRF0H6dthx+vORxL6g8AAABheyJvcmlnaW4iOiJodHRwczovL21pY2FzYS5yZW50YWxzOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MDYzNjQ4MDAsImlzU3ViZG9tYWluIjp0cnVlfQ==' => 'WebMCP, expires 2027-03-30',
 ];
 
 foreach (ORIGIN_TRIAL_TOKENS as $originTrialToken => $originTrialNote): ?>

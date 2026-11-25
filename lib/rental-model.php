@@ -362,6 +362,19 @@ function screeningStatement(): string {
          . 'including a background check.';
 }
 
+// Community security rule, worded once. The owner of each building sets it as a
+// rule of the community; it is the single source for the About page, listings
+// text and anything else that cites the policy.
+const COMMUNITY_SECURITY_RULE_DATE = 'November 24, 2026';
+
+function guestIdPolicyStatement(): string {
+    return 'As a rule of this community, adopted in writing by the owner of the building, every adult '
+         . 'resident and guest must send a valid government-issued photo ID to the property manager '
+         . 'before check-in, so we know who is on the property. The rule applies to everyone, on every '
+         . 'booking channel, and exists for the safety and security of all residents. ID is '
+         . 'used only to verify identity, kept only as long as needed for security, and never shared.';
+}
+
 function moveInReadySpec(): array {
     static $spec = null;
     if ($spec !== null) return $spec;
@@ -518,6 +531,7 @@ function canonicalProperty(array $property, array $universalAmenities = []): arr
         // fallback, which is how "Downtown Palmera" and "Downtown Palmera
         // Furnished Apartments" end up on the same page.
         'shortName' => $property['shortName'] ?: ($property['name'] ?? null),
+        'ownerEntity' => $property['ownerEntity'] ?? null,
         'url'  => propertyCanonicalUrl($property),
 
         'seo' => [
