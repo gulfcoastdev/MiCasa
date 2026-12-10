@@ -19,6 +19,7 @@
 // wire protocol.
 
 require_once __DIR__ . '/lib/mcp-tools.php';
+require_once __DIR__ . '/lib/rate-limit.php';
 
 // Newest first. An unrecognized version from the client is answered with our
 // newest rather than refused, which is what the spec asks for.
@@ -73,6 +74,10 @@ function mcpSendHeaders(): void {
 }
 
 function mcpHandlePost(): void {
+    if (!rateLimitAllow('mcp')) {
+        mcpEmit(429, mcpError(null, RPC_INVALID_REQUEST, 'Too many requests. Limit is ' . RATE_LIMIT_PER_MINUTE . ' per minute per IP; retry after the Retry-After header.'));
+        return;
+    }
     $body = file_get_contents('php://input');
 
     if ($body === false || $body === '') {

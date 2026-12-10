@@ -168,3 +168,6 @@ cache/network/
 # Generated at deploy time by bin/generate-static.php. Tracked, it was dirty after
 # every deploy because each <lastmod> is rewritten to that day's date.
 sitemap.xml
+
+# Per-IP rate-limit counters (regenerated at runtime)
+cache/ratelimit/

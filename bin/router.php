@@ -22,6 +22,8 @@ $path = (string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 // both need restating here for the built-in server. Keys never collide: ad
 // routes are single path segments, API routes all sit under api/v1/.
 $routes = adRoutes() + apiRoutes();
+$routes += ['openapi.json' => 'api/openapi.php', '.well-known/openapi.json' => 'api/openapi.php',
+            'api/openapi.json' => 'api/openapi.php', '.well-known/api-catalog' => 'api/api-catalog.php'];
 
 // A trailing slash makes the browser resolve every relative asset path on the
 // page one level too deep, so normalise it away instead of serving a page with
@@ -32,6 +34,7 @@ if (str_ends_with($path, '/') && isset($routes[trim($path, '/')])) {
 }
 
 $key = ltrim($path, '/');
+if (!isset($routes[$key]) && str_starts_with($key, 'api/v1/') && !is_file(__DIR__ . '/../' . $key)) $routes[$key] = 'api/not-found.php';
 if (isset($routes[$key])) {
     require __DIR__ . '/../' . $routes[$key];
     return true;

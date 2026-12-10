@@ -68,6 +68,14 @@
     RewriteRule ^api/v1/catalog$            api/catalog.php       [L]
     RewriteRule ^api/v1/contact$            api/contact.php       [L]
 
+    # Conventional spots where tools look for an OpenAPI spec / RFC 9727 catalog.
+    RewriteRule ^(\.well-known/)?openapi\.json$ api/openapi.php      [L]
+    RewriteRule ^api/openapi\.json$        api/openapi.php       [L]
+    RewriteRule ^\.well-known/api-catalog$ api/api-catalog.php   [L]
+
+    # Anything else under /api/v1/ gets a JSON 404, not the host's HTML page.
+    RewriteRule ^api/v1/.+$                 api/not-found.php     [L]
+
     # ── Readable property and unit URLs ──────────────────────────────────────
     #
     #   /rebecca-apartments-pensacola                   -> the property page

@@ -21,6 +21,7 @@
 // personal details — so the API is unauthenticated, like the rest of the site.
 
 require_once __DIR__ . '/rental-model.php';
+require_once __DIR__ . '/rate-limit.php';
 
 // Bumped independently of RENTAL_SCHEMA_VERSION: this versions the HTTP surface
 // (paths, envelope, parameter names), not the shape of a rental record.
@@ -208,6 +209,9 @@ function apiBegin(string $contentType = 'application/json; charset=utf-8'): void
     if ($method === 'OPTIONS') {
         http_response_code(204);
         exit;
+    }
+    if (!rateLimitAllow('api')) {
+        apiFail(429, 'rate_limited', 'Too many requests. Limit is ' . RATE_LIMIT_PER_MINUTE . ' per minute per IP; retry after the Retry-After header.');
     }
     if ($method !== 'GET' && $method !== 'HEAD') {
         header('Allow: GET, HEAD, OPTIONS');
