@@ -1,0 +1,23 @@
+---
+# cPanel Git Version Control deploy: Manage > Pull or Deploy > Deploy HEAD Commit
+# Mirrors the exclusions in bin/deploy.sh. No --delete on purpose: config/,
+# cache/ and .well-known/ live only on the server and must never be removed.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home3/janek211/Micasa.rentals
+    - /bin/mkdir -p $DEPLOYPATH
+    - /usr/bin/php bin/generate-static.php || true
+    - >-
+      /usr/bin/rsync -rlt
+      --exclude=.git/ --exclude=.github/ --exclude=.gitignore
+      --exclude=.env --exclude='.env.*'
+      --exclude=config/ --exclude=cache/ --exclude=.well-known/ --exclude=.claude/
+      --exclude=.deployed --exclude=.cpanel.yml
+      --exclude=admin.php --exclude=lib/admin.php --exclude=lib/admin-photos.php
+      --exclude=assets/styles/admin.css --exclude=assets/scripts/pages/admin.js
+      --exclude=tests/ --exclude=node_modules/ --exclude=playwright-report/
+      --exclude=test-results/ --exclude=playwright.config.js
+      --exclude=package.json --exclude=package-lock.json
+      --exclude=docs/ --exclude=specs/ --exclude=.specify/ --exclude='*.md'
+      --exclude=Archive.zip --exclude=.DS_Store
+      ./ $DEPLOYPATH/
