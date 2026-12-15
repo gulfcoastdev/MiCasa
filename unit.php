@@ -191,7 +191,7 @@ include __DIR__ . '/components/analytics.php';
             // line, so it reads left-aligned with the rest of the header rather
             // than right-aligned against a box that no longer sits on the right. ?>
       <div>
-        <div class="unitpage-price">$<?= $e(number_format((int) $unit['rent']['amount'])) ?><small>/mo</small></div>
+        <div class="unitpage-price">$<?= $e(number_format((int) $unit['rent']['amount'])) ?><small>/mo*</small></div>
         <div class="text-muted small mt-1"><?= $e($pricedFor) ?>+ month lease pricing</div>
         <?php // The headline figure is the one people remember, so the caveat rides with it. ?>
         <?php if ($utilityBilling && !$utilityBilling['included']): ?>

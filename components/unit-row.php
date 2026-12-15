@@ -30,7 +30,7 @@ $available = $unit['availability']['availableDate'];
       <div class="unit-card__text">
         <div class="unit-card__titlebar">
           <span class="unit-name"><?= $e($unit['shortName']) ?></span>
-          <span class="unit-rent">$<?= $e(number_format($unit['rent']['amount'])) ?>/mo</span>
+          <span class="unit-rent">$<?= $e(number_format($unit['rent']['amount'])) ?>/mo*</span>
         </div>
         <span class="unit-title"><?= $e($unit['name']) ?></span>
         <?php if ($allIn): ?>

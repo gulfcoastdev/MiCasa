@@ -279,8 +279,9 @@ if ($pmProperty) {
 
       <div style="background:#FFFFFF;border:1px solid #E8E3D6;border-radius:18px;padding:28px 32px;margin-bottom:28px;text-align:left;">
         <div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#9A9F95;font-weight:700;margin-bottom:6px;">Furnished 3BR · 2BA</div>
-        <div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:#0B8266;line-height:1;">From <span style="font-family:ui-monospace,monospace;font-size:22px;color:#E07A52;">$<?= $e(number_format($minRent)) ?></span> / mo</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:#0B8266;line-height:1;">From <span style="font-family:ui-monospace,monospace;font-size:22px;color:#E07A52;">$<?= $e(number_format($minRent)) ?></span> / mo*</div>
         <p style="font-size:13.5px;color:#66706E;line-height:1.55;margin:14px 0 0;">Utilities are not included but available for an additional <strong style="color:#33403F;">$<?= $e(number_format($property['utilityBundle']['price'])) ?>/mo</strong> — covering power, water, trash, sanitation &amp; internet.</p>
+        <p style="font-size:12.5px;color:#66706E;line-height:1.5;margin:8px 0 0;"><?= $e(priceFromStatement()) ?></p>
       </div>
 
       <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px;">
