@@ -41,7 +41,7 @@ $features = array_merge($unit['garage'] ? ['Garage parking'] : [], $unit['proper
             // reads as "not included" to someone who just saw "+ $400". ?>
       <div>
         <div class="featured-card__price">
-          $<?= $e(number_format($rent)) ?>/month<?= $utilities ? ' + $' . $e(number_format($utilities)) . ' utilities' : '' ?>
+          $<?= $e(number_format($rent)) ?>/month*<?= $utilities ? ' + $' . $e(number_format($utilities)) . ' utilities' : '' ?>
         </div>
         <div class="featured-card__note">
           <?= $utilities ? '$' . $e(number_format($rent + $utilities)) . '/month total' : 'Utilities included' ?>

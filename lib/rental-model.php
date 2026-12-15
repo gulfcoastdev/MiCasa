@@ -354,7 +354,14 @@ function utilityBilling(?array $bundle): ?array {
 // no surface can say shorter stays are refused or skip screening.
 function leaseTermsStatement(): string {
     return 'Listed prices are for 6+ month leases. We accept shorter lease terms too — '
-         . 'for convenience we recommend booking shorter stays through Airbnb, or inquire for details.';
+         . 'for convenience we recommend booking shorter stays through Airbnb, or inquire for details. '
+         . priceFromStatement();
+}
+
+// Why a listed price carries an asterisk. Worded once, like the lease terms:
+// the visible "*" notes, the API and llms.txt all print this sentence.
+function priceFromStatement(): string {
+    return '* Prices start from the listed rate and may be higher during high season.';
 }
 
 function screeningStatement(): string {

@@ -222,7 +222,7 @@ include __DIR__ . '/components/header.php';
             <h2 class="mb-2"><?= (int) $beds ?>-Bedroom Furnished <?= $kind ?> in Pensacola</h2>
             <p class="text-muted mb-4">
                 <?= count($group) ?> monthly <?= count($group) === 1 ? 'rental' : 'rentals' ?>
-                from $<?= number_format($lowRent) ?>/month.
+                from $<?= number_format($lowRent) ?>/month*.
             </p>
 
             <?php $gridUnits = $group; include __DIR__ . '/components/unit-grid.php'; ?>
@@ -247,7 +247,7 @@ include __DIR__ . '/components/header.php';
                                 <p class="small mb-2">
                                     <?= (int) $p['unitCount'] ?> monthly
                                     <?= $p['unitCount'] === 1 ? 'rental' : 'rentals' ?>
-                                    <?php if ($rents): ?> from $<?= number_format((int) min($rents)) ?>/month<?php endif; ?>
+                                    <?php if ($rents): ?> from $<?= number_format((int) min($rents)) ?>/month*<?php endif; ?>
                                     <?php if ($near): ?> &middot; <?= $e($near['distanceLabel']) ?> from <?= $e($near['name']) ?><?php endif; ?>
                                 </p>
                                 <?php if ($billing): ?>
