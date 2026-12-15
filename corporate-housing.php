@@ -234,13 +234,13 @@ include __DIR__ . '/components/header.php';
                                       // coordinator would take to finance and then have to revise. ?>
                                 <dt class="col-7 fw-normal text-muted">Advertised rent</dt>
                                 <dd class="col-5 text-end fw-bold mb-2">
-                                    $<?= number_format((int) $range['rent']['min']) ?>&ndash;$<?= number_format((int) $range['rent']['max']) ?>
+                                    $<?= number_format((int) $range['rent']['min']) ?>&ndash;$<?= number_format((int) $range['rent']['max']) ?>*
                                 </dd>
 
                                 <?php if ($range['utilitiesExcludedFromSomeRents']): ?>
                                 <dt class="col-7 fw-normal text-muted">All-in with utilities</dt>
                                 <dd class="col-5 text-end fw-bold mb-2" style="color:var(--primary-color);">
-                                    $<?= number_format((int) $range['allIn']['min']) ?>&ndash;$<?= number_format((int) $range['allIn']['max']) ?>
+                                    $<?= number_format((int) $range['allIn']['min']) ?>&ndash;$<?= number_format((int) $range['allIn']['max']) ?>*
                                 </dd>
                                 <?php endif; ?>
 
@@ -267,6 +267,7 @@ include __DIR__ . '/components/header.php';
                         Live figures, read from the same data as
                         <a href="api.php">our public API</a>.
                     </p>
+                    <p class="small text-muted mt-1 mb-0"><?= $e(priceFromStatement()) ?></p>
                 </div>
             </div>
         </div>
@@ -405,11 +406,11 @@ include __DIR__ . '/components/header.php';
                                 <td class="small text-muted"><?= $e($unit['propertyName']) ?></td>
                                 <td class="small"><?= (int) $unit['bedrooms'] ?> bed / <?= $e($baths) ?> bath</td>
                                 <td class="small"><?= $unit['sleeps'] ? (int) $unit['sleeps'] : '&mdash;' ?></td>
-                                <td>$<?= number_format($rent) ?></td>
+                                <td>$<?= number_format($rent) ?>*</td>
                                 <td class="small <?= $included ? '' : 'text-muted' ?>">
                                     <?= $included ? 'included' : '+$' . number_format($extra) ?>
                                 </td>
-                                <td class="fw-bold text-nowrap">$<?= number_format($rent + $extra) ?></td>
+                                <td class="fw-bold text-nowrap">$<?= number_format($rent + $extra) ?>*</td>
                                 <td class="small"><?= $e($unit['availability']['label']) ?></td>
                                 <td><a class="small" href="<?= $e(unitHref($unit)) ?>">Details &rarr;</a></td>
                             </tr>
@@ -419,6 +420,7 @@ include __DIR__ . '/components/header.php';
             </div>
 
             <p class="small text-muted mb-0">
+                <?= $e(priceFromStatement()) ?>
                 <strong>All-in</strong> is rent plus the utility bundle where the property does not
                 already include it &mdash; the figure you actually pay each month. It still excludes
                 one-off move-in fees, which are itemized on each unit page. Availability comes from
