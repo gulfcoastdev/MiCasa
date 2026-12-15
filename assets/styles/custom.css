@@ -38,7 +38,10 @@
 }
 
 /* ── Typography ─────────────────────────────────────────────────── */
+html { overflow-x: clip; }
 body {
+    max-width: 100%;
+    overflow-x: clip;
     font-family: 'Hanken Grotesk', system-ui, sans-serif;
     color: var(--text-mid);
     background: #fff;
@@ -353,16 +356,18 @@ h1, h2, h3, h4, h5, h6 {
 .hero__intro p a { color: var(--primary-deep); font-weight: 700; }
 .hero__pill {
     display: inline-flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 10px;
     background: var(--primary-color);
     color: var(--bg-sand);
     padding: 9px 18px;
-    border-radius: 999px;
+    border-radius: 22px;
+    text-align: left;
+    max-width: 100%;
     font-size: 14px;
     font-weight: 600;
 }
-.hero__pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--peach); flex: none; }
+.hero__pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--peach); flex: none; margin-top: 0.5em; }
 
 .hero__results {
     text-align: center;
