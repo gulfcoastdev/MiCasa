@@ -799,3 +799,12 @@ h1, h2, h3, h4, h5, h6 {
 .cta-bar__link { color: var(--primary-color); font-weight: 600; }
 body:has(.cta-bar) { padding-bottom: 64px; }
 @media (max-width: 575px) { body:has(.cta-bar) { padding-bottom: 96px; } .cta-bar__text { display: none; } }
+
+.price-note { font-size: 12.5px; line-height: 1.4; color: var(--text-muted); margin: 6px 0 0; }
+.building-card > .price-note { padding: 0 clamp(22px, 3vw, 32px); margin: 0 0 12px; }
+
+/* g-5 sets a 3rem SIDE gutter, but .container only pads 12px, so on phones the row
+   poked 12px past both screen edges. Keep the 3rem vertical gap; cap the side one. */
+@media (max-width: 991.98px) {
+    .row.g-5 { --bs-gutter-x: 1.5rem; }
+}

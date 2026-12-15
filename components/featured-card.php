@@ -47,6 +47,7 @@ $features = array_merge($unit['garage'] ? ['Garage parking'] : [], $unit['proper
           <?= $utilities ? '$' . $e(number_format($rent + $utilities)) . '/month total' : 'Utilities included' ?>
           &middot; <?= $e($months) ?>+ month lease
         </div>
+        <?php include __DIR__ . '/price-note.php'; ?>
       </div>
 
       <span class="featured-card__avail"><?= $e($unit['availability']['label']) ?></span>
