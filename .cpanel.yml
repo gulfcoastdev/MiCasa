@@ -1,7 +1,7 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=/home3/janek211/Micasa.rentals/
+    - export DEPLOYPATH=/home3/janek211/micasa.rentals/
     - /bin/mkdir -p $DEPLOYPATH
     - /usr/bin/rsync -rlt --exclude-from=.deploy-exclude ./ $DEPLOYPATH
-    - /bin/sh -c '/usr/bin/php /home3/janek211/Micasa.rentals/bin/generate-static.php || true'
+    - /bin/sh -c '/usr/bin/php /home3/janek211/micasa.rentals/bin/generate-static.php || true'
