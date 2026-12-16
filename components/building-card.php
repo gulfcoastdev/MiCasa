@@ -53,6 +53,5 @@ $allIn   = $property['utilityBundle']['includedInRent'] ? null : $property['util
     <?php endforeach; ?>
   </div>
 
-  <?php include __DIR__ . '/price-note.php'; ?>
   <?php include_booking_note($property['shortName'], $property['url']); ?>
 </article>

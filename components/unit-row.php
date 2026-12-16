@@ -38,6 +38,7 @@ $available = $unit['availability']['availableDate'];
             <strong>$<?= $e(number_format($unit['rent']['amount'] + $allIn)) ?>/mo</strong> with utilities
           </span>
         <?php endif; ?>
+        <?php include __DIR__ . '/price-note.php'; ?>
         <span class="unit-specs">
           <span class="unit-avail<?= $available ? ' has-dot' : '' ?>"><?= $e($unit['availability']['label']) ?></span>
           <span class="unit-match-badge" hidden></span>
